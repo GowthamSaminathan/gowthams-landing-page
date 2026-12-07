@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F5 BIG-IP LTM Study Guide — Gowtham Saminathan</title>
+    <meta name="description" content="Study notes for F5 BIG-IP LTM: nodes, pools, virtual servers, full proxy, SNAT, load balancing, tmsh, config files and backups, with a self-test.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ─── Design tokens (synced with index.html) ─── */
+        :root {
+            --bg:#f8fafc; --bg-card:#ffffff; --bg-subtle:#f1f5f9;
+            --text:#0f172a; --text-muted:#64748b; --text-dim:#94a3b8; --border:#e2e8f0;
+            --primary:#4f46e5; --primary-bg:#eef2ff;
+            --green:#059669; --green-bg:#ecfdf5; --amber:#d97706; --amber-bg:#fffbeb;
+            --red:#dc2626; --red-bg:#fef2f2;
+            --shadow-md:0 4px 16px rgba(0,0,0,.08);
+            --r:12px; --r-lg:20px; --nav-h:64px;
+        }
+        [data-theme="dark"] {
+            --bg:#0b0f1a; --bg-card:#111827; --bg-subtle:#172033;
+            --text:#e2e8f0; --text-muted:#94a3b8; --text-dim:#475569; --border:#1e293b;
+            --primary-bg:#1e1b4b; --green-bg:rgba(5,150,105,.12); --amber-bg:rgba(217,119,6,.1);
+            --red-bg:rgba(220,38,38,.12); --shadow-md:0 4px 20px rgba(0,0,0,.4);
+        }
+        *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+        html { scroll-behavior:smooth; scroll-padding-top:calc(var(--nav-h) + 1rem); }
+        body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); line-height:1.6; transition:background .3s,color .3s; -webkit-font-smoothing:antialiased; }
+        a { text-decoration:none; color:inherit; }
+        button { cursor:pointer; border:none; background:none; font-family:inherit; }
+
+        h1 { font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,2.8rem); line-height:1.15; }
+        h2 { font-family:'Playfair Display',serif; font-size:clamp(1.4rem,2.5vw,1.75rem); line-height:1.2; margin-bottom:.8rem; }
+        h3 { font-size:1rem; font-weight:700; margin:1.5rem 0 .6rem; }
+        p { color:var(--text-muted); line-height:1.75; margin-bottom:.75rem; font-size:.92rem; }
+        strong { color:var(--text); font-weight:600; }
+        code { font-family:'JetBrains Mono',monospace; font-size:.82em; background:var(--bg-subtle); border:1px solid var(--border); border-radius:5px; padding:.08rem .35rem; color:var(--text); }
+        pre { background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; padding:1rem 1.1rem; overflow-x:auto; margin:.5rem 0 1rem; }
+        pre code { background:none; border:none; padding:0; font-size:.8rem; line-height:1.7; }
+        ul, ol { margin:0 0 1rem 1.3rem; }
+        li { color:var(--text-muted); font-size:.92rem; line-height:1.7; margin-bottom:.35rem; }
+
+        .container { max-width:900px; margin:0 auto; padding:0 2rem; }
+        .eyebrow { display:inline-flex; align-items:center; gap:.5rem; font-size:.72rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--primary); margin-bottom:.9rem; }
+        .eyebrow::before { content:''; display:block; width:20px; height:2px; background:var(--primary); border-radius:2px; }
+
+        /* Nav */
+        #navbar { position:fixed; top:0; left:0; right:0; z-index:100; height:var(--nav-h); background:rgba(248,250,252,.88); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border-bottom:1px solid var(--border); }
+        [data-theme="dark"] #navbar { background:rgba(11,15,26,.88); }
+        .nav-inner { height:100%; display:flex; align-items:center; justify-content:space-between; gap:1.5rem; }
+        .nav-logo { font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:700; }
+        .nav-links { display:flex; align-items:center; gap:1.75rem; list-style:none; margin:0; }
+        .nav-links li { margin:0; }
+        .nav-links a { font-size:.85rem; font-weight:500; color:var(--text-muted); padding-bottom:2px; border-bottom:2px solid transparent; }
+        .nav-links a:hover { color:var(--text); }
+        .nav-links a.active { color:var(--primary); border-bottom-color:var(--primary); }
+        .nav-actions { display:flex; align-items:center; gap:.6rem; }
+        .icon-btn { width:34px; height:34px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:.85rem; color:var(--text-muted); background:var(--bg-subtle); border:1px solid var(--border); }
+        .icon-btn:hover { color:var(--text); background:var(--border); }
+        #mobile-nav { display:none; position:fixed; top:var(--nav-h); left:0; right:0; z-index:99; background:var(--bg-card); border-bottom:1px solid var(--border); padding:.5rem 0 1rem; }
+        #mobile-nav.open { display:block; }
+        #mobile-nav a { display:block; padding:.7rem 2rem; font-size:.9rem; font-weight:500; color:var(--text-muted); }
+        .hamburger { display:none; }
+
+        /* Header */
+        .page-header { padding-top:calc(var(--nav-h) + 3rem); padding-bottom:2rem; }
+        .page-header h1 { margin-bottom:.6rem; }
+        .page-header p { max-width:640px; }
+        .back-link { display:flex; width:fit-content; align-items:center; gap:.4rem; font-size:.82rem; font-weight:500; color:var(--primary); margin-bottom:1.5rem; }
+        .meta-row { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:1rem; }
+        .tag { display:inline-block; font-size:.72rem; font-weight:600; padding:.2rem .65rem; border-radius:999px; background:var(--primary-bg); color:var(--primary); }
+
+        /* Cards */
+        .card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--r-lg); padding:1.9rem 1.8rem; margin-bottom:1.6rem; }
+        .toc ol { columns:2; column-gap:2rem; margin-bottom:0; }
+        .toc li { break-inside:avoid; }
+        .toc a { color:var(--primary); font-weight:500; }
+        .toc a:hover { text-decoration:underline; }
+
+        /* Tables */
+        .table-wrap { overflow-x:auto; margin:.5rem 0 1.1rem; }
+        table { width:100%; border-collapse:collapse; font-size:.85rem; }
+        th, td { padding:.55rem .65rem; text-align:left; border-bottom:1px solid var(--border); vertical-align:top; }
+        th { font-weight:700; color:var(--text); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; background:var(--bg-subtle); }
+        td { color:var(--text-muted); }
+        td strong { color:var(--text); }
+        .seq td, .seq th { text-align:center; }
+
+        /* Callouts */
+        .callout { border-radius:10px; padding:.9rem 1.1rem; margin:1rem 0; font-size:.88rem; color:var(--text-muted); }
+        .callout strong { display:block; margin-bottom:.2rem; }
+        .callout.tip { background:var(--primary-bg); }
+        .callout.warn { background:var(--amber-bg); }
+        .callout.story { background:var(--bg-subtle); border-left:3px solid var(--primary); }
+
+        /* Diagram */
+        .diagram { width:100%; height:auto; display:block; margin:1rem 0 .5rem; }
+        .diagram .box { fill:none; stroke:var(--text-dim); stroke-width:1.25; }
+        .diagram .ink { fill:var(--text); }
+        .diagram .quiet { fill:var(--text-muted); }
+        .diagram .bad { fill:var(--red); }
+        .diagram .good { fill:var(--green); }
+        .diagram .line { stroke:var(--text-dim); stroke-width:1.25; fill:none; }
+        .diagram .bad-line { stroke:var(--red); stroke-width:1.5; fill:none; }
+        .diagram .div { stroke:var(--text-dim); stroke-dasharray:4 4; }
+        .caption { font-size:.8rem; color:var(--text-dim); text-align:center; margin-bottom:1rem; }
+
+        /* Self-test */
+        details.q { border:1px solid var(--border); border-radius:10px; padding:.75rem 1rem; margin-bottom:.6rem; background:var(--bg-card); }
+        details.q summary { cursor:pointer; font-size:.9rem; font-weight:600; color:var(--text); list-style:none; display:flex; gap:.6rem; }
+        details.q summary::-webkit-details-marker { display:none; }
+        details.q summary .n { color:var(--primary); min-width:1.6rem; }
+        details.q[open] summary { margin-bottom:.4rem; }
+        details.q p { margin:0 0 0 2.2rem; }
+        .test-actions { display:flex; gap:.6rem; margin-bottom:1rem; }
+        .btn { display:inline-flex; align-items:center; gap:.5rem; padding:.5rem 1rem; border-radius:8px; font-size:.8rem; font-weight:600; color:var(--text); border:1.5px solid var(--border); }
+        .btn:hover { border-color:var(--primary); color:var(--primary); }
+
+        footer { border-top:1px solid var(--border); padding:1.75rem 0; margin-top:2rem; }
+        .footer-inner { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+        .footer-copy { font-size:.8rem; color:var(--text-dim); }
+        .footer-socials { display:flex; gap:1.1rem; }
+        .footer-socials a { font-size:.95rem; color:var(--text-dim); }
+        .footer-socials a:hover { color:var(--primary); }
+
+        @media (max-width:680px) {
+            .nav-links { display:none; }
+            .hamburger { display:flex; }
+            .container { padding:0 1.1rem; }
+            .card { padding:1.4rem 1.15rem; }
+            .toc ol { columns:1; }
+            .footer-inner { flex-direction:column; align-items:flex-start; }
+        }
+        @media print {
+            #navbar, #mobile-nav, .back-link, .test-actions, footer { display:none; }
+            .page-header { padding-top:0; }
+            .card { break-inside:avoid-page; border:none; padding:0; }
+            details.q { break-inside:avoid; }
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+<!-- ══ NAV ══════════════════════════════ -->
+<nav id="navbar">
+    <div class="container nav-inner">
+        <a href="index.html" class="nav-logo">Gowtham Saminathan</a>
+        <ul class="nav-links">
+            <li><a href="index.html">← Back to Home</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="f5-ltm-study-guide.html" class="active">Notes</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><i class="fas fa-moon" id="theme-icon"></i></button>
+            <button class="icon-btn hamburger" id="hamburger" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+        </div>
+    </div>
+</nav>
+<div id="mobile-nav">
+    <a href="index.html">← Back to Home</a>
+    <a href="research.html">Research</a>
+    <a href="f5-ltm-study-guide.html">Notes</a>
+</div>
+
+<!-- ══ HEADER ═══════════════════════════ -->
+<header class="page-header">
+    <div class="container">
+        <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to home</a>
+        <div class="eyebrow">Study Notes</div>
+        <h1>F5 BIG-IP LTM Study Guide</h1>
+        <p>A compact reference for BIG-IP Local Traffic Manager fundamentals: core objects, full proxy traffic flow, SNAT, load balancing, tmsh, configuration files and backups. A self-test at the end checks what stuck.</p>
+        <div class="meta-row">
+            <span class="tag">F5 BIG-IP</span><span class="tag">LTM</span><span class="tag">Load Balancing</span><span class="tag">Exam Prep</span>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <nav class="card toc" aria-label="Contents">
+        <h2>Contents</h2>
+        <ol>
+            <li><a href="#facts">Key facts to memorise</a></li>
+            <li><a href="#objects">Core LTM objects</a></li>
+            <li><a href="#proxy">Full proxy and return traffic</a></li>
+            <li><a href="#snat">SNAT (source NAT)</a></li>
+            <li><a href="#nat">NAT</a></li>
+            <li><a href="#build">Building pools and virtual servers</a></li>
+            <li><a href="#lb">Load balancing methods</a></li>
+            <li><a href="#stats">Statistics and monitoring</a></li>
+            <li><a href="#tmsh">tmsh command line</a></li>
+            <li><a href="#config">Config files: running vs startup</a></li>
+            <li><a href="#backup">Backups</a></li>
+            <li><a href="#design">Platform notes and design rules</a></li>
+            <li><a href="#test">Self-test</a></li>
+        </ol>
+    </nav>
+
+    <!-- 1 -->
+    <section class="card" id="facts">
+        <h2>Key facts to memorise</h2>
+        <ol>
+            <li><strong>Node</strong> = IP address only. <strong>Pool member</strong> = node + port (service).</li>
+            <li>The <strong>pool</strong> makes the load balancing decision. The <strong>virtual server</strong> is the listener (IP + port) clients connect to.</li>
+            <li>BIG-IP is a <strong>full proxy</strong>: client-side and server-side are two separate connections.</li>
+            <li>By default the server sees the <strong>real client IP</strong>. Either the server's default gateway is the BIG-IP <strong>floating self IP</strong>, or you <strong>SNAT</strong>.</li>
+            <li>SNAT Automap uses the <strong>floating self IP on the egress (server-side) VLAN</strong>.</li>
+            <li>One SNAT IP supports at most <strong>65,535</strong> concurrent connections. Fix port exhaustion with a <strong>SNAT pool</strong> (preferred) or more floating self IPs.</li>
+            <li>The default load balancing method is <strong>Round Robin</strong>. Ties in dynamic methods fall back to <strong>Round Robin</strong>.</li>
+            <li><strong>Ratio</strong> works on counts, not percentages.</li>
+            <li>tmsh changes go to the <strong>running config</strong> only; run <code>save sys config</code> to commit. The GUI commits automatically.</li>
+            <li><code>bigip.conf</code> = shared objects (VS, pools, nodes, monitors, profiles). <code>bigip_base.conf</code> = device-only settings (interfaces, VLANs, self IPs).</li>
+            <li>Restoring a UCS on another device breaks encrypted passphrases, because the <strong>master key</strong> is different.</li>
+            <li>Restoring a UCS <strong>causes an outage</strong>. Taking one does not.</li>
+        </ol>
+    </section>
+
+    <!-- 2 -->
+    <section class="card" id="objects">
+        <h2>Core LTM objects</h2>
+        <p>Four objects build every load-balanced application. Each sits on top of the one before it.</p>
+        <div class="table-wrap"><table>
+            <tr><th>Object</th><th>What it is</th><th>Example</th><th>NetScaler term</th></tr>
+            <tr><td><strong>Node</strong></td><td>The back-end server's IP address only</td><td><code>172.16.20.1</code></td><td>Server</td></tr>
+            <tr><td><strong>Pool member</strong></td><td>Node + port (a service)</td><td><code>172.16.20.1:80</code></td><td>Service</td></tr>
+            <tr><td><strong>Pool</strong></td><td>Group of members delivering the same app; the load balancing decision happens here</td><td><code>http_pool</code></td><td>Service group</td></tr>
+            <tr><td><strong>Virtual server</strong></td><td>The listener: IP + port clients connect to, with a pool attached</td><td><code>10.1.10.100:80</code></td><td>Virtual server</td></tr>
+        </table></div>
+        <ul>
+            <li>Pool members can use <strong>different ports</strong>. The pool tracks the port per member, so non-standard ports are fine.</li>
+            <li>Request flow: client → virtual server → the VS asks its pool "who's next?" → the pool picks a member (e.g. <code>172.16.20.1:80</code>).</li>
+        </ul>
+    </section>
+
+    <!-- 3 -->
+    <section class="card" id="proxy">
+        <h2>Full proxy and return traffic</h2>
+        <p>BIG-IP always runs as a full proxy. That means two separate connections: <strong>client-side</strong> (client ↔ virtual server) and <strong>server-side</strong> (BIG-IP ↔ pool member). When troubleshooting F5 or NetScaler, draw an imaginary line between the two sides.</p>
+        <p><strong>Connections are handled separately.</strong> The client's TCP handshake ends at the BIG-IP. Nothing happens on the server-side until the client sends an actual request (for example, an HTTP GET). Only then does BIG-IP open the server-side connection.</p>
+
+        <svg class="diagram" viewBox="0 0 760 340" role="img" aria-label="Without SNAT or an F5 gateway, replies bypass the BIG-IP" font-family="Inter, sans-serif" font-size="13">
+            <defs>
+                <marker id="a-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+                <marker id="a-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
+            </defs>
+            <text class="ink" x="24" y="28" font-size="15" font-weight="600">Without SNAT or an F5 gateway, replies bypass the BIG-IP</text>
+            <text class="quiet" x="240" y="62" text-anchor="middle" font-size="11.5" font-weight="600">CLIENT-SIDE</text>
+            <text class="quiet" x="520" y="62" text-anchor="middle" font-size="11.5" font-weight="600">SERVER-SIDE</text>
+            <line class="div" x1="380" y1="48" x2="380" y2="98"/><line class="div" x1="380" y1="162" x2="380" y2="216"/>
+            <rect class="box" x="20" y="102" width="160" height="56" rx="8"/>
+            <text class="ink" x="100" y="134" text-anchor="middle" font-weight="600">Client</text>
+            <rect class="box" x="300" y="102" width="160" height="56" rx="8"/>
+            <text class="ink" x="380" y="126" text-anchor="middle" font-weight="600">BIG-IP</text>
+            <text class="quiet" x="380" y="144" text-anchor="middle" font-size="11.5">virtual server</text>
+            <rect class="box" x="580" y="102" width="160" height="56" rx="8"/>
+            <text class="ink" x="660" y="126" text-anchor="middle" font-weight="600">Pool member</text>
+            <text class="quiet" x="660" y="144" text-anchor="middle" font-size="11.5">back-end server</text>
+            <path class="line" d="M180 130H298" marker-end="url(#a-ok)"/>
+            <path class="line" d="M460 130H578" marker-end="url(#a-ok)"/>
+            <text class="quiet" x="240" y="100" text-anchor="middle" font-size="11.5">src: client IP</text>
+            <text class="quiet" x="240" y="116" text-anchor="middle" font-size="11.5">dst: VS IP</text>
+            <text class="quiet" x="520" y="100" text-anchor="middle" font-size="11.5">src: client IP *</text>
+            <text class="quiet" x="520" y="116" text-anchor="middle" font-size="11.5">dst: member IP</text>
+            <text class="quiet" x="520" y="152" text-anchor="middle" font-size="11.5">* SNAT IP if used</text>
+            <rect class="box" x="280" y="222" width="200" height="56" rx="8"/>
+            <text class="ink" x="380" y="246" text-anchor="middle" font-weight="600">Other router</text>
+            <text class="quiet" x="380" y="264" text-anchor="middle" font-size="11.5">server's gateway, not the F5</text>
+            <path class="bad-line" d="M660 158V250H482" marker-end="url(#a-bad)"/>
+            <path class="bad-line" d="M280 250H100V160" marker-end="url(#a-bad)"/>
+            <text class="bad" x="648" y="206" text-anchor="end" font-size="11.5">reply skips F5</text>
+            <text class="bad" x="112" y="200" font-size="11.5">reply src: server IP</text>
+            <text class="bad" x="112" y="216" font-size="11.5" font-weight="600">client rejects it</text>
+            <text class="good" x="24" y="318" font-weight="600">Fix: SNAT, or set the server's gateway to the F5 floating self IP</text>
+        </svg>
+        <p class="caption">The request crosses BIG-IP on both legs. If the server's gateway is another router, the reply goes around the F5 and the client drops it.</p>
+
+        <h3>Default addressing</h3>
+        <div class="table-wrap"><table>
+            <tr><th>Leg</th><th>Source IP</th><th>Destination IP</th></tr>
+            <tr><td>Client-side request</td><td>Client</td><td>Virtual server</td></tr>
+            <tr><td>Server-side request (default)</td><td><strong>Client</strong> (unchanged)</td><td>Pool member</td></tr>
+            <tr><td>Server-side response</td><td>Pool member</td><td>Client</td></tr>
+            <tr><td>Client-side response</td><td>Virtual server</td><td>Client</td></tr>
+        </table></div>
+        <p>The client only accepts a reply from the virtual server it connected to. A reply from any other IP is dropped.</p>
+
+        <h3>Two ways to bring the response back through BIG-IP</h3>
+        <ol>
+            <li><strong>Default gateway:</strong> set the server's default gateway to the BIG-IP <strong>floating self IP</strong> on the server VLAN. This is the traditional design and still the default.</li>
+            <li><strong>SNAT:</strong> rewrite the source IP of the server-side request to a BIG-IP address, so the server replies to BIG-IP regardless of its gateway. In practice, most deployments SNAT almost all the time.</li>
+        </ol>
+        <div class="callout warn"><strong>Asymmetric routing</strong>If you do neither and the server's gateway is a different router, the response goes straight to the client, the client rejects it, and the application breaks.</div>
+    </section>
+
+    <!-- 4 -->
+    <section class="card" id="snat">
+        <h2>SNAT (source NAT)</h2>
+        <p>SNAT changes the source IP of the server-side request so the server replies to BIG-IP. The SNAT address must be on the <strong>server side</strong>. A common mistake is choosing the virtual server IP, which breaks the traffic.</p>
+
+        <h3>Which IP to use</h3>
+        <p>On the server VLAN, BIG-IP has a non-floating self IP and a <strong>floating self IP</strong> (NetScaler: NSIP and SNIP). Use the <strong>floating self IP</strong> so the address follows the active unit after an HA failover — for example <code>172.16.1.33</code>.</p>
+
+        <h3>Two SNAT types</h3>
+        <div class="table-wrap"><table>
+            <tr><th>Type</th><th>How it works</th><th>When to use it</th></tr>
+            <tr><td><strong>Automap</strong></td><td>Uses the floating self IP on the <strong>egress VLAN</strong> (the VLAN traffic leaves on)</td><td>Quick and simple</td></tr>
+            <tr><td><strong>SNAT pool</strong></td><td>You list the exact IPs to translate to</td><td>Cleaner and more control; generally preferred</td></tr>
+        </table></div>
+
+        <h3>Port exhaustion</h3>
+        <ul>
+            <li>One SNAT IP holds at most <strong>65,535</strong> concurrent connections (one per source port).</li>
+            <li>With Automap, every client shares one source IP. At 100,000 concurrent connections, many clients get dropped.</li>
+            <li><strong>Fix 1 (better):</strong> a SNAT pool with several IPs.</li>
+            <li><strong>Fix 2:</strong> add more floating self IPs on that VLAN; Automap uses all of them. Two floating IPs = 2 × 65,535.</li>
+            <li><strong>Trick question:</strong> are any ports reserved? No. Ports 1–1023 are "well-known" for listening services, but every source port is usable for SNAT.</li>
+        </ul>
+
+        <h3>When you cannot SNAT</h3>
+        <p>The usual guidance is "only SNAT when necessary", but in practice you SNAT almost everywhere. The exception is a <strong>non-HTTP</strong> service that must see the real client IP. There, don't SNAT — make the server's default gateway the BIG-IP floating self IP instead.</p>
+        <div class="callout story"><strong>Real-world example</strong>A bank's secure email (SMTP) gateway sat behind a SNATed virtual server. Every connection arrived from one IP, so the gateway treated it as spoofing and blocked it, and a large volume of email was lost. The fix was to remove SNAT and point the gateway's default route at the F5.</div>
+
+        <h3>HTTP apps: X-Forwarded-For</h3>
+        <p>For web apps, keep SNAT and insert the <strong>X-Forwarded-For (XFF)</strong> HTTP header, which carries the original client IP. Configure the server to read the client IP from that header instead of the source address. Most enterprise web apps, firewalls and secure web gateways support it. It only works for HTTP, and you enable it in the HTTP profile.</p>
+    </section>
+
+    <!-- 5 -->
+    <section class="card" id="nat">
+        <h2>NAT</h2>
+        <p>A NAT is a <strong>one-to-one, bidirectional</strong> mapping of one IP address to another, on <strong>all ports</strong> by default.</p>
+        <ul>
+            <li>On a request the destination is translated; on the response the source is translated back.</li>
+            <li>BIG-IP can do NAT, but it is rarely used: exposing every port of a mapped IP is a security risk.</li>
+        </ul>
+    </section>
+
+    <!-- 6 -->
+    <section class="card" id="build">
+        <h2>Building pools and virtual servers (GUI)</h2>
+        <h3>Create a pool</h3>
+        <p><strong>Local Traffic › Pools › Create</strong></p>
+        <ol>
+            <li>Name the pool.</li>
+            <li>Choose the load balancing method.</li>
+            <li>Add members: create new nodes here, or pick from the existing node list.</li>
+            <li>Enter IP and port, click <strong>Add</strong>, then <strong>Finished</strong>.</li>
+        </ol>
+        <p>Leave the node name blank and BIG-IP uses the IP address as the name — the common choice.</p>
+        <div class="callout warn"><strong>FQDN nodes</strong>If a hostname resolves to 2 IPs (DNS round robin), BIG-IP only uses the <strong>first</strong> result as the node and does not balance across both. Remove the second DNS record and let BIG-IP do the balancing.</div>
+
+        <h3>Create a virtual server</h3>
+        <p><strong>Local Traffic › Virtual Servers › Create</strong></p>
+        <ol>
+            <li>Name.</li>
+            <li>Type: almost always <strong>Standard</strong>.</li>
+            <li>Destination address and service port (the listener).</li>
+            <li>Default pool, then <strong>Finished</strong>.</li>
+        </ol>
+        <p>Forgot to build the pool first? Click the <strong>+</strong> next to Default Pool. It opens the pool screen and returns you to the virtual server with your fields still filled in.</p>
+
+        <h3>Limiting who can connect</h3>
+        <ul>
+            <li><strong>Source address:</strong> defaults to <code>0.0.0.0/0</code> (anyone). Set a range to restrict access — an often-overlooked option.</li>
+            <li><strong>VLAN and Tunnel Traffic:</strong> choose which VLANs the virtual server listens on.</li>
+            <li><strong>Shared Objects › Address Lists / Port Lists:</strong> reusable lists of IPs or ports you can select on the virtual server.</li>
+        </ul>
+
+        <h3>Declarative deployment (AS3)</h3>
+        <p>With <strong>AS3</strong> (Application Services 3 Extension), one JSON declaration describes the virtual servers, pools, nodes, monitors and profiles, and BIG-IP builds them all. Templates are on F5 CloudDocs.</p>
+        <div class="callout story"><strong>Real-world example</strong>A full rebuild had a tiny downtime window. The declaration was written and tested on a virtual BIG-IP first. At cutover it was deployed and DNS records were switched: about 3 minutes of downtime onto a completely new box.</div>
+    </section>
+
+    <!-- 7 -->
+    <section class="card" id="lb">
+        <h2>Load balancing methods</h2>
+        <p>The method is set on the pool. <strong>Round Robin is the default</strong> and the most widely used on F5; Least Connections is the most common alternative.</p>
+        <div class="table-wrap"><table>
+            <tr><th>Family</th><th>How it decides</th><th>Methods</th></tr>
+            <tr><td><strong>Static</strong></td><td>A fixed pattern, repeated</td><td>Round Robin, Ratio</td></tr>
+            <tr><td><strong>Dynamic</strong></td><td>Live statistics (connections, response time)</td><td>Least Connections, Weighted Least Connections, Fastest, Observed, Predictive, Dynamic Ratio, Least Sessions</td></tr>
+        </table></div>
+        <ul>
+            <li><strong>Tie-breaker:</strong> when a dynamic method finds a tie (e.g. every member at 0 connections), it falls back to <strong>Round Robin</strong> — true of ADCs in general.</li>
+            <li><strong>Least Connections</strong> checks each member's current connection count on the BIG-IP and picks the lowest.</li>
+            <li>Related failover features: <strong>Priority Group Activation</strong> and <strong>Fallback Host</strong>. PGA is used less today but still shows up in exam questions.</li>
+        </ul>
+
+        <h3>Worked example: Round Robin</h3>
+        <p>Three members (A, B, C): A, B, C, A, B, C… The next 4 connections after a C go <strong>A, B, C, A</strong>.</p>
+
+        <h3>Worked example: Ratio 3 : 2 : 1</h3>
+        <p>Ratio works on <strong>counts</strong>. BIG-IP cycles round robin through members that still have credit left in the current cycle.</p>
+        <div class="table-wrap"><table class="seq">
+            <tr><th>Conn</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr>
+            <tr><td><strong>Member</strong></td><td>A</td><td>B</td><td>C</td><td>A</td><td>B</td><td>A</td><td>A</td><td>B</td><td>C</td><td>A</td></tr>
+        </table></div>
+        <p>Cycle 1 (connections 1–6): A gets 3, B gets 2, C gets 1. Cycle 2 starts at connection 7.</p>
+        <div class="callout tip"><strong>Exam tip</strong>Predicting the next connection is mostly an exam skill; in production nobody asks which box the next connection lands on.</div>
+    </section>
+
+    <!-- 8 -->
+    <section class="card" id="stats">
+        <h2>Statistics and monitoring</h2>
+        <p><strong>Statistics › Module Statistics › Local Traffic</strong>, then pick a statistics type (Virtual Servers, Pools, Nodes…).</p>
+        <ul>
+            <li>The two numbers you check most: <strong>current connections</strong> and <strong>maximum concurrent connections</strong>, per virtual server and per pool member.</li>
+            <li>The same counters are available through the iControl REST API, so you can build custom dashboards, e.g. in <strong>Grafana</strong>.</li>
+            <li><strong>Lab tip:</strong> HTTP keep-alive skews the distribution you see. Modern Chrome can't turn it off, so refresh slowly.</li>
+            <li><strong>Shared virtual addresses:</strong> several virtual servers can share one virtual address (e.g. 4 VSs on 2 addresses), and statistics are available per VS or per address. This mattered most when BIG-IP sat at the edge with public IPs.</li>
+        </ul>
+    </section>
+
+    <!-- 9 -->
+    <section class="card" id="tmsh">
+        <h2>tmsh (Traffic Management Shell)</h2>
+        <p>Anything in the GUI can be done in tmsh, plus a lot more.</p>
+        <ul>
+            <li>SSH as root lands you in <strong>bash</strong>. Type <code>tmsh</code> to enter the traffic management shell.</li>
+            <li>From bash you can run a single command as <code>tmsh &lt;command&gt;</code>. Inside tmsh, drop the prefix.</li>
+        </ul>
+
+        <h3>Create objects in GUI order</h3>
+        <p>Type options in the same order as the GUI screen: name, destination, then pool. The one extra on the command line is a <strong>profile</strong>.</p>
+<pre><code>create ltm pool http_pool load-balancing-mode round-robin members add { 172.16.20.1:80 172.16.20.2:80 172.16.20.3:80 }
+
+create ltm virtual http_vs destination 10.1.10.100:80 profiles add { tcp } pool http_pool</code></pre>
+        <ul>
+            <li>Without <code>profiles add { tcp }</code>, tmsh creates a Performance (Layer 4) / FastL4 virtual server instead of Standard. The GUI defaults to Standard.</li>
+            <li>Option order doesn't actually matter to tmsh; following the GUI order just makes commands easier to remember.</li>
+            <li>Help while typing: Tab completion and <code>man</code> pages.</li>
+        </ul>
+
+        <h3>Everyday verbs</h3>
+        <div class="table-wrap"><table>
+            <tr><th>Verb</th><th>Example</th><th>What it does</th></tr>
+            <tr><td><code>create</code></td><td><code>create ltm virtual http_vs …</code></td><td>Makes a new object</td></tr>
+            <tr><td><code>list</code></td><td><code>list ltm virtual http_vs</code></td><td>Shows its settings</td></tr>
+            <tr><td><code>modify</code></td><td><code>modify ltm virtual http_vs destination 10.1.10.100:443</code></td><td>Changes settings (here, the port to HTTPS)</td></tr>
+            <tr><td><code>delete</code></td><td><code>delete ltm virtual http_vs</code></td><td>Removes it from the running config</td></tr>
+        </table></div>
+
+        <h3>Navigation</h3>
+        <p>The hierarchy mirrors the GUI menu: module, then component (<code>ltm pool</code>, <code>ltm virtual</code>, <code>net vlan</code>, <code>sys …</code>) — the same idea as Juniper and Cisco CLIs.</p>
+        <ul>
+            <li>Type a module name (e.g. <code>ltm</code>) to move into it.</li>
+            <li><code>exit</code> goes up one level.</li>
+            <li>A leading <code>/</code> starts from the root, e.g. <code>/net vlan</code> from inside <code>ltm</code>.</li>
+            <li><code>quit</code> leaves tmsh and returns to bash.</li>
+        </ul>
+        <div class="callout tip"><strong>Try this</strong>Set the <strong>admin</strong> user's terminal access to <strong>tmsh</strong>, then SSH in as admin. You land straight in tmsh, and <code>quit</code> closes the session instead of dropping to bash, because admin has no advanced shell access.</div>
+    </section>
+
+    <!-- 10 -->
+    <section class="card" id="config">
+        <h2>Configuration files and running vs startup config</h2>
+        <h3>Key config files</h3>
+        <div class="table-wrap"><table>
+            <tr><th>File</th><th>Holds</th><th>Synced in HA?</th></tr>
+            <tr><td><code>bigip.conf</code></td><td>Traffic objects: virtual servers, pools, nodes, monitors, profiles</td><td><strong>Yes</strong> — shared with every cluster member</td></tr>
+            <tr><td><code>bigip_base.conf</code></td><td>Device-only settings: interfaces, trunks, VLANs, self IPs, hostname (<code>sys global-settings</code>)</td><td><strong>No</strong> — only this box needs it</td></tr>
+            <tr><td>BigDB (<code>BigDB.dat</code>)</td><td>System "registry" values: records per screen, GUI idle timeout, password complexity</td><td>Not critical in a restore</td></tr>
+            <tr><td>Module files (<code>bigip_gtm.conf</code>, etc.)</td><td>Each module's own config</td><td>Per module</td></tr>
+        </table></div>
+        <ul>
+            <li>The file edited by hand most often is <code>bigip.conf</code>.</li>
+            <li><strong>After editing a config file by hand</strong>, load it with <code>tmsh load sys config</code>. Use <code>load sys config verify</code> to check syntax first without applying.</li>
+        </ul>
+
+        <h3>Running vs startup config</h3>
+        <ul>
+            <li><strong>Startup config</strong> = the config files on disk.</li>
+            <li>At boot they are loaded into RAM and run from there — the <strong>running config</strong>.</li>
+            <li><strong>GUI:</strong> clicking Finished commits automatically.</li>
+            <li><strong>tmsh:</strong> changes touch only the running config. Run <code>save sys config</code> to commit.</li>
+        </ul>
+        <div class="table-wrap"><table>
+            <tr><th>In tmsh you…</th><th>Then</th><th>Result</th></tr>
+            <tr><td><code>create ltm virtual …</code></td><td>reboot or <code>load sys config</code></td><td>The VS is <strong>gone</strong> (never saved)</td></tr>
+            <tr><td><code>delete ltm virtual …</code></td><td><code>list</code> it</td><td>Not found (removed from running config)</td></tr>
+            <tr><td><code>delete ltm virtual …</code></td><td><code>load sys config</code></td><td>It <strong>comes back</strong> (still in the saved files)</td></tr>
+        </table></div>
+
+        <h3>No config lock: two admins at once</h3>
+        <ol>
+            <li>Admin A creates a virtual server in tmsh. Admin B creates 2 pools.</li>
+            <li>A runs <code>save sys config</code>. <strong>Everything</strong> in the running config is committed, including B's pools.</li>
+            <li>A creates another virtual server. B runs <code>load sys config</code>, wiping A's unsaved virtual server.</li>
+            <li>The GUI has the same risk: clicking Finished commits everything in the running config, including someone else's half-finished work.</li>
+        </ol>
+        <p>BIG-IP has no config lock. BIG-IQ offered an approval workflow for commits, but it saw little adoption.</p>
+    </section>
+
+    <!-- 11 -->
+    <section class="card" id="backup">
+        <h2>Backups</h2>
+        <h3>UCS archive (full backup)</h3>
+<pre><code>save sys ucs &lt;name&gt;                         # create
+save sys ucs &lt;name&gt; passphrase &lt;password&gt;   # create, encrypted
+save sys ucs &lt;name&gt; no-private-key          # create, without private keys
+load sys ucs &lt;name&gt;                         # restore</code></pre>
+        <ul>
+            <li>A backup stored only on the BIG-IP is worthless if the disk fails. Always copy it <strong>off-box</strong>.</li>
+            <li><strong>Restoring</strong> first saves the current config as a safety backup (<code>cs_backup.ucs</code>; only the most recent ones are kept), then loads your archive into <strong>both</strong> startup and running config.</li>
+            <li><strong>Restoring causes downtime</strong> for every virtual server on the box. Taking a backup does not.</li>
+            <li>Older versions needed <code>no-platform-check</code> and <code>no-license</code> when restoring onto different hardware; these rarely matter now.</li>
+        </ul>
+
+        <h3>The master key problem</h3>
+        <p>Passphrases in the config are encrypted with the device's <strong>master key</strong>. Another box has a different key, so restoring a UCS from box A onto box B fails to decrypt those passphrases and the load errors out.</p>
+        <ul>
+            <li><strong>Quick fix:</strong> edit <code>bigip.conf</code>, replace each encrypted passphrase with its plain-text value, then load the config.</li>
+            <li>A frequent culprit is a <strong>cookie persistence</strong> profile with an encryption passphrase.</li>
+            <li><strong>Cleaner fix:</strong> copy the master key to the new box before restoring, using <code>f5mku</code>.</li>
+        </ul>
+
+        <h3>SCF (single configuration file)</h3>
+<pre><code>save sys config file &lt;name&gt;.scf
+load sys config file &lt;name&gt;.scf</code></pre>
+        <ul>
+            <li>One flat file with the network, system and user config. It is <strong>not</strong> a full backup and is rarely used today.</li>
+            <li><strong>Gotcha:</strong> loading an SCF updates only the <strong>running config</strong>. Run <code>save sys config</code> afterwards.</li>
+        </ul>
+
+        <h3>Reset to defaults</h3>
+        <p><code>load sys config default</code> wipes the configuration but keeps the <strong>management IP</strong> and <strong>license</strong>. Most teams now just deploy a fresh image instead.</p>
+    </section>
+
+    <!-- 12 -->
+    <section class="card" id="design">
+        <h2>Platform notes and design rules</h2>
+        <h3>Tenants (rSeries / VELOS)</h3>
+        <ul>
+            <li><strong>Restart a tenant:</strong> GUI <strong>System › Configuration › Device › General › Reboot</strong>, or <code>reboot</code> on the CLI.</li>
+            <li><strong>Start it again</strong> from the host (F5OS), not from the tenant.</li>
+            <li><strong>AOM is gone.</strong> It was an IP console that only mirrored the LCD. There is still no full out-of-band system like Dell iDRAC or HP iLO.</li>
+        </ul>
+
+        <h3>Design rules</h3>
+        <ul>
+            <li><strong>Never put clients, virtual servers and pool members in the same VLAN.</strong> Anyone past the firewall can scan the range and reach the servers directly, bypassing the F5 — which then only load balances and adds no security.</li>
+            <li><strong>Use at least 2 port channels</strong>: one client-side, one server-side. One port channel still works with VLAN separation, but separate links are cleaner and easier to defend in a security review.</li>
+            <li><strong>Full proxy is the only mode.</strong> Everything on BIG-IP is client-side plus server-side.</li>
+            <li><strong>One-arm vs two-arm</strong> matters less today. With VLANs over port channels, what counts is how traffic is segregated.</li>
+        </ul>
+        <div class="callout story"><strong>Real-world example: the flat network</strong>A proposed design placed clients, virtual servers and servers in one subnet and VLAN. The deciding question: if an attacker gets past the firewall and takes an IP in that range, can they scan and reach the servers directly? Yes — so the F5 adds no protection. As a security professional, flag it rather than sign off on it.</div>
+    </section>
+
+    <!-- 13 -->
+    <section class="card" id="test">
+        <h2>Self-test</h2>
+        <p>Tap a question to reveal the answer.</p>
+        <div class="test-actions">
+            <button class="btn" id="show-all"><i class="fas fa-eye"></i> Show all</button>
+            <button class="btn" id="hide-all"><i class="fas fa-eye-slash"></i> Hide all</button>
+        </div>
+        <div id="quiz">
+            <details class="q"><summary><span class="n">1</span>What is the difference between a node and a pool member?</summary><p>Node = IP only. Pool member = IP + port.</p></details>
+            <details class="q"><summary><span class="n">2</span>Where is the load balancing decision made?</summary><p>In the pool.</p></details>
+            <details class="q"><summary><span class="n">3</span>By default, what source IP does the back-end server see?</summary><p>The real client IP.</p></details>
+            <details class="q"><summary><span class="n">4</span>Name 2 ways to make server responses return through BIG-IP.</summary><p>Server default gateway = BIG-IP floating self IP, or SNAT.</p></details>
+            <details class="q"><summary><span class="n">5</span>Which IP does SNAT Automap use?</summary><p>The floating self IP on the egress (server-side) VLAN.</p></details>
+            <details class="q"><summary><span class="n">6</span>Why is the virtual server IP the wrong SNAT address?</summary><p>It is on the client side, so it doesn't steer replies back to BIG-IP on the server side. It breaks the traffic.</p></details>
+            <details class="q"><summary><span class="n">7</span>Max concurrent connections per SNAT IP?</summary><p>65,535.</p></details>
+            <details class="q"><summary><span class="n">8</span>Are any source ports reserved for SNAT?</summary><p>No.</p></details>
+            <details class="q"><summary><span class="n">9</span>Two fixes for port exhaustion?</summary><p>A SNAT pool (preferred), or more floating self IPs.</p></details>
+            <details class="q"><summary><span class="n">10</span>A non-HTTP server must see the client IP. What do you do?</summary><p>Don't SNAT; point the server's gateway at the BIG-IP floating self IP.</p></details>
+            <details class="q"><summary><span class="n">11</span>Same need, but an HTTP app?</summary><p>SNAT + the X-Forwarded-For header.</p></details>
+            <details class="q"><summary><span class="n">12</span>Default load balancing method?</summary><p>Round Robin.</p></details>
+            <details class="q"><summary><span class="n">13</span>A dynamic method hits a tie. What happens?</summary><p>It falls back to Round Robin.</p></details>
+            <details class="q"><summary><span class="n">14</span>Ratio 3:2:1 — first 6 connections?</summary><p>A, B, C, A, B, A.</p></details>
+            <details class="q"><summary><span class="n">15</span>An FQDN node resolves to 2 IPs. Does BIG-IP balance both?</summary><p>No — only the first result becomes the node.</p></details>
+            <details class="q"><summary><span class="n">16</span>What extra does tmsh need to create a Standard virtual server?</summary><p>A profile, e.g. <code>profiles add { tcp }</code>.</p></details>
+            <details class="q"><summary><span class="n">17</span>You create a VS in tmsh and reboot. Is it there?</summary><p>No — you must run <code>save sys config</code>.</p></details>
+            <details class="q"><summary><span class="n">18</span>Which file holds pools and virtual servers? Is it synced?</summary><p><code>bigip.conf</code>; yes.</p></details>
+            <details class="q"><summary><span class="n">19</span>Which file holds VLANs and self IPs?</summary><p><code>bigip_base.conf</code> (not synced).</p></details>
+            <details class="q"><summary><span class="n">20</span>Why can a UCS restore on new hardware fail?</summary><p>A different master key, so encrypted passphrases can't be decrypted.</p></details>
+            <details class="q"><summary><span class="n">21</span>After loading an SCF, what must you do?</summary><p><code>save sys config</code> — it only loads into the running config.</p></details>
+            <details class="q"><summary><span class="n">22</span>Does restoring a UCS cause downtime?</summary><p>Yes. Taking one does not.</p></details>
+            <details class="q"><summary><span class="n">23</span>What does <code>load sys config default</code> keep?</summary><p>The management IP and license.</p></details>
+        </div>
+    </section>
+
+</main>
+
+<!-- ══ FOOTER ════════════════════════════ -->
+<footer>
+    <div class="container footer-inner">
+        <span class="footer-copy">© 2026 Gowtham Saminathan. All rights reserved.</span>
+        <div class="footer-socials">
+            <a href="mailto:mail@gowthams.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            <a href="https://linkedin.com/in/gowthamsaminathan" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/GowthamSaminathan" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // ── Theme ──────────────────────────────────────
+    const body = document.body;
+    const themeBtn  = document.getElementById('theme-btn');
+    const themeIcon = document.getElementById('theme-icon');
+    let stored = 'light';
+    try {
+        stored = localStorage.getItem('theme')
+            || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch (e) {}
+    body.dataset.theme = stored;
+    themeIcon.className = stored === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+    themeBtn.addEventListener('click', () => {
+        const next = body.dataset.theme === 'dark' ? 'light' : 'dark';
+        body.dataset.theme = next;
+        themeIcon.className = next === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+        try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+
+    // ── Mobile nav ────────────────────────────────
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobile-nav');
+    hamburger.addEventListener('click', () => mobileNav.classList.toggle('open'));
+    document.querySelectorAll('#mobile-nav a').forEach(l =>
+        l.addEventListener('click', () => mobileNav.classList.remove('open'))
+    );
+
+    // ── Self-test show/hide ───────────────────────
+    const qs = document.querySelectorAll('#quiz details');
+    document.getElementById('show-all').addEventListener('click', () => qs.forEach(d => d.open = true));
+    document.getElementById('hide-all').addEventListener('click', () => qs.forEach(d => d.open = false));
+</script>
+</body>
+</html>
