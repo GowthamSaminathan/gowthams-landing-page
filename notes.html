@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Notes — Gowtham Saminathan</title>
+    <meta name="description" content="Free, structured study guides for network and security engineers: F5 BIG-IP and more, each with a self-test.">
+    <link rel="canonical" href="https://gowthams.com/notes.html">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Gowtham Saminathan">
+    <meta property="og:title" content="Study Notes — Gowtham Saminathan">
+    <meta property="og:description" content="Free, structured study guides for network and security engineers, each with a self-test.">
+    <meta property="og:url" content="https://gowthams.com/notes.html">
+    <meta property="og:image" content="https://gowthams.com/assets/img/og-home.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://gowthams.com/assets/img/og-home.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/site.css">
+    <style>
+        h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.15; color: var(--text); }
+        .container { max-width: 1080px; margin: 0 auto; padding: 0 2rem; }
+        .page-header { padding: calc(var(--nav-h) + 3rem) 0 2rem; }
+        .page-header h1 { margin-bottom: .6rem; }
+        .page-header p { max-width: 620px; }
+        .back-link { display: flex; width: fit-content; align-items: center; gap: .4rem; font-size: .82rem; font-weight: 500; color: var(--primary); margin-bottom: 1.5rem; }
+
+        /* Toolbar */
+        .toolbar { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-bottom: 1.75rem; }
+        .search {
+            flex: 1 1 260px; display: flex; align-items: center; gap: .55rem;
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+            padding: .55rem .85rem;
+        }
+        .search i { color: var(--text-dim); font-size: .85rem; }
+        .search input {
+            flex: 1; border: none; outline: none; background: transparent;
+            font: inherit; font-size: .88rem; color: var(--text);
+        }
+        .search:focus-within { border-color: var(--primary); }
+        .chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+        .chip {
+            font-size: .78rem; font-weight: 600; padding: .38rem .85rem; border-radius: 999px;
+            background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted);
+            transition: all .2s;
+        }
+        .chip:hover { border-color: var(--primary); color: var(--primary); }
+        .chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+        /* Cards */
+        .notes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+        .note-card {
+            display: flex; flex-direction: column; gap: .7rem; padding: 1.6rem;
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r);
+            transition: transform .25s, box-shadow .25s, border-color .25s;
+        }
+        .note-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: rgba(79,70,229,.35); }
+        .note-meta { font-size: .72rem; color: var(--text-dim); display: flex; gap: .4rem; flex-wrap: wrap; }
+        .note-title { font-size: 1rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+        .note-desc { font-size: .84rem; flex: 1; }
+        .note-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+        .note-tags span {
+            font-size: .69rem; font-weight: 500; color: var(--text-dim);
+            background: var(--bg-subtle); padding: .15rem .55rem; border-radius: 5px; border: 1px solid var(--border);
+        }
+        .note-cta { font-size: .78rem; font-weight: 700; color: var(--primary); display: inline-flex; align-items: center; gap: .35rem; }
+        .empty { display: none; padding: 2rem; text-align: center; border: 1px dashed var(--border); border-radius: var(--r); }
+        .empty.show { display: block; }
+        main.container { padding-bottom: 5rem; }
+
+        @media (max-width: 960px) { .notes-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 680px) { .notes-grid { grid-template-columns: 1fr; } .container { padding: 0 1.1rem; } }
+    </style>
+</head>
+<body data-theme="light">
+
+<nav id="navbar">
+    <div class="container nav-inner">
+        <a href="index.html" class="nav-logo">Gowtham Saminathan</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#projects">Projects</a></li>
+            <li><a href="notes.html" class="active">Notes</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><i class="fas fa-moon" id="theme-icon"></i></button>
+            <button class="icon-btn hamburger" id="hamburger" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+        </div>
+    </div>
+</nav>
+<div id="mobile-nav">
+    <a href="index.html">Home</a>
+    <a href="index.html#projects">Projects</a>
+    <a href="notes.html">Notes</a>
+    <a href="index.html#contact">Contact</a>
+</div>
+
+<header class="page-header">
+    <div class="container">
+        <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to home</a>
+        <div class="eyebrow">Study Notes</div>
+        <h1>Learning in Public</h1>
+        <p>Structured study guides for network and security engineers, written while preparing for certifications and courses. Each guide ends with a self-test.</p>
+    </div>
+</header>
+
+<main class="container">
+    <div class="toolbar">
+        <label class="search">
+            <i class="fas fa-magnifying-glass"></i>
+            <input type="search" id="q" placeholder="Search notes…" aria-label="Search notes">
+        </label>
+        <div class="chips" id="chips" role="group" aria-label="Filter by topic"></div>
+    </div>
+
+    <!--
+      To add a guide: copy one <a class="note-card"> block below.
+      data-tags = comma-separated filter topics (chips are built from these).
+    -->
+    <div class="notes-grid" id="notes">
+        <a class="note-card" href="f5-ltm-study-guide.html" data-tags="F5,Load Balancing,Exam Prep">
+            <div class="note-meta"><span>Updated 7 Dec 2026</span><span>·</span><span>16 min read</span></div>
+            <div class="note-title">F5 BIG-IP LTM Study Guide</div>
+            <p class="note-desc">Nodes, pools and virtual servers, full proxy traffic flow, SNAT and port exhaustion, load balancing, tmsh, config files and backups, with a 23-question self-test.</p>
+            <div class="note-tags"><span>F5</span><span>Load Balancing</span><span>Exam Prep</span></div>
+            <span class="note-cta">Read the guide <i class="fas fa-arrow-right fa-xs"></i></span>
+        </a>
+    </div>
+    <p class="empty" id="empty">No notes match that search yet.</p>
+</main>
+
+<footer>
+    <div class="container footer-inner">
+        <span class="footer-copy">© <span data-year>2026</span> Gowtham Saminathan. All rights reserved.</span>
+        <div class="footer-socials">
+            <a href="mailto:mail@gowthams.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            <a href="https://linkedin.com/in/gowthamsaminathan" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/GowthamSaminathan" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        </div>
+    </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+<script>
+    // ── Notes filter + search ─────────────────────
+    (function () {
+        const cards = Array.from(document.querySelectorAll('#notes .note-card'));
+        const chipsEl = document.getElementById('chips');
+        const q = document.getElementById('q');
+        const empty = document.getElementById('empty');
+        const tags = ['All', ...new Set(cards.flatMap(c => c.dataset.tags.split(',').map(t => t.trim())))];
+        let active = 'All';
+
+        tags.forEach(t => {
+            const b = document.createElement('button');
+            b.className = 'chip'; b.type = 'button'; b.textContent = t;
+            b.setAttribute('aria-pressed', t === active);
+            b.addEventListener('click', () => {
+                active = t;
+                chipsEl.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.textContent === t));
+                apply();
+            });
+            chipsEl.appendChild(b);
+        });
+
+        function apply() {
+            const term = q.value.trim().toLowerCase();
+            let shown = 0;
+            cards.forEach(c => {
+                const okTag = active === 'All' || c.dataset.tags.split(',').map(t => t.trim()).includes(active);
+                const okText = !term || c.textContent.toLowerCase().includes(term);
+                c.style.display = okTag && okText ? '' : 'none';
+                if (okTag && okText) shown++;
+            });
+            empty.classList.toggle('show', shown === 0);
+        }
+        q.addEventListener('input', apply);
+    })();
+</script>
+</body>
+</html>
