@@ -259,12 +259,111 @@
             <tr><td><strong>Traffic shift</strong></td><td>Microservices made <strong>east-west</strong> (server-to-server) traffic dominant. Cisco's Global Cloud Index put it at about <strong>86%</strong> of data-centre traffic in 2020. Three-tier was built for <strong>north-south</strong>.</td></tr>
         </table></div>
         <p>Workarounds such as port channels and vPC/MLAG (links look like one to STP), VSS and stacking, and VRFs for tenant separation helped, but added complexity, and STP still ran underneath as a failsafe.</p>
+        <!--DG:dg-3tier-->
+        <svg class="diagram" viewBox="0 0 760 310" role="img" aria-label="Three-tier design with Spanning Tree blocking links compared to leaf-spine with all links active" font-family="Inter, sans-serif" font-size="13">
+            <defs><marker id="dg-3tier-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-3tier-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker><marker id="dg-3tier-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-3tier-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
+            <text class="ink" x="24" y="26" font-size="15" font-weight="600">Why the design changed: blocked links vs all links active</text>
+            <text class="quiet" x="195" y="52" text-anchor="middle" font-size="11.5" font-weight="600">THREE-TIER + STP</text>
+            <text class="quiet" x="580" y="52" text-anchor="middle" font-size="11.5" font-weight="600">LEAF-SPINE (CLOS)</text>
+            <line class="div" x1="385" y1="44" x2="385" y2="300"/>
+            <rect class="box" x="80" y="62" width="100" height="32" rx="8"/>
+            <text class="ink" x="130" y="82.5" text-anchor="middle" font-size="13" font-weight="600">Core</text>
+            <rect class="box" x="210" y="62" width="100" height="32" rx="8"/>
+            <text class="ink" x="260" y="82.5" text-anchor="middle" font-size="13" font-weight="600">Core</text>
+            <rect class="box" x="80" y="142" width="100" height="32" rx="8"/>
+            <text class="ink" x="130" y="162.5" text-anchor="middle" font-size="12" font-weight="600">Aggregation</text>
+            <rect class="box" x="210" y="142" width="100" height="32" rx="8"/>
+            <text class="ink" x="260" y="162.5" text-anchor="middle" font-size="12" font-weight="600">Aggregation</text>
+            <rect class="box" x="15" y="222" width="70" height="32" rx="8"/>
+            <text class="ink" x="50" y="242.5" text-anchor="middle" font-size="12" font-weight="600">Access</text>
+            <rect class="box" x="105" y="222" width="70" height="32" rx="8"/>
+            <text class="ink" x="140" y="242.5" text-anchor="middle" font-size="12" font-weight="600">Access</text>
+            <rect class="box" x="215" y="222" width="70" height="32" rx="8"/>
+            <text class="ink" x="250" y="242.5" text-anchor="middle" font-size="12" font-weight="600">Access</text>
+            <rect class="box" x="305" y="222" width="70" height="32" rx="8"/>
+            <text class="ink" x="340" y="242.5" text-anchor="middle" font-size="12" font-weight="600">Access</text>
+            <path class="line" d="M130 94V142"/>
+            <path class="line" d="M260 94V142"/>
+            <path class="line" d="M130 94L260 142"/>
+            <path class="bad-line" d="M260 94L130 142" stroke-dasharray="5 4"/>
+            <path class="line" d="M50 222L130 174"/>
+            <path class="bad-line" d="M50 222L260 174" stroke-dasharray="5 4"/>
+            <path class="line" d="M140 222L130 174"/>
+            <path class="bad-line" d="M140 222L260 174" stroke-dasharray="5 4"/>
+            <path class="line" d="M250 222L260 174"/>
+            <path class="bad-line" d="M250 222L130 174" stroke-dasharray="5 4"/>
+            <path class="line" d="M340 222L260 174"/>
+            <path class="bad-line" d="M340 222L130 174" stroke-dasharray="5 4"/>
+            <path class="bad-line" d="M188 111L202 125M202 111L188 125" stroke-width="2.5"/>
+            <path class="bad-line" d="M188 191L202 205M202 191L188 205" stroke-width="2.5"/>
+            <text class="bad" x="195" y="282" text-anchor="middle" font-size="11.5">dashed red = blocked by Spanning Tree</text>
+            <text class="quiet" x="195" y="298" text-anchor="middle" font-size="11.5">paid-for bandwidth sits idle</text>
+            <rect class="pbox" x="470" y="62" width="100" height="34" rx="8"/>
+            <text class="ink" x="520" y="83.5" text-anchor="middle" font-size="13" font-weight="600">Spine</text>
+            <rect class="pbox" x="610" y="62" width="100" height="34" rx="8"/>
+            <text class="ink" x="660" y="83.5" text-anchor="middle" font-size="13" font-weight="600">Spine</text>
+            <rect class="box" x="410" y="200" width="70" height="34" rx="8"/>
+            <text class="ink" x="445" y="221.5" text-anchor="middle" font-size="12" font-weight="600">Leaf</text>
+            <rect class="box" x="495" y="200" width="70" height="34" rx="8"/>
+            <text class="ink" x="530" y="221.5" text-anchor="middle" font-size="12" font-weight="600">Leaf</text>
+            <rect class="box" x="580" y="200" width="70" height="34" rx="8"/>
+            <text class="ink" x="615" y="221.5" text-anchor="middle" font-size="12" font-weight="600">Leaf</text>
+            <rect class="box" x="665" y="200" width="70" height="34" rx="8"/>
+            <text class="ink" x="700" y="221.5" text-anchor="middle" font-size="12" font-weight="600">Leaf</text>
+            <path class="good-line" d="M520 96L445 200"/>
+            <path class="good-line" d="M520 96L530 200"/>
+            <path class="good-line" d="M520 96L615 200"/>
+            <path class="good-line" d="M520 96L700 200"/>
+            <path class="good-line" d="M660 96L445 200"/>
+            <path class="good-line" d="M660 96L530 200"/>
+            <path class="good-line" d="M660 96L615 200"/>
+            <path class="good-line" d="M660 96L700 200"/>
+            <text class="good" x="580" y="268" text-anchor="middle" font-size="11.5" font-weight="600">every link active (ECMP), routed, no STP</text>
+            <text class="quiet" x="580" y="284" text-anchor="middle" font-size="11.5">any server to any server: max 2 hops</text>
+        </svg><!--/DG-->
         <h3>The answer: Clos leaf-spine with a VXLAN overlay</h3>
         <ul>
             <li><strong>Leaf</strong> switches connect every endpoint: servers, firewalls, routers.</li>
             <li><strong>Spine</strong> switches connect only leaves. Every leaf links to every spine, so any two servers are at most two hops apart and all paths are active (ECMP).</li>
             <li>Leaf-spine links are <strong>Layer 3</strong>, which removes STP. <strong>VXLAN</strong> (MAC-in-UDP) carries Layer 2 frames across that routed underlay, so applications still get L2 adjacency anywhere in the fabric.</li>
         </ul>
+        <!--DG:dg-vxlan-->
+        <svg class="diagram" viewBox="0 0 760 300" role="img" aria-label="Comparison of the 12-bit VLAN ID field and the 24-bit VXLAN VNI field" font-family="Inter, sans-serif" font-size="13">
+            <defs><marker id="dg-vxlan-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-vxlan-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker><marker id="dg-vxlan-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-vxlan-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
+            <text class="ink" x="24" y="26" font-size="15" font-weight="600">VLAN tag vs VXLAN header: where the extra segments come from</text>
+            <text class="ink" x="24" y="58" text-anchor="start" font-size="12.5" font-weight="600">802.1Q VLAN tag (inside the Ethernet header)</text>
+            <rect class="fill" x="24" y="68" width="150" height="34" rx="8"/>
+            <text class="ink" x="99" y="89.5" text-anchor="middle" font-size="12">TPID 0x8100 · 16 bits</text>
+            <rect class="fill" x="178" y="68" width="70" height="34" rx="8"/>
+            <text class="ink" x="213" y="89.5" text-anchor="middle" font-size="12">PCP · 3</text>
+            <rect class="fill" x="252" y="68" width="60" height="34" rx="8"/>
+            <text class="ink" x="282" y="89.5" text-anchor="middle" font-size="12">DEI · 1</text>
+            <rect class="abox" x="316" y="68" width="200" height="34" rx="8"/>
+            <text class="ink" x="416" y="89.5" text-anchor="middle" font-size="12" font-weight="600">VLAN ID · 12 bits</text>
+            <text class="amb" x="530" y="90" text-anchor="start" font-size="13" font-weight="700">→ 4,096 segments</text>
+            <text class="ink" x="24" y="140" text-anchor="start" font-size="12.5" font-weight="600">VXLAN header (8 bytes, inside UDP)</text>
+            <rect class="fill" x="24" y="150" width="90" height="34" rx="8"/>
+            <text class="ink" x="69" y="171.5" text-anchor="middle" font-size="12">Flags · 8</text>
+            <rect class="fill" x="118" y="150" width="150" height="34" rx="8"/>
+            <text class="ink" x="193" y="171.5" text-anchor="middle" font-size="12">Reserved · 24</text>
+            <rect class="gbox" x="272" y="150" width="200" height="34" rx="8"/>
+            <text class="ink" x="372" y="171.5" text-anchor="middle" font-size="12" font-weight="600">VNI · 24 bits</text>
+            <rect class="fill" x="476" y="150" width="90" height="34" rx="8"/>
+            <text class="ink" x="521" y="171.5" text-anchor="middle" font-size="12">Reserved · 8</text>
+            <text class="good" x="580" y="172" text-anchor="start" font-size="13" font-weight="700">→ 16,777,216 segments</text>
+            <text class="ink" x="24" y="222" text-anchor="start" font-size="12.5" font-weight="600">Full stack on the wire:</text>
+            <rect class="fill" x="24" y="232" width="110" height="34" rx="8"/>
+            <text class="ink" x="79" y="253.5" text-anchor="middle" font-size="12" font-weight="600">Outer Ethernet</text>
+            <rect class="pbox" x="138" y="232" width="100" height="34" rx="8"/>
+            <text class="ink" x="188" y="253.5" text-anchor="middle" font-size="12" font-weight="600">Outer IP</text>
+            <rect class="fill" x="242" y="232" width="100" height="34" rx="8"/>
+            <text class="ink" x="292" y="253.5" text-anchor="middle" font-size="12" font-weight="600">UDP</text>
+            <rect class="gbox" x="346" y="232" width="90" height="34" rx="8"/>
+            <text class="ink" x="391" y="253.5" text-anchor="middle" font-size="12" font-weight="600">VXLAN</text>
+            <rect class="box" x="440" y="232" width="220" height="34" rx="8"/>
+            <text class="ink" x="550" y="253.5" text-anchor="middle" font-size="12" font-weight="600">Original L2 frame (with its MACs)</text>
+            <text class="quiet" x="24" y="290" text-anchor="start" font-size="11.5">Standard VXLAN uses UDP port 4789; ACI's internal iVXLAN (Part 2) uses 48879 and adds policy bits.</text>
+        </svg><!--/DG-->
         <p>Managing hundreds of such switches box by box through the CLI is slow and error-prone. ACI adds central policy, automation and visibility on top: it covers STP elimination, east-west scale, L2/L3 services over one fabric, multi-tenancy, least-privilege security, automation and telemetry.</p>
         <div class="callout story"><strong>The mindset change</strong>Traditional networking configures switches, interfaces, VLANs and ACLs. In ACI you describe what the application needs (which groups talk, on which ports) and the fabric turns that intent into switch configuration.</div>
         <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://www.cisco.com/c/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/white-paper-c11-737909.html" target="_blank" rel="noopener">Cisco ACI Design Guide</a><span class="v">white paper</span></li><li><a href="https://www.cisco.com/c/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/solution-overview-c22-741487.html" target="_blank" rel="noopener">Cisco ACI solution overview</a><span class="v">current</span></li></ul></div>
@@ -340,6 +439,67 @@
             <li>A 5- or 7-node cluster manages more switches, but data redundancy stays at three replicas.</li>
             <li>Sizing rule of thumb: a 3-node cluster for up to about <strong>80 leaves</strong>. In Multi-Pod, spread APICs across pods and consider a standby APIC in a remote pod.</li>
         </ul>
+        <!--DG:dg-shard-->
+        <svg class="diagram" viewBox="0 0 760 262" role="img" aria-label="Three APICs each holding one leader and two copies of three shards; when two APICs fail the survivor has no majority" font-family="Inter, sans-serif" font-size="13">
+            <defs><marker id="dg-shard-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-shard-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker><marker id="dg-shard-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-shard-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
+            <text class="ink" x="24" y="26" font-size="15" font-weight="600">APIC sharding: why losing two of three nodes makes the cluster read-only</text>
+            <text class="quiet" x="200" y="52" text-anchor="middle" font-size="11.5" font-weight="600">HEALTHY 3-NODE CLUSTER</text>
+            <text class="bad" x="580" y="52" text-anchor="middle" font-size="11.5" font-weight="600">TWO APICs LOST</text>
+            <line class="div" x1="395" y1="44" x2="395" y2="250"/>
+            <rect class="gbox" x="30" y="64" width="105" height="150" rx="8"/>
+            <text class="ink" x="82.5" y="88" text-anchor="middle" font-size="13" font-weight="600">APIC 1</text>
+            <rect class="pbox" x="35" y="108" width="95" height="26" rx="6"/>
+            <text class="ink" x="82.5" y="125" text-anchor="middle" font-size="11.5" font-weight="700">Shard 1 · leader</text>
+            <rect class="box" x="35" y="142" width="95" height="26" rx="6"/>
+            <text class="ink" x="82.5" y="159" text-anchor="middle" font-size="11.5">Shard 2 · copy</text>
+            <rect class="box" x="35" y="176" width="95" height="26" rx="6"/>
+            <text class="ink" x="82.5" y="193" text-anchor="middle" font-size="11.5">Shard 3 · copy</text>
+            <rect class="gbox" x="143" y="64" width="105" height="150" rx="8"/>
+            <text class="ink" x="195.5" y="88" text-anchor="middle" font-size="13" font-weight="600">APIC 2</text>
+            <rect class="box" x="148" y="108" width="95" height="26" rx="6"/>
+            <text class="ink" x="195.5" y="125" text-anchor="middle" font-size="11.5">Shard 1 · copy</text>
+            <rect class="pbox" x="148" y="142" width="95" height="26" rx="6"/>
+            <text class="ink" x="195.5" y="159" text-anchor="middle" font-size="11.5" font-weight="700">Shard 2 · leader</text>
+            <rect class="box" x="148" y="176" width="95" height="26" rx="6"/>
+            <text class="ink" x="195.5" y="193" text-anchor="middle" font-size="11.5">Shard 3 · copy</text>
+            <rect class="gbox" x="256" y="64" width="105" height="150" rx="8"/>
+            <text class="ink" x="308.5" y="88" text-anchor="middle" font-size="13" font-weight="600">APIC 3</text>
+            <rect class="box" x="261" y="108" width="95" height="26" rx="6"/>
+            <text class="ink" x="308.5" y="125" text-anchor="middle" font-size="11.5">Shard 1 · copy</text>
+            <rect class="box" x="261" y="142" width="95" height="26" rx="6"/>
+            <text class="ink" x="308.5" y="159" text-anchor="middle" font-size="11.5">Shard 2 · copy</text>
+            <rect class="pbox" x="261" y="176" width="95" height="26" rx="6"/>
+            <text class="ink" x="308.5" y="193" text-anchor="middle" font-size="11.5" font-weight="700">Shard 3 · leader</text>
+            <rect class="gbox" x="414" y="64" width="105" height="150" rx="8"/>
+            <text class="ink" x="466.5" y="88" text-anchor="middle" font-size="13" font-weight="600">APIC 1</text>
+            <rect class="pbox" x="419" y="108" width="95" height="26" rx="6"/>
+            <text class="ink" x="466.5" y="125" text-anchor="middle" font-size="11.5" font-weight="700">Shard 1 · leader</text>
+            <rect class="box" x="419" y="142" width="95" height="26" rx="6"/>
+            <text class="ink" x="466.5" y="159" text-anchor="middle" font-size="11.5">Shard 2 · copy</text>
+            <rect class="box" x="419" y="176" width="95" height="26" rx="6"/>
+            <text class="ink" x="466.5" y="193" text-anchor="middle" font-size="11.5">Shard 3 · copy</text>
+            <rect class="fill" x="527" y="64" width="105" height="150" rx="8"/>
+            <text class="ink" x="579.5" y="88" text-anchor="middle" font-size="13" font-weight="600">APIC 2</text>
+            <rect class="box" x="532" y="108" width="95" height="26" rx="6"/>
+            <text class="ink" x="579.5" y="125" text-anchor="middle" font-size="11.5">Shard 1 · copy</text>
+            <rect class="pbox" x="532" y="142" width="95" height="26" rx="6"/>
+            <text class="ink" x="579.5" y="159" text-anchor="middle" font-size="11.5" font-weight="700">Shard 2 · leader</text>
+            <rect class="box" x="532" y="176" width="95" height="26" rx="6"/>
+            <text class="ink" x="579.5" y="193" text-anchor="middle" font-size="11.5">Shard 3 · copy</text>
+            <path class="bad-line" d="M549 109L609 169M609 109L549 169" stroke-width="2.5"/>
+            <rect class="fill" x="640" y="64" width="105" height="150" rx="8"/>
+            <text class="ink" x="692.5" y="88" text-anchor="middle" font-size="13" font-weight="600">APIC 3</text>
+            <rect class="box" x="645" y="108" width="95" height="26" rx="6"/>
+            <text class="ink" x="692.5" y="125" text-anchor="middle" font-size="11.5">Shard 1 · copy</text>
+            <rect class="box" x="645" y="142" width="95" height="26" rx="6"/>
+            <text class="ink" x="692.5" y="159" text-anchor="middle" font-size="11.5">Shard 2 · copy</text>
+            <rect class="pbox" x="645" y="176" width="95" height="26" rx="6"/>
+            <text class="ink" x="692.5" y="193" text-anchor="middle" font-size="11.5" font-weight="700">Shard 3 · leader</text>
+            <path class="bad-line" d="M662 109L722 169M722 109L662 169" stroke-width="2.5"/>
+            <text class="quiet" x="200" y="236" text-anchor="middle" font-size="11.5">each shard: 3 replicas, 1 leader (read/write)</text>
+            <text class="bad" x="580" y="236" text-anchor="middle" font-size="11.5" font-weight="600">APIC 1 holds 1 of 3 replicas: no majority</text>
+            <text class="quiet" x="580" y="252" text-anchor="middle" font-size="11.5">→ cluster is read-only, fabric still forwards</text>
+        </svg><!--/DG-->
         <div class="callout new"><strong>ACI 6.x: APIC hardware</strong>The source material mentions APIC-M3/L3 (UCS C220 M5). Current appliances are <strong>APIC-M4/L4</strong> (need APIC 5.3(1) or 6.0(2) and later) and <strong>APIC-G5</strong> (needs 6.1(4) or later). M = medium (up to about 1,200 edge ports), L = large. All APICs in a cluster must run the same release; from 6.0(2) a replacement APIC is auto-upgraded to match the cluster.</div>
         <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://www.cisco.com/c/en/us/td/docs/dcn/whitepapers/cisco-apic-g5-cluster-migration-guide-614.html" target="_blank" rel="noopener">APIC M1–M4/L1–L4 to APIC-G5 cluster migration</a><span class="v">6.1(4)</span></li><li><a href="https://www.cisco.com/c/en/us/td/docs/dcn/whitepapers/cisco-apic-cluster-migration-guide-602.html" target="_blank" rel="noopener">APIC M1–M3/L1–L3 to M4/L4 cluster migration</a><span class="v">6.0(2)</span></li><li><a href="https://www.cisco.com/c/en/us/support/cloud-systems-management/application-policy-infrastructure-controller-apic/products-verified-scalability-guides-list.html" target="_blank" rel="noopener">Verified Scalability Guides (cluster size vs leaf count)</a><span class="v">current</span></li></ul></div>
     </section>
@@ -354,6 +514,74 @@
             <tr><td><strong>Multi-Site</strong></td><td>Fully independent fabrics</td><td>One APIC cluster per site, plus <strong>Nexus Dashboard Orchestrator (NDO)</strong> on top</td><td>Joined by an <strong>Inter-Site Network (ISN)</strong>; complete fault isolation; CloudSec encryption between spines</td></tr>
             <tr><td><strong>Remote leaf</strong></td><td>Leaf joins the main fabric over a routed WAN</td><td>Main site APICs</td><td>Under <strong>300 ms RTT</strong>; as little as <strong>10 Mbps</strong> (since 4.2(4)); for edge or colo sites without spines</td></tr>
         </table></div>
+        <!--DG:dg-pods-->
+        <svg class="diagram" viewBox="0 0 760 322" role="img" aria-label="Multi-Pod with two pods joined by an IPN under one APIC cluster, compared with Multi-Site with separate fabrics joined by an ISN under Nexus Dashboard Orchestrator" font-family="Inter, sans-serif" font-size="13">
+            <defs><marker id="dg-pods-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-pods-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker><marker id="dg-pods-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-pods-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
+            <text class="ink" x="24" y="26" font-size="15" font-weight="600">Multi-Pod vs Multi-Site</text>
+            <text class="quiet" x="195" y="52" text-anchor="middle" font-size="11.5" font-weight="600">MULTI-POD: ONE FABRIC</text>
+            <text class="quiet" x="580" y="52" text-anchor="middle" font-size="11.5" font-weight="600">MULTI-SITE: SEPARATE FABRICS</text>
+            <line class="div" x1="390" y1="44" x2="390" y2="320"/>
+            <rect class="fill" x="20" y="150" width="150" height="104" rx="10"/>
+            <text class="ink" x="95" y="168" text-anchor="middle" font-size="12" font-weight="600">Pod 1</text>
+            <rect class="pbox" x="50" y="178" width="90" height="26" rx="8"/>
+            <text class="ink" x="95" y="195.5" text-anchor="middle" font-size="11.5">spines</text>
+            <rect class="box" x="32" y="220" width="56" height="24" rx="8"/>
+            <text class="ink" x="60" y="236.5" text-anchor="middle" font-size="11.5">leaf</text>
+            <rect class="box" x="102" y="220" width="56" height="24" rx="8"/>
+            <text class="ink" x="130" y="236.5" text-anchor="middle" font-size="11.5">leaf</text>
+            <path class="line" d="M80 204L60 220"/>
+            <path class="line" d="M110 204L130 220"/>
+            <rect class="fill" x="220" y="150" width="150" height="104" rx="10"/>
+            <text class="ink" x="295" y="168" text-anchor="middle" font-size="12" font-weight="600">Pod 2</text>
+            <rect class="pbox" x="250" y="178" width="90" height="26" rx="8"/>
+            <text class="ink" x="295" y="195.5" text-anchor="middle" font-size="11.5">spines</text>
+            <rect class="box" x="232" y="220" width="56" height="24" rx="8"/>
+            <text class="ink" x="260" y="236.5" text-anchor="middle" font-size="11.5">leaf</text>
+            <rect class="box" x="302" y="220" width="56" height="24" rx="8"/>
+            <text class="ink" x="330" y="236.5" text-anchor="middle" font-size="11.5">leaf</text>
+            <path class="line" d="M280 204L260 220"/>
+            <path class="line" d="M310 204L330 220"/>
+            <ellipse class="abox" cx="195" cy="96" rx="80" ry="24"/>
+            <text class="ink" x="195" y="101" text-anchor="middle" font-size="13" font-weight="700">IPN</text>
+            <path class="line" d="M95 178L140 112"/>
+            <path class="line" d="M295 178L250 112"/>
+            <rect class="gbox" x="20" y="266" width="350" height="28" rx="8"/>
+            <text class="ink" x="195" y="284.5" text-anchor="middle" font-size="11.5" font-weight="600">One APIC cluster, nodes spread across pods</text>
+            <text class="quiet" x="195" y="312" text-anchor="middle" font-size="11.5">IPN: OSPF/eBGP · PIM Bidir · DHCP relay · jumbo MTU</text>
+            <rect class="fill" x="405" y="150" width="150" height="104" rx="10"/>
+            <text class="ink" x="480" y="168" text-anchor="middle" font-size="12" font-weight="600">Site 1</text>
+            <rect class="pbox" x="435" y="178" width="90" height="26" rx="8"/>
+            <text class="ink" x="480" y="195.5" text-anchor="middle" font-size="11.5">spines</text>
+            <rect class="box" x="417" y="220" width="56" height="24" rx="8"/>
+            <text class="ink" x="445" y="236.5" text-anchor="middle" font-size="11.5">leaf</text>
+            <rect class="box" x="487" y="220" width="56" height="24" rx="8"/>
+            <text class="ink" x="515" y="236.5" text-anchor="middle" font-size="11.5">leaf</text>
+            <path class="line" d="M465 204L445 220"/>
+            <path class="line" d="M495 204L515 220"/>
+            <rect class="gbox" x="420" y="266" width="120" height="28" rx="8"/>
+            <text class="ink" x="480" y="284.5" text-anchor="middle" font-size="11.5" font-weight="600">APIC cluster 1</text>
+            <rect class="fill" x="590" y="150" width="150" height="104" rx="10"/>
+            <text class="ink" x="665" y="168" text-anchor="middle" font-size="12" font-weight="600">Site 2</text>
+            <rect class="pbox" x="620" y="178" width="90" height="26" rx="8"/>
+            <text class="ink" x="665" y="195.5" text-anchor="middle" font-size="11.5">spines</text>
+            <rect class="box" x="602" y="220" width="56" height="24" rx="8"/>
+            <text class="ink" x="630" y="236.5" text-anchor="middle" font-size="11.5">leaf</text>
+            <rect class="box" x="672" y="220" width="56" height="24" rx="8"/>
+            <text class="ink" x="700" y="236.5" text-anchor="middle" font-size="11.5">leaf</text>
+            <path class="line" d="M650 204L630 220"/>
+            <path class="line" d="M680 204L700 220"/>
+            <rect class="gbox" x="605" y="266" width="120" height="28" rx="8"/>
+            <text class="ink" x="665" y="284.5" text-anchor="middle" font-size="11.5" font-weight="600">APIC cluster 2</text>
+            <ellipse class="abox" cx="580" cy="128" rx="64" ry="18"/>
+            <text class="ink" x="580" y="133" text-anchor="middle" font-size="13" font-weight="700">ISN</text>
+            <path class="line" d="M480 178L535 140"/>
+            <path class="line" d="M665 178L625 140"/>
+            <rect class="pbox" x="475" y="62" width="210" height="34" rx="8"/>
+            <text class="ink" x="580" y="83.5" text-anchor="middle" font-size="11.5" font-weight="600">Nexus Dashboard Orchestrator</text>
+            <path class="acc-line" d="M475 80H404V280H418" marker-end="url(#dg-pods-a)" stroke-dasharray="5 4"/>
+            <path class="acc-line" d="M685 80H750V280H727" marker-end="url(#dg-pods-a)" stroke-dasharray="5 4"/>
+            <text class="quiet" x="580" y="312" text-anchor="middle" font-size="11.5">ISN: routing + MTU only (no multicast, no DHCP relay)</text>
+        </svg><!--/DG-->
         <h3>IPN requirements (Multi-Pod)</h3>
         <p>The IPN is any L3 network you build and run yourself; the APIC does not manage it. It must provide:</p>
         <ul>
@@ -397,6 +625,39 @@ setup-bootvars &lt;aci-image&gt;.bin</code></pre>
         <p>To rerun the wizard on an APIC: <code>acidiag touch clean</code>, <code>acidiag touch setup</code>, then <code>acidiag reboot</code>.</p>
         <h3>Step 3: discovery</h3>
         <div class="flow"><span class="step"><b>1</b>APIC sends LLDP (role = APIC, infra VLAN)</span><span class="arr">→</span><span class="step"><b>2</b>Leaf programs the infra VLAN</span><span class="arr">→</span><span class="step"><b>3</b>Leaf sends DHCP Discover; appears in <em>Nodes Pending Registration</em></span><span class="arr">→</span><span class="step"><b>4</b>Admin registers it; APIC offers a TEP IP</span><span class="arr">→</span><span class="step"><b>5</b>Leaf downloads policy over IFM</span><span class="arr">→</span><span class="step"><b>6</b>Spines found via that leaf, then other leaves</span><span class="arr">→</span><span class="step"><b>7</b>APICs find each other and cluster</span></div>
+        <!--DG:dg-disc-->
+        <svg class="diagram" viewBox="0 0 760 322" role="img" aria-label="Sequence diagram of ACI fabric discovery between APIC, first leaf and spine" font-family="Inter, sans-serif" font-size="13">
+            <defs><marker id="dg-disc-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-disc-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker><marker id="dg-disc-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-disc-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
+            <text class="ink" x="24" y="26" font-size="15" font-weight="600">Fabric discovery, message by message</text>
+            <rect class="pbox" x="60" y="42" width="140" height="34" rx="8"/>
+            <text class="ink" x="130" y="63.5" text-anchor="middle" font-size="13" font-weight="600">APIC</text>
+            <line class="div" x1="130" y1="76" x2="130" y2="318"/>
+            <rect class="box" x="330" y="42" width="140" height="34" rx="8"/>
+            <text class="ink" x="400" y="63.5" text-anchor="middle" font-size="13" font-weight="600">Leaf 101</text>
+            <line class="div" x1="400" y1="76" x2="400" y2="318"/>
+            <rect class="box" x="590" y="42" width="140" height="34" rx="8"/>
+            <text class="ink" x="660" y="63.5" text-anchor="middle" font-size="13" font-weight="600">Spine 201</text>
+            <line class="div" x1="660" y1="76" x2="660" y2="318"/>
+            <path class="acc-line" d="M130 104H396" marker-end="url(#dg-disc-a)"/>
+            <text class="ink" x="265.0" y="97" text-anchor="middle" font-size="11.5">LLDP: "I am an APIC", infra VLAN 4093</text>
+            <circle cx="104" cy="104" r="11" class="acc"/><text class="bt" x="104" y="108" text-anchor="middle" font-size="11.5" font-weight="700">1</text>
+            <path class="acc-line" d="M400 136H134" marker-end="url(#dg-disc-a)"/>
+            <text class="ink" x="265.0" y="129" text-anchor="middle" font-size="11.5">DHCP Discover (after programming infra VLAN)</text>
+            <circle cx="104" cy="136" r="11" class="acc"/><text class="bt" x="104" y="140" text-anchor="middle" font-size="11.5" font-weight="700">2</text>
+            <path class="acc-line" d="M130 168H396" marker-end="url(#dg-disc-a)"/>
+            <text class="ink" x="265.0" y="161" text-anchor="middle" font-size="11.5">Admin registers node → DHCP Offer with TEP IP</text>
+            <circle cx="104" cy="168" r="11" class="acc"/><text class="bt" x="104" y="172" text-anchor="middle" font-size="11.5" font-weight="700">3</text>
+            <path class="acc-line" d="M400 200H134" marker-end="url(#dg-disc-a)"/>
+            <text class="ink" x="265.0" y="193" text-anchor="middle" font-size="11.5">Download full policy over IFM</text>
+            <circle cx="104" cy="200" r="11" class="acc"/><text class="bt" x="104" y="204" text-anchor="middle" font-size="11.5" font-weight="700">4</text>
+            <path class="acc-line" d="M660 240H404" marker-end="url(#dg-disc-a)"/>
+            <text class="ink" x="530.0" y="233" text-anchor="middle" font-size="11.5">Spine LLDP + DHCP, relayed by the leaf</text>
+            <circle cx="686" cy="240" r="11" class="acc"/><text class="bt" x="686" y="244" text-anchor="middle" font-size="11.5" font-weight="700">5</text>
+            <path class="acc-line" d="M400 272H134" marker-end="url(#dg-disc-a)"/>
+            <text class="ink" x="265.0" y="265" text-anchor="middle" font-size="11.5">Spine registered and given a TEP</text>
+            <circle cx="104" cy="272" r="11" class="acc"/><text class="bt" x="104" y="276" text-anchor="middle" font-size="11.5" font-weight="700">6</text>
+            <text class="quiet" x="380" y="312" text-anchor="middle" font-size="11.5">7 · other leaves are found through the spines; APICs discover each other and form the cluster</text>
+        </svg><!--/DG-->
         <h3>Step 4: register nodes with a numbering plan</h3>
         <p>Register switches under <strong>Fabric › Inventory › Fabric Membership › Nodes Pending Registration</strong> with a Node ID (101–4000), name and pod ID. The <strong>Node ID is permanent</strong> and referenced throughout policy, so plan a convention. One example:</p>
         <div class="table-wrap"><table>
@@ -550,6 +811,39 @@ setup-bootvars &lt;aci-image&gt;.bin</code></pre>
         </table></div>
         <h3>The bridge domain and the pervasive gateway</h3>
         <p>With <strong>unicast routing disabled</strong>, the fabric is a distributed L2 switch and the gateway lives outside. With it <strong>enabled</strong>, the BD subnet (e.g. <code>10.1.1.1/24</code>) becomes an SVI on <strong>every leaf</strong> where the BD has endpoints: the <strong>pervasive anycast gateway</strong>. A host's default gateway is always its own leaf.</p>
+        <!--DG:dg-gw-->
+        <svg class="diagram" viewBox="0 0 760 280" role="img" aria-label="Three leaves each hosting the same BD gateway SVI 10.1.1.1, with hosts using their local leaf as gateway" font-family="Inter, sans-serif" font-size="13">
+            <defs><marker id="dg-gw-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-gw-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker><marker id="dg-gw-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-gw-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
+            <text class="ink" x="24" y="26" font-size="15" font-weight="600">Pervasive anycast gateway: the default gateway is always the local leaf</text>
+            <rect class="pbox" x="300" y="46" width="160" height="30" rx="8"/>
+            <text class="ink" x="380" y="65.5" text-anchor="middle" font-size="12" font-weight="600">Spines</text>
+            <rect class="box" x="60" y="110" width="160" height="48" rx="8"/>
+            <text class="ink" x="140" y="131" text-anchor="middle" font-size="12.5" font-weight="600">Leaf 101</text>
+            <text class="quiet" x="140" y="147" text-anchor="middle" font-size="11.5">SVI 10.1.1.1/24</text>
+            <path class="line" d="M380 76L140 110"/>
+            <rect class="fill" x="80" y="196" width="120" height="34" rx="8"/>
+            <text class="ink" x="140" y="217.5" text-anchor="middle" font-size="12">Host 10.1.1.11</text>
+            <path class="acc-line" d="M140 196V160" marker-end="url(#dg-gw-a)"/>
+            <text class="acc" x="146" y="182" text-anchor="start" font-size="11" font-weight="600">gateway</text>
+            <rect class="box" x="300" y="110" width="160" height="48" rx="8"/>
+            <text class="ink" x="380" y="131" text-anchor="middle" font-size="12.5" font-weight="600">Leaf 102</text>
+            <text class="quiet" x="380" y="147" text-anchor="middle" font-size="11.5">SVI 10.1.1.1/24</text>
+            <path class="line" d="M380 76L380 110"/>
+            <rect class="fill" x="320" y="196" width="120" height="34" rx="8"/>
+            <text class="ink" x="380" y="217.5" text-anchor="middle" font-size="12">Host 10.1.1.12</text>
+            <path class="acc-line" d="M380 196V160" marker-end="url(#dg-gw-a)"/>
+            <text class="acc" x="386" y="182" text-anchor="start" font-size="11" font-weight="600">gateway</text>
+            <rect class="box" x="540" y="110" width="160" height="48" rx="8"/>
+            <text class="ink" x="620" y="131" text-anchor="middle" font-size="12.5" font-weight="600">Leaf 103</text>
+            <text class="quiet" x="620" y="147" text-anchor="middle" font-size="11.5">SVI 10.1.1.1/24</text>
+            <path class="line" d="M380 76L620 110"/>
+            <rect class="fill" x="560" y="196" width="120" height="34" rx="8"/>
+            <text class="ink" x="620" y="217.5" text-anchor="middle" font-size="12">Host 10.1.1.13</text>
+            <path class="acc-line" d="M620 196V160" marker-end="url(#dg-gw-a)"/>
+            <text class="acc" x="626" y="182" text-anchor="start" font-size="11" font-weight="600">gateway</text>
+            <text class="quiet" x="380" y="254" text-anchor="middle" font-size="11.5">Same gateway IP and MAC on every leaf where the BD is deployed: each host routes at its own leaf,</text>
+            <text class="quiet" x="380" y="270" text-anchor="middle" font-size="11.5">and a VM that moves to another leaf keeps the same gateway.</text>
+        </svg><!--/DG-->
         <h3>Putting endpoints into EPGs</h3>
         <p>An EPG is empty until endpoints are mapped to it. A mapping says: "traffic on this port with this VLAN belongs to this EPG."</p>
         <ol>
@@ -570,7 +864,33 @@ setup-bootvars &lt;aci-image&gt;.bin</code></pre>
     <section class="card" id="contracts">
         <h2>Contracts and pcTags</h2>
         <p>ACI is an <strong>allowlist</strong> model. Inside an EPG everything is permitted; between EPGs nothing is, until a <strong>contract</strong> allows it.</p>
-        <div class="flow"><span class="step">Frontend_EPG <em>(consumer)</em></span><span class="arr">→ consumes →</span><span class="step">HTTP_Contract <em>(filter: IPv4, TCP, dst 80)</em></span><span class="arr">← provides ←</span><span class="step">Backend_EPG <em>(provider)</em></span></div>
+        <!--DG:dg-contract-->
+        <svg class="diagram" viewBox="0 0 760 294" role="img" aria-label="Consumer EPG and provider EPG linked by a contract with an HTTP filter; request and automatic reply rules; resulting zoning rules" font-family="Inter, sans-serif" font-size="13">
+            <defs><marker id="dg-contract-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-contract-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker><marker id="dg-contract-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-contract-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
+            <text class="ink" x="24" y="26" font-size="15" font-weight="600">A contract between two EPGs, and what the leaf programs</text>
+            <rect class="gbox" x="20" y="60" width="170" height="56" rx="8"/>
+            <text class="ink" x="105" y="85" text-anchor="middle" font-size="13" font-weight="600">Frontend_EPG</text>
+            <text class="quiet" x="105" y="101" text-anchor="middle" font-size="11.5">consumer · pcTag 16386</text>
+            <rect class="gbox" x="570" y="60" width="170" height="56" rx="8"/>
+            <text class="ink" x="655" y="85" text-anchor="middle" font-size="13" font-weight="600">Backend_EPG</text>
+            <text class="quiet" x="655" y="101" text-anchor="middle" font-size="11.5">provider · pcTag 49156</text>
+            <rect class="pbox" x="270" y="48" width="220" height="80" rx="10"/>
+            <text class="ink" x="380" y="70" text-anchor="middle" font-size="13" font-weight="700">HTTP_Contract</text>
+            <rect class="box" x="290" y="80" width="180" height="38" rx="8"/>
+            <text class="ink" x="380" y="96" text-anchor="middle" font-size="12" font-weight="600">Subject → Filter</text>
+            <text class="quiet" x="380" y="112" text-anchor="middle" font-size="11.5">IPv4 · TCP · dst 80</text>
+            <path class="acc-line" d="M190 80H268" marker-end="url(#dg-contract-a)"/>
+            <text class="acc" x="229" y="72" text-anchor="middle" font-size="11" font-weight="600">consumes</text>
+            <path class="acc-line" d="M568 80H492" marker-end="url(#dg-contract-a)"/>
+            <text class="acc" x="530" y="72" text-anchor="middle" font-size="11" font-weight="600">provides</text>
+            <path class="good-line" d="M190 160H568" marker-end="url(#dg-contract-k)"/>
+            <text class="good" x="380" y="152" text-anchor="middle" font-size="11.5" font-weight="600">request: src any → dst 80</text>
+            <path class="good-line" d="M568 186H192" marker-end="url(#dg-contract-k)" stroke-dasharray="5 4"/>
+            <text class="good" x="380" y="202" text-anchor="middle" font-size="11.5">reply: src 80 → dst any (auto: Apply Both Directions + Reverse Filter Ports)</text>
+            <rect class="fill" x="20" y="226" width="720" height="34" rx="8"/>
+            <text class="ink" x="380" y="247.5" text-anchor="middle" font-size="11.5">Leaf TCAM zoning rules:  16386 → 49156 filter 27 permit   ·   49156 → 16386 reverse permit   ·   any → any implicit deny</text>
+            <text class="quiet" x="24" y="284" text-anchor="start" font-size="11.5">Inside one EPG traffic flows freely. Between EPGs nothing flows until a contract like this one exists.</text>
+        </svg><!--/DG-->
         <ul>
             <li>The <strong>consumer</strong> starts the connection; the <strong>provider</strong> offers the service.</li>
             <li>A contract holds <strong>subjects</strong>, which hold <strong>filters</strong> (EtherType, protocol, ports).</li>

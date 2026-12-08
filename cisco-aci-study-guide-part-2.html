@@ -299,6 +299,41 @@
             <li>Picks an <strong>FTag</strong> tree, a pre-built multicast tree rooted on a spine.</li>
             <li>The packet reaches every leaf where the BD exists; each decapsulates it and floods it on local ports in the BD.</li>
         </ol>
+        <!--DG:dg-flood-->
+        <svg class="diagram" viewBox="0 0 760 306" role="img" aria-label="ARP broadcast from Server A encapsulated to the GIPo address and replicated by the spine only to leaves where the bridge domain exists" font-family="Inter, sans-serif" font-size="13">
+            <defs><marker id="dg-flood-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-flood-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker><marker id="dg-flood-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-flood-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
+            <text class="ink" x="24" y="26" font-size="15" font-weight="600">BUM traffic: an ARP broadcast flooded over the GIPo / FTag tree</text>
+            <rect class="pbox" x="300" y="46" width="160" height="40" rx="8"/>
+            <text class="ink" x="380" y="63" text-anchor="middle" font-size="13" font-weight="600">Spine</text>
+            <text class="quiet" x="380" y="79" text-anchor="middle" font-size="11.5">FTag tree root</text>
+            <rect class="box" x="30" y="150" width="160" height="38" rx="8"/>
+            <text class="ink" x="110" y="173.5" text-anchor="middle" font-size="12" font-weight="600">Leaf 1 (ingress)</text>
+            <rect class="box" x="210" y="150" width="160" height="38" rx="8"/>
+            <text class="ink" x="290" y="173.5" text-anchor="middle" font-size="12" font-weight="600">Leaf 2 · BD here</text>
+            <rect class="box" x="390" y="150" width="160" height="38" rx="8"/>
+            <text class="ink" x="470" y="173.5" text-anchor="middle" font-size="12" font-weight="600">Leaf 3 · BD here</text>
+            <rect class="fill" x="570" y="150" width="160" height="38" rx="8"/>
+            <text class="ink" x="650" y="173.5" text-anchor="middle" font-size="12" font-weight="600">Leaf 4 · no BD</text>
+            <path class="acc-line" d="M150 150L330 88" marker-end="url(#dg-flood-a)"/>
+            <circle cx="222" cy="108" r="11" class="acc"/><text class="bt" x="222" y="112" text-anchor="middle" font-size="11.5" font-weight="700">1</text>
+            <path class="acc-line" d="M370 86L300 148" marker-end="url(#dg-flood-a)"/>
+            <path class="acc-line" d="M410 86L460 148" marker-end="url(#dg-flood-a)"/>
+            <circle cx="436" cy="108" r="11" class="acc"/><text class="bt" x="436" y="112" text-anchor="middle" font-size="11.5" font-weight="700">2</text>
+            <path class="line" d="M440 72L640 150" stroke-dasharray="5 4"/>
+            <text class="quiet" x="600" y="112" text-anchor="middle" font-size="11.5">not sent: BD not deployed</text>
+            <rect class="fill" x="50" y="232" width="120" height="34" rx="8"/>
+            <text class="ink" x="110" y="253.5" text-anchor="middle" font-size="12">Server A</text>
+            <path class="acc-line" d="M110 232V190" marker-end="url(#dg-flood-a)"/>
+            <text class="acc" x="118" y="216" text-anchor="start" font-size="11" font-weight="600">ARP broadcast</text>
+            <rect class="fill" x="230" y="232" width="120" height="34" rx="8"/>
+            <text class="ink" x="290" y="253.5" text-anchor="middle" font-size="12">hosts in BD</text>
+            <path class="acc-line" d="M290 190V230" marker-end="url(#dg-flood-a)"/>
+            <rect class="fill" x="410" y="232" width="120" height="34" rx="8"/>
+            <text class="ink" x="470" y="253.5" text-anchor="middle" font-size="12">hosts in BD</text>
+            <path class="acc-line" d="M470 190V230" marker-end="url(#dg-flood-a)"/>
+            <circle cx="330" cy="212" r="11" class="acc"/><text class="bt" x="330" y="216" text-anchor="middle" font-size="11.5" font-weight="700">3</text>
+            <text class="quiet" x="24" y="296" text-anchor="start" font-size="11.5">1 iVXLAN to the BD's GIPo multicast address  ·  2 replicated down the FTag tree  ·  3 egress leaves flood local ports in the BD</text>
+        </svg><!--/DG-->
         <h3>2. Learning</h3>
         <ul>
             <li>The <strong>ingress leaf</strong> learns Server A's MAC as a <strong>local</strong> endpoint on its port (e.g. <code>eth1/20</code>) and reports it to COOP.</li>
@@ -315,6 +350,42 @@
             <div class="mini"><h4>Hardware proxy (default)</h4><p>The leaf sends the packet to the <strong>spine-proxy anycast VTEP</strong>. The spine looks up the MAC in COOP and forwards it if found; if not, it <strong>drops</strong> it. Check with <code>show coop internal info repo ep key &lt;BD_VNID&gt; &lt;MAC&gt;</code> on a spine.</p></div>
             <div class="mini"><h4>Flood (best for L2-only BDs)</h4><p>The leaf treats it like a broadcast: GIPo plus FTag to every leaf in the BD. Reaches <strong>silent hosts</strong> not yet in COOP, such as appliances or hosts behind an external L2 switch.</p></div>
         </div>
+        <!--DG:dg-uu-->
+        <svg class="diagram" viewBox="0 0 760 280" role="img" aria-label="Hardware proxy sends unknown unicast to the spine for a COOP lookup and drops if not found; flood mode sends it to every leaf in the bridge domain" font-family="Inter, sans-serif" font-size="13">
+            <defs><marker id="dg-uu-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-uu-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker><marker id="dg-uu-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-uu-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
+            <text class="ink" x="24" y="26" font-size="15" font-weight="600">L2 unknown unicast: hardware proxy vs flood</text>
+            <text class="quiet" x="195" y="52" text-anchor="middle" font-size="11.5" font-weight="600">HARDWARE PROXY (DEFAULT)</text>
+            <text class="quiet" x="580" y="52" text-anchor="middle" font-size="11.5" font-weight="600">FLOOD</text>
+            <line class="div" x1="390" y1="44" x2="390" y2="280"/>
+            <rect class="pbox" x="115" y="70" width="160" height="40" rx="8"/>
+            <text class="ink" x="195" y="87" text-anchor="middle" font-size="13" font-weight="600">Spine proxy</text>
+            <text class="quiet" x="195" y="103" text-anchor="middle" font-size="11.5">COOP lookup by MAC</text>
+            <rect class="box" x="20" y="180" width="110" height="34" rx="8"/>
+            <text class="ink" x="75" y="201.5" text-anchor="middle" font-size="12" font-weight="600">Leaf 1</text>
+            <rect class="box" x="260" y="180" width="110" height="34" rx="8"/>
+            <text class="ink" x="315" y="201.5" text-anchor="middle" font-size="12" font-weight="600">Leaf 3</text>
+            <path class="acc-line" d="M75 180L150 112" marker-end="url(#dg-uu-a)"/>
+            <text class="acc" x="24" y="134" text-anchor="start" font-size="11" font-weight="600">unknown MAC</text>
+            <path class="good-line" d="M240 112L300 178" marker-end="url(#dg-uu-k)"/>
+            <text class="good" x="290" y="142" text-anchor="start" font-size="11" font-weight="600">found</text>
+            <path class="bad-line" d="M188 139L202 153M202 139L188 153" stroke-width="2.5"/>
+            <text class="bad" x="195" y="172" text-anchor="middle" font-size="11.5" font-weight="600">not found: drop</text>
+            <text class="quiet" x="195" y="250" text-anchor="middle" font-size="11.5">Efficient, but silent hosts are never reached</text>
+            <rect class="pbox" x="505" y="70" width="150" height="40" rx="8"/>
+            <text class="ink" x="580" y="87" text-anchor="middle" font-size="13" font-weight="600">Spine</text>
+            <text class="quiet" x="580" y="103" text-anchor="middle" font-size="11.5">GIPo / FTag</text>
+            <rect class="box" x="400" y="180" width="90" height="34" rx="8"/>
+            <text class="ink" x="445" y="201.5" text-anchor="middle" font-size="12" font-weight="600">Leaf 1</text>
+            <rect class="box" x="510" y="180" width="90" height="34" rx="8"/>
+            <text class="ink" x="555" y="201.5" text-anchor="middle" font-size="12" font-weight="600">Leaf</text>
+            <rect class="box" x="620" y="180" width="90" height="34" rx="8"/>
+            <text class="ink" x="665" y="201.5" text-anchor="middle" font-size="12" font-weight="600">Leaf</text>
+            <path class="acc-line" d="M445 180L540 112" marker-end="url(#dg-uu-a)"/>
+            <path class="acc-line" d="M575 112L557 178" marker-end="url(#dg-uu-a)"/>
+            <path class="acc-line" d="M620 112L663 178" marker-end="url(#dg-uu-a)"/>
+            <text class="quiet" x="580" y="250" text-anchor="middle" font-size="11.5">Reaches every leaf in the BD, silent hosts too</text>
+            <text class="quiet" x="580" y="266" text-anchor="middle" font-size="11.5">Best for L2-only BDs</text>
+        </svg><!--/DG-->
         <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://www.cisco.com/c/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/white-paper-c11-737909.html" target="_blank" rel="noopener">Cisco ACI Design Guide: BD flooding and hardware proxy</a><span class="v">white paper</span></li><li><a href="https://www.cisco.com/c/en/us/td/docs/dcn/whitepapers/cisco-aci-best-practices-quick-summary.html" target="_blank" rel="noopener">ACI Best Practices Quick Summary: L2 unknown unicast</a><span class="v">white paper</span></li></ul></div>
     </section>
 
@@ -334,6 +405,51 @@ spine# show coop internal info ip-db key &lt;VRF_VNID&gt; 10.4.4.20
  Tunnel address : 10.11.64.x   ← egress leaf VTEP</code></pre>
         <h3>Silent hosts and ARP glean</h3>
         <p>If the IP isn't in COOP, the spine <strong>drops</strong> that packet but sends an <strong>ARP glean</strong> request to every leaf where the destination BD exists. Those leaves send ARP requests for the target IP out of their local ports, the silent host replies, and the fabric learns it. The next packet succeeds.</p>
+        <!--DG:dg-glean-->
+        <svg class="diagram" viewBox="0 0 760 318" role="img" aria-label="Spine proxy forwards to the egress leaf when the IP is in COOP; otherwise it drops the packet and asks leaves in the bridge domain to ARP for the silent host" font-family="Inter, sans-serif" font-size="13">
+            <defs><marker id="dg-glean-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-glean-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker><marker id="dg-glean-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-glean-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
+            <text class="ink" x="24" y="26" font-size="15" font-weight="600">Routed traffic to an unknown IP: spine proxy, and ARP glean for silent hosts</text>
+            <text class="good" x="195" y="52" text-anchor="middle" font-size="11.5" font-weight="600">IP FOUND IN COOP</text>
+            <text class="bad" x="580" y="52" text-anchor="middle" font-size="11.5" font-weight="600">SILENT HOST: ARP GLEAN</text>
+            <line class="div" x1="390" y1="44" x2="390" y2="300"/>
+            <rect class="pbox" x="115" y="66" width="160" height="40" rx="8"/>
+            <text class="ink" x="195" y="83" text-anchor="middle" font-size="13" font-weight="600">Spine proxy</text>
+            <text class="quiet" x="195" y="99" text-anchor="middle" font-size="11.5">VRF VNID + 10.4.4.20</text>
+            <rect class="box" x="20" y="170" width="110" height="34" rx="8"/>
+            <text class="ink" x="75" y="191.5" text-anchor="middle" font-size="12" font-weight="600">Leaf 1</text>
+            <rect class="box" x="260" y="170" width="110" height="34" rx="8"/>
+            <text class="ink" x="315" y="191.5" text-anchor="middle" font-size="12" font-weight="600">Leaf 3</text>
+            <path class="acc-line" d="M75 170L150 108" marker-end="url(#dg-glean-a)"/>
+            <circle cx="98" cy="130" r="11" class="acc"/><text class="bt" x="98" y="134" text-anchor="middle" font-size="11.5" font-weight="700">1</text>
+            <path class="good-line" d="M240 108L300 168" marker-end="url(#dg-glean-k)"/>
+            <circle cx="292" cy="130" r="11" class="acc"/><text class="bt" x="292" y="134" text-anchor="middle" font-size="11.5" font-weight="700">2</text>
+            <rect class="fill" x="255" y="246" width="120" height="32" rx="8"/>
+            <text class="ink" x="315" y="266.5" text-anchor="middle" font-size="12">Server B</text>
+            <path class="good-line" d="M315 204V244" marker-end="url(#dg-glean-k)"/>
+            <text class="quiet" x="24" y="236" text-anchor="start" font-size="11.5">1 sent to spine proxy</text>
+            <text class="quiet" x="24" y="252" text-anchor="start" font-size="11.5">2 outer dst rewritten to</text>
+            <text class="quiet" x="24" y="268" text-anchor="start" font-size="11.5">   Leaf 3 VTEP, delivered</text>
+            <rect class="pbox" x="500" y="66" width="160" height="40" rx="8"/>
+            <text class="ink" x="580" y="83" text-anchor="middle" font-size="13" font-weight="600">Spine proxy</text>
+            <text class="quiet" x="580" y="99" text-anchor="middle" font-size="11.5">IP not in COOP</text>
+            <path class="bad-line" d="M463 79L477 93M477 79L463 93" stroke-width="2.5"/>
+            <text class="bad" x="458" y="76" text-anchor="end" font-size="11" font-weight="600">drop</text>
+            <rect class="box" x="405" y="170" width="110" height="34" rx="8"/>
+            <text class="ink" x="460" y="191.5" text-anchor="middle" font-size="12" font-weight="600">Leaf 2 · BD</text>
+            <rect class="box" x="625" y="170" width="110" height="34" rx="8"/>
+            <text class="ink" x="680" y="191.5" text-anchor="middle" font-size="12" font-weight="600">Leaf 3 · BD</text>
+            <path class="acc-line" d="M550 108L470 168" marker-end="url(#dg-glean-a)" stroke-dasharray="5 4"/>
+            <path class="acc-line" d="M610 108L680 168" marker-end="url(#dg-glean-a)" stroke-dasharray="5 4"/>
+            <text class="acc" x="580" y="146" text-anchor="middle" font-size="11" font-weight="600">glean request</text>
+            <rect class="fill" x="405" y="246" width="110" height="32" rx="8"/>
+            <text class="ink" x="460" y="266.5" text-anchor="middle" font-size="12">other hosts</text>
+            <rect class="fill" x="625" y="246" width="110" height="32" rx="8"/>
+            <text class="ink" x="680" y="266.5" text-anchor="middle" font-size="11.5">Server B (silent)</text>
+            <path class="acc-line" d="M460 204V244" marker-end="url(#dg-glean-a)"/>
+            <path class="acc-line" d="M680 204V244" marker-end="url(#dg-glean-a)"/>
+            <text class="quiet" x="580" y="294" text-anchor="middle" font-size="11.5">leaves ARP for the IP → host replies → learned</text>
+            <text class="quiet" x="580" y="309" text-anchor="middle" font-size="11.5">the next packet succeeds</text>
+        </svg><!--/DG-->
         <h3>The optimised path</h3>
         <p>Once return traffic arrives, the ingress leaf learns <code>10.4.4.20</code> as a remote endpoint behind <code>tunnelX</code>. From then on it sends straight to the egress VTEP, with no spine proxy. For remote <strong>L3</strong> endpoints the leaf stores only the <strong>IP</strong>: the MAC rewrite happens on the egress leaf.</p>
         <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://www.cisco.com/c/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/white-paper-c11-739989.html" target="_blank" rel="noopener">Endpoint Learning: remote IP learning, ARP gleaning</a><span class="v">white paper</span></li></ul></div>
@@ -343,6 +459,62 @@ spine# show coop internal info ip-db key &lt;VRF_VNID&gt; 10.4.4.20
     <section class="card" id="decision">
         <h2>Forwarding decision cheat sheet</h2>
         <p>At the ingress leaf the source is always learned and reported to COOP first. Then:</p>
+        <!--DG:dg-tree-->
+        <svg class="diagram" viewBox="0 0 760 462" role="img" aria-label="Flowchart of the ACI ingress leaf forwarding decision for local, known remote, unknown bridged and unknown routed destinations" font-family="Inter, sans-serif" font-size="13">
+            <defs><marker id="dg-tree-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-tree-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker><marker id="dg-tree-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-tree-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
+            <text class="ink" x="24" y="26" font-size="15" font-weight="600">Thinking like the fabric: the forwarding decision tree</text>
+            <rect class="fill" x="250" y="40" width="260" height="40" rx="8"/>
+            <text class="ink" x="380" y="57" text-anchor="middle" font-size="13" font-weight="600">Packet arrives at ingress leaf</text>
+            <text class="quiet" x="380" y="73" text-anchor="middle" font-size="11.5">learn source, report to COOP</text>
+            <polygon class="pbox" points="380,98 490,124 380,150 270,124"/>
+            <text class="ink" x="380" y="128" text-anchor="middle" font-size="12" font-weight="600">Destination local?</text>
+            <path class="line" d="M380 80V96" marker-end="url(#dg-tree-g)"/>
+            <rect class="gbox" x="540" y="108" width="200" height="32" rx="8"/>
+            <text class="ink" x="640" y="128.5" text-anchor="middle" font-size="12" font-weight="600">Forward out local port</text>
+            <path class="line" d="M490 124H538" marker-end="url(#dg-tree-g)"/>
+            <text class="quiet" x="510" y="117" text-anchor="middle" font-size="11.5">yes</text>
+            <polygon class="pbox" points="380,170 490,196 380,222 270,196"/>
+            <text class="ink" x="380" y="200" text-anchor="middle" font-size="12" font-weight="600">Known remote endpoint?</text>
+            <path class="line" d="M380 150V168" marker-end="url(#dg-tree-g)"/>
+            <text class="quiet" x="388" y="162" text-anchor="start" font-size="11.5">no</text>
+            <rect class="gbox" x="540" y="180" width="200" height="32" rx="8"/>
+            <text class="ink" x="640" y="200.5" text-anchor="middle" font-size="12" font-weight="600">iVXLAN to remote leaf VTEP</text>
+            <path class="line" d="M490 196H538" marker-end="url(#dg-tree-g)"/>
+            <text class="quiet" x="510" y="189" text-anchor="middle" font-size="11.5">yes</text>
+            <polygon class="pbox" points="380,242 475,268 380,294 285,268"/>
+            <text class="ink" x="380" y="272" text-anchor="middle" font-size="12" font-weight="600">Bridged or routed?</text>
+            <path class="line" d="M380 222V240" marker-end="url(#dg-tree-g)"/>
+            <text class="quiet" x="388" y="234" text-anchor="start" font-size="11.5">no</text>
+            <polygon class="pbox" points="190,318 310,346 190,374 70,346"/>
+            <text class="ink" x="190" y="350" text-anchor="middle" font-size="12" font-weight="600">BD set to flood?</text>
+            <path class="line" d="M285 268H190V316" marker-end="url(#dg-tree-g)"/>
+            <text class="quiet" x="240" y="261" text-anchor="middle" font-size="11.5">bridged</text>
+            <polygon class="pbox" points="570,318 690,346 570,374 450,346"/>
+            <text class="ink" x="570" y="350" text-anchor="middle" font-size="12" font-weight="600">Matches L3Out prefix?</text>
+            <path class="line" d="M475 268H570V316" marker-end="url(#dg-tree-g)"/>
+            <text class="quiet" x="520" y="261" text-anchor="middle" font-size="11.5">routed</text>
+            <rect class="abox" x="20" y="404" width="160" height="48" rx="8"/>
+            <text class="ink" x="100" y="425" text-anchor="middle" font-size="13" font-weight="600">Flood</text>
+            <text class="quiet" x="100" y="441" text-anchor="middle" font-size="11.5">GIPo + FTag tree</text>
+            <path class="line" d="M150 368L100 402" marker-end="url(#dg-tree-g)"/>
+            <text class="quiet" x="112" y="388" text-anchor="end" font-size="11.5">yes</text>
+            <rect class="pbox" x="200" y="404" width="170" height="48" rx="8"/>
+            <text class="ink" x="285" y="425" text-anchor="middle" font-size="13" font-weight="600">Spine proxy</text>
+            <text class="quiet" x="285" y="441" text-anchor="middle" font-size="11.5">drop if not in COOP</text>
+            <path class="line" d="M230 368L285 402" marker-end="url(#dg-tree-g)"/>
+            <text class="quiet" x="272" y="388" text-anchor="start" font-size="11.5">no</text>
+            <rect class="gbox" x="400" y="404" width="160" height="48" rx="8"/>
+            <text class="ink" x="480" y="425" text-anchor="middle" font-size="13" font-weight="600">Border leaf VTEP</text>
+            <text class="quiet" x="480" y="441" text-anchor="middle" font-size="11.5">toward the L3Out</text>
+            <path class="line" d="M530 368L480 402" marker-end="url(#dg-tree-g)"/>
+            <text class="quiet" x="492" y="388" text-anchor="end" font-size="11.5">yes</text>
+            <rect class="pbox" x="580" y="404" width="160" height="48" rx="8"/>
+            <text class="ink" x="660" y="425" text-anchor="middle" font-size="13" font-weight="600">Spine proxy</text>
+            <text class="quiet" x="660" y="441" text-anchor="middle" font-size="11.5">drop + ARP glean if unknown</text>
+            <path class="line" d="M610 368L660 402" marker-end="url(#dg-tree-g)"/>
+            <text class="quiet" x="648" y="388" text-anchor="start" font-size="11.5">no</text>
+        </svg><!--/DG-->
+
         <div class="table-wrap"><table>
             <tr><th>Destination is…</th><th>Bridged (same BD)</th><th>Routed (VRF)</th></tr>
             <tr><td><strong>Local</strong> on this leaf</td><td colspan="2">Forward out of the local port.</td></tr>
@@ -416,6 +588,44 @@ spine# show coop internal info ip-db key &lt;VRF_VNID&gt; 10.4.4.20
         <p>An <strong>L3Out</strong> connects a VRF to the WAN, the internet or other networks. ACI behaves like <strong>one distributed router</strong> using a VRF-lite model.</p>
         <div class="flow"><span class="step"><b>1</b>Learn: border leaves peer and import prefixes into the VRF</span><span class="arr">→</span><span class="step"><b>2</b>Distribute: MP-BGP carries them to every leaf</span><span class="arr">→</span><span class="step"><b>3</b>Advertise: BD subnets go out via border leaves</span><span class="arr">→</span><span class="step"><b>4</b>Permit: contracts allow the traffic</span></div>
         <div class="callout warn"><strong>Routes are not permission</strong>A perfect routing table still drops traffic until a contract exists between the internal EPG and the L3Out's external EPG.</div>
+        <!--DG:dg-l3out-->
+        <svg class="diagram" viewBox="0 0 760 306" role="img" aria-label="External router peers with a border leaf; routes spread via spine route reflectors; BD subnet advertised out; contract between external EPG and internal EPG" font-family="Inter, sans-serif" font-size="13">
+            <defs><marker id="dg-l3out-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-l3out-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker><marker id="dg-l3out-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-l3out-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
+            <text class="ink" x="24" y="26" font-size="15" font-weight="600">L3Out in four steps: learn, distribute, advertise, permit</text>
+            <rect class="fill" x="20" y="132" width="140" height="48" rx="8"/>
+            <text class="ink" x="90" y="153" text-anchor="middle" font-size="13" font-weight="600">External router</text>
+            <text class="quiet" x="90" y="169" text-anchor="middle" font-size="11.5">WAN / internet</text>
+            <rect class="box" x="240" y="132" width="170" height="48" rx="8"/>
+            <text class="ink" x="325" y="153" text-anchor="middle" font-size="13" font-weight="600">Border leaf</text>
+            <text class="quiet" x="325" y="169" text-anchor="middle" font-size="11.5">L3Out: node + interface</text>
+            <rect class="pbox" x="470" y="44" width="150" height="44" rx="8"/>
+            <text class="ink" x="545" y="63" text-anchor="middle" font-size="13" font-weight="600">Spines</text>
+            <text class="quiet" x="545" y="79" text-anchor="middle" font-size="11.5">BGP route reflectors</text>
+            <rect class="box" x="590" y="150" width="150" height="44" rx="8"/>
+            <text class="ink" x="665" y="176.5" text-anchor="middle" font-size="13" font-weight="600">Compute leaf</text>
+            <path class="acc-line" d="M160 146H238" marker-end="url(#dg-l3out-a)"/>
+            <circle cx="199" cy="134" r="11" class="acc"/><text class="bt" x="199" y="138" text-anchor="middle" font-size="11.5" font-weight="700">1</text>
+            <text class="acc" x="199" y="118" text-anchor="middle" font-size="11" font-weight="600">learn 172.16.0.0/16</text>
+            <path class="acc-line" d="M380 132L480 90" marker-end="url(#dg-l3out-a)"/>
+            <path class="acc-line" d="M600 90L650 148" marker-end="url(#dg-l3out-a)"/>
+            <circle cx="528" cy="116" r="11" class="acc"/><text class="bt" x="528" y="120" text-anchor="middle" font-size="11.5" font-weight="700">2</text>
+            <text class="acc" x="540" y="140" text-anchor="middle" font-size="11" font-weight="600">MP-BGP VPNv4</text>
+            <path class="good-line" d="M238 168H162" marker-end="url(#dg-l3out-k)" stroke-dasharray="5 4"/>
+            <circle cx="199" cy="186" r="11" class="acc"/><text class="bt" x="199" y="190" text-anchor="middle" font-size="11.5" font-weight="700">3</text>
+            <text class="good" x="199" y="210" text-anchor="middle" font-size="11" font-weight="600">advertise 10.1.1.0/24</text>
+            <text class="quiet" x="199" y="224" text-anchor="middle" font-size="11">(BD: Advertised Externally)</text>
+            <rect class="gbox" x="240" y="248" width="170" height="44" rx="8"/>
+            <text class="ink" x="325" y="267" text-anchor="middle" font-size="13" font-weight="600">External EPG</text>
+            <text class="quiet" x="325" y="283" text-anchor="middle" font-size="11.5">classifies 0.0.0.0/0</text>
+            <rect class="gbox" x="590" y="248" width="150" height="44" rx="8"/>
+            <text class="ink" x="665" y="267" text-anchor="middle" font-size="13" font-weight="600">Web EPG</text>
+            <text class="quiet" x="665" y="283" text-anchor="middle" font-size="11.5">10.1.1.0/24</text>
+            <path class="line" d="M325 180V246"/>
+            <path class="line" d="M665 194V246"/>
+            <path class="acc-line" d="M412 270H588" stroke-dasharray="5 4"/>
+            <circle cx="500" cy="270" r="11" class="acc"/><text class="bt" x="500" y="274" text-anchor="middle" font-size="11.5" font-weight="700">4</text>
+            <text class="acc" x="500" y="298" text-anchor="middle" font-size="11" font-weight="600">permit: contract</text>
+        </svg><!--/DG-->
         <h3>Building blocks</h3>
         <div class="table-wrap"><table>
             <tr><th>Object</th><th>Defines</th></tr>
@@ -506,6 +716,45 @@ spine# show coop internal info ip-db key &lt;VRF_VNID&gt; 10.4.4.20
             <div class="mini"><h4>Traditional (passive)</h4><p>Forwarding follows the normal endpoint table. The device must be the hosts' gateway (go-to) or a transparent bridge (go-through) in the path.</p></div>
             <div class="mini"><h4>PBR (active)</h4><p>The contract becomes a <strong>redirect</strong> zoning rule; the fabric steers matching traffic to the device's MAC (L1/L2) or IP+MAC (L3), whatever the topology.</p></div>
         </div>
+        <!--DG:dg-sandwich-->
+        <svg class="diagram" viewBox="0 0 760 290" role="img" aria-label="VRF sandwich forcing all inter-VRF traffic through a firewall compared with PBR redirecting only HTTP between two EPGs in one VRF" font-family="Inter, sans-serif" font-size="13">
+            <defs><marker id="dg-sandwich-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-sandwich-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker><marker id="dg-sandwich-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-sandwich-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
+            <text class="ink" x="24" y="26" font-size="15" font-weight="600">VRF sandwich vs PBR: all-or-nothing vs selective</text>
+            <text class="quiet" x="195" y="52" text-anchor="middle" font-size="11.5" font-weight="600">VRF SANDWICH</text>
+            <text class="quiet" x="580" y="52" text-anchor="middle" font-size="11.5" font-weight="600">POLICY-BASED REDIRECT</text>
+            <line class="div" x1="390" y1="44" x2="390" y2="290"/>
+            <rect class="fill" x="20" y="70" width="140" height="50" rx="8"/>
+            <text class="ink" x="90" y="92" text-anchor="middle" font-size="13" font-weight="600">VRF A</text>
+            <text class="quiet" x="90" y="108" text-anchor="middle" font-size="11.5">EPGs</text>
+            <rect class="fill" x="230" y="70" width="140" height="50" rx="8"/>
+            <text class="ink" x="300" y="92" text-anchor="middle" font-size="13" font-weight="600">VRF B</text>
+            <text class="quiet" x="300" y="108" text-anchor="middle" font-size="11.5">EPGs</text>
+            <rect class="abox" x="125" y="190" width="140" height="44" rx="8"/>
+            <text class="ink" x="195" y="209" text-anchor="middle" font-size="13" font-weight="600">Firewall</text>
+            <text class="quiet" x="195" y="225" text-anchor="middle" font-size="11.5">routes + inspects</text>
+            <path class="acc-line" d="M90 120L150 188" marker-end="url(#dg-sandwich-a)"/>
+            <path class="acc-line" d="M240 188L300 122" marker-end="url(#dg-sandwich-a)"/>
+            <text class="quiet" x="100" y="160" text-anchor="end" font-size="11.5">L3Out</text>
+            <text class="quiet" x="292" y="160" text-anchor="start" font-size="11.5">L3Out</text>
+            <text class="quiet" x="195" y="262" text-anchor="middle" font-size="11.5">ALL inter-VRF traffic goes through the firewall;</text>
+            <text class="quiet" x="195" y="278" text-anchor="middle" font-size="11.5">inspection inside one VRF is hard</text>
+            <rect class="fill" x="405" y="64" width="335" height="90" rx="10"/>
+            <text class="quiet" x="415" y="80" text-anchor="start" font-size="11" font-weight="600">one VRF</text>
+            <rect class="gbox" x="420" y="92" width="110" height="44" rx="8"/>
+            <text class="ink" x="475" y="118.5" text-anchor="middle" font-size="13" font-weight="600">Web EPG</text>
+            <rect class="gbox" x="615" y="92" width="110" height="44" rx="8"/>
+            <text class="ink" x="670" y="118.5" text-anchor="middle" font-size="13" font-weight="600">App EPG</text>
+            <path class="good-line" d="M530 106H613" marker-end="url(#dg-sandwich-k)"/>
+            <text class="good" x="572" y="100" text-anchor="middle" font-size="10.5" font-weight="600">other ports</text>
+            <rect class="abox" x="510" y="200" width="130" height="44" rx="8"/>
+            <text class="ink" x="575" y="219" text-anchor="middle" font-size="13" font-weight="600">Firewall</text>
+            <text class="quiet" x="575" y="235" text-anchor="middle" font-size="11.5">any interface/BD</text>
+            <path class="acc-line" d="M475 136L545 198" marker-end="url(#dg-sandwich-a)" stroke-dasharray="5 4"/>
+            <path class="acc-line" d="M605 198L665 138" marker-end="url(#dg-sandwich-a)" stroke-dasharray="5 4"/>
+            <text class="acc" x="498" y="178" text-anchor="end" font-size="11" font-weight="600">HTTP</text>
+            <text class="quiet" x="580" y="262" text-anchor="middle" font-size="11.5">Only the traffic the contract filter selects</text>
+            <text class="quiet" x="580" y="278" text-anchor="middle" font-size="11.5">is redirected; the firewall is no one's gateway</text>
+        </svg><!--/DG-->
         <p>Why PBR is preferred: <strong>selective</strong> (redirect only some filters, e.g. HTTP, and let the rest bypass), <strong>topology-independent</strong> (the firewall needn't be anyone's gateway), <strong>simpler operations</strong> (new EPGs need policy, not new firewall interfaces) and easy <strong>intra-VRF</strong> inspection.</p>
         <h3>The four PBR objects</h3>
         <div class="table-wrap"><table>
@@ -585,6 +834,48 @@ leaf-101# show zoning-rule scope 3080193
             <tr><td><strong>ACI Containers Host</strong></td><td>DaemonSet (every node)</td><td><code>opflex-agent</code> receives policy from the local leaf; <code>aci-containers-host</code> sets up pod interfaces.</td></tr>
             <tr><td><strong>ACI Open vSwitch</strong></td><td>DaemonSet (every node)</td><td>A virtual ACI leaf inside each node: enforces contracts, routes, distributes services.</td></tr>
         </table></div>
+        <!--DG:dg-cni-->
+        <svg class="diagram" viewBox="0 0 760 336" role="img" aria-label="ACI Containers Controller between APIC and the Kubernetes API; on each node Open vSwitch, opflex-agent and aci-containers-host; policy flows APIC to leaf to opflex-agent" font-family="Inter, sans-serif" font-size="13">
+            <defs><marker id="dg-cni-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-cni-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker><marker id="dg-cni-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-cni-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
+            <text class="ink" x="24" y="26" font-size="15" font-weight="600">Inside the ACI CNI: what runs where</text>
+            <rect class="pbox" x="20" y="40" width="150" height="40" rx="8"/>
+            <text class="ink" x="95" y="64.5" text-anchor="middle" font-size="13" font-weight="600">APIC</text>
+            <rect class="gbox" x="300" y="40" width="180" height="40" rx="8"/>
+            <text class="ink" x="390" y="64.5" text-anchor="middle" font-size="12" font-weight="600">ACI Containers Controller</text>
+            <rect class="fill" x="600" y="40" width="140" height="40" rx="8"/>
+            <text class="ink" x="670" y="64.5" text-anchor="middle" font-size="13" font-weight="600">Kubernetes API</text>
+            <path class="acc-line" d="M300 60H172" marker-end="url(#dg-cni-a)"/>
+            <path class="acc-line" d="M480 60H598" marker-end="url(#dg-cni-a)"/>
+            <text class="acc" x="236" y="52" text-anchor="middle" font-size="11" font-weight="600">policy, VIPs</text>
+            <text class="acc" x="540" y="52" text-anchor="middle" font-size="11" font-weight="600">watch pods</text>
+            <rect class="fill" x="200" y="104" width="400" height="160" rx="12"/>
+            <text class="ink" x="212" y="122" text-anchor="start" font-size="12" font-weight="700">Kubernetes node</text>
+            <rect class="box" x="216" y="134" width="84" height="34" rx="8"/>
+            <text class="ink" x="258" y="155.5" text-anchor="middle" font-size="12" font-weight="600">Pod A</text>
+            <rect class="box" x="312" y="134" width="84" height="34" rx="8"/>
+            <text class="ink" x="354" y="155.5" text-anchor="middle" font-size="12" font-weight="600">Pod B</text>
+            <rect class="pbox" x="216" y="196" width="180" height="50" rx="8"/>
+            <text class="ink" x="306" y="218" text-anchor="middle" font-size="12.5" font-weight="600">ACI Open vSwitch</text>
+            <text class="quiet" x="306" y="234" text-anchor="middle" font-size="11.5">contracts, routing, LB</text>
+            <rect class="box" x="420" y="134" width="164" height="40" rx="8"/>
+            <text class="ink" x="502" y="151" text-anchor="middle" font-size="12" font-weight="600">opflex-agent</text>
+            <text class="quiet" x="502" y="167" text-anchor="middle" font-size="11.5">policy from leaf</text>
+            <rect class="box" x="420" y="196" width="164" height="50" rx="8"/>
+            <text class="ink" x="502" y="218" text-anchor="middle" font-size="12" font-weight="600">aci-containers-host</text>
+            <text class="quiet" x="502" y="234" text-anchor="middle" font-size="11.5">sets up pod NICs</text>
+            <path class="line" d="M258 168V194"/>
+            <path class="line" d="M354 168V194"/>
+            <path class="line" d="M440 174L398 204" marker-end="url(#dg-cni-g)"/>
+            <text class="quiet" x="409" y="186" text-anchor="start" font-size="11.5"></text>
+            <rect class="box" x="300" y="290" width="200" height="36" rx="8"/>
+            <text class="ink" x="400" y="312.5" text-anchor="middle" font-size="12" font-weight="600">ACI leaf (OpFlex proxy)</text>
+            <path class="acc-line" d="M95 80V308H298" marker-end="url(#dg-cni-a)"/>
+            <text class="acc" x="105" y="300" text-anchor="start" font-size="11" font-weight="600">① APIC → leaf</text>
+            <path class="acc-line" d="M500 308H614V154H588" marker-end="url(#dg-cni-a)"/>
+            <text class="acc" x="622" y="300" text-anchor="start" font-size="11" font-weight="600">② leaf → opflex-agent</text>
+            <path class="line" d="M306 246V288"/>
+            <text class="quiet" x="298" y="272" text-anchor="end" font-size="11">VXLAN</text>
+        </svg><!--/DG-->
         <p>It is a <strong>two-tier OpFlex</strong> design: the APIC pushes to the leaf, and the leaf caches and hands policy to the <code>opflex-agent</code> on each node. That is what lets it scale.</p>
         <h3>LoadBalancer services, automatically</h3>
         <p>Define a service as <code>type: LoadBalancer</code> and ACI builds the rest: an external EPG on the L3Out, a service graph with PBR that hashes traffic in hardware to worker nodes over the service VLAN, and OVS on the node balancing again to the pods (ClusterIP).</p>
