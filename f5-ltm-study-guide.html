@@ -17,7 +17,7 @@
     <meta property="og:image" content="https://gowthams.com/assets/img/og-f5-ltm.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="article:modified_time" content="2026-12-07">
+    <meta property="article:modified_time" content="2026-12-08">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="F5 BIG-IP LTM Study Guide">
     <meta name="twitter:description" content="Nodes, pools, virtual servers, full proxy, SNAT, load balancing, tmsh and backups — with a self-test.">
@@ -160,8 +160,8 @@
             <span class="tag primary">F5 BIG-IP</span><span class="tag primary">LTM</span><span class="tag primary">Load Balancing</span><span class="tag primary">Exam Prep</span>
         </div>
         <div class="guide-actions">
-            <span><i class="far fa-calendar"></i> Updated <time datetime="2026-12-07">7 Dec 2026</time></span>
-            <span><i class="far fa-clock"></i> 16 min read</span>
+            <span><i class="far fa-calendar"></i> Updated <time datetime="2026-12-08">8 Dec 2026</time></span>
+            <span><i class="far fa-clock"></i> 17 min read</span>
             <button class="btn btn-ghost btn-sm" id="print-btn" type="button"><i class="fas fa-file-pdf"></i> Save as PDF</button>
         </div>
     </div>
@@ -197,7 +197,7 @@
             <li>BIG-IP is a <strong>full proxy</strong>: client-side and server-side are two separate connections.</li>
             <li>By default the server sees the <strong>real client IP</strong>. Either the server's default gateway is the BIG-IP <strong>floating self IP</strong>, or you <strong>SNAT</strong>.</li>
             <li>SNAT Automap uses the <strong>floating self IP on the egress (server-side) VLAN</strong>.</li>
-            <li>One SNAT IP supports at most <strong>65,535</strong> concurrent connections. Fix port exhaustion with a <strong>SNAT pool</strong> (preferred) or more floating self IPs.</li>
+            <li>One SNAT IP supports roughly <strong>64,000–65,000</strong> concurrent connections <strong>to each server IP:port</strong>. Fix port exhaustion with a <strong>SNAT pool</strong> (preferred) or more floating self IPs.</li>
             <li>The default load balancing method is <strong>Round Robin</strong>. Ties in dynamic methods fall back to <strong>Round Robin</strong>.</li>
             <li><strong>Ratio</strong> works on counts, not percentages.</li>
             <li>tmsh changes go to the <strong>running config</strong> only; run <code>save sys config</code> to commit. The GUI commits automatically.</li>
@@ -290,22 +290,29 @@
         <p>SNAT changes the source IP of the server-side request so the server replies to BIG-IP. The SNAT address must be on the <strong>server side</strong>. A common mistake is choosing the virtual server IP, which breaks the traffic.</p>
 
         <h3>Which IP to use</h3>
-        <p>On the server VLAN, BIG-IP has a non-floating self IP and a <strong>floating self IP</strong> (NetScaler: NSIP and SNIP). Use the <strong>floating self IP</strong> so the address follows the active unit after an HA failover — for example <code>172.16.1.33</code>.</p>
+        <p>On the server VLAN, BIG-IP has a non-floating self IP and a <strong>floating self IP</strong> (on NetScaler, the SNIP plays this role). Use the <strong>floating self IP</strong> so the address follows the active unit after an HA failover — for example <code>172.16.1.33</code>.</p>
 
         <h3>Two SNAT types</h3>
         <div class="table-wrap"><table>
             <tr><th>Type</th><th>How it works</th><th>When to use it</th></tr>
-            <tr><td><strong>Automap</strong></td><td>Uses the floating self IP on the <strong>egress VLAN</strong> (the VLAN traffic leaves on)</td><td>Quick and simple</td></tr>
+            <tr><td><strong>Automap</strong></td><td>Uses a floating self IP on the <strong>egress VLAN</strong> (the VLAN traffic leaves on). If there is none, it falls back to floating self IPs on other VLANs, then non-floating ones — so always configure a floating self IP on every server VLAN.</td><td>Quick and simple</td></tr>
             <tr><td><strong>SNAT pool</strong></td><td>You list the exact IPs to translate to</td><td>Cleaner and more control; generally preferred</td></tr>
         </table></div>
+<pre><code># Lab 3.2 — SNAT Automap on a virtual server
+modify /ltm virtual http_vs source-address-translation { type automap }
+
+# SNAT pool alternative
+create /ltm snatpool app_snatpool members add { 172.16.1.50 172.16.1.51 }
+modify /ltm virtual http_vs source-address-translation { type snat pool app_snatpool }
+save /sys config</code></pre>
 
         <h3>Port exhaustion</h3>
         <ul>
-            <li>One SNAT IP holds at most <strong>65,535</strong> concurrent connections (one per source port).</li>
-            <li>With Automap, every client shares one source IP. At 100,000 concurrent connections, many clients get dropped.</li>
+            <li>A connection is unique by source IP:port + destination IP:port. With one SNAT IP, the only thing that changes is the source port, so one SNAT IP can hold roughly <strong>64,000–65,000</strong> concurrent connections <strong>to the same server IP:port</strong>. With 4 pool members, the same SNAT IP can carry about 4× that.</li>
+            <li>With Automap, every client shares one source IP. If one server needs 100,000 concurrent connections, new connections fail and the log shows <code>Inet port exhaustion</code>.</li>
             <li><strong>Fix 1 (better):</strong> a SNAT pool with several IPs.</li>
-            <li><strong>Fix 2:</strong> add more floating self IPs on that VLAN; Automap uses all of them. Two floating IPs = 2 × 65,535.</li>
-            <li><strong>Trick question:</strong> are any ports reserved? No. Ports 1–1023 are "well-known" for listening services, but every source port is usable for SNAT.</li>
+            <li><strong>Fix 2:</strong> add more floating self IPs on that VLAN; Automap alternates between them. Two floating IPs ≈ double the capacity.</li>
+            <li>Sizing rule of thumb: SNAT addresses needed ≈ peak concurrent connections to one server ÷ 64,000.</li>
         </ul>
 
         <h3>When you cannot SNAT</h3>
@@ -324,6 +331,10 @@
             <li>On a request the destination is translated; on the response the source is translated back.</li>
             <li>BIG-IP can do NAT, but it is rarely used: exposing every port of a mapped IP is a security risk.</li>
         </ul>
+<pre><code># Lab 3.1 — map 10.10.X.102 to server 172.16.20.2
+create /ltm nat nat_10_to_172 translation-address 10.10.X.102 originating-address 172.16.20.2
+show /ltm nat nat_10_to_172
+delete /ltm nat nat_10_to_172</code></pre>
     </section>
 
     <!-- 6 -->
@@ -338,7 +349,7 @@
             <li>Enter IP and port, click <strong>Add</strong>, then <strong>Finished</strong>.</li>
         </ol>
         <p>Leave the node name blank and BIG-IP uses the IP address as the name — the common choice.</p>
-        <div class="callout warn"><strong>FQDN nodes</strong>If a hostname resolves to 2 IPs (DNS round robin), BIG-IP only uses the <strong>first</strong> result as the node and does not balance across both. Remove the second DNS record and let BIG-IP do the balancing.</div>
+        <div class="callout warn"><strong>FQDN nodes</strong>Nodes can be defined by hostname. With <strong>Auto Populate disabled</strong>, BIG-IP uses only the <strong>first</strong> IP in the DNS answer. With it <strong>enabled</strong>, it creates a temporary (ephemeral) pool member for every IP returned and updates them as DNS changes. If you control the servers, it is simpler to add each server by IP and let BIG-IP do the balancing instead of DNS round robin.</div>
 
         <h3>Create a virtual server</h3>
         <p><strong>Local Traffic › Virtual Servers › Create</strong></p>
@@ -372,7 +383,7 @@
             <tr><td><strong>Dynamic</strong></td><td>Live statistics (connections, response time)</td><td>Least Connections, Weighted Least Connections, Fastest, Observed, Predictive, Dynamic Ratio, Least Sessions</td></tr>
         </table></div>
         <ul>
-            <li><strong>Tie-breaker:</strong> when a dynamic method finds a tie (e.g. every member at 0 connections), it falls back to <strong>Round Robin</strong> — true of ADCs in general.</li>
+            <li><strong>Tie-breaker:</strong> when a dynamic method finds a tie (e.g. every member at 0 connections), it falls back to <strong>Round Robin</strong>.</li>
             <li><strong>Least Connections</strong> checks each member's current connection count on the BIG-IP and picks the lowest.</li>
             <li>Related failover features: <strong>Priority Group Activation</strong> and <strong>Fallback Host</strong>. PGA is used less today but still shows up in exam questions.</li>
         </ul>
@@ -381,7 +392,7 @@
         <p>Three members (A, B, C): A, B, C, A, B, C… The next 4 connections after a C go <strong>A, B, C, A</strong>.</p>
 
         <h3>Worked example: Ratio 3 : 2 : 1</h3>
-        <p>Ratio works on <strong>counts</strong>. BIG-IP cycles round robin through members that still have credit left in the current cycle.</p>
+        <p>Ratio works on <strong>counts</strong>, not percentages (75:25 behaves like 3:1 only after 100 connections, so use small numbers). BIG-IP cycles round robin through members that still have credit left in the current cycle. Ratio comes in <strong>(member)</strong> and <strong>(node)</strong> variants; the lab uses Ratio (member) with 1:2:3.</p>
         <div class="table-wrap"><table class="seq">
             <tr><th>Conn</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr>
             <tr><td><strong>Member</strong></td><td>A</td><td>B</td><td>C</td><td>A</td><td>B</td><td>A</td><td>A</td><td>B</td><td>C</td><td>A</td></tr>
@@ -415,7 +426,9 @@
         <p>Type options in the same order as the GUI screen: name, destination, then pool. The one extra on the command line is a <strong>profile</strong>.</p>
 <pre><code>create ltm pool http_pool load-balancing-mode round-robin members add { 172.16.20.1:80 172.16.20.2:80 172.16.20.3:80 }
 
-create ltm virtual http_vs destination 10.1.10.100:80 profiles add { tcp } pool http_pool</code></pre>
+create ltm virtual http_vs destination 10.1.10.100:80 profiles add { tcp } pool http_pool
+
+save sys config      # commit to the startup config</code></pre>
         <ul>
             <li>Without <code>profiles add { tcp }</code>, tmsh creates a Performance (Layer 4) / FastL4 virtual server instead of Standard. The GUI defaults to Standard.</li>
             <li>Option order doesn't actually matter to tmsh; following the GUI order just makes commands easier to remember.</li>
@@ -450,7 +463,8 @@ create ltm virtual http_vs destination 10.1.10.100:80 profiles add { tcp } pool 
             <tr><th>File</th><th>Holds</th><th>Synced in HA?</th></tr>
             <tr><td><code>bigip.conf</code></td><td>Traffic objects: virtual servers, pools, nodes, monitors, profiles</td><td><strong>Yes</strong> — shared with every cluster member</td></tr>
             <tr><td><code>bigip_base.conf</code></td><td>Device-only settings: interfaces, trunks, VLANs, self IPs, hostname (<code>sys global-settings</code>)</td><td><strong>No</strong> — only this box needs it</td></tr>
-            <tr><td>BigDB (<code>BigDB.dat</code>)</td><td>System "registry" values: records per screen, GUI idle timeout, password complexity</td><td>Not critical in a restore</td></tr>
+            <tr><td><code>bigip_user.conf</code></td><td>Local user accounts and their roles</td><td><strong>Yes</strong></td></tr>
+            <tr><td>BigDB (<code>BigDB.dat</code>)</td><td>System "registry" variables (db keys) such as GUI records per screen; view them with <code>list sys db</code></td><td>Partly (some keys sync)</td></tr>
             <tr><td>Module files (<code>bigip_gtm.conf</code>, etc.)</td><td>Each module's own config</td><td>Per module</td></tr>
         </table></div>
         <ul>
@@ -489,25 +503,33 @@ create ltm virtual http_vs destination 10.1.10.100:80 profiles add { tcp } pool 
 <pre><code>save sys ucs &lt;name&gt;                         # create
 save sys ucs &lt;name&gt; passphrase &lt;password&gt;   # create, encrypted
 save sys ucs &lt;name&gt; no-private-key          # create, without private keys
-load sys ucs &lt;name&gt;                         # restore</code></pre>
+load sys ucs &lt;name&gt;                         # restore
+load sys ucs &lt;name&gt; no-license              # restore onto a different device, keep its licence
+# Archives live in /var/local/ucs</code></pre>
         <ul>
             <li>A backup stored only on the BIG-IP is worthless if the disk fails. Always copy it <strong>off-box</strong>.</li>
-            <li><strong>Restoring</strong> first saves the current config as a safety backup (<code>cs_backup.ucs</code>; only the most recent ones are kept), then loads your archive into <strong>both</strong> startup and running config.</li>
+            <li><strong>Restoring</strong> first saves the current config as a safety backup (<code>cs_backup.ucs</code>, <code>cs_backup.ucs.1</code>…, rotated as set in <code>/var/local/ucs/cs_backup_rotate.conf</code>), then loads your archive into <strong>both</strong> startup and running config.</li>
             <li><strong>Restoring causes downtime</strong> for every virtual server on the box. Taking a backup does not.</li>
-            <li>Older versions needed <code>no-platform-check</code> and <code>no-license</code> when restoring onto different hardware; these rarely matter now.</li>
+            <li>Restoring onto a <strong>different device</strong>: add <code>no-license</code> so the new box keeps its own licence. For a different hardware platform, use <code>no-platform-check</code> or <code>platform-migrate</code>.</li>
         </ul>
 
         <h3>The master key problem</h3>
         <p>Passphrases in the config are encrypted with the device's <strong>master key</strong>. Another box has a different key, so restoring a UCS from box A onto box B fails to decrypt those passphrases and the load errors out.</p>
         <ul>
-            <li><strong>Quick fix:</strong> edit <code>bigip.conf</code>, replace each encrypted passphrase with its plain-text value, then load the config.</li>
-            <li>A frequent culprit is a <strong>cookie persistence</strong> profile with an encryption passphrase.</li>
-            <li><strong>Cleaner fix:</strong> copy the master key to the new box before restoring, using <code>f5mku</code>.</li>
+            <li><strong>Recommended fix:</strong> copy the master key to the new box <em>before</em> restoring:
+<pre><code>f5mku -K                 # on the old box: prints the master key
+f5mku -r &lt;key&gt;           # on the new box: install it
+f5mku -K                 # on the new box: confirm it matches
+tmsh load sys ucs &lt;name&gt; no-license</code></pre></li>
+            <li><strong>If the old box is gone:</strong> edit <code>bigip.conf</code>, replace each encrypted passphrase with its plain-text value, then load the config. This means keeping a secure record of those passphrases.</li>
+            <li>Typical objects with encrypted values: SSL key passphrases, monitor passwords, LDAP/RADIUS auth secrets, and cookie persistence encryption passphrases.</li>
+            <li>HA peers share the same master key, so a replacement unit in a pair gets it through config sync.</li>
         </ul>
 
         <h3>SCF (single configuration file)</h3>
-<pre><code>save sys config file &lt;name&gt;.scf
-load sys config file &lt;name&gt;.scf</code></pre>
+<pre><code>save sys config file &lt;name&gt;.scf no-passphrase    # or: passphrase &lt;pw&gt; to encrypt secrets
+load sys config file &lt;name&gt;.scf
+# SCF files live in /var/local/scf</code></pre>
         <ul>
             <li>One flat file with the network, system and user config. It is <strong>not</strong> a full backup and is rarely used today.</li>
             <li><strong>Gotcha:</strong> loading an SCF updates only the <strong>running config</strong>. Run <code>save sys config</code> afterwards.</li>
@@ -524,7 +546,7 @@ load sys config file &lt;name&gt;.scf</code></pre>
         <ul>
             <li><strong>Restart a tenant:</strong> GUI <strong>System › Configuration › Device › General › Reboot</strong>, or <code>reboot</code> on the CLI.</li>
             <li><strong>Start it again</strong> from the host (F5OS), not from the tenant.</li>
-            <li><strong>AOM is gone.</strong> It was an IP console that only mirrored the LCD. There is still no full out-of-band system like Dell iDRAC or HP iLO.</li>
+            <li><strong>AOM</strong> (Always-On Management) on older iSeries hardware gave limited out-of-band console access. On rSeries and VELOS, out-of-band management is handled by F5OS on the host.</li>
         </ul>
 
         <h3>Design rules</h3>
@@ -552,15 +574,15 @@ load sys config file &lt;name&gt;.scf</code></pre>
             <details class="q"><summary><span class="n">4</span>Name 2 ways to make server responses return through BIG-IP.</summary><p>Server default gateway = BIG-IP floating self IP, or SNAT.</p></details>
             <details class="q"><summary><span class="n">5</span>Which IP does SNAT Automap use?</summary><p>The floating self IP on the egress (server-side) VLAN.</p></details>
             <details class="q"><summary><span class="n">6</span>Why is the virtual server IP the wrong SNAT address?</summary><p>It is on the client side, so it doesn't steer replies back to BIG-IP on the server side. It breaks the traffic.</p></details>
-            <details class="q"><summary><span class="n">7</span>Max concurrent connections per SNAT IP?</summary><p>65,535.</p></details>
-            <details class="q"><summary><span class="n">8</span>Are any source ports reserved for SNAT?</summary><p>No.</p></details>
+            <details class="q"><summary><span class="n">7</span>Roughly how many concurrent connections can one SNAT IP hold?</summary><p>About 64,000–65,000 to each server IP:port (more in total when there are several pool members).</p></details>
+            <details class="q"><summary><span class="n">8</span>What log message tells you a SNAT address has run out of ports?</summary><p><code>Inet port exhaustion</code> in <code>/var/log/ltm</code>.</p></details>
             <details class="q"><summary><span class="n">9</span>Two fixes for port exhaustion?</summary><p>A SNAT pool (preferred), or more floating self IPs.</p></details>
             <details class="q"><summary><span class="n">10</span>A non-HTTP server must see the client IP. What do you do?</summary><p>Don't SNAT; point the server's gateway at the BIG-IP floating self IP.</p></details>
             <details class="q"><summary><span class="n">11</span>Same need, but an HTTP app?</summary><p>SNAT + the X-Forwarded-For header.</p></details>
             <details class="q"><summary><span class="n">12</span>Default load balancing method?</summary><p>Round Robin.</p></details>
             <details class="q"><summary><span class="n">13</span>A dynamic method hits a tie. What happens?</summary><p>It falls back to Round Robin.</p></details>
             <details class="q"><summary><span class="n">14</span>Ratio 3:2:1 — first 6 connections?</summary><p>A, B, C, A, B, A.</p></details>
-            <details class="q"><summary><span class="n">15</span>An FQDN node resolves to 2 IPs. Does BIG-IP balance both?</summary><p>No — only the first result becomes the node.</p></details>
+            <details class="q"><summary><span class="n">15</span>An FQDN node resolves to 2 IPs. Does BIG-IP balance both?</summary><p>Only if Auto Populate is enabled; with it disabled, only the first IP is used.</p></details>
             <details class="q"><summary><span class="n">16</span>What extra does tmsh need to create a Standard virtual server?</summary><p>A profile, e.g. <code>profiles add { tcp }</code>.</p></details>
             <details class="q"><summary><span class="n">17</span>You create a VS in tmsh and reboot. Is it there?</summary><p>No — you must run <code>save sys config</code>.</p></details>
             <details class="q"><summary><span class="n">18</span>Which file holds pools and virtual servers? Is it synced?</summary><p><code>bigip.conf</code>; yes.</p></details>
