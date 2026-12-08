@@ -31,6 +31,17 @@
         .guide-actions span { display:inline-flex; align-items:center; gap:.4rem; }
         .crumbs { font-size:.8rem; color:var(--text-dim); margin-bottom:1.2rem; display:flex; gap:.45rem; flex-wrap:wrap; }
         .crumbs a { color:var(--primary); font-weight:500; }
+        .flow { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem; margin:.6rem 0 1rem; }
+        .flow .step { font-size:.8rem; font-weight:600; color:var(--text); background:var(--bg-subtle); border:1px solid var(--border); border-radius:8px; padding:.35rem .7rem; }
+        .flow .arr { color:var(--text-dim); font-weight:700; }
+        .diagram .good-line { stroke:var(--green); stroke-width:1.5; fill:none; }
+        .part-nav { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.6rem; }
+        .part-nav a { display:block; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--r); padding:1rem 1.2rem; transition:border-color .2s; }
+        .part-nav a:hover { border-color:var(--primary); }
+        .part-nav .lbl { font-size:.72rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:.1em; font-weight:700; }
+        .part-nav .ttl { font-size:.92rem; font-weight:600; color:var(--text); }
+        .part-nav .next { text-align:right; grid-column:2; }
+        @media (max-width:680px) { .part-nav { grid-template-columns:1fr; } .part-nav .next { grid-column:1; } }
         .guide-end { display:flex; flex-wrap:wrap; gap:.75rem; justify-content:space-between; align-items:center; }
         html { scroll-padding-top:calc(var(--nav-h) + 1rem); }
         h1 { font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,2.8rem); line-height:1.15; }
@@ -141,8 +152,8 @@
 <!-- ══ HEADER ═══════════════════════════ -->
 <header class="page-header">
     <div class="container">
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>›</span><a href="notes.html">Notes</a><span>›</span><span>F5 BIG-IP LTM</span></nav>
-        <div class="eyebrow">Study Notes</div>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>›</span><a href="notes.html">Notes</a><span>›</span><span>F5 BIG-IP LTM · Part 1</span></nav>
+        <div class="eyebrow">Study Notes · Part 1</div>
         <h1>F5 BIG-IP LTM Study Guide</h1>
         <p>A compact reference for BIG-IP Local Traffic Manager fundamentals: core objects, full proxy traffic flow, SNAT, load balancing, tmsh, configuration files and backups. A self-test at the end checks what stuck.</p>
         <div class="meta-row">
@@ -560,6 +571,10 @@ load sys config file &lt;name&gt;.scf</code></pre>
             <details class="q"><summary><span class="n">23</span>What does <code>load sys config default</code> keep?</summary><p>The management IP and license.</p></details>
         </div>
     </section>
+
+    <nav class="part-nav no-print" aria-label="Other parts">
+        <a class="next" href="f5-ltm-study-guide-part-2.html"><div class="lbl">Part 2 →</div><div class="ttl">Monitors, profiles, SSL, persistence, logging and operations</div></a>
+    </nav>
 
     <div class="guide-end">
         <a href="notes.html" class="btn btn-ghost"><i class="fas fa-arrow-left"></i> All study notes</a>

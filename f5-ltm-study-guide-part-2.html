@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F5 BIG-IP LTM Study Guide Part 2: Monitors, Profiles, Persistence and Operations — Gowtham Saminathan</title>
+    <meta name="description" content="Study notes for F5 BIG-IP LTM part 2: health monitors, profiles, SSL offload and re-encryption, persistence, member state, logging, tcpdump, iHealth, roles, partitions and tenants, with a self-test.">
+    <link rel="canonical" href="https://gowthams.com/f5-ltm-study-guide-part-2.html">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Gowtham Saminathan">
+    <meta property="og:title" content="F5 BIG-IP LTM Study Guide — Part 2">
+    <meta property="og:description" content="Health monitors, profiles, SSL offload and re-encryption, persistence, logging, tcpdump, iHealth, roles and tenants — with a 25-question self-test.">
+    <meta property="og:url" content="https://gowthams.com/f5-ltm-study-guide-part-2.html">
+    <meta property="og:image" content="https://gowthams.com/assets/img/og-f5-ltm-part-2.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="article:modified_time" content="2026-12-08">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="F5 BIG-IP LTM Study Guide — Part 2">
+    <meta name="twitter:description" content="Health monitors, profiles, SSL offload and re-encryption, persistence, logging, tcpdump, iHealth, roles and tenants — with a 25-question self-test.">
+    <meta name="twitter:image" content="https://gowthams.com/assets/img/og-f5-ltm-part-2.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/site.css">
+    <style>
+        .guide-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.9rem 1.2rem; margin-top:1.2rem; font-size:.8rem; color:var(--text-dim); }
+        .guide-actions span { display:inline-flex; align-items:center; gap:.4rem; }
+        .crumbs { font-size:.8rem; color:var(--text-dim); margin-bottom:1.2rem; display:flex; gap:.45rem; flex-wrap:wrap; }
+        .crumbs a { color:var(--primary); font-weight:500; }
+        .flow { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem; margin:.6rem 0 1rem; }
+        .flow .step { font-size:.8rem; font-weight:600; color:var(--text); background:var(--bg-subtle); border:1px solid var(--border); border-radius:8px; padding:.35rem .7rem; }
+        .flow .arr { color:var(--text-dim); font-weight:700; }
+        .diagram .good-line { stroke:var(--green); stroke-width:1.5; fill:none; }
+        .part-nav { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.6rem; }
+        .part-nav a { display:block; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--r); padding:1rem 1.2rem; transition:border-color .2s; }
+        .part-nav a:hover { border-color:var(--primary); }
+        .part-nav .lbl { font-size:.72rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:.1em; font-weight:700; }
+        .part-nav .ttl { font-size:.92rem; font-weight:600; color:var(--text); }
+        .part-nav .next { text-align:right; grid-column:2; }
+        @media (max-width:680px) { .part-nav { grid-template-columns:1fr; } .part-nav .next { grid-column:1; } }
+        .guide-end { display:flex; flex-wrap:wrap; gap:.75rem; justify-content:space-between; align-items:center; }
+        html { scroll-padding-top:calc(var(--nav-h) + 1rem); }
+        h1 { font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,2.8rem); line-height:1.15; }
+        h2 { font-family:'Playfair Display',serif; font-size:clamp(1.4rem,2.5vw,1.75rem); line-height:1.2; margin-bottom:.8rem; }
+        h3 { font-size:1rem; font-weight:700; margin:1.5rem 0 .6rem; }
+        p { color:var(--text-muted); line-height:1.75; margin-bottom:.75rem; font-size:.92rem; }
+        strong { color:var(--text); font-weight:600; }
+        code { font-family:'JetBrains Mono',monospace; font-size:.82em; background:var(--bg-subtle); border:1px solid var(--border); border-radius:5px; padding:.08rem .35rem; color:var(--text); }
+        pre { background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; padding:1rem 1.1rem; overflow-x:auto; margin:.5rem 0 1rem; }
+        pre code { background:none; border:none; padding:0; font-size:.8rem; line-height:1.7; }
+        ul, ol { margin:0 0 1rem 1.3rem; }
+        li { color:var(--text-muted); font-size:.92rem; line-height:1.7; margin-bottom:.35rem; }
+
+        .container { max-width:900px; margin:0 auto; padding:0 2rem; }
+        /* Header */
+        .page-header { padding-top:calc(var(--nav-h) + 3rem); padding-bottom:2rem; }
+        .page-header h1 { margin-bottom:.6rem; }
+        .page-header p { max-width:640px; }
+        .back-link { display:flex; width:fit-content; align-items:center; gap:.4rem; font-size:.82rem; font-weight:500; color:var(--primary); margin-bottom:1.5rem; }
+        .meta-row { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:1rem; }
+        .tag { display:inline-block; font-size:.72rem; font-weight:600; padding:.2rem .65rem; border-radius:999px; background:var(--primary-bg); color:var(--primary); }
+
+        /* Cards */
+        .card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--r-lg); padding:1.9rem 1.8rem; margin-bottom:1.6rem; }
+        .toc ol { columns:2; column-gap:2rem; margin-bottom:0; }
+        .toc li { break-inside:avoid; }
+        .toc a { color:var(--primary); font-weight:500; }
+        .toc a:hover { text-decoration:underline; }
+
+        /* Tables */
+        .table-wrap { overflow-x:auto; margin:.5rem 0 1.1rem; }
+        table { width:100%; border-collapse:collapse; font-size:.85rem; }
+        th, td { padding:.55rem .65rem; text-align:left; border-bottom:1px solid var(--border); vertical-align:top; }
+        th { font-weight:700; color:var(--text); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; background:var(--bg-subtle); }
+        td { color:var(--text-muted); }
+        td strong { color:var(--text); }
+        .seq td, .seq th { text-align:center; }
+
+        /* Callouts */
+        .callout { border-radius:10px; padding:.9rem 1.1rem; margin:1rem 0; font-size:.88rem; color:var(--text-muted); }
+        .callout strong { display:block; margin-bottom:.2rem; }
+        .callout.tip { background:var(--primary-bg); }
+        .callout.warn { background:var(--amber-bg); }
+        .callout.story { background:var(--bg-subtle); border-left:3px solid var(--primary); }
+
+        /* Diagram */
+        .diagram { width:100%; height:auto; display:block; margin:1rem 0 .5rem; }
+        .diagram .box { fill:none; stroke:var(--text-dim); stroke-width:1.25; }
+        .diagram .ink { fill:var(--text); }
+        .diagram .quiet { fill:var(--text-muted); }
+        .diagram .bad { fill:var(--red); }
+        .diagram .good { fill:var(--green); }
+        .diagram .line { stroke:var(--text-dim); stroke-width:1.25; fill:none; }
+        .diagram .bad-line { stroke:var(--red); stroke-width:1.5; fill:none; }
+        .diagram .div { stroke:var(--text-dim); stroke-dasharray:4 4; }
+        .caption { font-size:.8rem; color:var(--text-dim); text-align:center; margin-bottom:1rem; }
+
+        /* Self-test */
+        details.q { border:1px solid var(--border); border-radius:10px; padding:.75rem 1rem; margin-bottom:.6rem; background:var(--bg-card); }
+        details.q summary { cursor:pointer; font-size:.9rem; font-weight:600; color:var(--text); list-style:none; display:flex; gap:.6rem; }
+        details.q summary::-webkit-details-marker { display:none; }
+        details.q summary .n { color:var(--primary); min-width:1.6rem; }
+        details.q[open] summary { margin-bottom:.4rem; }
+        details.q p { margin:0 0 0 2.2rem; }
+        .test-actions { display:flex; gap:.6rem; margin-bottom:1rem; }
+        .btn { display:inline-flex; align-items:center; gap:.5rem; padding:.5rem 1rem; border-radius:8px; font-size:.8rem; font-weight:600; color:var(--text); border:1.5px solid var(--border); }
+        .btn:hover { border-color:var(--primary); color:var(--primary); }
+
+        @media (max-width:680px) {
+            .container { padding:0 1.1rem; }
+            .card { padding:1.4rem 1.15rem; }
+            .toc ol { columns:1; }
+        }
+        @media print {
+            .back-link, .test-actions, .guide-actions, .guide-end { display:none !important; }
+            details.q p { display:block; }
+            .page-header { padding-top:0; }
+            .card { break-inside:avoid-page; border:none; padding:0; }
+            details.q { break-inside:avoid; }
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+<!-- ══ NAV ══════════════════════════════ -->
+<nav id="navbar">
+    <div class="container nav-inner">
+        <a href="index.html" class="nav-logo">Gowtham Saminathan</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#projects">Projects</a></li>
+            <li><a href="notes.html" class="active">Notes</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><i class="fas fa-moon" id="theme-icon"></i></button>
+            <button class="icon-btn hamburger" id="hamburger" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+        </div>
+    </div>
+</nav>
+<div id="mobile-nav">
+    <a href="index.html">Home</a>
+    <a href="index.html#projects">Projects</a>
+    <a href="notes.html">Notes</a>
+    <a href="index.html#contact">Contact</a>
+</div>
+
+<!-- ══ HEADER ═══════════════════════════ -->
+<header class="page-header">
+    <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>›</span><a href="notes.html">Notes</a><span>›</span><span>F5 BIG-IP LTM · Part 2</span></nav>
+        <div class="eyebrow">Study Notes · Part 2</div>
+        <h1>F5 BIG-IP LTM: Monitors, Profiles &amp; Operations</h1>
+        <p>Part 2 of the LTM notes: health monitors, profiles, SSL offload and re-encryption, persistence, maintenance, logging, troubleshooting with tcpdump and iHealth, and admin roles, partitions and tenants. Commands match the BIG-IP v17.1 labs.</p>
+        <div class="meta-row">
+            <span class="tag primary">F5 BIG-IP</span><span class="tag primary">LTM</span><span class="tag primary">Monitors</span><span class="tag primary">SSL</span><span class="tag primary">Exam Prep</span>
+        </div>
+        <div class="guide-actions">
+            <span><i class="far fa-calendar"></i> Updated <time datetime="2026-12-08">8 Dec 2026</time></span>
+            <span><i class="far fa-clock"></i> 22 min read</span>
+            <button class="btn btn-ghost btn-sm" id="print-btn" type="button"><i class="fas fa-file-pdf"></i> Save as PDF</button>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <nav class="card toc" aria-label="Contents">
+        <h2>Contents</h2>
+        <ol>
+            <li><a href="#facts">Key facts to memorise</a></li>
+            <li><a href="#monitors">Health monitors</a></li>
+            <li><a href="#profiles">Profiles</a></li>
+            <li><a href="#ssl">SSL offload and re-encryption</a></li>
+            <li><a href="#persistence">Persistence</a></li>
+            <li><a href="#state">Managing member state</a></li>
+            <li><a href="#logging">Logging</a></li>
+            <li><a href="#troubleshoot">tcpdump and iHealth</a></li>
+            <li><a href="#roles">User roles and partitions</a></li>
+            <li><a href="#tenants">Tenants and upgrades</a></li>
+            <li><a href="#test">Self-test</a></li>
+        </ol>
+    </nav>
+
+    <!-- 1 -->
+    <section class="card" id="facts">
+        <h2>Key facts to memorise</h2>
+        <ol>
+            <li>Monitors come in three levels: <strong>address</strong> (ICMP), <strong>service</strong> (TCP port), <strong>content / application</strong> (HTTP and similar).</li>
+            <li>A failed <strong>node</strong> monitor takes down <strong>every pool member on that node</strong>, in every pool. A failed pool-member monitor takes down only that member.</li>
+            <li>Default HTTP monitor: interval <strong>5 s</strong>, timeout <strong>16 s</strong>. Guideline: timeout = 3 × interval + 1.</li>
+            <li>An HTTP receive string of just <code>200 OK</code> is not enough. Match something unique to a healthy page.</li>
+            <li>Profiles have <strong>dependencies</strong>: cookie persistence needs HTTP, and HTTP needs TCP. Build from Layer 4 up.</li>
+            <li>Never edit a default profile or monitor. Always create a <strong>custom</strong> one with the default as parent.</li>
+            <li><strong>Client SSL</strong> = client ↔ BIG-IP. <strong>Server SSL</strong> = BIG-IP ↔ server. Both together = end-to-end (re-encryption).</li>
+            <li>Source address affinity persists on the client IP (optionally a subnet mask). Avoid it for public apps behind CGNAT or proxies.</li>
+            <li><strong>Disabled</strong> keeps active <em>and</em> persistent connections. <strong>Forced Offline</strong> keeps active connections only.</li>
+            <li>Active connections survive both. Kill them with <code>tmsh delete sys connection …</code> or <strong>Action on Service Down = Reject</strong>.</li>
+            <li>High-speed logging sends only matching <strong>TMM-sourced</strong> messages to a pool; everything else stays in local syslog.</li>
+            <li>Administrative partitions are <strong>folders with permissions</strong>, not multi-tenancy. For real isolation use <strong>tenants</strong> (rSeries / VELOS).</li>
+        </ol>
+    </section>
+
+    <!-- 2 -->
+    <section class="card" id="monitors">
+        <h2>Health monitors</h2>
+        <p>A health monitor sends a check to a specific resource and expects a specific response within a set time. If the response doesn't arrive before the timeout, the resource is marked down. The word "keep-alive" is misleading: a monitor doesn't keep anything alive, it just tests it.</p>
+
+        <h3>Three levels of check</h3>
+        <p>Think of how you would troubleshoot "the website is down" by hand: ping it, telnet to the port, then open the page in a browser. Monitors do the same.</p>
+        <div class="table-wrap"><table>
+            <tr><th>Level</th><th>Manual equivalent</th><th>BIG-IP monitor</th><th>Proves</th></tr>
+            <tr><td><strong>Address check</strong></td><td>ping</td><td><code>icmp</code>, <code>gateway_icmp</code></td><td>The IP answers (Layer 3)</td></tr>
+            <tr><td><strong>Service check</strong></td><td>telnet IP port</td><td><code>tcp</code>, <code>tcp_half_open</code></td><td>The port is listening (Layer 4)</td></tr>
+            <tr><td><strong>Content / application check</strong></td><td>open the page, look for the logo</td><td><code>http</code>, <code>https</code>, <code>http2</code></td><td>The app returns the right content (Layer 7)</td></tr>
+        </table></div>
+        <ul>
+            <li><strong>Application checks</strong> go further for non-web services: an <strong>SMTP</strong> monitor sends <code>HELO</code> and expects the mail server's reply; an <strong>FTP</strong> monitor logs in and downloads a small file.</li>
+            <li><strong>TCP vs TCP half-open:</strong> <code>tcp</code> completes the full handshake (SYN, SYN-ACK, ACK) then closes. <code>tcp_half_open</code> sends SYN, gets SYN-ACK, and resets — lighter on the server.</li>
+            <li>The content check is the most important one to build well.</li>
+        </ul>
+
+        <h3>Where monitors apply, and how status flows up</h3>
+        <svg class="diagram" viewBox="0 0 760 250" role="img" aria-label="A failed node monitor takes down every member on that node" font-family="Inter, sans-serif" font-size="13">
+            <defs><marker id="m-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker></defs>
+            <text class="ink" x="24" y="28" font-size="15" font-weight="600">Status flows upward: node → member → pool → virtual server</text>
+            <rect class="box" x="24" y="62" width="150" height="64" rx="8"/>
+            <text class="ink" x="99" y="88" text-anchor="middle" font-weight="600">Node</text>
+            <text class="quiet" x="99" y="108" text-anchor="middle" font-size="11.5">address check (ICMP)</text>
+            <rect class="box" x="214" y="62" width="160" height="64" rx="8"/>
+            <text class="ink" x="294" y="88" text-anchor="middle" font-weight="600">Pool member</text>
+            <text class="quiet" x="294" y="108" text-anchor="middle" font-size="11.5">service / content check</text>
+            <rect class="box" x="414" y="62" width="150" height="64" rx="8"/>
+            <text class="ink" x="489" y="88" text-anchor="middle" font-weight="600">Pool</text>
+            <text class="quiet" x="489" y="108" text-anchor="middle" font-size="11.5">no monitor of its own</text>
+            <rect class="box" x="604" y="62" width="132" height="64" rx="8"/>
+            <text class="ink" x="670" y="88" text-anchor="middle" font-weight="600">Virtual server</text>
+            <text class="quiet" x="670" y="108" text-anchor="middle" font-size="11.5">inherits pool status</text>
+            <path class="line" d="M174 94H212" marker-end="url(#m-ar)"/>
+            <path class="line" d="M374 94H412" marker-end="url(#m-ar)"/>
+            <path class="line" d="M564 94H602" marker-end="url(#m-ar)"/>
+            <text class="bad" x="24" y="166" font-size="12.5" font-weight="600">Node fails →</text>
+            <text class="quiet" x="176" y="166" font-size="12.5">every member on that IP goes down, in every pool it belongs to.</text>
+            <text class="bad" x="24" y="192" font-size="12.5" font-weight="600">Member fails →</text>
+            <text class="quiet" x="176" y="192" font-size="12.5">only that member (IP + port) goes down; other services on the node keep running.</text>
+            <text class="bad" x="24" y="218" font-size="12.5" font-weight="600">All members fail →</text>
+            <text class="quiet" x="176" y="218" font-size="12.5">the pool goes down, and the virtual server shows down too.</text>
+        </svg>
+        <p class="caption">You don't monitor a pool directly — it reflects the state of its members.</p>
+
+        <h3>HTTP monitor: send and receive strings</h3>
+        <p><code>GET /</code> asks the server for its default page. Many hardened servers disable that or block it, so it often fails in production. Request a real page and send a proper HTTP/1.1 request — many servers ignore requests with no version or Host header.</p>
+<pre><code># Send string (realistic)
+GET /index.html HTTP/1.1\r\nHost: www.example.com\r\nUser-Agent: Mozilla/5.0\r\nConnection: Close\r\n\r\n
+
+# Receive string — something unique to a healthy response
+Server [1-3]</code></pre>
+        <ul>
+            <li><code>\r\n</code> marks the end of a line; a blank <code>\r\n\r\n</code> ends the request headers.</li>
+            <li><strong>Don't rely on <code>200 OK</code> alone.</strong> Use your browser's developer tools on a working page and pick something unique: page text, a response header, or a session cookie such as <code>JSESSIONID</code>. Headers and cookies change less often than page content.</li>
+            <li>The receive string can be a <strong>regular expression</strong>. <code>Server [1-3]</code> matches "Server 1", "Server 2" or "Server 3".</li>
+            <li><strong>Be as specific as possible</strong> to avoid false positives — <code>HTML from Server [1-3]</code> is better than <code>Server.</code></li>
+            <li>HTTP/2 monitors work the same way as HTTP/1.1 monitors.</li>
+        </ul>
+<pre><code># Lab 4.1 — create, assign and customise a monitor
+create /ltm monitor http admin_http_monitor
+modify /ltm pool http_pool monitor admin_http_monitor
+modify /ltm monitor http admin_http_monitor send "GET /index.php\r\n" recv "Server [1-3]"
+
+# Test a monitor against one member, then read the result and its log
+run /ltm monitor http admin_http_monitor destination 172.16.20.1:80
+show /ltm monitor http admin_http_monitor test-result
+cat /var/log/monitors/Common_admin_http_monitor-Common_monitor_test-80.log</code></pre>
+        <div class="callout warn"><strong>Testing in the GUI</strong>Monitors have a Test option in the GUI. Testing HTTP monitors this way has been reported to fail on some Virtual Edition (VE) versions while working on hardware. If it fails on VE, use the tmsh <code>run</code> command above instead.</div>
+
+        <h3>Interval and timeout</h3>
+        <ul>
+            <li>Guideline (not a rule): <strong>timeout = 3 × interval + 1</strong>. Default: 5 s interval, 16 s timeout — three chances, plus one second.</li>
+            <li>A successful check marks the resource <strong>up immediately</strong>. It is marked down only after the timeout passes with no good response.</li>
+            <li>Monitoring <strong>never stops</strong> on a down resource. Checks continue every interval, and it comes back up as soon as one succeeds.</li>
+            <li>A longer timeout reduces false alarms on a slow server, but takes longer to notice a real failure.</li>
+        </ul>
+
+        <h3>Custom monitors and defaults</h3>
+        <ul>
+            <li>F5's built-in monitors are <strong>read-only</strong>. Create a custom monitor with the built-in one as its parent, then change what you need.</li>
+            <li><strong>Default node monitor:</strong> <strong>Local Traffic › Nodes › Default Monitor</strong> (commonly <code>icmp</code>) applies to every node. Override it per node — for example, if a server blocks ICMP, use <code>gateway_icmp</code> or none.
+<pre><code>modify /ltm default-node-monitor rule icmp</code></pre></li>
+            <li><strong>Pool monitor:</strong> assigned on the pool, it tests every member. You can override it per member under the member's <strong>Advanced</strong> settings, but that is rarely needed.</li>
+            <li>With several monitors on one object, the default is that <strong>all</strong> must pass.</li>
+        </ul>
+
+        <h3>Flapping services</h3>
+        <p>A service that goes up and down every few seconds can keep passing checks. Options:</p>
+        <ul>
+            <li><strong>Time Until Up</strong> (on newer versions): require a resource to pass checks for a set time before marking it up.</li>
+            <li><strong>External (scripted) monitors:</strong> a script that checks repeatedly — for example, any packet loss or failure within a window disables the member and raises an alert.</li>
+            <li>A practical pattern: keep a normal monitor, plus a second scripted check that runs every few minutes and alerts on instability.</li>
+        </ul>
+
+        <h3>Action on Service Down</h3>
+        <p>What BIG-IP does to <strong>existing</strong> connections when a member is marked down (pool › Advanced):</p>
+        <div class="table-wrap"><table>
+            <tr><th>Setting</th><th>Behaviour</th><th>Use for</th></tr>
+            <tr><td><strong>None</strong> (default)</td><td>Leaves connections alone</td><td>Normal web apps — users simply retry</td></tr>
+            <tr><td><strong>Reject</strong></td><td>Sends a TCP reset to the client</td><td>API and machine-to-machine traffic: the client reconnects immediately and is load balanced to a healthy member</td></tr>
+            <tr><td><strong>Drop</strong></td><td>Silently removes the connection</td><td>Specific application requirements</td></tr>
+            <tr><td><strong>Reselect</strong></td><td>Moves the connection to another member</td><td>Specific application requirements</td></tr>
+        </table></div>
+<pre><code>modify /ltm pool ssh_pool service-down-action reset</code></pre>
+
+        <h3>Viewing monitor status</h3>
+        <ul>
+            <li><code>show /ltm monitor http admin_http_monitor</code> lists everywhere the monitor is used and whether each is up.</li>
+            <li><code>show /ltm node</code> and <code>show /ltm pool http_pool members</code> show current states.</li>
+            <li><strong>Local Traffic › Network Map</strong> shows every virtual server, pool and member with green/red status; hover over icons for details.</li>
+            <li>For better dashboards, pull the same data through the iControl REST API into Grafana.</li>
+        </ul>
+
+        <div class="callout tip"><strong>Monitoring gRPC services</strong>gRPC runs over HTTP/2 and every call is a <code>POST</code> to a service method. The result comes back as a <code>grpc-status</code> value (0 = OK), not a normal HTTP page. Options: a TCP service check as a baseline; a monitor that calls the service's standard health-check method and matches the response; or have developers expose a simple HTTP health endpoint. Capture real traffic first to see exactly what a healthy response contains, then match on something unique in it. Check which monitor types your BIG-IP version supports.</div>
+    </section>
+
+    <!-- 3 -->
+    <section class="card" id="profiles">
+        <h2>Profiles</h2>
+        <p>Profiles are how you teach a virtual server to do more: understand HTTP, decrypt SSL, optimise TCP, persist sessions, rewrite traffic. Start with a basic virtual server and pool, confirm the app works, then add the profiles you need.</p>
+        <ul>
+            <li>Many profiles are split into <strong>client-side</strong> and <strong>server-side</strong> versions, so each side of the full proxy can be tuned separately.</li>
+            <li>Found under <strong>Local Traffic › Profiles</strong> (Services, Protocol, SSL, Persistence and more). Settings are split into <strong>Basic</strong> and <strong>Advanced</strong> views.</li>
+        </ul>
+
+        <h3>Dependencies (a favourite exam topic)</h3>
+        <p>Build from Layer 4 upward. Each profile needs the one below it:</p>
+        <div class="flow">
+            <span class="step">TCP profile</span><span class="arr">→</span><span class="step">HTTP profile</span><span class="arr">→</span><span class="step">Cookie persistence</span>
+        </div>
+        <ul>
+            <li>Cookie persistence needs the HTTP profile to understand what a cookie is; HTTP needs TCP.</li>
+            <li>BIG-IP tells you when a dependency is missing.</li>
+            <li><strong>No mixing:</strong> a virtual server can't have both TCP and UDP, or two different Layer 7 protocol profiles.</li>
+        </ul>
+
+        <h3>Custom profiles</h3>
+        <ul>
+            <li>Unlike monitors, default profiles <strong>can</strong> be edited. <strong>Don't.</strong> Every profile built on that default inherits the change, and the risk of breaking things is huge.</li>
+            <li><strong>Always create a custom profile</strong> with the default as its parent, even for one small setting.</li>
+            <li>To change a setting, tick its <strong>Custom</strong> checkbox; only then can you edit it.</li>
+            <li>You <em>can</em> use a custom profile as a parent for another custom profile, but changes to the parent then ripple into the child. Prefer creating each custom profile from the F5 default.</li>
+        </ul>
+    </section>
+
+    <!-- 4 -->
+    <section class="card" id="ssl">
+        <h2>SSL offload and re-encryption</h2>
+        <p>The most common custom profile is the <strong>Client SSL</strong> profile: it holds your certificate, private key and chain, and BIG-IP uses it to secure connections from clients. A <strong>Server SSL</strong> profile tells BIG-IP to encrypt the connection to the back-end server too.</p>
+
+        <svg class="diagram" viewBox="0 0 760 260" role="img" aria-label="Offload leaves server-side traffic in clear text; re-encryption protects both sides" font-family="Inter, sans-serif" font-size="13">
+            <defs>
+                <marker id="s-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker>
+                <marker id="s-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
+            </defs>
+            <text class="ink" x="24" y="28" font-size="15" font-weight="600">Offload leaves the server side in clear text; re-encryption does not</text>
+            <text class="quiet" x="24" y="66" font-size="11.5" font-weight="600">SSL OFFLOAD</text>
+            <rect class="box" x="24" y="78" width="140" height="48" rx="8"/><text class="ink" x="94" y="107" text-anchor="middle" font-weight="600">Client</text>
+            <rect class="box" x="310" y="78" width="140" height="48" rx="8"/><text class="ink" x="380" y="107" text-anchor="middle" font-weight="600">BIG-IP</text>
+            <rect class="box" x="596" y="78" width="140" height="48" rx="8"/><text class="ink" x="666" y="107" text-anchor="middle" font-weight="600">Server :80</text>
+            <path class="good-line" d="M164 102H308" marker-end="url(#s-g)"/>
+            <path class="bad-line" d="M450 102H594" marker-end="url(#s-r)"/>
+            <text class="good" x="237" y="94" text-anchor="middle" font-size="11.5">HTTPS · Client SSL</text>
+            <text class="bad" x="523" y="94" text-anchor="middle" font-size="11.5">HTTP · clear text</text>
+            <text class="quiet" x="24" y="166" font-size="11.5" font-weight="600">SSL RE-ENCRYPTION (END-TO-END)</text>
+            <rect class="box" x="24" y="178" width="140" height="48" rx="8"/><text class="ink" x="94" y="207" text-anchor="middle" font-weight="600">Client</text>
+            <rect class="box" x="310" y="178" width="140" height="48" rx="8"/><text class="ink" x="380" y="207" text-anchor="middle" font-weight="600">BIG-IP</text>
+            <rect class="box" x="596" y="178" width="140" height="48" rx="8"/><text class="ink" x="666" y="207" text-anchor="middle" font-weight="600">Server :443</text>
+            <path class="good-line" d="M164 202H308" marker-end="url(#s-g)"/>
+            <path class="good-line" d="M450 202H594" marker-end="url(#s-g)"/>
+            <text class="good" x="237" y="194" text-anchor="middle" font-size="11.5">HTTPS · Client SSL</text>
+            <text class="good" x="523" y="194" text-anchor="middle" font-size="11.5">HTTPS · Server SSL</text>
+            <text class="quiet" x="380" y="248" text-anchor="middle" font-size="11.5">BIG-IP decrypts in the middle either way, so Layer 7 features (iRules, policies, persistence) still work.</text>
+        </svg>
+
+        <h3>Offload vs end-to-end</h3>
+        <div class="table-wrap"><table>
+            <tr><th></th><th>SSL offload</th><th>Re-encryption (end-to-end)</th></tr>
+            <tr><td><strong>Profiles</strong></td><td>Client SSL only</td><td>Client SSL + Server SSL</td></tr>
+            <tr><td><strong>Server side</strong></td><td>Clear text (HTTP)</td><td>Encrypted (HTTPS)</td></tr>
+            <tr><td><strong>Benefits</strong></td><td>Servers skip SSL work; certificates managed in one place; F5 hardware does bulk crypto</td><td>Same central management on the client side, and nothing readable on the internal network</td></tr>
+            <tr><td><strong>Risk</strong></td><td>Anyone inside the network (after a breach and lateral movement) can read the traffic</td><td>More certificates to manage on servers</td></tr>
+        </table></div>
+        <ul>
+            <li><strong>Which to use is a governance decision.</strong> Your organisation's security policy decides. Most cybersecurity frameworks now expect encryption end-to-end, so offload to clear text is increasingly not allowed, even on internal networks.</li>
+            <li>Server-side certificates can come from an <strong>internal (domain) CA</strong> — free, though they still need renewing. Even a lower-strength certificate on the server side is better than clear text.</li>
+            <li>The two sides are separate connections, so they can use different certificates, key types and ciphers.</li>
+            <li>A <strong>Server SSL</strong> profile normally needs no certificate of its own: BIG-IP acts as the client and validates the server's certificate. A client certificate is only needed if the server demands mutual TLS.</li>
+        </ul>
+
+        <h3>Lab 5.1 commands</h3>
+<pre><code># Self-signed test certificate
+create /sys crypto key TestCertificate gen-certificate common-name "bigipX.f5trn.com" country "US" lifetime 3650 organization "F5 Networks" city "Seattle" state "Washington" ou "Training"
+
+# Client SSL profile using it
+create /ltm profile client-ssl admin_clientssl_profile defaults-from clientssl cert TestCertificate key TestCertificate</code></pre>
+        <ul>
+            <li><strong>Importing a real certificate:</strong> <strong>System › Certificate Management › Traffic Certificate Management › SSL Certificate List › Import</strong> — certificate, private key, then the CA chain (bundle).</li>
+            <li><strong>Offload:</strong> add the Client SSL profile and point the virtual server at the <strong>port 80</strong> pool. Leaving it on the 443 pool fails with "Bad Request", because BIG-IP now sends decrypted traffic to an HTTPS port.</li>
+            <li><strong>Re-encryption:</strong> create a Server SSL profile from <code>serverssl</code>, add it to the virtual server, and point it at the <strong>port 443</strong> pool.</li>
+            <li>The self-signed certificate triggers a browser warning — fine for testing, even briefly in production, before the real certificate is in place.</li>
+        </ul>
+
+        <h3>Why a 443 virtual server works with no profiles</h3>
+        <p>A virtual server on port 443 with no HTTP or SSL profile only processes up to Layer 4: BIG-IP passes the encrypted traffic straight through to a 443 pool. Add an <strong>HTTP profile</strong> and it breaks — BIG-IP now has to read Layer 7 but can't decrypt. Add a <strong>Client SSL profile</strong> as well and it works again.</p>
+    </section>
+
+    <!-- 5 -->
+    <section class="card" id="persistence">
+        <h2>Persistence</h2>
+        <p>Persistence (also called "stickiness") sends a user back to the <strong>same server</strong> for the length of their session. Without it, a shopper could land on server 1 with one cart, then server 2 with an empty cart and a fresh login.</p>
+
+        <h3>Source address affinity</h3>
+        <ul>
+            <li>Persists on the <strong>client's source IP</strong>. BIG-IP stores a <strong>persistence record</strong>: client IP → pool member.</li>
+            <li><strong>Prefix length (mask):</strong> default None (= /32, one record per IP). With /16, every client in 10.10.0.0/16 shares one record and one server.</li>
+            <li><strong>Timeout:</strong> how long a record lives — default 180 s, refreshed by each new connection.</li>
+        </ul>
+
+        <h3>How a request is handled</h3>
+        <ol>
+            <li>Client connects. Is there a <strong>valid record</strong> for its IP?</li>
+            <li><strong>No:</strong> load balance normally, then create a record (client → chosen member).</li>
+            <li><strong>Yes:</strong> skip load balancing and send it to the recorded member. The timer resets.</li>
+            <li>No traffic for longer than the timeout: the record expires, and the next connection is load balanced again.</li>
+        </ol>
+
+        <h3>Commands (Lab 6.1)</h3>
+<pre><code>create /ltm persistence source-addr admin_src_persist defaults-from source_addr timeout 30
+modify /ltm virtual http_vs persist replace-all-with { admin_src_persist }
+modify /ltm persistence source-addr admin_src_persist mask 255.255.0.0
+
+# View records
+show /ltm persistence persist-records all-properties</code></pre>
+        <div class="callout tip"><strong>Seeing records in the GUI</strong><strong>Statistics › Module Statistics › Local Traffic</strong> › Persistence Records is hidden by default. Showing very large record tables in the GUI can overload the system, so F5 made it opt-in. Enable it with:<br><code>tmsh modify sys db ui.statistics.modulestatistics.localtraffic.persistencerecords value true</code></div>
+
+        <h3>When not to use it</h3>
+        <ul>
+            <li><strong>Public applications:</strong> mobile carriers (CGNAT), corporate proxies and CDNs put thousands of users behind one IP. They would all stick to one server.</li>
+            <li><strong>Internal applications:</strong> fine — client IPs are unique and known.</li>
+            <li>Large prefix masks (e.g. /24) are rarely a good idea in practice.</li>
+        </ul>
+    </section>
+
+    <!-- 6 -->
+    <section class="card" id="state">
+        <h2>Managing member state (maintenance)</h2>
+        <p>Typical request: "We need to patch server 2 tonight, take it out of the pool." Select the member under <strong>Local Traffic › Pools › Members</strong> and choose a state.</p>
+        <div class="table-wrap"><table>
+            <tr><th>State</th><th>New connections</th><th>Persistent connections</th><th>Active connections</th></tr>
+            <tr><td><strong>Enabled</strong></td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+            <tr><td><strong>Disabled</strong></td><td>No</td><td><strong>Yes</strong> (still honoured)</td><td>Yes, until they finish</td></tr>
+            <tr><td><strong>Forced Offline</strong></td><td>No</td><td><strong>No</strong></td><td>Yes, until they finish</td></tr>
+        </table></div>
+<pre><code># Lab 6.2
+modify /ltm pool http_pool members modify { 172.16.20.1:80 { session user-disabled } }   # Disable
+modify /ltm pool http_pool members modify { 172.16.20.1:80 { state user-down } }         # Force Offline
+modify /ltm node 172.16.20.1 session user-disabled                                       # Disable a node</code></pre>
+        <ul>
+            <li>Disabling a <strong>node</strong> affects every member on that IP.</li>
+            <li><strong>Neither state closes active connections.</strong> Users finish their session. To kill them, delete them from the connection table:
+<pre><code>tmsh show sys connection cs-server-addr 10.10.1.100 cs-server-port 80
+tmsh delete sys connection cs-server-addr 10.10.1.100 cs-server-port 80</code></pre>
+                <code>cs-server-addr/port</code> = the virtual server; <code>ss-server-addr/port</code> = the pool member.</li>
+            <li>A member marked <strong>down by a monitor</strong> also keeps its active connections, unless Action on Service Down is set to Reject.</li>
+            <li><strong>Removing</strong> a member deletes it from the pool; it doesn't drain anything.</li>
+        </ul>
+
+        <h3>Letting app teams handle their own maintenance</h3>
+        <ul>
+            <li><strong>Through the API:</strong> give the team an account or small web tool that can only enable/disable specific members. A drain is immediate.</li>
+            <li><strong>Through the health monitor:</strong> the app's health endpoint returns "down" during deployment. Simple, but the member only goes down after the monitor timeout.</li>
+            <li><strong>Blue-green / canary releases:</strong> mark half the members unhealthy, deploy to them, test, then swap — a common pattern in modern pipelines.</li>
+            <li>The industry norm remains enable/disable on the BIG-IP.</li>
+        </ul>
+    </section>
+
+    <!-- 7 -->
+    <section class="card" id="logging">
+        <h2>Logging</h2>
+        <h3>Local logs</h3>
+        <ul>
+            <li>BIG-IP runs on Linux and uses <strong>syslog-ng</strong>. LTM messages go to <code>/var/log/ltm</code>; follow them live with <code>tail -f /var/log/ltm</code>.</li>
+            <li>In the GUI: <strong>System › Logs</strong> (Local Traffic, System, Packet Filter, Audit and more). The newer log viewer is much easier to read than older versions.</li>
+            <li>Logs rotate automatically and only a limited history stays on the box. You <em>can</em> make it bigger, but disk space is shared with the rest of the system — send logs to a remote server instead. Rotated logs are included in UCS backups.</li>
+            <li>Standard severity levels (debug → emergency), tunable per service.</li>
+        </ul>
+        <div class="table-wrap"><table>
+            <tr><th>Field</th><th>Example</th></tr>
+            <tr><td>Timestamp</td><td><code>Dec 8 10:12:01</code></td></tr>
+            <tr><td>Severity</td><td><code>notice</code></td></tr>
+            <tr><td>Host name</td><td><code>bigip1</code></td></tr>
+            <tr><td>Service</td><td><code>mcpd[6123]</code></td></tr>
+            <tr><td>Message ID (status code)</td><td><code>01070639</code></td></tr>
+            <tr><td>Message</td><td><code>Pool /Common/http_pool member … session status forced disabled.</code></td></tr>
+        </table></div>
+
+        <h3>Audit logs: turn them on</h3>
+        <p>Audit logs record <strong>who changed what, and when</strong>. Command-line changes are audited by default, but GUI changes are not. Enable GUI auditing under <strong>System › Logs › Configuration › Options</strong> (Audit Logging).</p>
+
+        <h3>Remote syslog</h3>
+<pre><code>modify /sys syslog remote-servers add { mylog { host 10.10.X.30 } }   # add
+modify /sys syslog remote-servers none                                 # remove all</code></pre>
+        <p>Or <strong>System › Logs › Configuration › Remote Logging</strong>. Sending everything to a central syslog/SIEM is the simplest, most complete setup. No SIEM? A small free log server (e.g. a community-edition ELK stack in a VM) is enough.</p>
+
+        <h3>High-speed logging (HSL)</h3>
+        <p>HSL is <strong>not faster</strong> than syslog. The difference: messages generated by <strong>TMM</strong> that match a <strong>filter</strong> go to a remote pool; everything else stays in local syslog. It was designed to cut costs with per-GB tools such as Splunk.</p>
+        <div class="flow">
+            <span class="step">Pool (log servers)</span><span class="arr">→</span><span class="step">Destination (remote high-speed log)</span><span class="arr">→</span><span class="step">Formatted destination (optional)</span><span class="arr">→</span><span class="step">Publisher</span><span class="arr">→</span><span class="step">Filter</span>
+        </div>
+<pre><code># Lab 7.1
+create /sys log-config destination remote-high-speed-log hsl_destination pool-name hsl_pool protocol udp
+create /sys log-config destination remote-syslog hsl_syslog_destination format rfc5424 remote-high-speed-log hsl_destination
+create /sys log-config publisher hsl_publisher destinations add { hsl_syslog_destination }
+create /sys log-config filter hsl_mcpd_notice_filter level notice source mcpd publisher hsl_publisher
+modify /sys log-config filter hsl_mcpd_notice_filter message-id 01070639     # narrow it to one message ID
+
+# Optional Splunk-formatted destination
+create /sys log-config destination splunk hsl_splunk_destination forward-to hsl_destination</code></pre>
+        <ul>
+            <li>Formatted destinations include Syslog, Splunk, ArcSight and IPFIX.</li>
+            <li><strong>Watch out:</strong> filtered messages no longer appear in the local log. Logs end up <strong>split</strong> across two places, which makes troubleshooting much harder.</li>
+            <li><strong>Safer approach:</strong> if you use HSL, send <em>all</em> severities and sources, or send everything to one collector and filter there.</li>
+        </ul>
+    </section>
+
+    <!-- 8 -->
+    <section class="card" id="troubleshoot">
+        <h2>tcpdump and iHealth</h2>
+        <h3>tcpdump on BIG-IP</h3>
+        <p>BIG-IP's tcpdump is standard tcpdump with extras. You can capture by <strong>VLAN name</strong> (e.g. <code>external</code>), though most people filter by host and port.</p>
+<pre><code># One VLAN, written to a file (lab 7.2 style)
+tcpdump -ni external -s0 -w /var/tmp/capture.pcap host 10.10.X.30 and port 80
+
+# Both sides of the proxy for one client, with F5 flow details
+tcpdump -nni 0.0:nnnp -s0 -w /var/tmp/capture.pcap host 10.10.X.30
+
+# Limit the capture
+tcpdump -ni 0.0 -s0 -c 100000 -w /var/tmp/capture.pcap host 10.10.X.30   # stop after 100,000 packets
+timeout 60 tcpdump -ni 0.0 -s0 -w /var/tmp/capture.pcap host 10.10.X.30  # stop after 60 seconds</code></pre>
+        <ul>
+            <li><strong>Always use <code>-w</code></strong> to write a .pcap file, then copy it off with SCP/SFTP (e.g. WinSCP) and open it in Wireshark. Printing to screen is unreadable at production volumes and can't be filtered afterwards.</li>
+            <li><code>0.0</code> = all interfaces. <code>:nnnp</code> adds TMM flow details and follows the <strong>matching server-side flow</strong> too — even through SNAT.</li>
+            <li>Capturing adds load (disk writes), but on a sensible filter it's manageable, even during a P1 incident.</li>
+            <li><strong>Finding which server returns HTTP 500:</strong> capture client and server side (<code>:nnnp</code>) and correlate the two in Wireshark, filtering on <code>http.response.code == 500</code>. The connection table (<code>tmsh show sys connection</code>) maps client flows to server flows. HTTPS traffic is encrypted in the capture unless it's decrypted.</li>
+        </ul>
+
+        <h3>iHealth</h3>
+        <p>iHealth (<strong>ihealth.f5.com</strong>) is F5's free hosted diagnostics service. You upload a <strong>QKView</strong> — a snapshot of config, logs, statistics and graphs — and it reports issues with fixes.</p>
+        <ol>
+            <li>Generate: <strong>System › Support › New Support Snapshot</strong> (Generate QKView), or run <code>qkview</code> from the command line.</li>
+            <li>Download it (or copy <code>/var/tmp/&lt;hostname&gt;.qkview</code> with SCP), or let BIG-IP upload it directly if it has internet access.</li>
+            <li>Upload at ihealth.f5.com with your MyF5 account (MFA required).</li>
+        </ol>
+        <ul>
+            <li><strong>What you get:</strong> diagnostics ranked critical → low, with linked solution articles; hardware, software and licence details; a config file explorer; log search; graphs; and an <strong>Upgrade Advisor</strong>.</li>
+            <li><strong>Commands tab:</strong> run tmsh/bash commands against the snapshot, e.g. <code>show /ltm virtual all-properties</code> — safe, nothing touches the live box.</li>
+            <li>Great for quarterly health reports. F5 support uses the same QKView when you open a case.</li>
+            <li><strong>Private keys are not included</strong> in a QKView.</li>
+        </ul>
+
+        <h3>Automating backups</h3>
+        <p>A short bash script run by <strong>cron</strong> can create a UCS nightly and copy it off-box with SFTP/SCP; your backup tool then just backs up that network location.</p>
+<pre><code># Example crontab entry: 01:00 every night
+0 1 * * * tmsh save sys ucs /var/local/ucs/nightly.ucs &amp;&amp; scp /var/local/ucs/nightly.ucs backup@10.0.0.50:/backups/bigip1/</code></pre>
+    </section>
+
+    <!-- 9 -->
+    <section class="card" id="roles">
+        <h2>User roles and administrative partitions</h2>
+        <p>An <strong>administrative partition</strong> is really a <strong>folder with permissions</strong>. You put one department's virtual servers, pools, monitors and profiles in its folder and give that department's admins rights to that folder only. Everything starts in <code>/Common</code>, which acts as a shared space.</p>
+        <ul>
+            <li>Objects are referenced by path, e.g. <code>/PartB/httpb_pool</code>, <code>/Common/admin_http_monitor</code>.</li>
+            <li>A partition user can <strong>see and use</strong> objects in <code>/Common</code> (e.g. assign a <code>/Common</code> monitor) but can't modify them.</li>
+            <li>It is <strong>not multi-tenancy</strong>: CPU, memory and interfaces are shared, and it's still one system and one point of failure. It mainly adds admin overhead; the best fit is separating dev and prod objects on one box.</li>
+        </ul>
+<pre><code># Lab 7.4
+create /auth partition PartA
+create /auth user managera { partition-access add { PartA { role manager } } shell tmsh password &lt;password&gt; }
+cd /Common        # switch partition in tmsh
+list /ltm virtual</code></pre>
+
+        <h3>Built-in roles (common ones)</h3>
+        <div class="table-wrap"><table>
+            <tr><th>Role</th><th>Can do</th></tr>
+            <tr><td><strong>Administrator</strong></td><td>Everything</td></tr>
+            <tr><td><strong>Resource Administrator</strong></td><td>All traffic objects, but not user accounts</td></tr>
+            <tr><td><strong>Manager</strong></td><td>Create, change and delete virtual servers, pools, nodes, profiles and monitors in its partition</td></tr>
+            <tr><td><strong>Application Editor</strong></td><td>Change existing objects (e.g. pools, members) but not create or delete virtual servers</td></tr>
+            <tr><td><strong>Operator</strong></td><td>Enable and disable nodes and pool members only</td></tr>
+            <tr><td><strong>Certificate Manager</strong></td><td>Manage certificates and keys only</td></tr>
+            <tr><td><strong>User Manager</strong></td><td>Manage user accounts</td></tr>
+            <tr><td><strong>Auditor</strong></td><td>Read-only, including configuration</td></tr>
+            <tr><td><strong>Guest</strong></td><td>Read-only, limited</td></tr>
+            <tr><td><strong>No Access</strong></td><td>Nothing — useful for leavers: set No Access for a few weeks before deleting the account, to catch dependencies</td></tr>
+        </table></div>
+        <ul>
+            <li>Users and partition access: <strong>System › Users</strong>. One user can have different roles in different partitions.</li>
+            <li><strong>Remote authentication</strong> (LDAP/AD, RADIUS, TACACS+): map directory groups to roles, e.g. "F5-Admins" → Administrator, "F5-Viewers" → Guest.</li>
+            <li>Custom roles aren't available on BIG-IP itself (BIG-IQ offered them, and is no longer sold).</li>
+        </ul>
+    </section>
+
+    <!-- 10 -->
+    <section class="card" id="tenants">
+        <h2>Tenants and upgrades</h2>
+        <p>For real multi-tenancy, <strong>rSeries</strong> and <strong>VELOS</strong> run BIG-IP as <strong>tenants</strong>: separate virtual BIG-IP instances with dedicated CPU, memory and VLANs. This replaces vCMP, which needed a paid licence; tenancy is now included.</p>
+        <div class="table-wrap"><table>
+            <tr><th></th><th>Administrative partition</th><th>Tenant (rSeries / VELOS)</th></tr>
+            <tr><td><strong>What it is</strong></td><td>A folder with permissions</td><td>A separate BIG-IP instance (locked-down VM)</td></tr>
+            <tr><td><strong>CPU / memory</strong></td><td>Shared</td><td>Dedicated, allocated per tenant</td></tr>
+            <tr><td><strong>VLANs / interfaces</strong></td><td>Shared</td><td>Assigned per tenant on the host</td></tr>
+            <tr><td><strong>Reboot / upgrade</strong></td><td>Whole box</td><td>Per tenant, independently</td></tr>
+            <tr><td><strong>Tenant-to-tenant traffic</strong></td><td>n/a</td><td>Only if routed between them</td></tr>
+        </table></div>
+        <ul>
+            <li>The host runs <strong>F5OS</strong>; each tenant runs <strong>TMOS</strong> (BIG-IP). They're upgraded separately.</li>
+            <li>Different tenants can run different TMOS versions, within what the host's F5OS version supports.</li>
+        </ul>
+
+        <h3>Upgrading an HA pair (box or tenant)</h3>
+        <ol>
+            <li>Back up both units (UCS, copied off-box).</li>
+            <li>Upgrade the <strong>standby</strong> unit and test it.</li>
+            <li>Fail over to it and test the applications.</li>
+            <li>Upgrade the other unit.</li>
+        </ol>
+        <ul>
+            <li>Minor version upgrades rarely cause problems; major version jumps need more testing.</li>
+            <li><strong>Choosing a version:</strong> a common conservative approach for production is to stay one release behind the newest (for example, 17.x while 21.x matures). Check F5's release notes and bug tracker for known issues before deciding.</li>
+        </ul>
+    </section>
+
+    <!-- 11 -->
+    <section class="card" id="test">
+        <h2>Self-test</h2>
+        <p>Tap a question to reveal the answer.</p>
+        <div class="test-actions">
+            <button class="btn" id="show-all"><i class="fas fa-eye"></i> Show all</button>
+            <button class="btn" id="hide-all"><i class="fas fa-eye-slash"></i> Hide all</button>
+        </div>
+        <div id="quiz">
+            <details class="q"><summary><span class="n">1</span>Name the three levels of health check.</summary><p>Address (ICMP), service (TCP port), content/application (e.g. HTTP).</p></details>
+            <details class="q"><summary><span class="n">2</span>A node fails its ICMP monitor. What happens to its pool members?</summary><p>Every member on that node goes down, in every pool.</p></details>
+            <details class="q"><summary><span class="n">3</span>Does a pool have its own monitor status?</summary><p>No — it inherits its members' status; the virtual server inherits the pool's.</p></details>
+            <details class="q"><summary><span class="n">4</span>Difference between tcp and tcp_half_open?</summary><p>tcp completes the handshake; tcp_half_open sends SYN, gets SYN-ACK, then resets.</p></details>
+            <details class="q"><summary><span class="n">5</span>Default HTTP monitor interval and timeout?</summary><p>5 seconds and 16 seconds (3 × 5 + 1).</p></details>
+            <details class="q"><summary><span class="n">6</span>Why is <code>GET /</code> a weak send string?</summary><p>Many hardened servers disable or block the default page; request a real page with HTTP/1.1 and a Host header.</p></details>
+            <details class="q"><summary><span class="n">7</span>Why is <code>200 OK</code> a weak receive string?</summary><p>Error pages can also return 200; match something unique to a healthy response.</p></details>
+            <details class="q"><summary><span class="n">8</span>What does the receive string <code>Server [1-3]</code> match?</summary><p>"Server 1", "Server 2" or "Server 3" (regular expression).</p></details>
+            <details class="q"><summary><span class="n">9</span>A down resource — does monitoring stop?</summary><p>No. Checks continue; it's marked up as soon as one succeeds.</p></details>
+            <details class="q"><summary><span class="n">10</span>Which Action on Service Down suits API clients?</summary><p>Reject — it sends a reset so the client reconnects to a healthy member.</p></details>
+            <details class="q"><summary><span class="n">11</span>What profile does cookie persistence depend on, and what does that depend on?</summary><p>HTTP, which depends on TCP.</p></details>
+            <details class="q"><summary><span class="n">12</span>Should you edit the default <code>clientssl</code> profile?</summary><p>No — create a custom profile with it as the parent.</p></details>
+            <details class="q"><summary><span class="n">13</span>SSL offload vs re-encryption: which profiles?</summary><p>Offload: Client SSL only. Re-encryption: Client SSL + Server SSL.</p></details>
+            <details class="q"><summary><span class="n">14</span>You add a Client SSL profile but keep the 443 pool. What happens?</summary><p>It fails (Bad Request): decrypted traffic is sent to an HTTPS port. Use the port 80 pool or add a Server SSL profile.</p></details>
+            <details class="q"><summary><span class="n">15</span>Why does a 443 VS with no profiles work, but break when you add an HTTP profile?</summary><p>With no profiles it only works at Layer 4 and passes encrypted traffic through; HTTP needs Layer 7, which it can't read without decrypting.</p></details>
+            <details class="q"><summary><span class="n">16</span>Source address affinity: default timeout and mask?</summary><p>180 seconds; mask None (a single IP, /32).</p></details>
+            <details class="q"><summary><span class="n">17</span>Why avoid source address persistence for public apps?</summary><p>CGNAT, proxies and CDNs put many users behind one IP, so they all stick to one server.</p></details>
+            <details class="q"><summary><span class="n">18</span>Disabled vs Forced Offline?</summary><p>Disabled honours persistent connections; Forced Offline doesn't. Neither accepts new connections; both keep active ones.</p></details>
+            <details class="q"><summary><span class="n">19</span>How do you close active connections to a virtual server?</summary><p><code>tmsh delete sys connection cs-server-addr &lt;VS IP&gt; cs-server-port &lt;port&gt;</code></p></details>
+            <details class="q"><summary><span class="n">20</span>Is high-speed logging faster than syslog?</summary><p>No. It sends filtered TMM messages to a remote pool; the risk is splitting logs across two places.</p></details>
+            <details class="q"><summary><span class="n">21</span>Are GUI changes audited by default?</summary><p>No — command-line changes are; enable GUI audit logging.</p></details>
+            <details class="q"><summary><span class="n">22</span>What does <code>:nnnp</code> add to a BIG-IP tcpdump?</summary><p>F5 flow details, plus capture of the matching server-side flow (both sides of the proxy).</p></details>
+            <details class="q"><summary><span class="n">23</span>What file do you upload to iHealth, and does it include private keys?</summary><p>A QKView; no private keys.</p></details>
+            <details class="q"><summary><span class="n">24</span>Is an administrative partition multi-tenancy?</summary><p>No — it's a permissions folder on shared resources. Tenants on rSeries/VELOS give real isolation.</p></details>
+            <details class="q"><summary><span class="n">25</span>Which role can only enable/disable nodes and pool members?</summary><p>Operator.</p></details>
+        </div>
+    </section>
+
+    <nav class="part-nav no-print" aria-label="Other parts">
+        <a href="f5-ltm-study-guide.html"><div class="lbl">← Part 1</div><div class="ttl">LTM fundamentals: objects, SNAT, load balancing, tmsh, backups</div></a>
+    </nav>
+
+    <div class="guide-end">
+        <a href="notes.html" class="btn btn-ghost"><i class="fas fa-arrow-left"></i> All study notes</a>
+        <a href="#" class="btn btn-ghost" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><i class="fas fa-arrow-up"></i> Back to top</a>
+    </div>
+
+</main>
+
+<!-- ══ FOOTER ════════════════════════════ -->
+<footer>
+    <div class="container footer-inner">
+        <span class="footer-copy">© <span data-year>2026</span> Gowtham Saminathan. All rights reserved.</span>
+        <div class="footer-socials">
+            <a href="mailto:mail@gowthams.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            <a href="https://linkedin.com/in/gowthamsaminathan" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/GowthamSaminathan" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        </div>
+    </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+<script>
+    // ── Self-test show/hide ───────────────────────
+    const qs = document.querySelectorAll('#quiz details');
+    document.getElementById('show-all').addEventListener('click', () => qs.forEach(d => d.open = true));
+    document.getElementById('hide-all').addEventListener('click', () => qs.forEach(d => d.open = false));
+
+    // ── Save as PDF (opens answers so they print) ─
+    document.getElementById('print-btn').addEventListener('click', () => {
+        const was = Array.from(qs).map(d => d.open);
+        qs.forEach(d => d.open = true);
+        window.print();
+        qs.forEach((d, i) => d.open = was[i]);
+    });
+</script>
+</body>
+</html>
