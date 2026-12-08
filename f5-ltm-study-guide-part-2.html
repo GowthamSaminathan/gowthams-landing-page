@@ -42,6 +42,17 @@
         .part-nav .ttl { font-size:.92rem; font-weight:600; color:var(--text); }
         .part-nav .next { text-align:right; grid-column:2; }
         @media (max-width:680px) { .part-nav { grid-template-columns:1fr; } .part-nav .next { grid-column:1; } }
+        .refs { margin-top:1.4rem; padding:1rem 1.15rem; border:1px dashed var(--border); border-radius:10px; background:var(--bg-subtle); }
+        .refs h4 { font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--primary); margin-bottom:.5rem; display:flex; align-items:center; gap:.4rem; }
+        .refs ul { margin:0 0 0 1.1rem; }
+        .refs li { font-size:.85rem; margin-bottom:.25rem; }
+        .refs a { color:var(--primary); font-weight:500; }
+        .refs a:hover { text-decoration:underline; }
+        [data-theme="dark"] .refs a, [data-theme="dark"] .refs h4, [data-theme="dark"] .toc a { color:#a5b4fc; }
+        .refs .v { font-size:.68rem; font-weight:600; color:var(--text-dim); border:1px solid var(--border); border-radius:4px; padding:0 .3rem; margin-left:.35rem; white-space:nowrap; }
+        .version-note { display:flex; gap:.7rem; align-items:flex-start; margin-top:1.2rem; padding:.85rem 1rem; border-radius:10px; background:var(--primary-bg); font-size:.84rem; color:var(--text-muted); line-height:1.6; max-width:720px; }
+        .version-note i { color:var(--primary); margin-top:.2rem; }
+        @media print { .refs a::after { content:" (" attr(href) ")"; font-size:.7rem; color:#555; word-break:break-all; } }
         .guide-end { display:flex; flex-wrap:wrap; gap:.75rem; justify-content:space-between; align-items:center; }
         html { scroll-padding-top:calc(var(--nav-h) + 1rem); }
         h1 { font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,2.8rem); line-height:1.15; }
@@ -157,8 +168,9 @@
         <h1>F5 BIG-IP LTM: Monitors, Profiles &amp; Operations</h1>
         <p>Part 2 of the LTM notes: health monitors, profiles, SSL offload and re-encryption, persistence, maintenance, logging, troubleshooting with tcpdump and iHealth, and admin roles, partitions and tenants. Commands match the BIG-IP v17.1 labs.</p>
         <div class="meta-row">
-            <span class="tag primary">F5 BIG-IP</span><span class="tag primary">LTM</span><span class="tag primary">Monitors</span><span class="tag primary">SSL</span><span class="tag primary">Exam Prep</span>
+            <span class="tag primary">F5 BIG-IP</span><span class="tag green">v17.1</span><span class="tag primary">LTM</span><span class="tag primary">Monitors</span><span class="tag primary">SSL</span><span class="tag primary">Exam Prep</span>
         </div>
+        <div class="version-note"><i class="fas fa-code-branch"></i><div><strong>Version:</strong> written for <strong>BIG-IP (TMOS) v17.1</strong>, the version used in the F5 "Administering BIG-IP v17" course labs. Concepts apply to v15–v21, but menu paths, defaults and command options can differ between versions. Each section ends with links to F5's own documentation; the tag beside each link shows the manual version (<em>KB</em> = F5 knowledge article, <em>current</em> = latest manual).</div></div>
         <div class="guide-actions">
             <span><i class="far fa-calendar"></i> Updated <time datetime="2026-12-08">8 Dec 2026</time></span>
             <span><i class="far fa-clock"></i> 22 min read</span>
@@ -322,6 +334,7 @@ cat /var/log/monitors/Common_admin_http_monitor-Common_monitor_test-80.log</code
         </ul>
 
         <div class="callout tip"><strong>Monitoring gRPC services</strong>gRPC runs over HTTP/2 and every call is a <code>POST</code> to a service method. The result comes back as a <code>grpc-status</code> value (0 = OK), not a normal HTTP page. Options: a TCP service check as a baseline; a monitor that calls the service's standard health-check method and matches the response; or have developers expose a simple HTTP health endpoint. Capture real traffic first to see exactly what a healthy response contains, then match on something unique in it. Check which monitor types your BIG-IP version supports.</div>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://techdocs.f5.com/en-us/bigip-16-0-0/big-ip-local-traffic-manager-monitors-reference/monitors-concepts.html" target="_blank" rel="noopener">Monitors Concepts — LTM Monitors Reference</a><span class="v">v16–17.1</span></li><li><a href="https://techdocs.f5.com/en-us/bigip-16-0-0/big-ip-local-traffic-manager-monitors-reference.html" target="_blank" rel="noopener">LTM Monitors Reference (Time Until Up, testing a monitor)</a><span class="v">v16–17.1</span></li><li><a href="https://techdocs.f5.com/en-us/bigip-17-0-0/big-ip-local-traffic-manager-implementations/implementing-health-and-performance-monitoring.html" target="_blank" rel="noopener">Implementing Health and Performance Monitoring</a><span class="v">v17</span></li><li><a href="https://my.f5.com/manage/s/article/K2167" target="_blank" rel="noopener">K2167: Constructing HTTP requests for HTTP/HTTPS monitors</a><span class="v">KB</span></li><li><a href="https://my.f5.com/manage/s/article/K15095" target="_blank" rel="noopener">K15095: Overview of Action on Service Down</a><span class="v">KB</span></li><li><a href="https://devcentral.f5.com/s/articles/ltm-action-on-service-down" target="_blank" rel="noopener">LTM: Action on Service Down — DevCentral</a></li></ul></div>
     </section>
 
     <!-- 3 -->
@@ -351,6 +364,7 @@ cat /var/log/monitors/Common_admin_http_monitor-Common_monitor_test-80.log</code
             <li>To change a setting, tick its <strong>Custom</strong> checkbox; only then can you edit it.</li>
             <li>You <em>can</em> use a custom profile as a parent for another custom profile, but changes to the parent then ripple into the child. Prefer creating each custom profile from the F5 default.</li>
         </ul>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://techdocs.f5.com/en-us/bigip-16-1-0/big-ip-local-traffic-management-profiles-reference/introduction-to-local-traffic-profiles.html" target="_blank" rel="noopener">Introduction to Local Traffic Profiles</a><span class="v">v16.1–17.1</span></li><li><a href="https://techdocs.f5.com/en-us/bigip-16-1-0/big-ip-local-traffic-management-profiles-reference.html" target="_blank" rel="noopener">LTM Profiles Reference (all profile types)</a><span class="v">v16.1–17.1</span></li></ul></div>
     </section>
 
     <!-- 4 -->
@@ -413,6 +427,7 @@ create /ltm profile client-ssl admin_clientssl_profile defaults-from clientssl c
 
         <h3>Why a 443 virtual server works with no profiles</h3>
         <p>A virtual server on port 443 with no HTTP or SSL profile only processes up to Layer 4: BIG-IP passes the encrypted traffic straight through to a 443 pool. Add an <strong>HTTP profile</strong> and it breaks — BIG-IP now has to read Layer 7 but can't decrypt. Add a <strong>Client SSL profile</strong> as well and it works again.</p>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://techdocs.f5.com/en-us/bigip-17-0-0/big-ip-system-ssl-administration/ssl-traffic-management.html" target="_blank" rel="noopener">SSL Traffic Management (offload, Client/Server SSL)</a><span class="v">v17</span></li><li><a href="https://techdocs.f5.com/en-us/bigip-17-0-0/big-ip-system-ssl-administration/managing-client-and-server-side-http-traffic-using-a-ca-signed-certificate.html" target="_blank" rel="noopener">Client- and server-side HTTPS with a CA-signed certificate</a><span class="v">v17</span></li><li><a href="https://techdocs.f5.com/en-us/bigip-16-1-0/big-ip-local-traffic-management-profiles-reference/about-ssl-profiles.html" target="_blank" rel="noopener">About SSL Profiles</a><span class="v">v16.1–17.1</span></li></ul></div>
     </section>
 
     <!-- 5 -->
@@ -450,6 +465,7 @@ show /ltm persistence persist-records all-properties</code></pre>
             <li><strong>Internal applications:</strong> fine — client IPs are unique and known.</li>
             <li>Large prefix masks (e.g. /24) are rarely a good idea in practice.</li>
         </ul>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://techdocs.f5.com/en-us/bigip-17-0-0/big-ip-local-traffic-manager-implementations/configuring-http-load-balancing-with-source-address-affinity-persistence.html" target="_blank" rel="noopener">HTTP Load Balancing with Source Address Affinity Persistence</a><span class="v">v17</span></li><li><a href="https://clouddocs.f5.com/cli/tmsh-reference/latest/modules/ltm/ltm_persistence_source-addr.html" target="_blank" rel="noopener">tmsh: ltm persistence source-addr</a><span class="v">tmsh ref</span></li><li><a href="https://clouddocs.f5.com/cli/tmsh-reference/latest/modules/ltm/ltm_persistence_persist-records.html" target="_blank" rel="noopener">tmsh: ltm persistence persist-records</a><span class="v">tmsh ref</span></li><li><a href="https://cdn.f5.com/product/bugtracker/ID490537.html" target="_blank" rel="noopener">Bug 490537: why GUI persistence records are hidden</a></li></ul></div>
     </section>
 
     <!-- 6 -->
@@ -483,6 +499,7 @@ tmsh delete sys connection cs-server-addr 10.10.1.100 cs-server-port 80</code></
             <li><strong>Blue-green / canary releases:</strong> mark half the members unhealthy, deploy to them, test, then swap — a common pattern in modern pipelines.</li>
             <li>The industry norm remains enable/disable on the BIG-IP.</li>
         </ul>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://clouddocs.f5.com/cli/tmsh-reference/latest/modules/sys/sys_connection.html" target="_blank" rel="noopener">tmsh: sys connection (show / delete connections)</a><span class="v">tmsh ref</span></li><li><a href="https://my.f5.com/manage/s/article/K15095" target="_blank" rel="noopener">K15095: Overview of Action on Service Down</a><span class="v">KB</span></li></ul></div>
     </section>
 
     <!-- 7 -->
@@ -532,6 +549,7 @@ create /sys log-config destination splunk hsl_splunk_destination forward-to hsl_
             <li><strong>Watch out:</strong> filtered messages no longer appear in the local log. Logs end up <strong>split</strong> across two places, which makes troubleshooting much harder.</li>
             <li><strong>Safer approach:</strong> if you use HSL, send <em>all</em> severities and sources, or send everything to one collector and filter there.</li>
         </ul>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://techdocs.f5.com/en-us/bigip-15-0-0/external-monitoring-of-big-ip-systems-implementations/configuring-remote-high-speed-logging.html" target="_blank" rel="noopener">Configuring Remote High-Speed Logging</a><span class="v">v15–17.1</span></li></ul></div>
     </section>
 
     <!-- 8 -->
@@ -573,6 +591,7 @@ timeout 60 tcpdump -ni 0.0 -s0 -w /var/tmp/capture.pcap host 10.10.X.30  # stop 
         <p>A short bash script run by <strong>cron</strong> can create a UCS nightly and copy it off-box with SFTP/SCP; your backup tool then just backs up that network location.</p>
 <pre><code># Example crontab entry: 01:00 every night
 0 1 * * * tmsh save sys ucs /var/local/ucs/nightly.ucs &amp;&amp; scp /var/local/ucs/nightly.ucs backup@10.0.0.50:/backups/bigip1/</code></pre>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://my.f5.com/manage/s/article/K411" target="_blank" rel="noopener">K411: Overview of packet tracing with tcpdump</a><span class="v">KB</span></li><li><a href="https://my.f5.com/manage/s/article/K13637" target="_blank" rel="noopener">K13637: Capturing internal TMM information with tcpdump (:nnnp)</a><span class="v">KB</span></li><li><a href="https://clouddocs.f5.com/training/community/adc/html/class4/module1/lab03.html" target="_blank" rel="noopener">Troubleshoot with tcpdump and Wireshark — F5 lab</a></li><li><a href="https://my.f5.com/manage/s/article/K12878" target="_blank" rel="noopener">K12878: Generating diagnostic data using qkview</a><span class="v">KB</span></li><li><a href="https://ihealth.f5.com" target="_blank" rel="noopener">F5 iHealth</a></li></ul></div>
     </section>
 
     <!-- 9 -->
@@ -609,6 +628,7 @@ list /ltm virtual</code></pre>
             <li><strong>Remote authentication</strong> (LDAP/AD, RADIUS, TACACS+): map directory groups to roles, e.g. "F5-Admins" → Administrator, "F5-Viewers" → Guest.</li>
             <li>Custom roles aren't available on BIG-IP itself (BIG-IQ offered them, and is no longer sold).</li>
         </ul>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://techdocs.f5.com/en-us/bigip-17-0-0/big-ip-systems-user-account-administration/user-roles.html" target="_blank" rel="noopener">User Roles — User Account Administration</a><span class="v">v17</span></li><li><a href="https://techdocs.f5.com/en-us/bigip-17-0-0/big-ip-systems-user-account-administration/administrative-partitions.html" target="_blank" rel="noopener">Administrative Partitions</a><span class="v">v17</span></li><li><a href="https://techdocs.f5.com/en-us/bigip-17-0-0/big-ip-systems-user-account-administration/remote-user-account-management.html" target="_blank" rel="noopener">Remote User Account Management (LDAP, RADIUS, TACACS+)</a><span class="v">v17</span></li></ul></div>
     </section>
 
     <!-- 10 -->
@@ -639,6 +659,7 @@ list /ltm virtual</code></pre>
             <li>Minor version upgrades rarely cause problems; major version jumps need more testing.</li>
             <li><strong>Choosing a version:</strong> a common conservative approach for production is to stay one release behind the newest (for example, 17.x while 21.x matures). Check F5's release notes and bug tracker for known issues before deciding.</li>
         </ul>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://clouddocs.f5.com/training/community/rseries-training/html/rseries_deploying_a_tenant.html" target="_blank" rel="noopener">Deploying an rSeries BIG-IP Tenant</a><span class="v">F5OS</span></li><li><a href="https://clouddocs.f5.com/training/community/rseries-training/html/rseries_software_upgrades.html" target="_blank" rel="noopener">rSeries Software Upgrades (F5OS and tenants)</a><span class="v">F5OS</span></li><li><a href="https://techdocs.f5.com/en-us/bigip-17-1-0/big-ip-release-notes.html" target="_blank" rel="noopener">BIG-IP 17.1.0 release notes</a><span class="v">v17.1</span></li></ul></div>
     </section>
 
     <!-- 11 -->

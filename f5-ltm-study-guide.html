@@ -42,6 +42,17 @@
         .part-nav .ttl { font-size:.92rem; font-weight:600; color:var(--text); }
         .part-nav .next { text-align:right; grid-column:2; }
         @media (max-width:680px) { .part-nav { grid-template-columns:1fr; } .part-nav .next { grid-column:1; } }
+        .refs { margin-top:1.4rem; padding:1rem 1.15rem; border:1px dashed var(--border); border-radius:10px; background:var(--bg-subtle); }
+        .refs h4 { font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--primary); margin-bottom:.5rem; display:flex; align-items:center; gap:.4rem; }
+        .refs ul { margin:0 0 0 1.1rem; }
+        .refs li { font-size:.85rem; margin-bottom:.25rem; }
+        .refs a { color:var(--primary); font-weight:500; }
+        .refs a:hover { text-decoration:underline; }
+        [data-theme="dark"] .refs a, [data-theme="dark"] .refs h4, [data-theme="dark"] .toc a { color:#a5b4fc; }
+        .refs .v { font-size:.68rem; font-weight:600; color:var(--text-dim); border:1px solid var(--border); border-radius:4px; padding:0 .3rem; margin-left:.35rem; white-space:nowrap; }
+        .version-note { display:flex; gap:.7rem; align-items:flex-start; margin-top:1.2rem; padding:.85rem 1rem; border-radius:10px; background:var(--primary-bg); font-size:.84rem; color:var(--text-muted); line-height:1.6; max-width:720px; }
+        .version-note i { color:var(--primary); margin-top:.2rem; }
+        @media print { .refs a::after { content:" (" attr(href) ")"; font-size:.7rem; color:#555; word-break:break-all; } }
         .guide-end { display:flex; flex-wrap:wrap; gap:.75rem; justify-content:space-between; align-items:center; }
         html { scroll-padding-top:calc(var(--nav-h) + 1rem); }
         h1 { font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,2.8rem); line-height:1.15; }
@@ -157,8 +168,9 @@
         <h1>F5 BIG-IP LTM Study Guide</h1>
         <p>A compact reference for BIG-IP Local Traffic Manager fundamentals: core objects, full proxy traffic flow, SNAT, load balancing, tmsh, configuration files and backups. A self-test at the end checks what stuck.</p>
         <div class="meta-row">
-            <span class="tag primary">F5 BIG-IP</span><span class="tag primary">LTM</span><span class="tag primary">Load Balancing</span><span class="tag primary">Exam Prep</span>
+            <span class="tag primary">F5 BIG-IP</span><span class="tag green">v17.1</span><span class="tag primary">LTM</span><span class="tag primary">Load Balancing</span><span class="tag primary">Exam Prep</span>
         </div>
+        <div class="version-note"><i class="fas fa-code-branch"></i><div><strong>Version:</strong> written for <strong>BIG-IP (TMOS) v17.1</strong>, the version used in the F5 "Administering BIG-IP v17" course labs. Concepts apply to v15–v21, but menu paths, defaults and command options can differ between versions. Each section ends with links to F5's own documentation; the tag beside each link shows the manual version (<em>KB</em> = F5 knowledge article, <em>current</em> = latest manual).</div></div>
         <div class="guide-actions">
             <span><i class="far fa-calendar"></i> Updated <time datetime="2026-12-08">8 Dec 2026</time></span>
             <span><i class="far fa-clock"></i> 17 min read</span>
@@ -222,6 +234,7 @@
             <li>Pool members can use <strong>different ports</strong>. The pool tracks the port per member, so non-standard ports are fine.</li>
             <li>Request flow: client → virtual server → the VS asks its pool "who's next?" → the pool picks a member (e.g. <code>172.16.20.1:80</code>).</li>
         </ul>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://techdocs.f5.com/en-us/bigip-21-1-0/big-ip-local-traffic-management-basics/about-virtual-servers.html" target="_blank" rel="noopener">About Virtual Servers — F5 manual</a><span class="v">current</span></li><li><a href="https://techdocs.f5.com/en-us/bigip-21-1-0/big-ip-local-traffic-management-basics/about-pools.html" target="_blank" rel="noopener">About Pools — F5 manual</a><span class="v">current</span></li><li><a href="https://techdocs.f5.com/en-us/bigip-21-1-0/big-ip-local-traffic-management-basics/introduction-to-local-traffic-management.html" target="_blank" rel="noopener">Introduction to Local Traffic Management</a><span class="v">current</span></li></ul></div>
     </section>
 
     <!-- 3 -->
@@ -282,6 +295,7 @@
             <li><strong>SNAT:</strong> rewrite the source IP of the server-side request to a BIG-IP address, so the server replies to BIG-IP regardless of its gateway. In practice, most deployments SNAT almost all the time.</li>
         </ol>
         <div class="callout warn"><strong>Asymmetric routing</strong>If you do neither and the server's gateway is a different router, the response goes straight to the client, the client rejects it, and the application breaks.</div>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://www.f5.com/glossary/secure-network-address-translation-snat" target="_blank" rel="noopener">What is SNAT? — F5 glossary</a></li><li><a href="https://techdocs.f5.com/en-us/bigip-14-1-0/big-ip-tmos-routing-administration-14-1-0/nats-and-snats/about-snats.html" target="_blank" rel="noopener">About SNATs — F5 TMOS routing manual</a><span class="v">v14.1–15.1</span></li></ul></div>
     </section>
 
     <!-- 4 -->
@@ -321,6 +335,7 @@ save /sys config</code></pre>
 
         <h3>HTTP apps: X-Forwarded-For</h3>
         <p>For web apps, keep SNAT and insert the <strong>X-Forwarded-For (XFF)</strong> HTTP header, which carries the original client IP. Configure the server to read the client IP from that header instead of the source address. Most enterprise web apps, firewalls and secure web gateways support it. It only works for HTTP, and you enable it in the HTTP profile.</p>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://my.f5.com/manage/s/article/K7820" target="_blank" rel="noopener">K7820: Overview of SNAT features</a><span class="v">KB</span></li><li><a href="https://my.f5.com/manage/s/article/K7336" target="_blank" rel="noopener">K7336: SNAT Automap and self IP address selection</a><span class="v">KB</span></li><li><a href="https://devcentral.f5.com/s/articles/wils-load-balancing-and-ephemeral-port-exhaustion" target="_blank" rel="noopener">Load balancing and ephemeral port exhaustion — DevCentral</a></li><li><a href="https://clouddocs.f5.com/cli/tmsh-reference/latest/modules/ltm/ltm_virtual.html" target="_blank" rel="noopener">tmsh: ltm virtual (source-address-translation)</a><span class="v">tmsh ref</span></li><li><a href="https://clouddocs.f5.com/cli/tmsh-reference/latest/modules/ltm/ltm_snat.html" target="_blank" rel="noopener">tmsh: ltm snat</a><span class="v">tmsh ref</span></li></ul></div>
     </section>
 
     <!-- 5 -->
@@ -335,6 +350,7 @@ save /sys config</code></pre>
 create /ltm nat nat_10_to_172 translation-address 10.10.X.102 originating-address 172.16.20.2
 show /ltm nat nat_10_to_172
 delete /ltm nat nat_10_to_172</code></pre>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://techdocs.f5.com/en-us/bigip-14-1-0/big-ip-tmos-routing-administration-14-1-0/nats-and-snats.html" target="_blank" rel="noopener">NATs and SNATs — F5 TMOS routing manual</a><span class="v">v14.1–15.1</span></li></ul></div>
     </section>
 
     <!-- 6 -->
@@ -371,6 +387,7 @@ delete /ltm nat nat_10_to_172</code></pre>
         <h3>Declarative deployment (AS3)</h3>
         <p>With <strong>AS3</strong> (Application Services 3 Extension), one JSON declaration describes the virtual servers, pools, nodes, monitors and profiles, and BIG-IP builds them all. Templates are on F5 CloudDocs.</p>
         <div class="callout story"><strong>Real-world example</strong>A full rebuild had a tiny downtime window. The declaration was written and tested on a virtual BIG-IP first. At cutover it was deployed and DNS records were switched: about 3 minutes of downtime onto a completely new box.</div>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://techdocs.f5.com/en-us/bigip-17-0-0/big-ip-local-traffic-manager-implementations/creating-a-basic-web-site-and-e-commerce-configuration.html" target="_blank" rel="noopener">Creating a Basic Web Site and E-commerce Configuration</a><span class="v">v17</span></li><li><a href="https://techdocs.f5.com/en-us/bigip-17-0-0/big-ip-local-traffic-manager-implementations/configuring-the-big-ip-system-to-auto-populate-pools.html" target="_blank" rel="noopener">Configuring the BIG-IP System to Auto-Populate Pools (FQDN nodes)</a><span class="v">v17</span></li><li><a href="https://clouddocs.f5.com/products/extensions/f5-appsvcs-extension/latest/" target="_blank" rel="noopener">BIG-IP AS3 documentation</a></li></ul></div>
     </section>
 
     <!-- 7 -->
@@ -399,6 +416,7 @@ delete /ltm nat nat_10_to_172</code></pre>
         </table></div>
         <p>Cycle 1 (connections 1–6): A gets 3, B gets 2, C gets 1. Cycle 2 starts at connection 7.</p>
         <div class="callout tip"><strong>Exam tip</strong>Predicting the next connection is mostly an exam skill; in production nobody asks which box the next connection lands on.</div>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://techdocs.f5.com/en-us/bigip-21-1-0/big-ip-local-traffic-management-basics/about-pools.html" target="_blank" rel="noopener">About Pools (load balancing methods, priority groups)</a><span class="v">current</span></li><li><a href="https://community.f5.com/t5/codeshare/difference-between-ratio-and-ratio-least-connection-load/ta-p/287738" target="_blank" rel="noopener">Ratio vs Ratio Least Connections — DevCentral test</a></li></ul></div>
     </section>
 
     <!-- 8 -->
@@ -411,6 +429,7 @@ delete /ltm nat nat_10_to_172</code></pre>
             <li><strong>Lab tip:</strong> HTTP keep-alive skews the distribution you see. Modern Chrome can't turn it off, so refresh slowly.</li>
             <li><strong>Shared virtual addresses:</strong> several virtual servers can share one virtual address (e.g. 4 VSs on 2 addresses), and statistics are available per VS or per address. This mattered most when BIG-IP sat at the edge with public IPs.</li>
         </ul>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://techdocs.f5.com/en-us/bigip-21-1-0/big-ip-local-traffic-management-basics/introduction-to-local-traffic-management.html" target="_blank" rel="noopener">Network Map and local traffic summary</a><span class="v">current</span></li><li><a href="https://clouddocs.f5.com/api/icontrol-rest/APIRef_tm_ltm_virtual.html" target="_blank" rel="noopener">iControl REST API: ltm virtual</a></li></ul></div>
     </section>
 
     <!-- 9 -->
@@ -453,6 +472,7 @@ save sys config      # commit to the startup config</code></pre>
             <li><code>quit</code> leaves tmsh and returns to bash.</li>
         </ul>
         <div class="callout tip"><strong>Try this</strong>Set the <strong>admin</strong> user's terminal access to <strong>tmsh</strong>, then SSH in as admin. You land straight in tmsh, and <code>quit</code> closes the session instead of dropping to bash, because admin has no advanced shell access.</div>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://clouddocs.f5.com/cli/tmsh-reference/latest/modules/ltm/ltm_virtual.html" target="_blank" rel="noopener">tmsh reference: ltm virtual</a><span class="v">tmsh ref</span></li><li><a href="https://clouddocs.f5.com/cli/tmsh-reference/v16/modules/ltm/ltm_virtual-address.html" target="_blank" rel="noopener">tmsh reference: ltm virtual-address</a><span class="v">v16</span></li></ul></div>
     </section>
 
     <!-- 10 -->
@@ -494,6 +514,7 @@ save sys config      # commit to the startup config</code></pre>
             <li>The GUI has the same risk: clicking Finished commits everything in the running config, including someone else's half-finished work.</li>
         </ol>
         <p>BIG-IP has no config lock. BIG-IQ offered an approval workflow for commits, but it saw little adoption.</p>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://techdocs.f5.com/en-us/bigip-16-1-0/big-ip-system-essentials/configuration-data-management.html" target="_blank" rel="noopener">Configuration Data Management — F5 manual</a><span class="v">v16.1</span></li><li><a href="https://my.f5.com/manage/s/article/K13408" target="_blank" rel="noopener">K13408: Overview of single configuration files (SCF)</a><span class="v">KB</span></li></ul></div>
     </section>
 
     <!-- 11 -->
@@ -537,6 +558,7 @@ load sys config file &lt;name&gt;.scf
 
         <h3>Reset to defaults</h3>
         <p><code>load sys config default</code> wipes the configuration but keeps the <strong>management IP</strong> and <strong>license</strong>. Most teams now just deploy a fresh image instead.</p>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://my.f5.com/manage/s/article/K13132" target="_blank" rel="noopener">K13132: Backing up and restoring with a UCS archive</a><span class="v">KB</span></li><li><a href="https://my.f5.com/manage/s/article/K9420" target="_blank" rel="noopener">K9420: Installing UCS files containing encrypted passwords</a><span class="v">KB</span></li><li><a href="https://my.f5.com/manage/s/article/K82540512" target="_blank" rel="noopener">K82540512: UCS platform-migrate option</a><span class="v">KB</span></li><li><a href="https://techdocs.f5.com/en-us/bigip-16-0-0/big-ip-secure-vault-administration/working-with-ucs-archives.html" target="_blank" rel="noopener">Working with UCS archives — Secure Vault manual</a><span class="v">v16</span></li><li><a href="https://techdocs.f5.com/en-us/bigip-21-1-0/big-ip-system-essentials/archives.html" target="_blank" rel="noopener">Archives — F5 manual</a><span class="v">current</span></li></ul></div>
     </section>
 
     <!-- 12 -->
@@ -557,6 +579,7 @@ load sys config file &lt;name&gt;.scf
             <li><strong>One-arm vs two-arm</strong> matters less today. With VLANs over port channels, what counts is how traffic is segregated.</li>
         </ul>
         <div class="callout story"><strong>Real-world example: the flat network</strong>A proposed design placed clients, virtual servers and servers in one subnet and VLAN. The deciding question: if an attacker gets past the firewall and takes an IP in that range, can they scan and reach the servers directly? Yes — so the F5 adds no protection. As a security professional, flag it rather than sign off on it.</div>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://clouddocs.f5.com/training/community/rseries-training/html" target="_blank" rel="noopener">rSeries Planning Guide</a><span class="v">F5OS</span></li><li><a href="https://clouddocs.f5.com/training/community/rseries-training/html/rseries_points_of_management.html" target="_blank" rel="noopener">Points of Management in rSeries (F5OS vs tenant)</a><span class="v">F5OS</span></li></ul></div>
     </section>
 
     <!-- 13 -->
