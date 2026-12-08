@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cisco ACI: Forwarding, External Connectivity, Services &amp; Automation — Gowtham Saminathan</title>
+    <meta name="description" content="Study notes for Cisco ACI 6.1 part 2: iVXLAN packet forwarding, spine proxy and ARP glean, ELAM and fTriage, L2 extension, L3Out route control, PBR service graphs, VMware and Kubernetes integration, and the REST API, with a self-test.">
+    <link rel="canonical" href="https://gowthams.com/cisco-aci-study-guide-part-2.html">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Gowtham Saminathan">
+    <meta property="og:title" content="Cisco ACI Study Guide — Part 2">
+    <meta property="og:description" content="Packet forwarding, troubleshooting tools, L3Out, PBR, VMware and Kubernetes integration, and ACI automation — written for ACI 6.1, with a 31-question self-test.">
+    <meta property="og:url" content="https://gowthams.com/cisco-aci-study-guide-part-2.html">
+    <meta property="og:image" content="https://gowthams.com/assets/img/og-cisco-aci-part-2.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="article:modified_time" content="2026-12-08">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cisco ACI Study Guide — Part 2">
+    <meta name="twitter:description" content="Packet forwarding, troubleshooting tools, L3Out, PBR, VMware and Kubernetes integration, and ACI automation — written for ACI 6.1, with a 31-question self-test.">
+    <meta name="twitter:image" content="https://gowthams.com/assets/img/og-cisco-aci-part-2.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/site.css">
+    <style>
+        .guide-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.9rem 1.2rem; margin-top:1.2rem; font-size:.8rem; color:var(--text-dim); }
+        .guide-actions span { display:inline-flex; align-items:center; gap:.4rem; }
+        .crumbs { font-size:.8rem; color:var(--text-dim); margin-bottom:1.2rem; display:flex; gap:.45rem; flex-wrap:wrap; }
+        .crumbs a { color:var(--primary); font-weight:500; }
+        .flow { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem; margin:.6rem 0 1rem; }
+        .flow .step { font-size:.8rem; font-weight:600; color:var(--text); background:var(--bg-subtle); border:1px solid var(--border); border-radius:8px; padding:.35rem .7rem; }
+        .flow .arr { color:var(--text-dim); font-weight:700; }
+        .diagram .good-line { stroke:var(--green); stroke-width:1.5; fill:none; }
+        .part-nav { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.6rem; }
+        .part-nav a { display:block; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--r); padding:1rem 1.2rem; transition:border-color .2s; }
+        .part-nav a:hover { border-color:var(--primary); }
+        .part-nav .lbl { font-size:.72rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:.1em; font-weight:700; }
+        .part-nav .ttl { font-size:.92rem; font-weight:600; color:var(--text); }
+        .part-nav .next { text-align:right; grid-column:2; }
+        @media (max-width:680px) { .part-nav { grid-template-columns:1fr; } .part-nav .next { grid-column:1; } }
+        .refs { margin-top:1.4rem; padding:1rem 1.15rem; border:1px dashed var(--border); border-radius:10px; background:var(--bg-subtle); }
+        .refs h4 { font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--primary); margin-bottom:.5rem; display:flex; align-items:center; gap:.4rem; }
+        .refs ul { margin:0 0 0 1.1rem; }
+        .refs li { font-size:.85rem; margin-bottom:.25rem; }
+        .refs a { color:var(--primary); font-weight:500; }
+        .refs a:hover { text-decoration:underline; }
+        [data-theme="dark"] .refs a, [data-theme="dark"] .refs h4, [data-theme="dark"] .toc a { color:#a5b4fc; }
+        .refs .v { font-size:.68rem; font-weight:600; color:var(--text-dim); border:1px solid var(--border); border-radius:4px; padding:0 .3rem; margin-left:.35rem; white-space:nowrap; }
+        .version-note { display:flex; gap:.7rem; align-items:flex-start; margin-top:1.2rem; padding:.85rem 1rem; border-radius:10px; background:var(--primary-bg); font-size:.84rem; color:var(--text-muted); line-height:1.6; max-width:720px; }
+        .version-note i { color:var(--primary); margin-top:.2rem; }
+        @media print { .refs a::after { content:" (" attr(href) ")"; font-size:.7rem; color:#555; word-break:break-all; } }
+        .guide-end { display:flex; flex-wrap:wrap; gap:.75rem; justify-content:space-between; align-items:center; }
+        html { scroll-padding-top:calc(var(--nav-h) + 1rem); }
+        h1 { font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,2.8rem); line-height:1.15; }
+        h2 { font-family:'Playfair Display',serif; font-size:clamp(1.4rem,2.5vw,1.75rem); line-height:1.2; margin-bottom:.8rem; }
+        h3 { font-size:1rem; font-weight:700; margin:1.5rem 0 .6rem; }
+        p { color:var(--text-muted); line-height:1.75; margin-bottom:.75rem; font-size:.92rem; }
+        strong { color:var(--text); font-weight:600; }
+        code { font-family:'JetBrains Mono',monospace; font-size:.82em; background:var(--bg-subtle); border:1px solid var(--border); border-radius:5px; padding:.08rem .35rem; color:var(--text); }
+        pre { background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; padding:1rem 1.1rem; overflow-x:auto; margin:.5rem 0 1rem; }
+        pre code { background:none; border:none; padding:0; font-size:.8rem; line-height:1.7; }
+        ul, ol { margin:0 0 1rem 1.3rem; }
+        li { color:var(--text-muted); font-size:.92rem; line-height:1.7; margin-bottom:.35rem; }
+
+        .container { max-width:900px; margin:0 auto; padding:0 2rem; }
+        /* Header */
+        .page-header { padding-top:calc(var(--nav-h) + 3rem); padding-bottom:2rem; }
+        .page-header h1 { margin-bottom:.6rem; }
+        .page-header p { max-width:640px; }
+        .back-link { display:flex; width:fit-content; align-items:center; gap:.4rem; font-size:.82rem; font-weight:500; color:var(--primary); margin-bottom:1.5rem; }
+        .meta-row { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:1rem; }
+        .tag { display:inline-block; font-size:.72rem; font-weight:600; padding:.2rem .65rem; border-radius:999px; background:var(--primary-bg); color:var(--primary); }
+
+        /* Cards */
+        .card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--r-lg); padding:1.9rem 1.8rem; margin-bottom:1.6rem; }
+        .toc ol { columns:2; column-gap:2rem; margin-bottom:0; }
+        .toc li { break-inside:avoid; }
+        .toc a { color:var(--primary); font-weight:500; }
+        .toc a:hover { text-decoration:underline; }
+
+        /* Tables */
+        .table-wrap { overflow-x:auto; margin:.5rem 0 1.1rem; }
+        table { width:100%; border-collapse:collapse; font-size:.85rem; }
+        th, td { padding:.55rem .65rem; text-align:left; border-bottom:1px solid var(--border); vertical-align:top; }
+        th { font-weight:700; color:var(--text); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; background:var(--bg-subtle); }
+        td { color:var(--text-muted); }
+        td strong { color:var(--text); }
+        .seq td, .seq th { text-align:center; }
+
+        /* Callouts */
+        .callout { border-radius:10px; padding:.9rem 1.1rem; margin:1rem 0; font-size:.88rem; color:var(--text-muted); }
+        .callout strong { display:block; margin-bottom:.2rem; }
+        .callout.tip { background:var(--primary-bg); }
+        .callout.warn { background:var(--amber-bg); }
+        .callout.story { background:var(--bg-subtle); border-left:3px solid var(--primary); }
+
+        /* Diagram */
+        .diagram { width:100%; height:auto; display:block; margin:1rem 0 .5rem; }
+        .diagram .box { fill:none; stroke:var(--text-dim); stroke-width:1.25; }
+        .diagram .ink { fill:var(--text); }
+        .diagram .quiet { fill:var(--text-muted); }
+        .diagram .bad { fill:var(--red); }
+        .diagram .good { fill:var(--green); }
+        .diagram .line { stroke:var(--text-dim); stroke-width:1.25; fill:none; }
+        .diagram .bad-line { stroke:var(--red); stroke-width:1.5; fill:none; }
+        .diagram .div { stroke:var(--text-dim); stroke-dasharray:4 4; }
+        .caption { font-size:.8rem; color:var(--text-dim); text-align:center; margin-bottom:1rem; }
+
+        /* Self-test */
+        details.q { border:1px solid var(--border); border-radius:10px; padding:.75rem 1rem; margin-bottom:.6rem; background:var(--bg-card); }
+        details.q summary { cursor:pointer; font-size:.9rem; font-weight:600; color:var(--text); list-style:none; display:flex; gap:.6rem; }
+        details.q summary::-webkit-details-marker { display:none; }
+        details.q summary .n { color:var(--primary); min-width:1.6rem; }
+        details.q[open] summary { margin-bottom:.4rem; }
+        details.q p { margin:0 0 0 2.2rem; }
+        .test-actions { display:flex; gap:.6rem; margin-bottom:1rem; }
+        .btn { display:inline-flex; align-items:center; gap:.5rem; padding:.5rem 1rem; border-radius:8px; font-size:.8rem; font-weight:600; color:var(--text); border:1.5px solid var(--border); }
+        .btn:hover { border-color:var(--primary); color:var(--primary); }
+
+        @media (max-width:680px) {
+            .container { padding:0 1.1rem; }
+            .card { padding:1.4rem 1.15rem; }
+            .toc ol { columns:1; }
+        }
+        @media print {
+            .back-link, .test-actions, .guide-actions, .guide-end { display:none !important; }
+            details.q p { display:block; }
+            .page-header { padding-top:0; }
+            .card { break-inside:avoid-page; border:none; padding:0; }
+            details.q { break-inside:avoid; }
+        }
+        /* ACI guide additions */
+        .diagram .fill { fill:var(--bg-subtle); stroke:var(--text-dim); stroke-width:1.25; }
+        .diagram .pbox { fill:var(--primary-bg); stroke:var(--primary); stroke-width:1.25; }
+        .diagram .gbox { fill:var(--green-bg); stroke:var(--green); stroke-width:1.25; }
+        .diagram .abox { fill:var(--amber-bg); stroke:var(--amber); stroke-width:1.25; }
+        .diagram .acc { fill:var(--primary); }
+        .diagram .amb { fill:var(--amber); }
+        .diagram .acc-line { stroke:var(--primary); stroke-width:1.5; fill:none; }
+        [data-theme="dark"] .diagram .acc { fill:#a5b4fc; }
+        [data-theme="dark"] .diagram .acc-line { stroke:#a5b4fc; }
+        .callout.new { background:var(--green-bg); border-left:3px solid var(--green); }
+        .callout.new strong { color:var(--green); }
+        .flow { row-gap:.55rem; }
+        .flow .step b { color:var(--primary); margin-right:.3rem; }
+        [data-theme="dark"] .flow .step b { color:#a5b4fc; }
+        .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:.9rem; margin:.6rem 0 1rem; }
+        .mini { background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; padding:.85rem 1rem; }
+        .mini h4 { font-size:.86rem; font-weight:700; color:var(--text); margin-bottom:.35rem; }
+        .mini p, .mini li { font-size:.85rem; margin-bottom:.3rem; }
+        .mini ul { margin-bottom:0; }
+        @media (max-width:680px) { .grid2 { grid-template-columns:1fr; } }
+        .diagram .bt { fill:#fff; }
+        [data-theme="dark"] .diagram .bt { fill:#1e1b4b; }
+    </style>
+</head>
+<body data-theme="light">
+
+<!-- ══ NAV ══════════════════════════════ -->
+<nav id="navbar">
+    <div class="container nav-inner">
+        <a href="index.html" class="nav-logo">Gowtham Saminathan</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#projects">Projects</a></li>
+            <li><a href="notes.html" class="active">Notes</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><i class="fas fa-moon" id="theme-icon"></i></button>
+            <button class="icon-btn hamburger" id="hamburger" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+        </div>
+    </div>
+</nav>
+<div id="mobile-nav">
+    <a href="index.html">Home</a>
+    <a href="index.html#projects">Projects</a>
+    <a href="notes.html">Notes</a>
+    <a href="index.html#contact">Contact</a>
+</div>
+
+<!-- ══ HEADER ═══════════════════════════ -->
+<header class="page-header">
+    <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>›</span><a href="notes.html">Notes</a><span>›</span><span>Cisco ACI · Part 2</span></nav>
+        <div class="eyebrow">Study Notes · Part 2</div>
+        <h1>Cisco ACI: Forwarding, External Connectivity, Services &amp; Automation</h1>
+        <p>How a packet crosses the fabric, the troubleshooting tools that trace it, L2 and L3Out connectivity, service insertion with Policy-Based Redirect, VMware and Kubernetes integration, and programming ACI through its REST API. A self-test at the end checks what stuck.</p>
+        <div class="meta-row">
+            <span class="tag primary">Cisco ACI</span><span class="tag green">ACI 6.1</span><span class="tag primary">L3Out</span><span class="tag primary">PBR</span><span class="tag primary">Automation</span><span class="tag primary">DCACI Prep</span>
+        </div>
+        <div class="version-note"><i class="fas fa-code-branch"></i><div><strong>Version:</strong> written for <strong>Cisco ACI 6.1</strong> (APIC 6.1(x) with Nexus 9000 ACI-mode switch software 16.1(x)). As of October 2026, Cisco's recommended releases are <strong>APIC 6.1(6g) / switch 16.1(6g)</strong> and <strong>APIC 6.0(9e) / switch 16.0(9e)</strong>. The examples come from ACI 5.2-era material; the concepts apply from 4.2 to 6.1, and green <em>ACI 6.x</em> boxes flag what has changed since. Each section ends with links to Cisco documentation; the tag beside each link shows the release it covers (<em>white paper</em> = Cisco design paper, <em>TAC</em> = Cisco troubleshooting tech note, <em>current</em> = kept up to date).</div></div>
+        <div class="guide-actions">
+            <span><i class="far fa-calendar"></i> Updated <time datetime="2026-12-08">8 Dec 2026</time></span>
+            <span><i class="far fa-clock"></i> 24 min read</span>
+            <button class="btn btn-ghost btn-sm" id="print-btn" type="button"><i class="fas fa-file-pdf"></i> Save as PDF</button>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <nav class="part-nav no-print" aria-label="Other parts">
+        <a href="cisco-aci-study-guide.html"><div class="lbl">← Part 1</div><div class="ttl">Architecture, fabric build, access policies and the tenant policy model</div></a>
+    </nav>
+
+    <nav class="card toc" aria-label="Contents">
+        <h2>Contents</h2>
+        <ol>
+            <li><a href="#facts">Key facts to memorise</a></li>
+            <li><a href="#ivxlan">The iVXLAN header</a></li>
+            <li><a href="#l2">Bridged (L2) forwarding</a></li>
+            <li><a href="#l3">Routed (L3) forwarding</a></li>
+            <li><a href="#decision">Forwarding decision cheat sheet</a></li>
+            <li><a href="#multi">Multi-Pod and Multi-Site forwarding</a></li>
+            <li><a href="#tools">Troubleshooting toolkit</a></li>
+            <li><a href="#l2ext">External Layer 2</a></li>
+            <li><a href="#l3out">L3Out: external routing</a></li>
+            <li><a href="#routectl">Route control and verification</a></li>
+            <li><a href="#services">L4–L7 services and PBR</a></li>
+            <li><a href="#vmware">VMware integration</a></li>
+            <li><a href="#k8s">Kubernetes integration</a></li>
+            <li><a href="#api">Programming ACI</a></li>
+            <li><a href="#test">Self-test</a></li>
+        </ol>
+    </nav>
+
+    <!-- 1 -->
+    <section class="card" id="facts">
+        <h2>Key facts to memorise</h2>
+        <ol>
+            <li>Every packet is normalised into <strong>iVXLAN</strong>. The <strong>VNID</strong> is the <strong>BD</strong> for bridged traffic or the <strong>VRF</strong> for routed traffic. The header also carries the source EPG <strong>pcTag (sClass)</strong>.</li>
+            <li>iVXLAN UDP destination port is <strong>48879</strong>; the source port is a hash of the inner headers for ECMP.</li>
+            <li>BUM traffic is flooded to the BD's multicast <strong>GIPo</strong> address along an <strong>FTag</strong> tree.</li>
+            <li>L2 unknown unicast: <strong>hardware proxy</strong> (default, spine looks it up in COOP) or <strong>flood</strong> (best for pure L2 BDs and silent hosts).</li>
+            <li>Remote endpoint entries age out after <strong>300 s</strong> by default. For remote L3 endpoints a leaf learns only the <strong>IP</strong>, not the MAC.</li>
+            <li>If the spine proxy can't find a destination IP, it drops the packet and triggers an <strong>ARP glean</strong> to wake the silent host.</li>
+            <li>For L2 extension, Cisco recommends <strong>EPG extension</strong> (static VLAN on the EPG) over a BD extension (L2Out).</li>
+            <li>ACI does not run STP or send BPDUs; it <strong>floods BPDUs</strong> within the EPG/VLAN. Enable <strong>MCP</strong> on external L2 ports.</li>
+            <li>L3Out: <strong>learn</strong> (border leaf) → <strong>distribute</strong> (MP-BGP) → <strong>advertise</strong> (BD subnets) → <strong>permit</strong> (contracts). Routes alone don't allow traffic.</li>
+            <li>A BD subnet is advertised only if its scope is <strong>Advertised Externally</strong>.</li>
+            <li>Default VRF route tag <strong>4294967295</strong> blocks ACI routes from looping back in via OSPF/EIGRP.</li>
+            <li>PBR needs <strong>service BDs</strong>, a <strong>PBR policy</strong>, an <strong>L4–L7 device</strong> and a <strong>service graph template</strong> with Route Redirect enabled. Disable <strong>dataplane learning</strong> on service BDs.</li>
+            <li>Every GUI and CLI action is a call to the <strong>REST API</strong>. Objects have a <strong>class</strong> (e.g. <code>fvTenant</code>) and a <strong>DN</strong> (e.g. <code>uni/tn-Apress</code>).</li>
+        </ol>
+    </section>
+
+    <!-- 2 -->
+    <section class="card" id="ivxlan">
+        <h2>The iVXLAN header</h2>
+        <p>Whatever arrives at a leaf (untagged, VLAN-tagged or VXLAN), the fabric converts it to one internal format, <strong>iVXLAN</strong>. That separates an endpoint's identity from how it is attached.</p>
+        <svg class="diagram" viewBox="0 0 760 250" role="img" aria-label="iVXLAN packet layout: outer MAC, outer IP with VTEP addresses, UDP, iVXLAN header with VNID and source group, and the original frame" font-family="Inter, sans-serif" font-size="13">
+            <text class="ink" x="24" y="26" font-size="15" font-weight="600">What the spines see: the original frame inside a fabric "shipping label"</text>
+            <rect class="fill" x="20" y="50" width="110" height="56" rx="6"/><text class="ink" x="75" y="83" text-anchor="middle" font-weight="600">Outer MAC</text>
+            <rect class="pbox" x="134" y="50" width="160" height="56" rx="6"/><text class="ink" x="214" y="83" text-anchor="middle" font-weight="600">Outer IP</text>
+            <rect class="fill" x="298" y="50" width="110" height="56" rx="6"/><text class="ink" x="353" y="83" text-anchor="middle" font-weight="600">UDP</text>
+            <rect class="pbox" x="412" y="50" width="160" height="56" rx="6"/><text class="ink" x="492" y="83" text-anchor="middle" font-weight="600">iVXLAN</text>
+            <rect class="gbox" x="576" y="50" width="164" height="56" rx="6"/><text class="ink" x="658" y="83" text-anchor="middle" font-weight="600">Original L2 frame</text>
+            <g font-size="11.5">
+                <text class="quiet" x="75" y="130" text-anchor="middle">hop-by-hop</text>
+                <text class="quiet" x="75" y="146" text-anchor="middle">in the underlay</text>
+                <text class="ink" x="214" y="130" text-anchor="middle" font-weight="600">src: ingress leaf VTEP</text>
+                <text class="quiet" x="214" y="146" text-anchor="middle">dst: egress leaf VTEP,</text>
+                <text class="quiet" x="214" y="162" text-anchor="middle">GIPo (flood) or</text>
+                <text class="quiet" x="214" y="178" text-anchor="middle">spine-proxy anycast</text>
+                <text class="ink" x="353" y="130" text-anchor="middle" font-weight="600">dst port 48879</text>
+                <text class="quiet" x="353" y="146" text-anchor="middle">src port = hash</text>
+                <text class="quiet" x="353" y="162" text-anchor="middle">of inner headers</text>
+                <text class="quiet" x="353" y="178" text-anchor="middle">(ECMP entropy)</text>
+                <text class="ink" x="492" y="130" text-anchor="middle" font-weight="600">VNID = BD (L2)</text>
+                <text class="ink" x="492" y="146" text-anchor="middle" font-weight="600">or VRF (L3)</text>
+                <text class="quiet" x="492" y="162" text-anchor="middle">source group = EPG</text>
+                <text class="quiet" x="492" y="178" text-anchor="middle">pcTag (sClass) + flags</text>
+                <text class="quiet" x="658" y="130" text-anchor="middle">carried untouched</text>
+            </g>
+            <path class="acc-line" d="M412 206H572"/>
+            <text class="acc" x="492" y="226" text-anchor="middle" font-size="11.5" font-weight="600">policy travels with the packet</text>
+        </svg>
+        <h3>Who answers what</h3>
+        <ul>
+            <li><strong>IS-IS</strong> (in <code>overlay-1</code>): the road map. VTEP reachability, ECMP paths (<code>show ip route vrf overlay-1</code> shows several next hops per remote VTEP) and multicast trees.</li>
+            <li><strong>COOP</strong>: the central directory. Spines know every endpoint's location and answer when a leaf doesn't.</li>
+            <li><strong>MP-BGP</strong>: the ambassador. VPNv4/v6 for L3Out prefixes, L2VPN EVPN for endpoints between pods and sites.</li>
+        </ul>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://www.cisco.com/c/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/white-paper-c11-739989.html" target="_blank" rel="noopener">ACI Fabric Endpoint Learning White Paper</a><span class="v">white paper</span></li><li><a href="https://www.cisco.com/c/dam/en/us/td/docs/switches/datacenter/aci/apic/sw/4-x/troubleshooting/Cisco_TroubleshootingApplicationCentricInfrastructureSecondEdition.pdf" target="_blank" rel="noopener">Troubleshooting Cisco ACI, Second Edition — Intra-fabric forwarding</a><span class="v">4.2</span></li></ul></div>
+    </section>
+
+    <!-- 3 -->
+    <section class="card" id="l2">
+        <h2>Bridged (L2) forwarding</h2>
+        <h3>1. It starts with a broadcast</h3>
+        <p>Server A wants Server B's MAC and sends an ARP broadcast. For BUM traffic (broadcast, unknown unicast, multicast) the ingress leaf:</p>
+        <ol>
+            <li>Encapsulates the frame in iVXLAN with the outer destination set to the BD's multicast <strong>GIPo</strong> address.</li>
+            <li>Picks an <strong>FTag</strong> tree, a pre-built multicast tree rooted on a spine.</li>
+            <li>The packet reaches every leaf where the BD exists; each decapsulates it and floods it on local ports in the BD.</li>
+        </ol>
+        <h3>2. Learning</h3>
+        <ul>
+            <li>The <strong>ingress leaf</strong> learns Server A's MAC as a <strong>local</strong> endpoint on its port (e.g. <code>eth1/20</code>) and reports it to COOP.</li>
+            <li>The <strong>egress leaf</strong> learns Server A's MAC as a <strong>remote</strong> endpoint behind a <code>tunnelX</code> interface pointing to the ingress leaf's VTEP. When B replies, B is learned as local there.</li>
+            <li>After that, A-to-B traffic goes as unicast iVXLAN directly to B's leaf VTEP, routed over IS-IS with ECMP.</li>
+        </ul>
+<pre><code>leaf-101# show endpoint
+ VLAN/Domain          Encap           MAC Address     Interface
+ 20/Apress:PROD       vlan-11         0050.56b3.0850  eth1/20    ← local
+ 21/Apress:PROD       vxlan-16449430  0050.56b3.2f07  tunnel4    ← remote</code></pre>
+        <h3>3. When the destination is unknown</h3>
+        <p>Remote endpoints age out after <strong>300 seconds</strong>. What happens next depends on the BD's <strong>L2 Unknown Unicast</strong> setting:</p>
+        <div class="grid2">
+            <div class="mini"><h4>Hardware proxy (default)</h4><p>The leaf sends the packet to the <strong>spine-proxy anycast VTEP</strong>. The spine looks up the MAC in COOP and forwards it if found; if not, it <strong>drops</strong> it. Check with <code>show coop internal info repo ep key &lt;BD_VNID&gt; &lt;MAC&gt;</code> on a spine.</p></div>
+            <div class="mini"><h4>Flood (best for L2-only BDs)</h4><p>The leaf treats it like a broadcast: GIPo plus FTag to every leaf in the BD. Reaches <strong>silent hosts</strong> not yet in COOP, such as appliances or hosts behind an external L2 switch.</p></div>
+        </div>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://www.cisco.com/c/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/white-paper-c11-737909.html" target="_blank" rel="noopener">Cisco ACI Design Guide: BD flooding and hardware proxy</a><span class="v">white paper</span></li><li><a href="https://www.cisco.com/c/en/us/td/docs/dcn/whitepapers/cisco-aci-best-practices-quick-summary.html" target="_blank" rel="noopener">ACI Best Practices Quick Summary: L2 unknown unicast</a><span class="v">white paper</span></li></ul></div>
+    </section>
+
+    <!-- 4 -->
+    <section class="card" id="l3">
+        <h2>Routed (L3) forwarding</h2>
+        <p>Server A (<code>10.3.3.10</code>, Backend_BD) sends to Server B (<code>10.4.4.20</code>, Database_BD) in the same VRF.</p>
+        <ol>
+            <li>A ARPs for its gateway <code>10.3.3.1</code>. Its <strong>local leaf</strong> answers: the pervasive gateway is on every leaf where the BD is deployed.</li>
+            <li>The leaf has no endpoint entry for <code>10.4.4.20</code> yet. It does a route lookup in the VRF and finds the BD subnet as a <strong>pervasive</strong> route pointing to the <strong>spine-proxy</strong> VTEP. Routed traffic is <strong>not flooded</strong>.</li>
+            <li>The packet is encapsulated with the <strong>VRF VNID</strong> (signalling a routed packet) and sent to the spine proxy.</li>
+            <li>The spine looks up the VRF VNID and IP in COOP. If found, it rewrites the outer destination to the egress leaf's VTEP and forwards it.</li>
+        </ol>
+<pre><code>leaf-101# show ip route 10.4.4.20 vrf Apress:PROD
+10.4.4.0/24, ubest/mbest: 1/0, attached, direct, pervasive
+spine# show coop internal info ip-db key &lt;VRF_VNID&gt; 10.4.4.20
+ Tunnel address : 10.11.64.x   ← egress leaf VTEP</code></pre>
+        <h3>Silent hosts and ARP glean</h3>
+        <p>If the IP isn't in COOP, the spine <strong>drops</strong> that packet but sends an <strong>ARP glean</strong> request to every leaf where the destination BD exists. Those leaves send ARP requests for the target IP out of their local ports, the silent host replies, and the fabric learns it. The next packet succeeds.</p>
+        <h3>The optimised path</h3>
+        <p>Once return traffic arrives, the ingress leaf learns <code>10.4.4.20</code> as a remote endpoint behind <code>tunnelX</code>. From then on it sends straight to the egress VTEP, with no spine proxy. For remote <strong>L3</strong> endpoints the leaf stores only the <strong>IP</strong>: the MAC rewrite happens on the egress leaf.</p>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://www.cisco.com/c/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/white-paper-c11-739989.html" target="_blank" rel="noopener">Endpoint Learning: remote IP learning, ARP gleaning</a><span class="v">white paper</span></li></ul></div>
+    </section>
+
+    <!-- 5 -->
+    <section class="card" id="decision">
+        <h2>Forwarding decision cheat sheet</h2>
+        <p>At the ingress leaf the source is always learned and reported to COOP first. Then:</p>
+        <div class="table-wrap"><table>
+            <tr><th>Destination is…</th><th>Bridged (same BD)</th><th>Routed (VRF)</th></tr>
+            <tr><td><strong>Local</strong> on this leaf</td><td colspan="2">Forward out of the local port.</td></tr>
+            <tr><td><strong>Known remote</strong> (in endpoint table)</td><td colspan="2">Encapsulate to the remote leaf's VTEP.</td></tr>
+            <tr><td><strong>Unknown</strong></td><td>BD set to <em>flood</em>: GIPo + FTag.<br>BD set to <em>hardware proxy</em>: spine proxy (drop if not in COOP).</td><td>Route lookup in the VRF:<br>• matches an L3Out prefix → border leaf VTEP<br>• matches a BD subnet → spine proxy; if not in COOP, drop + ARP glean</td></tr>
+        </table></div>
+        <p>If you can walk a flow through this table, you can predict and troubleshoot almost any path in the fabric.</p>
+    </section>
+
+    <!-- 6 -->
+    <section class="card" id="multi">
+        <h2>Multi-Pod and Multi-Site forwarding</h2>
+        <h3>Inter-pod</h3>
+        <p>Each pod has its own IS-IS and COOP. When a spine learns a local endpoint from COOP it advertises it to spines in other pods over <strong>MP-BGP L2VPN EVPN</strong>. A leaf that has learned a remote endpoint in another pod points <strong>directly at that leaf's VTEP</strong>; the IPN just routes the iVXLAN packet, unchanged end to end.</p>
+        <h3>Inter-site: name-space normalisation</h3>
+        <p>Sites are independent fabrics, so their VNIDs and pcTags are only locally significant and won't match. Multi-Site solves this with:</p>
+        <ul>
+            <li><strong>NDO</strong> pushing the same tenant policy to each site.</li>
+            <li><strong>Shadow objects</strong>: EPGs and BDs created on each site to represent the real objects at the remote site.</li>
+            <li><strong>Translation tables</strong> on the receiving spines: the incoming VRF VNID and source sClass are rewritten to local values (e.g. VNID 3047424 → 2097153, sClass 38273 → 45793), so the egress leaf applies policy using its own identifiers.</li>
+        </ul>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://www.cisco.com/c/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/white-paper-c11-737855.html" target="_blank" rel="noopener">ACI Multi-Pod White Paper</a><span class="v">white paper</span></li><li><a href="https://www.cisco.com/c/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/white-paper-c11-739609.html" target="_blank" rel="noopener">ACI Multi-Site Architecture (name-space normalisation)</a><span class="v">white paper</span></li></ul></div>
+    </section>
+
+    <!-- 7 -->
+    <section class="card" id="tools">
+        <h2>Troubleshooting toolkit</h2>
+        <div class="table-wrap"><table>
+            <tr><th>Tool</th><th>Question it answers</th><th>Notes</th></tr>
+            <tr><td><strong>Endpoint Tracker</strong></td><td>"Does the fabric know this endpoint?"</td><td>Search by MAC, IP or VM name: where it is learned, its EPG, and its move history. A missing endpoint is the first clue.</td></tr>
+            <tr><td><strong>Visibility &amp; Troubleshooting</strong></td><td>"What path should it take?"</td><td>Graphs the flow between two known endpoints with drops, statistics, contracts hit, and can run a traceroute.</td></tr>
+            <tr><td><strong>SPAN</strong></td><td>"Show me the actual packets."</td><td><strong>Access SPAN</strong> for host ports, <strong>Fabric SPAN</strong> for uplinks (with iVXLAN headers), <strong>Tenant SPAN</strong> for everything in an EPG. Local or ERSPAN.</td></tr>
+            <tr><td><strong>ELAM</strong> (Embedded Logic Analyzer Module)</td><td>"What did the ASIC decide for this one packet?"</td><td>Captures a single packet matching a filter. The <strong>ELAM Assistant</strong> app gives it a GUI and a readable report: forwarded, flooded or dropped, drop code, egress port, contract hit.</td></tr>
+            <tr><td><strong>fTriage</strong></td><td>"Trace it hop by hop."</td><td>Python script on the APIC that runs ELAM on every hop: ingress leaf, spine, egress leaf, even across pods.</td></tr>
+        </table></div>
+<pre><code>apic1# ftriage -user admin route -ii LEAF:Leaf-102 -sip 10.4.4.20 -dip 10.3.3.10
+ L3 packet Seen on Leaf-102 Ingress: Eth1/20 Egress: Eth1/60   Dst EP is remote
+ L3 packet Seen on Spine-199 Ingress: Eth1/32 Egress: Eth1/31
+ L3 packet Seen on Leaf-101 Ingress: Eth1/60 Egress: Eth1/20   Dst EP is local</code></pre>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://www.cisco.com/c/dam/en/us/td/docs/switches/datacenter/aci/apic/sw/4-x/troubleshooting/Cisco_TroubleshootingApplicationCentricInfrastructureSecondEdition.pdf" target="_blank" rel="noopener">Troubleshooting Cisco ACI, Second Edition — tools chapter (ELAM, fTriage, SPAN)</a><span class="v">4.2</span></li><li><a href="https://www.cisco.com/c/en/us/support/docs/cloud-systems-management/application-policy-infrastructure-controller-apic/218030-troubleshoot-aci-security-policies-con.html" target="_blank" rel="noopener">Troubleshoot ACI contracts (ELAM and zoning rules)</a><span class="v">TAC</span></li></ul></div>
+    </section>
+
+    <!-- 8 -->
+    <section class="card" id="l2ext">
+        <h2>External Layer 2</h2>
+        <p>Layer 2 extension connects legacy networks during migration: stretch a VLAN into ACI and move workloads gradually.</p>
+        <div class="grid2">
+            <div class="mini"><h4>BD extension (L2Out)</h4><p>A dedicated L2Out object puts external endpoints in a separate <strong>external EPG</strong>; a contract is needed between it and internal EPGs. Strict separation, but more objects and steps.</p></div>
+            <div class="mini"><h4>EPG extension (recommended)</h4><p>Statically map the legacy VLAN to the <strong>existing EPG</strong>. External hosts become EPG members and reuse its policy. Simple, proven, ideal for brownfield migration.</p></div>
+        </div>
+        <h3>Spanning Tree: coexist, don't participate</h3>
+        <ul>
+            <li>ACI switches <strong>do not run STP and do not originate BPDUs</strong>.</li>
+            <li>BPDUs received on a port are <strong>flooded</strong> to all ports in the same EPG and VLAN, so to the outside world ACI looks like a hub or a cable. This uses a dedicated VNID per external encapsulation, calculated from the domain and VLAN pool.</li>
+            <li>For BPDU flooding to work, ports must share the <strong>same physical domain and VLAN pool</strong>, the <strong>same VLAN ID</strong> and the <strong>same EPG</strong>.</li>
+        </ul>
+        <h3>Field-tested rules</h3>
+        <ul>
+            <li><strong>Enable MCP</strong> on all external L2 ports: it error-disables a port that sees its own packet and tracks STP TCNs.</li>
+            <li><strong>Minimise TCNs</strong>: each one flushes MACs in ACI and the legacy network. Use PortFast and BPDU Guard on access ports, use port channels, prune unused VLANs.</li>
+            <li><strong>Keep the path simple</strong>: connect an external L2 domain to one leaf or one vPC pair. With a single path, set PortFast (trunk) on the external switch.</li>
+            <li>Set the STP link type to <strong>shared</strong> on the external switch facing ACI. Convergence is slower, but it avoids premature forwarding and temporary loops.</li>
+        </ul>
+        <div class="callout warn"><strong>Avoid overlapping VLANs with port-local scope</strong>Using the <em>Port Local</em> VLAN scope for L2 extensions across several leaf pairs is risky. After a reload or upgrade ACI can compute the BPDU-flooding VNIDs differently, splitting the flood domain and causing a bridging loop.</div>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://www.cisco.com/c/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/white-paper-c11-737909.html" target="_blank" rel="noopener">Cisco ACI Design Guide: connecting to existing networks, STP, MCP</a><span class="v">white paper</span></li><li><a href="https://www.cisco.com/c/en/us/td/docs/dcn/whitepapers/cisco-aci-best-practices-quick-summary.html" target="_blank" rel="noopener">ACI Best Practices: loop mitigation (MCP, rogue EP)</a><span class="v">white paper</span></li><li><a href="https://www.cisco.com/c/en/us/support/docs/cloud-systems-management/application-policy-infrastructure-controller-apic/200964-Configure-Access-Polices-Static-Binding.html" target="_blank" rel="noopener">Configure static binding and L2Out</a><span class="v">TAC</span></li></ul></div>
+    </section>
+
+    <!-- 9 -->
+    <section class="card" id="l3out">
+        <h2>L3Out: external routing</h2>
+        <p>An <strong>L3Out</strong> connects a VRF to the WAN, the internet or other networks. ACI behaves like <strong>one distributed router</strong> using a VRF-lite model.</p>
+        <div class="flow"><span class="step"><b>1</b>Learn: border leaves peer and import prefixes into the VRF</span><span class="arr">→</span><span class="step"><b>2</b>Distribute: MP-BGP carries them to every leaf</span><span class="arr">→</span><span class="step"><b>3</b>Advertise: BD subnets go out via border leaves</span><span class="arr">→</span><span class="step"><b>4</b>Permit: contracts allow the traffic</span></div>
+        <div class="callout warn"><strong>Routes are not permission</strong>A perfect routing table still drops traffic until a contract exists between the internal EPG and the L3Out's external EPG.</div>
+        <h3>Building blocks</h3>
+        <div class="table-wrap"><table>
+            <tr><th>Object</th><th>Defines</th></tr>
+            <tr><td><strong>L3Out (root)</strong></td><td>The VRF, the L3 domain and the routing protocol (OSPF, EIGRP, BGP).</td></tr>
+            <tr><td><strong>Logical node profile</strong></td><td>Which border leaves take part, and each one's router ID.</td></tr>
+            <tr><td><strong>Logical interface profile</strong></td><td>The L3 interfaces: routed port, sub-interface or SVI, with IPs.</td></tr>
+            <tr><td><strong>Protocol interface profile</strong></td><td>Protocol settings per interface: OSPF area/timers/auth, BGP peers.</td></tr>
+            <tr><td><strong>External EPG</strong> (<code>l3extInstP</code>)</td><td>The policy point. Classifies outside IPs into a group by subnet; contracts attach here.</td></tr>
+        </table></div>
+        <h3>External EPG subnet scopes</h3>
+        <p>A subnet on an external EPG can do four different jobs depending on its scope flags:</p>
+        <div class="table-wrap"><table>
+            <tr><th>Scope</th><th>Job</th><th>Notes</th></tr>
+            <tr><td><strong>External Subnets for External EPG</strong></td><td>Classification</td><td>Maps outside source/destination IPs to this EPG by longest prefix match. Does not affect routing. <code>0.0.0.0/0</code> = all external traffic.</td></tr>
+            <tr><td><strong>Export Route Control Subnet</strong></td><td>Advertisement</td><td>Lets an exact prefix from the VRF table be advertised out of this L3Out. Used for BD subnets or transit routes.</td></tr>
+            <tr><td><strong>Import Route Control Subnet</strong></td><td>Filtering</td><td>Lets an exact prefix be learned in. Only works with <em>Route Control Enforcement: Import</em> enabled on the L3Out.</td></tr>
+            <tr><td><strong>Shared Route Control Subnet</strong></td><td>VRF leaking</td><td>Leaks the prefix to another VRF, driven by contracts between the external EPGs.</td></tr>
+        </table></div>
+        <h3>How external routes reach every leaf</h3>
+        <p>Set the fabric BGP AS and choose spine <strong>route reflectors</strong> once; every leaf becomes an RR client automatically. A border leaf learns a prefix (say via OSPF), redistributes it into local BGP, exports it as a VPNv4 route, the spines reflect it, and each leaf imports it into the right VRF by route target.</p>
+        <h3>Advertising BD subnets (pick one method and stick to it)</h3>
+        <div class="table-wrap"><table>
+            <tr><th>Method</th><th>Source of truth</th><th>Trade-off</th></tr>
+            <tr><td>Associate the L3Out <strong>on the BD</strong></td><td>The BD</td><td>Central per BD; less visible from the L3Out.</td></tr>
+            <tr><td><strong>Export Route Control Subnet</strong> on the external EPG</td><td>The L3Out</td><td>All routing control in one place; BD subnets and transit prefixes can mix in one list.</td></tr>
+            <tr><td><strong>Route profile</strong> (route map) on the L3Out</td><td>The L3Out</td><td>Most granular and familiar to router engineers; more objects.</td></tr>
+        </table></div>
+        <p>All three need the BD subnet scope set to <strong>Advertised Externally</strong>.</p>
+        <h3>Transit routing</h3>
+        <ol>
+            <li><strong>Classify</strong> local prefixes on each L3Out's external EPG (<em>External Subnets for External EPG</em>), e.g. <code>172.16.0.0/16</code> on L3Out A.</li>
+            <li><strong>Advertise</strong> the other side's prefixes (<em>Export Route Control Subnet</em>), e.g. <code>10.0.0.0/8</code> on L3Out A.</li>
+            <li><strong>Permit</strong> with a contract between the two external EPGs.</li>
+        </ol>
+        <p>Works on one leaf, across leaves, or within a single L3Out with several peers. For transit through <em>one</em> L3Out, split <code>0.0.0.0/0</code> classification into at least two more specific subnets (e.g. <code>0.0.0.0/1</code> and <code>128.0.0.0/1</code>).</p>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://www.cisco.com/c/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/guide-c07-743150.html" target="_blank" rel="noopener">ACI Fabric L3Out Guide</a><span class="v">white paper</span></li><li><a href="https://www.cisco.com/c/en/us/support/docs/software/aci-data-center/220938-implement-aci-transit-routing-multipod.pdf" target="_blank" rel="noopener">Implement ACI transit routing (PDF)</a><span class="v">TAC</span></li><li><a href="https://cisco.com/c/en/us/support/docs/cloud-systems-management/application-policy-infrastructure-controller-apic/218046-troubleshoot-aci-external-forwarding.pdf" target="_blank" rel="noopener">Troubleshoot ACI external forwarding (PDF)</a><span class="v">TAC</span></li></ul></div>
+    </section>
+
+    <!-- 10 -->
+    <section class="card" id="routectl">
+        <h2>Route control and verification</h2>
+        <h3>Routing protocol checklist</h3>
+        <div class="table-wrap"><table>
+            <tr><th>Protocol</th><th>Where configured</th><th>Adjacency checks</th><th>Verify</th></tr>
+            <tr><td><strong>OSPF</strong></td><td>L3Out root + OSPF interface profile</td><td>Area ID and type, timers, network type, <strong>MTU</strong> (L3Out default "inherit" is 9000; set it to match the peer)</td><td><code>show ip ospf neighbors vrf &lt;vrf&gt;</code></td></tr>
+            <tr><td><strong>EIGRP</strong></td><td>L3Out root + EIGRP interface profile</td><td>AS number, K-values, authentication</td><td><code>show ip eigrp neighbors vrf &lt;vrf&gt;</code></td></tr>
+            <tr><td><strong>BGP</strong></td><td>BGP peer connectivity profile (under the node or interface profile)</td><td>Peer reachability, remote AS, source address, eBGP multihop TTL</td><td><code>show bgp ipv4 unicast summary vrf &lt;vrf&gt;</code></td></tr>
+        </table></div>
+        <h3>Loop prevention with the VRF route tag</h3>
+        <p>Each VRF tags routes it redistributes into OSPF or EIGRP with <strong>4294967295</strong>, and the L3Out's inbound route map silently denies any prefix carrying that tag. That stops ACI relearning its own routes. If an external firewall leaks routes between two ACI VRFs, give each VRF a <strong>unique route tag</strong>, or the leaked routes are dropped.</p>
+        <h3>Route profiles</h3>
+        <p>ACI's route maps: <strong>match rules</strong> (prefix lists, community lists) plus <strong>set rules</strong> (local preference, community, metric). A route profile named <code>default-import</code> or <code>default-export</code> applies automatically to every prefix on that L3Out.</p>
+        <h3>Verification</h3>
+        <div class="table-wrap"><table>
+            <tr><th>Check</th><th>Command</th><th>Look for</th></tr>
+            <tr><td>External endpoint learning (L2)</td><td><code>show endpoint detail</code></td><td>MAC in the right tenant/EPG on the right port</td></tr>
+            <tr><td>Policy</td><td><code>show zoning-rule scope &lt;vrf_vnid&gt;</code></td><td>Rules with the right source/destination pcTags</td></tr>
+            <tr><td>Route learned</td><td><code>show ip route &lt;prefix&gt; vrf &lt;vrf&gt;</code></td><td>Prefix with next hop via the L3Out</td></tr>
+            <tr><td>BGP</td><td><code>show bgp ipv4 unicast summary vrf &lt;vrf&gt;</code></td><td>Established, prefixes received</td></tr>
+            <tr><td>OSPF / EIGRP</td><td><code>show ip ospf neighbors vrf &lt;vrf&gt;</code></td><td>FULL / up</td></tr>
+            <tr><td>Subnet → external EPG</td><td><code>vsh -c "show system internal policy-mgr prefix"</code></td><td>External subnet mapped to the right pcTag</td></tr>
+        </table></div>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://www.cisco.com/c/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/guide-c07-743150.html" target="_blank" rel="noopener">ACI Fabric L3Out Guide: route control, route tags, protocols</a><span class="v">white paper</span></li><li><a href="https://www.cisco.com/c/en/us/products/collateral/networking/cloud-networking/application-centric-infrastructure/contract-guide.html" target="_blank" rel="noopener">Contract Guide: L3Out EPGs and 0.0.0.0/0</a><span class="v">up to 6.0</span></li></ul></div>
+    </section>
+
+    <!-- 11 -->
+    <section class="card" id="services">
+        <h2>L4–L7 services and PBR</h2>
+        <p>ACI contracts act like a distributed, stateless ACL: good for coarse segmentation, but not a replacement for stateful firewalls, IPS or load balancers. You insert those devices into the path.</p>
+        <h3>Four ways to insert a service</h3>
+        <div class="table-wrap"><table>
+            <tr><th>Method</th><th>How</th><th>Downside</th></tr>
+            <tr><td>Device in consumer/provider EPGs</td><td>Service device is the default gateway for L2-only BDs</td><td>Low scale; all traffic forced through it</td></tr>
+            <tr><td>Device in its own EPG</td><td>Device interfaces in a dedicated EPG (VIPs, NAT)</td><td>Contract changes for every new EPG pair</td></tr>
+            <tr><td>VRF sandwich</td><td>L3Outs force inter-VRF traffic through the device</td><td>All-or-nothing; intra-VRF inspection is hard</td></tr>
+            <tr><td><strong>Service graph</strong></td><td>A template attached to an existing contract</td><td>Preferred: policy changes, not network changes</td></tr>
+        </table></div>
+        <h3>Service graph parts</h3>
+        <ul>
+            <li><strong>Service graph template</strong>: an ordered chain of <strong>function nodes</strong> (firewall, load balancer…), applied to a contract subject. A graph extends a contract; it doesn't replace it.</li>
+            <li><strong>Function node</strong>: one service in the chain, with two logical connectors.</li>
+            <li><strong>Logical L4–L7 device</strong>: the reusable description of the real device(s): ports, VLANs, HA cluster.</li>
+            <li>When applied, ACI <strong>renders</strong> the graph: VLANs, policies and <strong>shadow EPGs</strong> for the device interfaces.</li>
+        </ul>
+        <div class="callout new"><strong>ACI 5.0 and later: network-only graphs</strong>Service graphs now only change ACI forwarding. ACI no longer configures the firewall or load balancer itself (managed mode with device packages is gone), so you configure the device separately. This works with any vendor.</div>
+        <h3>Go-to/go-through vs Policy-Based Redirect</h3>
+        <div class="grid2">
+            <div class="mini"><h4>Traditional (passive)</h4><p>Forwarding follows the normal endpoint table. The device must be the hosts' gateway (go-to) or a transparent bridge (go-through) in the path.</p></div>
+            <div class="mini"><h4>PBR (active)</h4><p>The contract becomes a <strong>redirect</strong> zoning rule; the fabric steers matching traffic to the device's MAC (L1/L2) or IP+MAC (L3), whatever the topology.</p></div>
+        </div>
+        <p>Why PBR is preferred: <strong>selective</strong> (redirect only some filters, e.g. HTTP, and let the rest bypass), <strong>topology-independent</strong> (the firewall needn't be anyone's gateway), <strong>simpler operations</strong> (new EPGs need policy, not new firewall interfaces) and easy <strong>intra-VRF</strong> inspection.</p>
+        <h3>The four PBR objects</h3>
+        <div class="table-wrap"><table>
+            <tr><th>Object</th><th>Key settings</th></tr>
+            <tr><td><strong>Service BDs</strong></td><td>Dedicated BDs for the device interfaces. Unicast routing on; <strong>endpoint dataplane learning off</strong>; subnet for routed devices.</td></tr>
+            <tr><td><strong>L4–L7 PBR policy</strong></td><td>Redirect next hops: MAC (L1/L2) or IP+MAC (L3). Several next hops for load sharing, plus an IP SLA monitor for health.</td></tr>
+            <tr><td><strong>L4–L7 device</strong></td><td>Location, encapsulation, clustering (e.g. active/standby), function type (Go-To for routed), concrete and cluster interfaces.</td></tr>
+            <tr><td><strong>Service graph template</strong></td><td>Combines device and PBR policy. The <strong>Route Redirect</strong> box must be ticked. Applied to a contract.</td></tr>
+        </table></div>
+        <div class="callout warn"><strong>Why disable dataplane learning on service BDs</strong>The firewall returns redirected packets with Server A's source IP unchanged. The leaf attached to the firewall would then learn Server A as local there, and Server A's endpoint would flap between leaves, disrupting all its traffic. Recent releases may handle this automatically, but set it explicitly.</div>
+        <h3>A PBR flow, step by step</h3>
+        <svg class="diagram" viewBox="0 0 760 300" role="img" aria-label="PBR flow: Server A to Leaf 101, spine, Leaf 103 applies the redirect, firewall on Leaf 102 inspects, then delivery to Server B" font-family="Inter, sans-serif" font-size="13">
+            <defs><marker id="pbr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker></defs>
+            <text class="ink" x="24" y="26" font-size="15" font-weight="600">Consumer → firewall → provider (first packet)</text>
+            <rect class="pbox" x="310" y="46" width="140" height="44" rx="8"/><text class="ink" x="380" y="73" text-anchor="middle" font-weight="600">Spine (COOP)</text>
+            <rect class="box" x="60" y="150" width="140" height="44" rx="8"/><text class="ink" x="130" y="177" text-anchor="middle" font-weight="600">Leaf 101</text>
+            <rect class="box" x="310" y="150" width="140" height="44" rx="8"/><text class="ink" x="380" y="177" text-anchor="middle" font-weight="600">Leaf 102</text>
+            <rect class="box" x="560" y="150" width="140" height="44" rx="8"/><text class="ink" x="630" y="177" text-anchor="middle" font-weight="600">Leaf 103</text>
+            <rect class="fill" x="60" y="240" width="140" height="44" rx="8"/><text class="ink" x="130" y="267" text-anchor="middle">Server A</text>
+            <rect class="abox" x="310" y="240" width="140" height="44" rx="8"/><text class="ink" x="380" y="267" text-anchor="middle" font-weight="600">Firewall</text>
+            <rect class="fill" x="560" y="240" width="140" height="44" rx="8"/><text class="ink" x="630" y="267" text-anchor="middle">Server B</text>
+            <path class="line" d="M130 194V240"/><path class="line" d="M380 194V240"/><path class="line" d="M630 194V240"/>
+            <path class="acc-line" d="M150 150L322 92" marker-end="url(#pbr-a)"/>
+            <path class="acc-line" d="M450 68L660 148" marker-end="url(#pbr-a)"/>
+            <path class="acc-line" d="M572 150L454 93" marker-end="url(#pbr-a)" stroke-dasharray="5 4"/>
+            <path class="acc-line" d="M372 90V148" marker-end="url(#pbr-a)" stroke-dasharray="5 4"/>
+            <g font-size="11.5" font-weight="700">
+                <circle cx="218" cy="112" r="11" class="acc"/><text class="bt" x="218" y="116" text-anchor="middle">2</text>
+                <circle cx="556" cy="88" r="11" class="acc"/><text class="bt" x="556" y="92" text-anchor="middle">3</text>
+                <circle cx="718" cy="172" r="11" class="acc"/><text class="bt" x="718" y="176" text-anchor="middle">4</text>
+                <circle cx="498" cy="138" r="11" class="acc"/><text class="bt" x="498" y="142" text-anchor="middle">5</text>
+                <circle cx="350" cy="122" r="11" class="acc"/><text class="bt" x="350" y="126" text-anchor="middle">6</text>
+                <circle cx="104" cy="217" r="11" class="acc"/><text class="bt" x="104" y="221" text-anchor="middle">1</text>
+            </g>
+            <text class="quiet" x="740" y="26" text-anchor="end" font-size="11.5">dashed = redirected leg</text>
+        </svg>
+        <ol>
+            <li>Server A sends to its gateway on Leaf 101.</li>
+            <li>Leaf 101 doesn't know Server B's EPG yet, so it sends the packet to the spine proxy.</li>
+            <li>The spine finds Server B in COOP and forwards to Leaf 103.</li>
+            <li>Leaf 103 knows both EPGs and applies the <strong>redirect</strong> zoning rule.</li>
+            <li>Leaf 103 rewrites the destination MAC to the firewall's and sends it back to the spine.</li>
+            <li>The spine resolves the firewall's MAC to Leaf 102, which delivers it. The firewall inspects it and sends it back via Leaf 102; the fabric delivers it to Server B (a permit rule for the firewall's shadow EPG). The reply is redirected to the firewall's inside interface the same way, so the firewall sees both directions.</li>
+        </ol>
+        <h3>Symmetric PBR (scale-out)</h3>
+        <p>List several active nodes (different MAC+IP) in one PBR policy. The ingress leaf hashes <strong>source IP, destination IP and protocol</strong> by default to pick a node, so a flow always goes to the same one. To keep return traffic on the same node, you can use two PBR policies: source-IP hashing for consumer→provider, destination-IP hashing for provider→consumer.</p>
+        <h3>Verify</h3>
+<pre><code>leaf-102# show service redir info          ← destinations and health groups (disabled if IP SLA fails)
+leaf-101# show zoning-rule scope 3080193
+ Rule ID | SrcEPG | DstEPG | Action
+ 4130    | 16386  | 49156  | threshold_redir(destgrp-2)
+ 4230    | 49167  | 49156  | permit                     ← firewall shadow EPG → provider</code></pre>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://www.cisco.com/c/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/white-paper-c11-739971.html" target="_blank" rel="noopener">ACI Policy-Based Redirect Service Graph Design</a><span class="v">white paper</span></li><li><a href="https://www.cisco.com/c/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/white-paper-c11-2491213.html" target="_blank" rel="noopener">Service Graph Design with Cisco ACI</a><span class="v">5.2</span></li><li><a href="https://www.cisco.com/c/en/us/support/docs/cloud-systems-management/application-policy-infrastructure-controller-apic/218047-troubleshoot-aci-policy-based-redirect.html" target="_blank" rel="noopener">Troubleshoot ACI Policy-Based Redirect</a><span class="v">TAC</span></li><li><a href="https://www.cisco.com/c/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/aci-multi-site-service-node-integration-wp.html" target="_blank" rel="noopener">Multi-Site and service node integration</a><span class="v">6.1(4)+</span></li></ul></div>
+    </section>
+
+    <!-- 12 -->
+    <section class="card" id="vmware">
+        <h2>VMware integration</h2>
+        <p>VMM (Virtual Machine Manager) integration lets the APIC manage the virtual switch, so network and virtualisation teams stop trading tickets for VLANs and port groups.</p>
+        <div class="flow"><span class="step"><b>1</b>ACI admin creates a VMM domain: dynamic VLAN pool, AAEP, vCenter credentials</span><span class="arr">→</span><span class="step"><b>2</b>APIC creates an ACI-managed VDS in vCenter</span><span class="arr">→</span><span class="step"><b>3</b>VMware admin adds host vmnics to the VDS; LLDP/CDP maps hosts to leaf ports</span><span class="arr">→</span><span class="step"><b>4</b>Associate an EPG with the VMM domain → APIC creates a port group</span><span class="arr">→</span><span class="step"><b>5</b>VMware admin attaches VM NICs to that port group</span></div>
+        <ul>
+            <li>Port groups are named <code>Tenant|AppProfile|EPG</code> by default and get a VLAN from the <strong>dynamic</strong> pool.</li>
+            <li>Policy is pushed only to leaves where those VMs actually run: no static paths to maintain.</li>
+            <li>Endpoint Tracker shows each VM twice over: inventory from vCenter <strong>and</strong> data-plane learning, with its exact leaf and port.</li>
+        </ul>
+        <p><strong>Plan for:</strong> vSphere Enterprise Plus (needed for VDS), vCenter managing all hosts, a vCenter service account with the minimum privileges Cisco lists, access policies for ESXi uplinks, a dynamic VLAN pool, an AAEP for the VMM domain, and a choice of LLDP or CDP for host discovery.</p>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://www.cisco.com/c/en/us/support/docs/cloud-systems-management/application-policy-infrastructure-controller-apic/218032-troubleshoot-aci-vmm-integration.html" target="_blank" rel="noopener">Troubleshoot ACI VMM integration</a><span class="v">TAC</span></li><li><a href="https://www.cisco.com/c/dam/en/us/td/docs/Website/datacenter/aci/virtualization/matrix/virtmatrix.html" target="_blank" rel="noopener">ACI Virtualization Compatibility Matrix (vSphere versions per release)</a><span class="v">current</span></li></ul></div>
+    </section>
+
+    <!-- 13 -->
+    <section class="card" id="k8s">
+        <h2>Kubernetes integration</h2>
+        <p>Pods appear and disappear in seconds, default Kubernetes networking is a black box to network teams, and exposing services usually means layers of manual load balancing. The <strong>ACI CNI</strong> plug-in treats pods as first-class endpoints, like VMs and bare metal.</p>
+        <div class="table-wrap"><table>
+            <tr><th>Component</th><th>Runs as</th><th>Job</th></tr>
+            <tr><td><strong>ACI Containers Controller</strong></td><td>Deployment</td><td>Talks to the Kubernetes API and the APIC: IP address management, service VIPs, fabric policy.</td></tr>
+            <tr><td><strong>ACI Containers Host</strong></td><td>DaemonSet (every node)</td><td><code>opflex-agent</code> receives policy from the local leaf; <code>aci-containers-host</code> sets up pod interfaces.</td></tr>
+            <tr><td><strong>ACI Open vSwitch</strong></td><td>DaemonSet (every node)</td><td>A virtual ACI leaf inside each node: enforces contracts, routes, distributes services.</td></tr>
+        </table></div>
+        <p>It is a <strong>two-tier OpFlex</strong> design: the APIC pushes to the leaf, and the leaf caches and hands policy to the <code>opflex-agent</code> on each node. That is what lets it scale.</p>
+        <h3>LoadBalancer services, automatically</h3>
+        <p>Define a service as <code>type: LoadBalancer</code> and ACI builds the rest: an external EPG on the L3Out, a service graph with PBR that hashes traffic in hardware to worker nodes over the service VLAN, and OVS on the node balancing again to the pods (ClusterIP).</p>
+        <h3>One EPG, three worlds</h3>
+        <div class="table-wrap"><table>
+            <tr><th>Endpoint</th><th>How it joins <code>PROD-WEB-TIER</code></th></tr>
+            <tr><td>Bare-metal server</td><td>Static path: leaf 101, port 1/5, VLAN 10</td></tr>
+            <tr><td>VMware VM</td><td>Attached to the APIC-created port group</td></tr>
+            <tr><td>Kubernetes pod</td><td>Annotation <code>opflex.cisco.com/endpoint-group: {"tenant":"…","app-profile":"…","name":"PROD-WEB-TIER"}</code></td></tr>
+        </table></div>
+        <p>Example: the Yelb app gets EPGs for <code>ui</code>, <code>appserver</code>, <code>cache</code> and <code>db</code>; contracts allow ui→appserver and appserver→cache/db; each deployment is annotated with its EPG; and the UI service is exposed as a LoadBalancer.</p>
+        <p><strong>Plan for:</strong> supported ACI, ACI CNI and Kubernetes versions; a tools VM for <code>acc-provision</code>; a dedicated tenant/VRF/L3Out; an AAEP with the infra VLAN enabled; node, pod and service subnets; node, service and infra VLANs; and node uplink MTU of <strong>at least 1600, preferably 9000</strong>.</p>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://www.cisco.com/c/en/us/td/docs/switches/datacenter/aci/apic/sw/kb/b_Kubernetes_Integration_with_ACI.html" target="_blank" rel="noopener">Cisco ACI and Kubernetes Integration</a><span class="v">current</span></li><li><a href="https://www.cisco.com/c/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/white-paper-c11-743182.html" target="_blank" rel="noopener">ACI Kubernetes Design (incl. Calico/Cilium BGP designs)</a><span class="v">white paper</span></li></ul></div>
+    </section>
+
+    <!-- 14 -->
+    <section class="card" id="api">
+        <h2>Programming ACI</h2>
+        <p>ACI is API-first: the GUI, the CLI, Ansible, Python and Terraform all make calls to the same <strong>REST API</strong>, so anything you can click, you can automate. Requests are stateless, every object has its own URI, and payloads are JSON or XML. GET reads, POST creates or updates, DELETE removes.</p>
+        <h3>The object model (MIM)</h3>
+        <div class="table-wrap"><table>
+            <tr><th>Object</th><th>Class</th><th>RN (relative name)</th><th>DN (distinguished name)</th></tr>
+            <tr><td>Tenant</td><td><code>fvTenant</code></td><td><code>tn-Apress</code></td><td><code>uni/tn-Apress</code></td></tr>
+            <tr><td>Application profile</td><td><code>fvAP</code></td><td><code>ap-PROD_AP</code></td><td><code>uni/tn-Apress/ap-PROD_AP</code></td></tr>
+            <tr><td>EPG</td><td><code>fvAEPg</code></td><td><code>epg-FrontEnd</code></td><td><code>uni/tn-Apress/ap-PROD_AP/epg-FrontEnd</code></td></tr>
+            <tr><td>Bridge domain</td><td><code>fvBD</code></td><td><code>BD-FrontEnd_BD</code></td><td><code>uni/tn-Apress/BD-FrontEnd_BD</code></td></tr>
+        </table></div>
+        <h3>Discovery tools</h3>
+        <ul>
+            <li><strong>Model docs</strong> at <code>https://&lt;apic&gt;/model-doc/</code>: every class, property and naming rule.</li>
+            <li><strong>Show Debug Info</strong> (or the browser URL): shows the DN and class of whatever you select.</li>
+            <li><strong>Save As</strong> (right-click any object): exports it as ready-to-use JSON or XML.</li>
+            <li><strong>Visore</strong> at <code>https://&lt;apic&gt;/visore.html</code>: live object browser, query by class or DN.</li>
+            <li><strong>API Inspector</strong>: shows the exact URL, method and payload of every call the GUI makes. Do it once in the GUI, copy the call.</li>
+        </ul>
+        <h3>Building a request</h3>
+<pre><code>https://&lt;apic&gt;/api/{mo/&lt;dn&gt; | class/&lt;class&gt;}.json?&lt;options&gt;
+
+GET https://apic/api/class/fvBD.json?query-target-filter=wcard(fvBD.dn,"tn-Apress")
+{ "totalCount": "1", "imdata": [ { "fvBD": { "attributes": { "dn": "uni/tn-Apress/BD-FrontEnd_BD", ... } } } ] }</code></pre>
+        <h3>Four ways to automate</h3>
+        <div class="table-wrap"><table>
+            <tr><th>Path</th><th>Style</th><th>State</th><th>Best for</th></tr>
+            <tr><td><strong>Direct REST</strong> (curl, Postman, Python <code>requests</code>)</td><td>Imperative</td><td>Your code</td><td>Any language, no ACI libraries; you handle login, cookies and JSON</td></tr>
+            <tr><td><strong>Cobra SDK</strong> (Python)</td><td>Imperative</td><td>Your code</td><td>Custom Python apps; every MIM class is a Python object</td></tr>
+            <tr><td><strong>Ansible</strong> (<code>cisco.aci</code>)</td><td>Procedural, task-based</td><td>Stateless</td><td>Multi-vendor workflows; one module per object (<code>aci_tenant</code>, <code>aci_epg</code>…)</td></tr>
+            <tr><td><strong>Terraform</strong> (<code>CiscoDevNet/aci</code>)</td><td>Declarative</td><td><code>terraform.tfstate</code></td><td>Full lifecycle as code; detects and fixes drift</td></tr>
+        </table></div>
+<pre><code># Direct REST with Python requests
+import requests
+base = "https://apic"
+login = {"aaaUser": {"attributes": {"name": "admin", "pwd": "••••"}}}
+r = requests.post(f"{base}/api/aaaLogin.json", json=login, verify=False)
+token = r.json()["imdata"][0]["aaaLogin"]["attributes"]["token"]
+r = requests.get(f"{base}/api/node/class/fvTenant.json", cookies={"APIC-cookie": token}, verify=False)
+
+# The same idea with Cobra
+from cobra.model.pol import Uni
+from cobra.model.fv import Tenant
+from cobra.mit.request import ConfigRequest
+tenant = Tenant(Uni(''), 'Cobra_Tenant')
+cfg = ConfigRequest(); cfg.addMo(tenant)
+modir.commit(cfg)          # modir = logged-in MoDirectory session</code></pre>
+        <div class="callout warn"><strong>Lab code only</strong><code>verify=False</code> skips TLS certificate checks. Fine against a lab APIC; in production, trust the APIC certificate and keep credentials out of scripts.</div>
+        <h3>Beyond the basics</h3>
+        <ul>
+            <li><strong>Signature-based (pre-signed) requests</strong>: each call is signed with an X.509 private key, so there are no passwords or tokens to manage. Good for monitoring scripts.</li>
+            <li><strong>WebSocket subscriptions</strong>: subscribe to objects and get pushed a notification on every change, instead of polling. The basis for event-driven automation.</li>
+        </ul>
+        <p><strong>Start here:</strong> browse your fabric in Visore, repeat a GUI action with API Inspector open and replay it in Postman, then write a script or playbook that creates a tenant.</p>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://developer.cisco.com/docs/apic-rest-api-configuration-guide/" target="_blank" rel="noopener">APIC REST API Configuration Procedures</a><span class="v">6.0(2)+</span></li><li><a href="https://developer.cisco.com/site/apic-mim-ref-api/" target="_blank" rel="noopener">APIC Management Information Model reference</a><span class="v">current</span></li><li><a href="https://cobra.readthedocs.io/en/latest/getting-started.html" target="_blank" rel="noopener">Cobra SDK: getting started</a></li><li><a href="https://developer.cisco.com/docs/aci/cobra-sdk-downloads/" target="_blank" rel="noopener">Cobra SDK downloads (from your APIC)</a></li><li><a href="https://docs.ansible.com/ansible/latest/collections/cisco/aci/index.html" target="_blank" rel="noopener">Ansible cisco.aci collection</a><span class="v">current</span></li><li><a href="https://registry.terraform.io/providers/CiscoDevNet/aci/latest/docs" target="_blank" rel="noopener">Terraform CiscoDevNet/aci provider</a><span class="v">current</span></li><li><a href="https://developer.cisco.com/site/aci/" target="_blank" rel="noopener">Cisco DevNet ACI developer centre</a></li></ul></div>
+    </section>
+
+    <!-- 15 -->
+    <section class="card" id="test">
+        <h2>Self-test</h2>
+        <p>Tap a question to reveal the answer.</p>
+        <div class="test-actions">
+            <button class="btn" id="show-all"><i class="fas fa-eye"></i> Show all</button>
+            <button class="btn" id="hide-all"><i class="fas fa-eye-slash"></i> Hide all</button>
+        </div>
+        <div id="quiz">
+            <details class="q"><summary><span class="n">1</span>What does the VNID identify for bridged vs routed traffic?</summary><p>Bridged: the bridge domain. Routed: the VRF.</p></details>
+            <details class="q"><summary><span class="n">2</span>Which field in the iVXLAN header carries policy?</summary><p>The source group: the source EPG's pcTag (sClass).</p></details>
+            <details class="q"><summary><span class="n">3</span>Why is the iVXLAN UDP source port a hash?</summary><p>To give ECMP entropy so flows spread across spine links. The destination port is fixed at 48879.</p></details>
+            <details class="q"><summary><span class="n">4</span>How does an ARP broadcast reach other leaves in the BD?</summary><p>Encapsulated to the BD's GIPo multicast address and sent down an FTag tree rooted on a spine.</p></details>
+            <details class="q"><summary><span class="n">5</span>How does an egress leaf record a remote MAC?</summary><p>As a remote endpoint behind a <code>tunnelX</code> interface pointing to the ingress leaf's VTEP.</p></details>
+            <details class="q"><summary><span class="n">6</span>Default L2 unknown unicast mode, and what happens if the spine doesn't know the MAC?</summary><p>Hardware proxy; the spine drops the packet.</p></details>
+            <details class="q"><summary><span class="n">7</span>When should a BD use flood mode?</summary><p>For L2-only BDs and silent hosts not yet in COOP (e.g. hosts behind a legacy switch).</p></details>
+            <details class="q"><summary><span class="n">8</span>Default remote endpoint aging time?</summary><p>300 seconds.</p></details>
+            <details class="q"><summary><span class="n">9</span>A routed packet's destination isn't in the leaf's endpoint table. Where does it go?</summary><p>The pervasive BD-subnet route points to the spine proxy, which looks it up in COOP. Routed traffic is not flooded.</p></details>
+            <details class="q"><summary><span class="n">10</span>What is ARP gleaning?</summary><p>When the spine proxy can't find an IP, it drops the packet and asks every leaf with the destination BD to ARP for that IP, so the silent host replies and is learned.</p></details>
+            <details class="q"><summary><span class="n">11</span>What does a leaf store for a remote L3 endpoint?</summary><p>Only the IP (pointing to the remote VTEP). The MAC rewrite happens at the egress leaf.</p></details>
+            <details class="q"><summary><span class="n">12</span>Why do Multi-Site spines need translation tables?</summary><p>Each site's VNIDs and pcTags are locally significant. Spines translate the incoming VRF VNID and sClass to local (shadow) values.</p></details>
+            <details class="q"><summary><span class="n">13</span>Which tool traces a packet hop by hop across leaves, spines and pods?</summary><p>fTriage (it automates ELAM at each hop).</p></details>
+            <details class="q"><summary><span class="n">14</span>Which L2 extension method does Cisco recommend, and why?</summary><p>EPG extension: map the legacy VLAN statically to the existing EPG. It's simple and reuses the EPG's policy.</p></details>
+            <details class="q"><summary><span class="n">15</span>Does ACI take part in Spanning Tree?</summary><p>No. It doesn't run STP or send BPDUs; it floods received BPDUs within the same EPG and VLAN.</p></details>
+            <details class="q"><summary><span class="n">16</span>Three conditions for BPDU flooding between two external ports?</summary><p>Same physical domain/VLAN pool, same VLAN ID, same EPG.</p></details>
+            <details class="q"><summary><span class="n">17</span>Name the four steps of external routing.</summary><p>Learn (border leaf), distribute (MP-BGP), advertise (BD subnets), permit (contracts).</p></details>
+            <details class="q"><summary><span class="n">18</span>OSPF is up and routes are learned, but traffic fails. Most likely cause?</summary><p>No contract between the internal EPG and the L3Out external EPG.</p></details>
+            <details class="q"><summary><span class="n">19</span>Which external EPG subnet scope classifies traffic for policy?</summary><p>External Subnets for External EPG (longest prefix match; doesn't affect routing).</p></details>
+            <details class="q"><summary><span class="n">20</span>A BD subnet isn't being advertised. What scope must it have?</summary><p>Advertised Externally, plus the L3Out associated (on the BD, via an export subnet, or via a route profile).</p></details>
+            <details class="q"><summary><span class="n">21</span>Import Route Control Subnet has no effect. What's missing?</summary><p>Route Control Enforcement: Import on the L3Out.</p></details>
+            <details class="q"><summary><span class="n">22</span>What is route tag 4294967295 for?</summary><p>The default VRF tag on redistributed OSPF/EIGRP routes; inbound routes with it are denied, preventing loops.</p></details>
+            <details class="q"><summary><span class="n">23</span>Two advantages of PBR over a VRF sandwich?</summary><p>Selective redirection per filter, no need for the firewall to be the gateway, easy intra-VRF inspection, new EPGs need no new firewall interfaces (any two).</p></details>
+            <details class="q"><summary><span class="n">24</span>Which checkbox turns a service graph into PBR?</summary><p>Route Redirect, in the service graph template.</p></details>
+            <details class="q"><summary><span class="n">25</span>Why disable dataplane learning on a PBR service BD?</summary><p>Redirected packets come back from the firewall with the original source IP, so the service leaf would wrongly learn that endpoint and cause it to flap.</p></details>
+            <details class="q"><summary><span class="n">26</span>Which command shows PBR destinations and their health?</summary><p><code>show service redir info</code> on the leaf.</p></details>
+            <details class="q"><summary><span class="n">27</span>What does APIC create in vCenter when you associate an EPG with a VMM domain?</summary><p>A port group on the APIC-managed VDS, with a VLAN from the dynamic pool.</p></details>
+            <details class="q"><summary><span class="n">28</span>How is a Kubernetes deployment placed into an ACI EPG?</summary><p>With the annotation <code>opflex.cisco.com/endpoint-group</code> naming the tenant, app profile and EPG.</p></details>
+            <details class="q"><summary><span class="n">29</span>What is the DN of EPG <code>Web</code> in app profile <code>App</code> in tenant <code>Prod</code>?</summary><p><code>uni/tn-Prod/ap-App/epg-Web</code></p></details>
+            <details class="q"><summary><span class="n">30</span>Which tool shows the exact REST call behind a GUI click?</summary><p>API Inspector.</p></details>
+            <details class="q"><summary><span class="n">31</span>Which automation tool keeps a state file and corrects drift?</summary><p>Terraform (<code>terraform.tfstate</code>).</p></details>
+        </div>
+    </section>
+
+    <nav class="part-nav no-print" aria-label="Other parts">
+        <a href="cisco-aci-study-guide.html"><div class="lbl">← Part 1</div><div class="ttl">Architecture, fabric build, access policies and the tenant policy model</div></a>
+    </nav>
+
+    <div class="guide-end">
+        <a href="notes.html" class="btn btn-ghost"><i class="fas fa-arrow-left"></i> All study notes</a>
+        <a href="#" class="btn btn-ghost" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><i class="fas fa-arrow-up"></i> Back to top</a>
+    </div>
+
+</main>
+
+<!-- ══ FOOTER ════════════════════════════ -->
+<footer>
+    <div class="container footer-inner">
+        <span class="footer-copy">© <span data-year>2026</span> Gowtham Saminathan. All rights reserved.</span>
+        <div class="footer-socials">
+            <a href="mailto:mail@gowthams.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            <a href="https://linkedin.com/in/gowthamsaminathan" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/GowthamSaminathan" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        </div>
+    </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+<script>
+    // ── Self-test show/hide ───────────────────────
+    const qs = document.querySelectorAll('#quiz details');
+    document.getElementById('show-all').addEventListener('click', () => qs.forEach(d => d.open = true));
+    document.getElementById('hide-all').addEventListener('click', () => qs.forEach(d => d.open = false));
+
+    // ── Save as PDF (opens answers so they print) ─
+    document.getElementById('print-btn').addEventListener('click', () => {
+        const was = Array.from(qs).map(d => d.open);
+        qs.forEach(d => d.open = true);
+        window.print();
+        qs.forEach((d, i) => d.open = was[i]);
+    });
+</script>
+</body>
+</html>

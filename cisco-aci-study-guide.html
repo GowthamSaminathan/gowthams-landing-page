@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cisco ACI Study Guide: Architecture, Fabric Build &amp; Policy Model — Gowtham Saminathan</title>
+    <meta name="description" content="Study notes for Cisco ACI 6.1: leaf-spine and VXLAN, Nexus 9000 fabric rules, APIC cluster, Multi-Pod and Multi-Site, fabric bring-up, access policies, tenants, EPGs and contracts, with a self-test.">
+    <link rel="canonical" href="https://gowthams.com/cisco-aci-study-guide.html">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Gowtham Saminathan">
+    <meta property="og:title" content="Cisco ACI Study Guide — Part 1">
+    <meta property="og:description" content="Leaf-spine and VXLAN, APIC, fabric bring-up, access policies, tenants, EPGs and contracts — written for ACI 6.1, with a 27-question self-test.">
+    <meta property="og:url" content="https://gowthams.com/cisco-aci-study-guide.html">
+    <meta property="og:image" content="https://gowthams.com/assets/img/og-cisco-aci.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="article:modified_time" content="2026-12-08">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cisco ACI Study Guide — Part 1">
+    <meta name="twitter:description" content="Leaf-spine and VXLAN, APIC, fabric bring-up, access policies, tenants, EPGs and contracts — written for ACI 6.1, with a 27-question self-test.">
+    <meta name="twitter:image" content="https://gowthams.com/assets/img/og-cisco-aci.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/site.css">
+    <style>
+        .guide-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.9rem 1.2rem; margin-top:1.2rem; font-size:.8rem; color:var(--text-dim); }
+        .guide-actions span { display:inline-flex; align-items:center; gap:.4rem; }
+        .crumbs { font-size:.8rem; color:var(--text-dim); margin-bottom:1.2rem; display:flex; gap:.45rem; flex-wrap:wrap; }
+        .crumbs a { color:var(--primary); font-weight:500; }
+        .flow { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem; margin:.6rem 0 1rem; }
+        .flow .step { font-size:.8rem; font-weight:600; color:var(--text); background:var(--bg-subtle); border:1px solid var(--border); border-radius:8px; padding:.35rem .7rem; }
+        .flow .arr { color:var(--text-dim); font-weight:700; }
+        .diagram .good-line { stroke:var(--green); stroke-width:1.5; fill:none; }
+        .part-nav { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.6rem; }
+        .part-nav a { display:block; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--r); padding:1rem 1.2rem; transition:border-color .2s; }
+        .part-nav a:hover { border-color:var(--primary); }
+        .part-nav .lbl { font-size:.72rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:.1em; font-weight:700; }
+        .part-nav .ttl { font-size:.92rem; font-weight:600; color:var(--text); }
+        .part-nav .next { text-align:right; grid-column:2; }
+        @media (max-width:680px) { .part-nav { grid-template-columns:1fr; } .part-nav .next { grid-column:1; } }
+        .refs { margin-top:1.4rem; padding:1rem 1.15rem; border:1px dashed var(--border); border-radius:10px; background:var(--bg-subtle); }
+        .refs h4 { font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--primary); margin-bottom:.5rem; display:flex; align-items:center; gap:.4rem; }
+        .refs ul { margin:0 0 0 1.1rem; }
+        .refs li { font-size:.85rem; margin-bottom:.25rem; }
+        .refs a { color:var(--primary); font-weight:500; }
+        .refs a:hover { text-decoration:underline; }
+        [data-theme="dark"] .refs a, [data-theme="dark"] .refs h4, [data-theme="dark"] .toc a { color:#a5b4fc; }
+        .refs .v { font-size:.68rem; font-weight:600; color:var(--text-dim); border:1px solid var(--border); border-radius:4px; padding:0 .3rem; margin-left:.35rem; white-space:nowrap; }
+        .version-note { display:flex; gap:.7rem; align-items:flex-start; margin-top:1.2rem; padding:.85rem 1rem; border-radius:10px; background:var(--primary-bg); font-size:.84rem; color:var(--text-muted); line-height:1.6; max-width:720px; }
+        .version-note i { color:var(--primary); margin-top:.2rem; }
+        @media print { .refs a::after { content:" (" attr(href) ")"; font-size:.7rem; color:#555; word-break:break-all; } }
+        .guide-end { display:flex; flex-wrap:wrap; gap:.75rem; justify-content:space-between; align-items:center; }
+        html { scroll-padding-top:calc(var(--nav-h) + 1rem); }
+        h1 { font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,2.8rem); line-height:1.15; }
+        h2 { font-family:'Playfair Display',serif; font-size:clamp(1.4rem,2.5vw,1.75rem); line-height:1.2; margin-bottom:.8rem; }
+        h3 { font-size:1rem; font-weight:700; margin:1.5rem 0 .6rem; }
+        p { color:var(--text-muted); line-height:1.75; margin-bottom:.75rem; font-size:.92rem; }
+        strong { color:var(--text); font-weight:600; }
+        code { font-family:'JetBrains Mono',monospace; font-size:.82em; background:var(--bg-subtle); border:1px solid var(--border); border-radius:5px; padding:.08rem .35rem; color:var(--text); }
+        pre { background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; padding:1rem 1.1rem; overflow-x:auto; margin:.5rem 0 1rem; }
+        pre code { background:none; border:none; padding:0; font-size:.8rem; line-height:1.7; }
+        ul, ol { margin:0 0 1rem 1.3rem; }
+        li { color:var(--text-muted); font-size:.92rem; line-height:1.7; margin-bottom:.35rem; }
+
+        .container { max-width:900px; margin:0 auto; padding:0 2rem; }
+        /* Header */
+        .page-header { padding-top:calc(var(--nav-h) + 3rem); padding-bottom:2rem; }
+        .page-header h1 { margin-bottom:.6rem; }
+        .page-header p { max-width:640px; }
+        .back-link { display:flex; width:fit-content; align-items:center; gap:.4rem; font-size:.82rem; font-weight:500; color:var(--primary); margin-bottom:1.5rem; }
+        .meta-row { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:1rem; }
+        .tag { display:inline-block; font-size:.72rem; font-weight:600; padding:.2rem .65rem; border-radius:999px; background:var(--primary-bg); color:var(--primary); }
+
+        /* Cards */
+        .card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--r-lg); padding:1.9rem 1.8rem; margin-bottom:1.6rem; }
+        .toc ol { columns:2; column-gap:2rem; margin-bottom:0; }
+        .toc li { break-inside:avoid; }
+        .toc a { color:var(--primary); font-weight:500; }
+        .toc a:hover { text-decoration:underline; }
+
+        /* Tables */
+        .table-wrap { overflow-x:auto; margin:.5rem 0 1.1rem; }
+        table { width:100%; border-collapse:collapse; font-size:.85rem; }
+        th, td { padding:.55rem .65rem; text-align:left; border-bottom:1px solid var(--border); vertical-align:top; }
+        th { font-weight:700; color:var(--text); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; background:var(--bg-subtle); }
+        td { color:var(--text-muted); }
+        td strong { color:var(--text); }
+        .seq td, .seq th { text-align:center; }
+
+        /* Callouts */
+        .callout { border-radius:10px; padding:.9rem 1.1rem; margin:1rem 0; font-size:.88rem; color:var(--text-muted); }
+        .callout strong { display:block; margin-bottom:.2rem; }
+        .callout.tip { background:var(--primary-bg); }
+        .callout.warn { background:var(--amber-bg); }
+        .callout.story { background:var(--bg-subtle); border-left:3px solid var(--primary); }
+
+        /* Diagram */
+        .diagram { width:100%; height:auto; display:block; margin:1rem 0 .5rem; }
+        .diagram .box { fill:none; stroke:var(--text-dim); stroke-width:1.25; }
+        .diagram .ink { fill:var(--text); }
+        .diagram .quiet { fill:var(--text-muted); }
+        .diagram .bad { fill:var(--red); }
+        .diagram .good { fill:var(--green); }
+        .diagram .line { stroke:var(--text-dim); stroke-width:1.25; fill:none; }
+        .diagram .bad-line { stroke:var(--red); stroke-width:1.5; fill:none; }
+        .diagram .div { stroke:var(--text-dim); stroke-dasharray:4 4; }
+        .caption { font-size:.8rem; color:var(--text-dim); text-align:center; margin-bottom:1rem; }
+
+        /* Self-test */
+        details.q { border:1px solid var(--border); border-radius:10px; padding:.75rem 1rem; margin-bottom:.6rem; background:var(--bg-card); }
+        details.q summary { cursor:pointer; font-size:.9rem; font-weight:600; color:var(--text); list-style:none; display:flex; gap:.6rem; }
+        details.q summary::-webkit-details-marker { display:none; }
+        details.q summary .n { color:var(--primary); min-width:1.6rem; }
+        details.q[open] summary { margin-bottom:.4rem; }
+        details.q p { margin:0 0 0 2.2rem; }
+        .test-actions { display:flex; gap:.6rem; margin-bottom:1rem; }
+        .btn { display:inline-flex; align-items:center; gap:.5rem; padding:.5rem 1rem; border-radius:8px; font-size:.8rem; font-weight:600; color:var(--text); border:1.5px solid var(--border); }
+        .btn:hover { border-color:var(--primary); color:var(--primary); }
+
+        @media (max-width:680px) {
+            .container { padding:0 1.1rem; }
+            .card { padding:1.4rem 1.15rem; }
+            .toc ol { columns:1; }
+        }
+        @media print {
+            .back-link, .test-actions, .guide-actions, .guide-end { display:none !important; }
+            details.q p { display:block; }
+            .page-header { padding-top:0; }
+            .card { break-inside:avoid-page; border:none; padding:0; }
+            details.q { break-inside:avoid; }
+        }
+        /* ACI guide additions */
+        .diagram .fill { fill:var(--bg-subtle); stroke:var(--text-dim); stroke-width:1.25; }
+        .diagram .pbox { fill:var(--primary-bg); stroke:var(--primary); stroke-width:1.25; }
+        .diagram .gbox { fill:var(--green-bg); stroke:var(--green); stroke-width:1.25; }
+        .diagram .abox { fill:var(--amber-bg); stroke:var(--amber); stroke-width:1.25; }
+        .diagram .acc { fill:var(--primary); }
+        .diagram .amb { fill:var(--amber); }
+        .diagram .acc-line { stroke:var(--primary); stroke-width:1.5; fill:none; }
+        [data-theme="dark"] .diagram .acc { fill:#a5b4fc; }
+        [data-theme="dark"] .diagram .acc-line { stroke:#a5b4fc; }
+        .callout.new { background:var(--green-bg); border-left:3px solid var(--green); }
+        .callout.new strong { color:var(--green); }
+        .flow { row-gap:.55rem; }
+        .flow .step b { color:var(--primary); margin-right:.3rem; }
+        [data-theme="dark"] .flow .step b { color:#a5b4fc; }
+        .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:.9rem; margin:.6rem 0 1rem; }
+        .mini { background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; padding:.85rem 1rem; }
+        .mini h4 { font-size:.86rem; font-weight:700; color:var(--text); margin-bottom:.35rem; }
+        .mini p, .mini li { font-size:.85rem; margin-bottom:.3rem; }
+        .mini ul { margin-bottom:0; }
+        @media (max-width:680px) { .grid2 { grid-template-columns:1fr; } }
+        .diagram .bt { fill:#fff; }
+        [data-theme="dark"] .diagram .bt { fill:#1e1b4b; }
+    </style>
+</head>
+<body data-theme="light">
+
+<!-- ══ NAV ══════════════════════════════ -->
+<nav id="navbar">
+    <div class="container nav-inner">
+        <a href="index.html" class="nav-logo">Gowtham Saminathan</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#projects">Projects</a></li>
+            <li><a href="notes.html" class="active">Notes</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><i class="fas fa-moon" id="theme-icon"></i></button>
+            <button class="icon-btn hamburger" id="hamburger" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+        </div>
+    </div>
+</nav>
+<div id="mobile-nav">
+    <a href="index.html">Home</a>
+    <a href="index.html#projects">Projects</a>
+    <a href="notes.html">Notes</a>
+    <a href="index.html#contact">Contact</a>
+</div>
+
+<!-- ══ HEADER ═══════════════════════════ -->
+<header class="page-header">
+    <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>›</span><a href="notes.html">Notes</a><span>›</span><span>Cisco ACI · Part 1</span></nav>
+        <div class="eyebrow">Study Notes · Part 1</div>
+        <h1>Cisco ACI Study Guide: Architecture, Fabric Build &amp; Policy Model</h1>
+        <p>Why data centre networks moved to leaf-spine and VXLAN, how an ACI fabric is built and brought up, access policies, and the tenant policy model (VRFs, bridge domains, EPGs and contracts). A self-test at the end checks what stuck.</p>
+        <div class="meta-row">
+            <span class="tag primary">Cisco ACI</span><span class="tag green">ACI 6.1</span><span class="tag primary">APIC</span><span class="tag primary">Data Center</span><span class="tag primary">VXLAN</span><span class="tag primary">DCACI Prep</span>
+        </div>
+        <div class="version-note"><i class="fas fa-code-branch"></i><div><strong>Version:</strong> written for <strong>Cisco ACI 6.1</strong> (APIC 6.1(x) with Nexus 9000 ACI-mode switch software 16.1(x)). As of October 2026, Cisco's recommended releases are <strong>APIC 6.1(6g) / switch 16.1(6g)</strong> and <strong>APIC 6.0(9e) / switch 16.0(9e)</strong>. The examples come from ACI 5.2-era material; the concepts apply from 4.2 to 6.1, and green <em>ACI 6.x</em> boxes flag what has changed since. Each section ends with links to Cisco documentation; the tag beside each link shows the release it covers (<em>white paper</em> = Cisco design paper, <em>TAC</em> = Cisco troubleshooting tech note, <em>current</em> = kept up to date).</div></div>
+        <div class="guide-actions">
+            <span><i class="far fa-calendar"></i> Updated <time datetime="2026-12-08">8 Dec 2026</time></span>
+            <span><i class="far fa-clock"></i> 24 min read</span>
+            <button class="btn btn-ghost btn-sm" id="print-btn" type="button"><i class="fas fa-file-pdf"></i> Save as PDF</button>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <nav class="card toc" aria-label="Contents">
+        <h2>Contents</h2>
+        <ol>
+            <li><a href="#facts">Key facts to memorise</a></li>
+            <li><a href="#evolution">From three-tier to leaf-spine</a></li>
+            <li><a href="#hardware">Nexus 9000 hardware and fabric rules</a></li>
+            <li><a href="#underlay">Underlay control plane</a></li>
+            <li><a href="#apic">The APIC cluster</a></li>
+            <li><a href="#scale">Multi-Pod, Multi-Site and remote leaf</a></li>
+            <li><a href="#bringup">Bringing up the fabric</a></li>
+            <li><a href="#day0">Day-0 settings and operations</a></li>
+            <li><a href="#access">Access policies</a></li>
+            <li><a href="#vpc-example">Worked example: a vPC server</a></li>
+            <li><a href="#tenant">Tenant policy model</a></li>
+            <li><a href="#contracts">Contracts and pcTags</a></li>
+            <li><a href="#advanced">Segmentation at scale</a></li>
+            <li><a href="#test">Self-test</a></li>
+        </ol>
+    </nav>
+
+    <!-- 1 -->
+    <section class="card" id="facts">
+        <h2>Key facts to memorise</h2>
+        <ol>
+            <li>ACI has <strong>three pillars</strong>: a Nexus 9000 leaf-spine underlay, the <strong>APIC</strong> controller cluster, and the <strong>application policy model</strong>.</li>
+            <li>Every leaf connects to <strong>every spine</strong>. There are <strong>no leaf-to-leaf or spine-to-spine</strong> fabric links, and no Spanning Tree inside the fabric.</li>
+            <li>VXLAN uses a <strong>24-bit</strong> ID: about <strong>16 million</strong> segments, against 4,096 VLANs.</li>
+            <li>Underlay protocols: <strong>IS-IS</strong> carries VTEP reachability, <strong>COOP</strong> keeps the spine endpoint database, <strong>MP-BGP</strong> spreads external routes (spines are route reflectors).</li>
+            <li>The APIC is the <strong>management plane</strong> only. It is not in the data path, and the fabric keeps forwarding if every APIC is down.</li>
+            <li>APIC data is split into <strong>shards with 3 replicas</strong>. Lose the majority of a 3-node cluster and the survivor is <strong>read-only</strong>.</li>
+            <li><strong>Fabric ID, infra VLAN and TEP pool</strong> are set in the APIC setup wizard and cannot be changed without wiping the fabric.</li>
+            <li>A <strong>Node ID</strong> (101–4000) is permanent; changing it means decommissioning the switch.</li>
+            <li>Access policy chain: <strong>Switch profile → Interface profile → Interface policy group → AAEP → Domain → VLAN pool</strong>. No AAEP, no traffic.</li>
+            <li>The <strong>domain</strong> is the only link between tenant policy and access policy.</li>
+            <li>Tenant hierarchy: <strong>Tenant → VRF → Bridge domain → EPG</strong> (EPGs sit in an application profile).</li>
+            <li>Inside an EPG traffic is <strong>allowed</strong>; between EPGs it is <strong>denied</strong> until a contract permits it.</li>
+            <li>A contract's <strong>consumer</strong> starts the conversation; the <strong>provider</strong> offers the service. Contracts are <strong>stateless</strong>.</li>
+            <li>Contracts are enforced as <strong>zoning rules</strong> between EPG <strong>pcTags</strong> (also called class IDs or sClass), not IP ACLs.</li>
+        </ol>
+    </section>
+
+    <!-- 2 -->
+    <section class="card" id="evolution">
+        <h2>From three-tier to leaf-spine</h2>
+        <h3>The classic three-tier design</h3>
+        <p>Data centres of the 1990s copied the campus model: <strong>core</strong> (high-speed backbone), <strong>aggregation</strong> (joins access switches and hosts firewalls and load balancers) and <strong>access</strong> (connects servers). It suited client-server applications, where most traffic entered and left the building.</p>
+        <h3>Why it stopped scaling</h3>
+        <div class="table-wrap"><table>
+            <tr><th>Problem</th><th>What happened</th></tr>
+            <tr><td><strong>Spanning Tree</strong></td><td>STP blocks redundant uplinks, so paid-for bandwidth sits idle. A flapping port sends a Topology Change Notification (TCN), which ages out MAC tables and floods traffic across the whole domain.</td></tr>
+            <tr><td><strong>VLAN limit</strong></td><td>The 12-bit 802.1Q tag allows only 4,096 segments, too few for large multi-tenant sites.</td></tr>
+            <tr><td><strong>Virtualisation</strong></td><td>From 1999, VMware put many VMs on one host. vMotion needs Layer 2 between hosts, which forced large, flat L2 domains and made the STP problems worse.</td></tr>
+            <tr><td><strong>Traffic shift</strong></td><td>Microservices made <strong>east-west</strong> (server-to-server) traffic dominant. Cisco's Global Cloud Index put it at about <strong>86%</strong> of data-centre traffic in 2020. Three-tier was built for <strong>north-south</strong>.</td></tr>
+        </table></div>
+        <p>Workarounds such as port channels and vPC/MLAG (links look like one to STP), VSS and stacking, and VRFs for tenant separation helped, but added complexity, and STP still ran underneath as a failsafe.</p>
+        <h3>The answer: Clos leaf-spine with a VXLAN overlay</h3>
+        <ul>
+            <li><strong>Leaf</strong> switches connect every endpoint: servers, firewalls, routers.</li>
+            <li><strong>Spine</strong> switches connect only leaves. Every leaf links to every spine, so any two servers are at most two hops apart and all paths are active (ECMP).</li>
+            <li>Leaf-spine links are <strong>Layer 3</strong>, which removes STP. <strong>VXLAN</strong> (MAC-in-UDP) carries Layer 2 frames across that routed underlay, so applications still get L2 adjacency anywhere in the fabric.</li>
+        </ul>
+        <p>Managing hundreds of such switches box by box through the CLI is slow and error-prone. ACI adds central policy, automation and visibility on top: it covers STP elimination, east-west scale, L2/L3 services over one fabric, multi-tenancy, least-privilege security, automation and telemetry.</p>
+        <div class="callout story"><strong>The mindset change</strong>Traditional networking configures switches, interfaces, VLANs and ACLs. In ACI you describe what the application needs (which groups talk, on which ports) and the fabric turns that intent into switch configuration.</div>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://www.cisco.com/c/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/white-paper-c11-737909.html" target="_blank" rel="noopener">Cisco ACI Design Guide</a><span class="v">white paper</span></li><li><a href="https://www.cisco.com/c/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/solution-overview-c22-741487.html" target="_blank" rel="noopener">Cisco ACI solution overview</a><span class="v">current</span></li></ul></div>
+    </section>
+
+    <!-- 3 -->
+    <section class="card" id="hardware">
+        <h2>Nexus 9000 hardware and fabric rules</h2>
+        <p>ACI runs only on <strong>Nexus 9000</strong> switches built on Cisco <strong>CloudScale ASICs</strong>. The silicon does the heavy lifting: single-pass VXLAN bridging and routing, wire-rate <strong>MACsec</strong> and <strong>CloudSec</strong> encryption, egress buffering that avoids head-of-line blocking (with DBP, AFD and DPP tuning for "elephant" and "mice" flows), and on-chip flow tables that feed telemetry to Nexus Dashboard.</p>
+        <div class="callout warn"><strong>TCAM profiles need a reboot</strong>Forwarding scale (LPM routes, policy entries, IPv4 or MAC scale) is tuned with TCAM profiles. Changing a profile requires a switch reload, so choose it before production.</div>
+        <div class="table-wrap"><table>
+            <tr><th>Platform</th><th>Role</th><th>Notes</th></tr>
+            <tr><td><strong>Nexus 9500</strong> modular (9504, 9508, 9516)</td><td>Spine, or high-density leaf</td><td>Internal leaf-spine: fabric modules act as internal spines; redundant supervisors and system controllers.</td></tr>
+            <tr><td><strong>Nexus 9300</strong> fixed (1–2 RU)</td><td>Leaf, compact spine</td><td>The model decides the role (leaf-only, spine-only or both), port speeds and TCAM scale. Example: 93180YC-FX is leaf-only (10/25G access); 9316D-GX can be leaf or spine (100/400G).</td></tr>
+        </table></div>
+        <h3>Fabric topology rules</h3>
+        <svg class="diagram" viewBox="0 0 760 320" role="img" aria-label="ACI leaf-spine fabric: every leaf connects to every spine; APICs and servers connect to leaves" font-family="Inter, sans-serif" font-size="13">
+            <text class="ink" x="24" y="26" font-size="15" font-weight="600">Every leaf connects to every spine — nothing else in the fabric</text>
+            <rect class="pbox" x="230" y="52" width="140" height="44" rx="8"/><text class="ink" x="300" y="79" text-anchor="middle" font-weight="600">Spine 1</text>
+            <rect class="pbox" x="450" y="52" width="140" height="44" rx="8"/><text class="ink" x="520" y="79" text-anchor="middle" font-weight="600">Spine 2</text>
+            <g class="line">
+                <path d="M300 96L125 182"/><path d="M300 96L295 182"/><path d="M300 96L465 182"/><path d="M300 96L635 182"/>
+                <path d="M520 96L125 182"/><path d="M520 96L295 182"/><path d="M520 96L465 182"/><path d="M520 96L635 182"/>
+            </g>
+            <text class="quiet" x="24" y="122" font-size="11.5">L3 point-to-point links, 40G+</text>
+            <text class="quiet" x="24" y="138" font-size="11.5">IS-IS underlay, ECMP</text>
+            <rect class="box" x="60" y="182" width="130" height="44" rx="8"/><text class="ink" x="125" y="209" text-anchor="middle" font-weight="600">Leaf 101</text>
+            <rect class="box" x="230" y="182" width="130" height="44" rx="8"/><text class="ink" x="295" y="209" text-anchor="middle" font-weight="600">Leaf 102</text>
+            <rect class="box" x="400" y="182" width="130" height="44" rx="8"/><text class="ink" x="465" y="209" text-anchor="middle" font-weight="600">Leaf 103</text>
+            <rect class="box" x="570" y="182" width="130" height="44" rx="8"/><text class="ink" x="635" y="209" text-anchor="middle" font-weight="600">Border leaf 104</text>
+            <path class="line" d="M125 226V262"/><path class="line" d="M295 226V262"/>
+            <rect class="gbox" x="60" y="262" width="300" height="40" rx="8"/><text class="ink" x="210" y="287" text-anchor="middle" font-weight="600">APIC cluster (3+ nodes, dual-homed)</text>
+            <path class="line" d="M465 226V262"/>
+            <rect class="fill" x="400" y="262" width="130" height="40" rx="8"/><text class="ink" x="465" y="287" text-anchor="middle">Servers</text>
+            <path class="line" d="M635 226V262"/>
+            <rect class="fill" x="570" y="262" width="130" height="40" rx="8"/><text class="ink" x="635" y="287" text-anchor="middle">WAN routers</text>
+        </svg>
+        <p class="caption">APICs, servers, firewalls and external routers all attach to leaves. Spines connect only to leaves (and to the IPN/ISN in multi-pod or multi-site designs).</p>
+        <ul>
+            <li><strong>Full mesh leaf-to-spine.</strong> No east-west links between spines or between leaves, so there is no loop for STP to break.</li>
+            <li><strong>Pure L3 underlay.</strong> Fabric links are L3 point-to-point (IP unnumbered) and must be at least <strong>40G</strong>.</li>
+            <li><strong>Automatic wiring checks.</strong> LLDP discovers the topology; a port cabled wrongly (for example leaf to leaf) is suspended.</li>
+            <li><strong>Simple growth.</strong> Add spines for more fabric bandwidth; add leaves for more access ports.</li>
+        </ul>
+        <h3>Multi-tier fabric</h3>
+        <p>Tier-2 leaves can connect to tier-1 leaves instead of directly to spines. There is no functional difference between the tiers: endpoints, APICs and L3Outs can attach to either. It helps with cabling distance (tier-1 end-of-row, tier-2 top-of-rack) and lets cheap copper switches such as the Nexus 9348GC-FXP serve as a tier-2 management layer.</p>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://www.cisco.com/c/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/white-paper-c11-737909.html" target="_blank" rel="noopener">Cisco ACI Design Guide (hardware, topology, multi-tier)</a><span class="v">white paper</span></li><li><a href="https://www.cisco.com/c/en/us/support/cloud-systems-management/application-policy-infrastructure-controller-apic/products-verified-scalability-guides-list.html" target="_blank" rel="noopener">Verified Scalability Guides, by release</a><span class="v">current</span></li></ul></div>
+    </section>
+
+    <!-- 4 -->
+    <section class="card" id="underlay">
+        <h2>Underlay control plane</h2>
+        <p>All of this runs automatically in the <code>overlay-1</code> VRF of the <code>infra</code> tenant. You don't configure it, but you troubleshoot with it.</p>
+        <div class="table-wrap"><table>
+            <tr><th>Protocol</th><th>Job</th><th>Detail</th></tr>
+            <tr><td><strong>IS-IS</strong></td><td>Underlay routing</td><td>Advertises each switch's <strong>VTEP</strong> (VXLAN tunnel endpoint) address, so every leaf can reach every other. Also builds the multicast trees used for flooding.</td></tr>
+            <tr><td><strong>COOP</strong> (Council of Oracle Protocol)</td><td>Endpoint database</td><td>Leaves ("citizens") report each locally learned MAC and IP to the spines ("oracles"). Every spine holds a complete, synchronised table of where each endpoint lives.</td></tr>
+            <tr><td><strong>MP-BGP</strong></td><td>External routes</td><td>Border leaves learn outside prefixes and share them with all leaves as VPNv4/v6 routes. Spines act as <strong>route reflectors</strong>. Between pods and sites it also carries endpoints (L2VPN EVPN).</td></tr>
+        </table></div>
+        <p>When a host sends a packet, the ingress leaf wraps it in a VXLAN header whose <strong>outer IP addresses are the source and destination leaf VTEPs</strong>. The spines only route on that outer header. Part 2 follows this packet journey in detail.</p>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://www.cisco.com/c/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/white-paper-c11-739989.html" target="_blank" rel="noopener">ACI Fabric Endpoint Learning (COOP and endpoint tables)</a><span class="v">white paper</span></li><li><a href="https://www.cisco.com/c/dam/en/us/td/docs/switches/datacenter/aci/apic/sw/4-x/troubleshooting/Cisco_TroubleshootingApplicationCentricInfrastructureSecondEdition.pdf" target="_blank" rel="noopener">Troubleshooting Cisco ACI, Second Edition (free book, PDF)</a><span class="v">4.2</span></li></ul></div>
+    </section>
+
+    <!-- 5 -->
+    <section class="card" id="apic">
+        <h2>The APIC cluster</h2>
+        <p>The <strong>Application Policy Infrastructure Controller</strong> is the single point of management: policy repository, switch registration and firmware upgrades, faults, events and audit logs, integrations (hypervisors, container platforms, L4–L7 devices) and a fully documented <strong>northbound REST API</strong>.</p>
+        <div class="callout tip"><strong>Management plane, not control plane</strong>The APIC is not in the data path and does not compute forwarding (unlike OpenFlow controllers). It pushes policy to the switches with <strong>OpFlex</strong>, and each switch renders it into local configuration. If all APICs go offline, traffic keeps flowing; you just can't make changes.</div>
+        <h3>Sharding and quorum</h3>
+        <ul>
+            <li>The APIC database is split into <strong>shards</strong>. Each shard has exactly <strong>three replicas</strong> across the cluster: one leader (read/write) and two read-only followers.</li>
+            <li>A shard stays writeable only while a <strong>majority</strong> of its replicas are up. If a 3-node cluster loses two nodes, the remaining one becomes <strong>read-only</strong>.</li>
+            <li>A 5- or 7-node cluster manages more switches, but data redundancy stays at three replicas.</li>
+            <li>Sizing rule of thumb: a 3-node cluster for up to about <strong>80 leaves</strong>. In Multi-Pod, spread APICs across pods and consider a standby APIC in a remote pod.</li>
+        </ul>
+        <div class="callout new"><strong>ACI 6.x: APIC hardware</strong>The source material mentions APIC-M3/L3 (UCS C220 M5). Current appliances are <strong>APIC-M4/L4</strong> (need APIC 5.3(1) or 6.0(2) and later) and <strong>APIC-G5</strong> (needs 6.1(4) or later). M = medium (up to about 1,200 edge ports), L = large. All APICs in a cluster must run the same release; from 6.0(2) a replacement APIC is auto-upgraded to match the cluster.</div>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://www.cisco.com/c/en/us/td/docs/dcn/whitepapers/cisco-apic-g5-cluster-migration-guide-614.html" target="_blank" rel="noopener">APIC M1–M4/L1–L4 to APIC-G5 cluster migration</a><span class="v">6.1(4)</span></li><li><a href="https://www.cisco.com/c/en/us/td/docs/dcn/whitepapers/cisco-apic-cluster-migration-guide-602.html" target="_blank" rel="noopener">APIC M1–M3/L1–L3 to M4/L4 cluster migration</a><span class="v">6.0(2)</span></li><li><a href="https://www.cisco.com/c/en/us/support/cloud-systems-management/application-policy-infrastructure-controller-apic/products-verified-scalability-guides-list.html" target="_blank" rel="noopener">Verified Scalability Guides (cluster size vs leaf count)</a><span class="v">current</span></li></ul></div>
+    </section>
+
+    <!-- 6 -->
+    <section class="card" id="scale">
+        <h2>Multi-Pod, Multi-Site and remote leaf</h2>
+        <div class="table-wrap"><table>
+            <tr><th>Design</th><th>Control plane</th><th>Management</th><th>Key facts</th></tr>
+            <tr><td><strong>Stretched fabric</strong> (legacy)</td><td>One IS-IS/COOP domain across up to 3 sites; a failure can hit the whole fabric</td><td>One APIC cluster spread over sites</td><td>Superseded by Multi-Pod</td></tr>
+            <tr><td><strong>Multi-Pod</strong></td><td>Separate IS-IS/COOP per pod; <strong>MP-BGP EVPN</strong> between pods</td><td>One APIC cluster (one fabric)</td><td>Pods joined by an <strong>Inter-Pod Network (IPN)</strong>; up to <strong>50 ms RTT</strong> between pods</td></tr>
+            <tr><td><strong>Multi-Site</strong></td><td>Fully independent fabrics</td><td>One APIC cluster per site, plus <strong>Nexus Dashboard Orchestrator (NDO)</strong> on top</td><td>Joined by an <strong>Inter-Site Network (ISN)</strong>; complete fault isolation; CloudSec encryption between spines</td></tr>
+            <tr><td><strong>Remote leaf</strong></td><td>Leaf joins the main fabric over a routed WAN</td><td>Main site APICs</td><td>Under <strong>300 ms RTT</strong>; as little as <strong>10 Mbps</strong> (since 4.2(4)); for edge or colo sites without spines</td></tr>
+        </table></div>
+        <h3>IPN requirements (Multi-Pod)</h3>
+        <p>The IPN is any L3 network you build and run yourself; the APIC does not manage it. It must provide:</p>
+        <ul>
+            <li><strong>Spine-facing sub-interfaces tagged VLAN 4</strong> (<code>encapsulation dot1q 4</code>, not configurable).</li>
+            <li><strong>OSPF or eBGP</strong> with the spines, to exchange TEP prefixes.</li>
+            <li><strong>Higher MTU</strong>: at least the largest packet plus 50 bytes of VXLAN overhead. Use jumbo frames (9150 or more on the IPN).</li>
+            <li><strong>DHCP relay</strong> to the APIC TEP addresses in the seed pod, so new pods can be discovered.</li>
+            <li><strong>PIM Bidir</strong> multicast for BUM traffic, with phantom RPs for the GIPo range (default <code>225.0.0.0/15</code>).</li>
+            <li><strong>QoS</strong>: trust and prioritise ACI control traffic (DSCP CS4 and EF).</li>
+        </ul>
+        <p>The ISN for Multi-Site is simpler: no multicast and no DHCP relay. Spines replicate BUM traffic themselves (head-end replication).</p>
+        <h3>Planning order</h3>
+        <div class="flow"><span class="step"><b>1</b>Geography and fault domains</span><span class="arr">→</span><span class="step"><b>2</b>Fabric scale (racks, ports, speeds)</span><span class="arr">→</span><span class="step"><b>3</b>APIC cluster size and placement</span><span class="arr">→</span><span class="step"><b>4</b>DCI: multicast? MTU? If no multicast, prefer Multi-Site</span></div>
+        <div class="callout new"><strong>ACI 6.x: naming updates</strong>NDO now runs as a service on <strong>Nexus Dashboard</strong>. Cloud ACI (extending policy into AWS and Azure) originally used a Cloud APIC with CSR 1000v routers; Cisco has since renamed Cloud APIC <strong>Cisco Cloud Network Controller</strong>, and the virtual routers are now Catalyst 8000V. Multi-Pod can also connect two pods' spines back to back without an IPN (from 5.2(3)).</div>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://www.cisco.com/c/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/white-paper-c11-737855.html" target="_blank" rel="noopener">ACI Multi-Pod White Paper</a><span class="v">white paper</span></li><li><a href="https://www.cisco.com/c/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/white-paper-c11-739714.html" target="_blank" rel="noopener">Multi-Pod configuration (IPN, DHCP relay, PIM)</a><span class="v">4.2</span></li><li><a href="https://www.cisco.com/c/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/white-paper-c11-739609.html" target="_blank" rel="noopener">ACI Multi-Site Architecture White Paper</a><span class="v">white paper</span></li><li><a href="https://www.cisco.com/c/en/us/td/docs/dcn/whitepapers/cisco-multi-site-deployment-guide-for-aci-fabrics.html" target="_blank" rel="noopener">Multi-Site Deployment Guide for ACI Fabrics</a><span class="v">current</span></li><li><a href="https://www.cisco.com/c/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/white-paper-c11-740861.html" target="_blank" rel="noopener">ACI Remote Leaf Architecture White Paper</a><span class="v">white paper</span></li></ul></div>
+    </section>
+
+    <!-- 7 -->
+    <section class="card" id="bringup">
+        <h2>Bringing up the fabric</h2>
+        <h3>Step 1: every switch must run the ACI image</h3>
+        <p>Switches ordered for ACI ship with the right image. Others must be converted from NX-OS mode. A wrong image is a common cause of discovery failure.</p>
+<pre><code>switch# copy usb1:&lt;aci-image&gt;.bin bootflash:
+switch(config)# no boot nxos
+switch(config)# boot aci bootflash:&lt;aci-image&gt;.bin
+switch# copy running-config startup-config
+switch# reload
+# after reload, log in as admin (no password) and make it permanent:
+setup-bootvars &lt;aci-image&gt;.bin</code></pre>
+        <p>BIOS/FPGA mismatch warnings right after conversion are expected; the first APIC-managed upgrade fixes them.</p>
+        <h3>Step 2: the APIC setup wizard</h3>
+        <p>Configure the CIMC (out-of-band server management) first, then run the wizard from the console. Values must match on every APIC in the cluster.</p>
+        <div class="table-wrap"><table>
+            <tr><th>Parameter</th><th>Notes</th></tr>
+            <tr><td><strong>Fabric ID</strong></td><td>Unique per fabric. <strong>Cannot be changed</strong> without a factory reset.</td></tr>
+            <tr><td><strong>Infra VLAN</strong></td><td>Carries APIC-to-switch traffic (4093 in many examples). <strong>Cannot be changed</strong> without a factory reset; pick one that clashes with nothing else.</td></tr>
+            <tr><td><strong>TEP pool</strong></td><td>Address pool for VTEPs on all fabric nodes, e.g. <code>10.0.0.0/16</code>. Must not overlap anything routed in the fabric.</td></tr>
+            <tr><td><strong>GIPo pool</strong></td><td>Multicast range for bridge domains (default <code>225.0.0.0/15</code>).</td></tr>
+            <tr><td>Fabric name, controller ID, pod ID, OOB IP</td><td>Cluster name, this APIC's number (1, 2, 3…), the pod it sits in, and its management address.</td></tr>
+        </table></div>
+        <p>To rerun the wizard on an APIC: <code>acidiag touch clean</code>, <code>acidiag touch setup</code>, then <code>acidiag reboot</code>.</p>
+        <h3>Step 3: discovery</h3>
+        <div class="flow"><span class="step"><b>1</b>APIC sends LLDP (role = APIC, infra VLAN)</span><span class="arr">→</span><span class="step"><b>2</b>Leaf programs the infra VLAN</span><span class="arr">→</span><span class="step"><b>3</b>Leaf sends DHCP Discover; appears in <em>Nodes Pending Registration</em></span><span class="arr">→</span><span class="step"><b>4</b>Admin registers it; APIC offers a TEP IP</span><span class="arr">→</span><span class="step"><b>5</b>Leaf downloads policy over IFM</span><span class="arr">→</span><span class="step"><b>6</b>Spines found via that leaf, then other leaves</span><span class="arr">→</span><span class="step"><b>7</b>APICs find each other and cluster</span></div>
+        <h3>Step 4: register nodes with a numbering plan</h3>
+        <p>Register switches under <strong>Fabric › Inventory › Fabric Membership › Nodes Pending Registration</strong> with a Node ID (101–4000), name and pod ID. The <strong>Node ID is permanent</strong> and referenced throughout policy, so plan a convention. One example:</p>
+        <div class="table-wrap"><table>
+            <tr><th>Pod</th><th>Role</th><th>Small fabric</th><th>Large fabric</th></tr>
+            <tr><td>Pod 1</td><td>Leaf</td><td>101–190</td><td>200–399</td></tr>
+            <tr><td>Pod 1</td><td>Spine</td><td>191–199</td><td>110–119</td></tr>
+            <tr><td>Pod 2</td><td>Leaf</td><td>201–290</td><td>400–599</td></tr>
+            <tr><td>Pod 2</td><td>Spine</td><td>291–299</td><td>121–129</td></tr>
+        </table></div>
+        <h3>Troubleshooting discovery</h3>
+        <p>Start with <code>show discoveryissues</code> on the switch console (available from 4.2).</p>
+        <div class="table-wrap"><table>
+            <tr><th>Symptom</th><th>Check</th><th>Commands</th></tr>
+            <tr><td>Switch not seen by APIC</td><td>Cabling, LLDP, <code>infra-vlan-mismatch</code></td><td><code>show lldp neighbors</code>, <code>moquery -c lldpIf -f 'lldp.If.wiringIssues!=""'</code></td></tr>
+            <tr><td>Seen, but no TEP IP</td><td>Infra VLAN and DHCP</td><td><code>show vlan encap-id &lt;infra-vlan&gt;</code>, <code>tcpdump -ni kpm_inb port 67 or 68</code></td></tr>
+            <tr><td>Has IP, stuck discovering</td><td>Reachability to APIC</td><td><code>iping -V overlay-1 &lt;apic-tep&gt;</code>, <code>moquery -c pconsBootStrap</code></td></tr>
+            <tr><td>Registration fails</td><td>Version and certificate</td><td><code>show version</code>, <code>openssl x509 -noout -subject -in /securedata/ssl/server.crt</code></td></tr>
+        </table></div>
+        <div class="callout new"><strong>ACI 6.x: no more long-lived releases</strong>Older guidance said to stay on long-lived trains such as 4.2 or 5.2. From ACI 6.0, Cisco dropped the long-lived/short-lived labels: each major release (6.0, 6.1…) gets a fixed lifecycle and becomes a recommended release during it. Check Cisco's recommended-release page before you image switches.</div>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://www.cisco.com/c/en/us/td/docs/switches/datacenter/aci/apic/sw/recommended-release/b_Recommended_Cisco_ACI_Releases.html" target="_blank" rel="noopener">Recommended Cisco ACI releases</a><span class="v">current</span></li><li><a href="https://www.cisco.com/c/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/softwarep-lifecycle-support-aci-pb.html" target="_blank" rel="noopener">ACI software release lifecycle</a><span class="v">6.x</span></li><li><a href="https://www.cisco.com/c/en/us/support/docs/cloud-systems-management/application-policy-infrastructure-controller-apic/218031-troubleshoot-aci-fabric-discovery-init.html" target="_blank" rel="noopener">Troubleshoot ACI fabric discovery — initial setup</a><span class="v">TAC</span></li><li><a href="https://www.cisco.com/c/dam/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/learning-cisco-aci-bringing-up-fabric.pdf" target="_blank" rel="noopener">Learning ACI: bringing up a fabric (PDF)</a></li></ul></div>
+    </section>
+
+    <!-- 8 -->
+    <section class="card" id="day0">
+        <h2>Day-0 settings and operations</h2>
+        <h3>Management access (all in the <code>mgmt</code> tenant)</h3>
+        <div class="grid2">
+            <div class="mini"><h4>Out-of-band (OOB)</h4><ul><li>Uses each node's physical mgmt0 port. Best for troubleshooting and for DNS, NTP and SNMP.</li><li>Set addresses under <em>Tenants › mgmt › Node Management Addresses › Static</em>.</li><li>Optional OOB contract: the default OOB EPG provides; an External Management Network Instance Profile consumes.</li></ul></div>
+            <div class="mini"><h4>In-band</h4><ul><li>Management through the fabric itself; useful for high-bandwidth telemetry.</li><li>More work: static in-band IPs, gateway on the <code>inb</code> BD, an in-band EPG, and access policies allowing the in-band VLAN on APIC-facing ports.</li></ul></div>
+        </div>
+        <div class="callout warn"><strong>Careful with OOB contracts</strong>A wrong OOB contract can lock you out of the APIC GUI. Have CIMC/KVM access ready before applying one.</div>
+        <h3>Time and routing</h3>
+        <ul>
+            <li><strong>NTP</strong> is essential for log correlation and APIC database sync. Create a Date and Time policy, add it to the pod policy group, and apply the pod profile (<em>Fabric › Fabric Policies › Pods</em>). Verify with <code>show ntp peer-status</code>.</li>
+            <li><strong>BGP route reflectors</strong>: set the fabric AS number and pick spines as RRs under <em>System › System Settings › BGP Route Reflector</em>. Make sure the pod policy group uses that policy. Verify with <code>show bgp vpnv4 unicast summary vrf overlay-1</code>.</li>
+        </ul>
+        <h3>Best-practice global settings</h3>
+        <div class="table-wrap"><table>
+            <tr><th>Setting</th><th>What it does</th></tr>
+            <tr><td><strong>Enforce Subnet Check</strong></td><td>Only learns endpoint IPs that belong to a BD subnet in the VRF.</td></tr>
+            <tr><td><strong>Rogue Endpoint Control</strong></td><td>Detects endpoints flapping between ports and pins them temporarily, protecting the control plane.</td></tr>
+            <tr><td><strong>IP Aging</strong></td><td>Ages IPs independently of their MAC, clearing stale IP-to-MAC bindings from TCAM.</td></tr>
+            <tr><td><strong>Global AES Passphrase Encryption</strong></td><td>Encrypts secrets in config exports. Without it, backups lose passwords and restores break integrations.</td></tr>
+            <tr><td><strong>COOP Group: Strict</strong></td><td>MD5 authentication on every COOP message.</td></tr>
+            <tr><td><strong>Fabric Port Tracking</strong></td><td>Shuts host ports on a leaf whose fabric uplinks drop to the threshold (usually 0), so hosts fail over to a healthy leaf.</td></tr>
+            <tr><td><strong>MCP</strong> (per VLAN)</td><td>Mis-Cabling Protocol: detects external L2 loops (see Part 2).</td></tr>
+        </table></div>
+        <h3>Monitoring</h3>
+        <ul>
+            <li><strong>SNMP and syslog</strong>: define a destination group under <em>Admin › External Data Collectors › Monitoring Destinations</em>, then a source policy in Access Policies, Fabric Policies or a tenant. Tip: the source policy under <em>Fabric Policies › Monitoring › common</em> applies fabric-wide with no extra association.</li>
+            <li>ACI log types: <strong>faults</strong> (problems with a lifecycle), <strong>events</strong> (point-in-time), <strong>audit logs</strong> (who changed what) and <strong>session logs</strong> (logins).</li>
+            <li><strong>NetFlow</strong>: first change the TCAM preference to <em>NetFlow Priority</em> (<em>Fabric Node Controls › default</em>). Then build an Exporter (collector IP, port, version, source), a Record (match and collect fields) and a Monitor (ties them together), and apply the monitor to an interface policy group or a BD.</li>
+        </ul>
+        <h3>Backups</h3>
+        <div class="grid2">
+            <div class="mini"><h4>Snapshots (quick rollback)</h4><p><em>Admin › Config Rollbacks › Create a snapshot now</em> before every big change. One click reverts it.</p></div>
+            <div class="mini"><h4>Scheduled remote export (DR)</h4><p>Enable AES encryption, add a Remote Location, create an Export Policy and attach a Scheduler. The whole fabric exports as one JSON or XML file.</p></div>
+        </div>
+        <h3>Adding pods</h3>
+        <p>Since 4.2(1), <em>Fabric › Inventory › QuickStart › Add Pod</em> runs a wizard: new pod ID and TEP pool, OSPF/BGP settings to match the IPN, and the external routable TEP pool. Then check: <code>show ip route ospf-IPN vrf IPN</code> on the IPN, <code>show ip interface vrf overlay-1</code> on spines (extra loopbacks appear), and <code>show bgp l2vpn evpn summary vrf overlay-1</code> for spine-to-spine EVPN peerings.</p>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://www.cisco.com/c/en/us/td/docs/dcn/whitepapers/cisco-aci-best-practices-quick-summary.html" target="_blank" rel="noopener">Cisco ACI Best Practices Quick Summary</a><span class="v">white paper</span></li><li><a href="https://www.cisco.com/c/en/us/td/docs/dcn/whitepapers/cisco-aci-hardening.html" target="_blank" rel="noopener">Cisco ACI Hardening Guide</a><span class="v">6.1</span></li><li><a href="https://www.cisco.com/c/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/white-paper-c11-739989.html" target="_blank" rel="noopener">Endpoint Learning (subnet check, IP aging, rogue EP)</a><span class="v">white paper</span></li></ul></div>
+    </section>
+
+    <!-- 9 -->
+    <section class="card" id="access">
+        <h2>Access policies</h2>
+        <p>Access policies (under <em>Fabric › Access Policies</em>) define <strong>how</strong> a leaf port behaves and <strong>which</strong> encapsulations may exist on it. They are object-oriented: build reusable parts once, then apply them everywhere.</p>
+        <svg class="diagram" viewBox="0 0 760 330" role="img" aria-label="Access policy chain from switch profile to VLAN pool, with the tenant EPG linked through the domain" font-family="Inter, sans-serif" font-size="13">
+            <defs><marker id="ap-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker></defs>
+            <text class="ink" x="24" y="26" font-size="15" font-weight="600">Where it applies → how it behaves → what it may carry</text>
+            <text class="quiet" x="24" y="52" font-size="11.5" font-weight="600">WHERE</text>
+            <rect class="box" x="20" y="60" width="210" height="52" rx="8"/><text class="ink" x="125" y="83" text-anchor="middle" font-weight="600">Switch profile</text><text class="quiet" x="125" y="101" text-anchor="middle" font-size="11.5">node IDs 201–202</text>
+            <rect class="box" x="275" y="60" width="210" height="52" rx="8"/><text class="ink" x="380" y="83" text-anchor="middle" font-weight="600">Interface profile</text><text class="quiet" x="380" y="101" text-anchor="middle" font-size="11.5">one per switch / vPC pair</text>
+            <rect class="box" x="530" y="60" width="210" height="52" rx="8"/><text class="ink" x="635" y="83" text-anchor="middle" font-weight="600">Interface selector</text><text class="quiet" x="635" y="101" text-anchor="middle" font-size="11.5">eth1/25</text>
+            <path class="line" d="M230 86H273" marker-end="url(#ap-a)"/><path class="line" d="M485 86H528" marker-end="url(#ap-a)"/>
+            <path class="line" d="M655 112V166" marker-end="url(#ap-a)"/>
+            <text class="quiet" x="24" y="158" font-size="11.5" font-weight="600">HOW + WHAT</text>
+            <rect class="box" x="570" y="168" width="170" height="60" rx="8"/><text class="ink" x="655" y="192" text-anchor="middle" font-weight="600">Interface policy group</text><text class="quiet" x="655" y="210" text-anchor="middle" font-size="11.5">LACP, LLDP, CDP, MCP…</text>
+            <rect class="pbox" x="385" y="168" width="150" height="60" rx="8"/><text class="ink" x="460" y="192" text-anchor="middle" font-weight="700">AAEP</text><text class="quiet" x="460" y="210" text-anchor="middle" font-size="11.5">"the glue"</text>
+            <rect class="box" x="200" y="168" width="150" height="60" rx="8"/><text class="ink" x="275" y="192" text-anchor="middle" font-weight="600">Physical domain</text><text class="quiet" x="275" y="210" text-anchor="middle" font-size="11.5">or L3 / VMM domain</text>
+            <rect class="box" x="20" y="168" width="145" height="60" rx="8"/><text class="ink" x="92" y="192" text-anchor="middle" font-weight="600">VLAN pool</text><text class="quiet" x="92" y="210" text-anchor="middle" font-size="11.5">static 9–11</text>
+            <path class="line" d="M570 198H537" marker-end="url(#ap-a)"/><path class="line" d="M385 198H352" marker-end="url(#ap-a)"/><path class="line" d="M200 198H167" marker-end="url(#ap-a)"/>
+            <rect class="gbox" x="190" y="268" width="170" height="48" rx="8"/><text class="ink" x="275" y="290" text-anchor="middle" font-weight="600">Tenant EPG</text><text class="quiet" x="275" y="306" text-anchor="middle" font-size="11.5">static path, VLAN 10</text>
+            <path class="acc-line" d="M275 266V230" marker-end="url(#ap-a)"/>
+            <text class="acc" x="290" y="252" font-size="11.5" font-weight="600">EPG → domain association: the only link between tenant and access policy</text>
+        </svg>
+        <h3>Switch side</h3>
+        <ul>
+            <li><strong>Switch policy group</strong>: bundles switch-wide policies (CoPP, BFD…); anything left unset uses <code>default</code>.</li>
+            <li><strong>Switch profile</strong>: maps policy groups and interface profiles to node IDs. A switch can be in several profiles.</li>
+            <li><strong>vPC</strong> is a switch-level policy: create an <strong>Explicit vPC Protection Group</strong> with a domain ID and two leaves. The fabric assigns a shared <strong>anycast VTEP</strong>. There is <strong>no peer-link or keepalive link</strong>; peers talk through the spines (<code>show vpc brief</code> shows keepalive as disabled, which is normal).</li>
+        </ul>
+        <h3>Interface side</h3>
+        <ul>
+            <li><strong>Interface policies</strong>: small standalone objects such as <code>LACP_Active</code>, <code>LACP_Rate_Fast</code>, <code>LLDP_RxTx_Enable</code>, <code>CDP_Enable</code>, <code>BPDU_Guard</code>, <code>MCP_Enable</code>, <code>BUM_10percent</code>. Create them once at build time, name them clearly, reuse them.</li>
+            <li><strong>Interface policy group</strong>: a kit of those policies plus the AAEP. Three types: <strong>Access</strong> (single port), <strong>PC</strong> (port channel on one leaf), <strong>vPC</strong> (port channel across a leaf pair). For PC and vPC, the policy group name becomes the port-channel name in the CLI and GUI, so use one policy group per port channel.</li>
+            <li><strong>Interface profile</strong> holds <strong>interface selectors</strong> (port numbers) mapped to a policy group. Best practice: one profile per switch or vPC pair. It takes effect once associated with a switch profile.</li>
+        </ul>
+        <h3>The keystone: AAEP, domains and VLAN pools</h3>
+        <ul>
+            <li><strong>VLAN pool</strong>: the VLAN IDs allowed to exist. <strong>Static</strong> allocation for manual EPG mapping (most common); <strong>dynamic</strong> for VMM integration, where APIC picks the VLAN.</li>
+            <li><strong>Domain</strong> (physical, L3, L2 or VMM): ties a VLAN pool to an AAEP. Tenant EPGs associate with domains, so <strong>domains are the only link between tenant and access policy</strong>.</li>
+            <li><strong>AAEP</strong> (Attachable Access Entity Profile): groups interfaces with the same resource needs and links policy groups to domains. It is <strong>mandatory</strong>: a policy group without an AAEP passes no traffic.</li>
+        </ul>
+        <div class="callout new"><strong>ACI 5.2(7) / 6.0 and later: simpler interface workflow</strong>New releases add <em>Fabric › Access Policies › Quick Start › Interface Configuration</em>, which configures ports by node and interface directly, without building a separate interface profile for every switch. The objects above still exist underneath.</div>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://www.cisco.com/c/en/us/support/docs/cloud-systems-management/application-policy-infrastructure-controller-apic/218029-troubleshoot-aci-access-policies.html" target="_blank" rel="noopener">Troubleshoot ACI access policies</a><span class="v">TAC</span></li><li><a href="https://www.cisco.com/c/en/us/support/docs/cloud-systems-management/application-policy-infrastructure-controller-apic/200964-Configure-Access-Polices-Static-Binding.html" target="_blank" rel="noopener">Configure access policies, static binding, L2Out, L3Out and VMM</a><span class="v">TAC</span></li><li><a href="https://community.cisco.com/t5/data-center-and-cloud-knowledge-base/aci-interface-configuration-version-6-0-5-2-7-or-later/ta-p/4948368" target="_blank" rel="noopener">ACI interface configuration in 6.0 / 5.2(7) and later</a><span class="v">6.0</span></li></ul></div>
+    </section>
+
+    <!-- 10 -->
+    <section class="card" id="vpc-example">
+        <h2>Worked example: a vPC server</h2>
+        <p><strong>Requirement:</strong> connect a bare-metal server to leaves 201/202 on <code>eth1/25</code> with LACP active, LLDP, CDP and MCP on, 10% BUM storm control, and static VLANs 9–11 for the tenant.</p>
+        <ol>
+            <li><strong>VLANs and domain</strong>: VLAN pool <code>TenantX_stVlan</code> (9–11, static) → physical domain <code>TenantX_physdom</code>.</li>
+            <li><strong>The glue</strong>: AAEP <code>TenantX_AAEP</code> linked to the physical domain.</li>
+            <li><strong>Interface policies</strong>: LACP active, LLDP, CDP, MCP, storm control (reuse existing ones if present).</li>
+            <li><strong>Policy group</strong>: vPC interface policy group <code>lf201_202_25_VPC</code> with those policies and the AAEP.</li>
+            <li><strong>Interface profile</strong>: <code>lf201_202_ifprof</code> with a selector for port 25 mapped to the policy group.</li>
+            <li><strong>Switch profile</strong>: <code>lf201_202_swprof</code> for nodes 201–202, associated with the interface profile, plus a vPC explicit protection group for the pair.</li>
+        </ol>
+        <p>Verify on the leaves with familiar NX-OS-style commands: <code>show port-channel extended</code>, <code>show lacp interface ethernet 1/25</code>, <code>show vpc brief</code>, <code>show cdp interface e1/25</code>, <code>show lldp interface e1/25</code>.</p>
+        <div class="callout warn"><strong>Plan names before you build</strong>Most ACI object names can't be changed after creation. A starting convention: <code>lf[nodeId]_[port]_VPC</code> for vPC policy groups, <code>lf[nodeId]_ifprof</code> for interface profiles, <code>lf[nodeId]_swprof</code> for switch profiles.</div>
+    </section>
+
+    <!-- 11 -->
+    <section class="card" id="tenant">
+        <h2>Tenant policy model</h2>
+        <svg class="diagram" viewBox="0 0 760 310" role="img" aria-label="Tenant contains a VRF and an application profile; bridge domains belong to the VRF; EPGs belong to the application profile and associate with a bridge domain" font-family="Inter, sans-serif" font-size="13">
+            <text class="ink" x="24" y="26" font-size="15" font-weight="600">The object tree, outside in</text>
+            <rect class="pbox" x="280" y="42" width="200" height="44" rx="8"/><text class="ink" x="380" y="69" text-anchor="middle" font-weight="700">Tenant "Apress"</text>
+            <rect class="box" x="90" y="118" width="180" height="48" rx="8"/><text class="ink" x="180" y="139" text-anchor="middle" font-weight="600">VRF "PROD"</text><text class="quiet" x="180" y="156" text-anchor="middle" font-size="11.5">L3 routing table</text>
+            <rect class="box" x="490" y="118" width="180" height="48" rx="8"/><text class="ink" x="580" y="139" text-anchor="middle" font-weight="600">App profile "PROD_APP"</text><text class="quiet" x="580" y="156" text-anchor="middle" font-size="11.5">container for EPGs</text>
+            <path class="line" d="M380 86L180 118"/><path class="line" d="M380 86L580 118"/>
+            <rect class="box" x="20" y="198" width="160" height="52" rx="8"/><text class="ink" x="100" y="220" text-anchor="middle" font-weight="600">BD "Frontend_BD"</text><text class="quiet" x="100" y="238" text-anchor="middle" font-size="11.5">10.1.1.1/24</text>
+            <rect class="box" x="200" y="198" width="160" height="52" rx="8"/><text class="ink" x="280" y="220" text-anchor="middle" font-weight="600">BD "Backend_BD"</text><text class="quiet" x="280" y="238" text-anchor="middle" font-size="11.5">10.2.2.1/24</text>
+            <path class="line" d="M180 166L100 198"/><path class="line" d="M180 166L280 198"/>
+            <rect class="gbox" x="400" y="198" width="160" height="52" rx="8"/><text class="ink" x="480" y="220" text-anchor="middle" font-weight="600">EPG "Frontend"</text><text class="quiet" x="480" y="238" text-anchor="middle" font-size="11.5">consumer</text>
+            <rect class="gbox" x="580" y="198" width="160" height="52" rx="8"/><text class="ink" x="660" y="220" text-anchor="middle" font-weight="600">EPG "Backend"</text><text class="quiet" x="660" y="238" text-anchor="middle" font-size="11.5">provider</text>
+            <path class="line" d="M580 166L480 198"/><path class="line" d="M580 166L660 198"/>
+            <path class="div" d="M480 250V272H100V250" fill="none"/>
+            <path class="div" d="M660 250V292H280V250" fill="none"/>
+            <text class="quiet" x="470" y="307" text-anchor="middle" font-size="11.5">dashed = EPG → BD association</text>
+        </svg>
+        <div class="table-wrap"><table>
+            <tr><th>Object</th><th>What it is</th><th>Key points</th></tr>
+            <tr><td><strong>Tenant</strong></td><td>Top-level administrative container (an org, department or environment)</td><td>Tenants are isolated by default. System tenants: <code>common</code> (shared services such as DNS, NTP, L4–L7), <code>infra</code> (fabric internals, Multi-Pod/Site), <code>mgmt</code> (OOB and in-band).</td></tr>
+            <tr><td><strong>VRF</strong></td><td>One L3 routing table</td><td>Allows overlapping subnets between VRFs. Deployed only on leaves that need it. Shows on a leaf as <code>Tenant:VRF</code>, e.g. <code>Apress:PROD</code>.</td></tr>
+            <tr><td><strong>Bridge domain (BD)</strong></td><td>One L2 flood domain inside a VRF</td><td>Not tied to a VLAN tag: VLANs are only local port identifiers. Holds one or more subnets.</td></tr>
+            <tr><td><strong>Application profile</strong></td><td>Logical folder for related EPGs</td><td>No forwarding meaning of its own.</td></tr>
+            <tr><td><strong>EPG</strong></td><td>Endpoints that share a security policy</td><td>Bare-metal, VMs or containers. The main unit of policy. Belongs to exactly one BD.</td></tr>
+        </table></div>
+        <h3>The bridge domain and the pervasive gateway</h3>
+        <p>With <strong>unicast routing disabled</strong>, the fabric is a distributed L2 switch and the gateway lives outside. With it <strong>enabled</strong>, the BD subnet (e.g. <code>10.1.1.1/24</code>) becomes an SVI on <strong>every leaf</strong> where the BD has endpoints: the <strong>pervasive anycast gateway</strong>. A host's default gateway is always its own leaf.</p>
+        <h3>Putting endpoints into EPGs</h3>
+        <p>An EPG is empty until endpoints are mapped to it. A mapping says: "traffic on this port with this VLAN belongs to this EPG."</p>
+        <ol>
+            <li>Associate the EPG with a <strong>domain</strong> (unlocks the VLANs and ports).</li>
+            <li><strong>Static path</strong>: e.g. leaf 101, <code>eth1/20</code>, VLAN 10 → <code>Backend_EPG</code>. Most common for bare metal.</li>
+            <li><strong>Dynamic</strong> (VMM): APIC creates a port group per EPG and learns host locations via LLDP/CDP. See Part 2.</li>
+        </ol>
+        <div class="callout tip"><strong>Expert tip</strong>For large static deployments, bind the EPG to a VLAN <strong>on the AAEP</strong> instead of per interface. Every port using that AAEP gets the mapping at once.</div>
+        <h3>Two design philosophies</h3>
+        <div class="grid2">
+            <div class="mini"><h4>Network-centric</h4><p>One VLAN = one BD = one EPG. Keeps existing addressing and segmentation. The simplest first step and the usual choice for migrations.</p></div>
+            <div class="mini"><h4>Application-centric</h4><p>EPGs per application tier (web, app, DB), independent of VLANs and subnets. Uses the policy model fully. Best for greenfield, or after migration once flows are understood.</p></div>
+        </div>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://www.cisco.com/c/en/us/td/docs/dcn/aci/apic/6x/basic-configuration/cisco-apic-basic-configuration-guide-60x/m_tenants.html" target="_blank" rel="noopener">APIC Basic Configuration Guide: Tenants</a><span class="v">6.0</span></li><li><a href="https://www.cisco.com/c/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/white-paper-c11-737909.html" target="_blank" rel="noopener">Cisco ACI Design Guide (tenant design, BD tuning)</a><span class="v">white paper</span></li><li><a href="https://developer.cisco.com/site/apic-mim-ref-api/" target="_blank" rel="noopener">APIC Management Information Model reference</a><span class="v">current</span></li></ul></div>
+    </section>
+
+    <!-- 12 -->
+    <section class="card" id="contracts">
+        <h2>Contracts and pcTags</h2>
+        <p>ACI is an <strong>allowlist</strong> model. Inside an EPG everything is permitted; between EPGs nothing is, until a <strong>contract</strong> allows it.</p>
+        <div class="flow"><span class="step">Frontend_EPG <em>(consumer)</em></span><span class="arr">→ consumes →</span><span class="step">HTTP_Contract <em>(filter: IPv4, TCP, dst 80)</em></span><span class="arr">← provides ←</span><span class="step">Backend_EPG <em>(provider)</em></span></div>
+        <ul>
+            <li>The <strong>consumer</strong> starts the connection; the <strong>provider</strong> offers the service.</li>
+            <li>A contract holds <strong>subjects</strong>, which hold <strong>filters</strong> (EtherType, protocol, ports).</li>
+            <li>Contracts are <strong>directional and stateless</strong>, like ACLs. By default <strong>Apply Both Directions</strong> and <strong>Reverse Filter Ports</strong> are on, so the return traffic rule is created for you.</li>
+        </ul>
+        <h3>How the hardware enforces it</h3>
+        <ol>
+            <li><strong>Classification.</strong> Each EPG gets a <strong>pcTag</strong> (also called class ID or sClass). When a leaf learns an endpoint, it maps its MAC/IP to that pcTag.</li>
+            <li><strong>Enforcement.</strong> APIC renders contracts as <strong>zoning rules</strong> in the leaf TCAM: source pcTag, destination pcTag, filter, action. No IP addresses are involved.</li>
+        </ol>
+<pre><code>leaf-101# show endpoint ip 10.1.1.10 detail     ← check the EPG / sclass
+leaf-101# show zoning-rule scope &lt;vrf-vnid&gt;
+ Rule ID | SrcEPG | DstEPG | FilterID | Action
+ 4117    | 16386  | 49156  | 27       | permit   ← Frontend (16386) → Backend (49156), TCP/80</code></pre>
+        <p>Contract troubleshooting almost always comes down to two checks: is the endpoint learned in the right EPG (correct pcTag), and does the zoning rule exist on the leaf?</p>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://www.cisco.com/c/en/us/products/collateral/networking/cloud-networking/application-centric-infrastructure/contract-guide.html" target="_blank" rel="noopener">Cisco ACI Contract Guide</a><span class="v">up to 6.0</span></li><li><a href="https://www.cisco.com/c/en/us/support/docs/cloud-systems-management/application-policy-infrastructure-controller-apic/218030-troubleshoot-aci-security-policies-con.html" target="_blank" rel="noopener">Troubleshoot ACI security policies — contracts</a><span class="v">TAC</span></li><li><a href="https://www.cisco.com/c/en/us/support/docs/cloud-systems-management/application-policy-infrastructure-controller-apic/119023-technote-apic-00.html" target="_blank" rel="noopener">Verify contracts and zoning rules on a leaf</a><span class="v">TAC</span></li></ul></div>
+    </section>
+
+    <!-- 13 -->
+    <section class="card" id="advanced">
+        <h2>Segmentation at scale</h2>
+        <div class="table-wrap"><table>
+            <tr><th>Feature</th><th>What it does</th><th>Use it for</th></tr>
+            <tr><td><strong>Intra-EPG isolation</strong></td><td>Blocks traffic between endpoints in the same EPG (like a private VLAN). An intra-EPG contract can then allow selected traffic.</td><td>Backup or management networks where hosts must not talk to each other</td></tr>
+            <tr><td><strong>Micro-EPG (uSeg EPG)</strong></td><td>Reclassifies endpoints from a parent EPG by attribute: IP, MAC, or VM properties such as name or OS.</td><td>Quarantining a host without re-cabling or re-addressing</td></tr>
+            <tr><td><strong>Endpoint Security Group (ESG)</strong></td><td>Groups endpoints by subnet or tag across the whole VRF, regardless of EPG or BD. Security is decoupled from forwarding.</td><td>Application-level groups that span many BDs; the modern way to segment</td></tr>
+            <tr><td><strong>Preferred group</strong></td><td>Members (EPGs/ESGs in one VRF) talk freely without contracts. Member-to-non-member still needs one.</td><td>A set of trusted internal services</td></tr>
+            <tr><td><strong>vzAny</strong></td><td>Represents every EPG in a VRF. A contract on vzAny applies to all of them.</td><td>Shared DNS for everyone, ICMP across the VRF, or redirecting all inter-EPG traffic to a firewall (with a service graph)</td></tr>
+        </table></div>
+        <div class="callout story"><strong>Architect's takeaway</strong>Build from the outside in (tenant → VRF → BD → EPG). EPGs (or ESGs) group endpoints by security need, not by subnet. Contracts bring the policy to life as hardware zoning rules. Start network-centric if you are migrating; move to application-centric when you understand the flows.</div>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://www.cisco.com/c/en/us/products/collateral/networking/cloud-networking/application-centric-infrastructure/contract-guide.html" target="_blank" rel="noopener">Contract Guide: vzAny, preferred groups, ESGs</a><span class="v">up to 6.0</span></li><li><a href="https://www.cisco.com/c/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/white-paper-c11-737909.html" target="_blank" rel="noopener">Cisco ACI Design Guide (micro-segmentation)</a><span class="v">white paper</span></li></ul></div>
+    </section>
+
+    <!-- 14 -->
+    <section class="card" id="test">
+        <h2>Self-test</h2>
+        <p>Tap a question to reveal the answer.</p>
+        <div class="test-actions">
+            <button class="btn" id="show-all"><i class="fas fa-eye"></i> Show all</button>
+            <button class="btn" id="hide-all"><i class="fas fa-eye-slash"></i> Hide all</button>
+        </div>
+        <div id="quiz">
+            <details class="q"><summary><span class="n">1</span>Name the three pillars of Cisco ACI.</summary><p>The Nexus 9000 leaf-spine underlay, the APIC cluster, and the application policy model.</p></details>
+            <details class="q"><summary><span class="n">2</span>Give two reasons Spanning Tree held the three-tier design back.</summary><p>It blocks redundant links (wasted bandwidth), and topology changes (TCNs) flush MAC tables and flood traffic across the domain.</p></details>
+            <details class="q"><summary><span class="n">3</span>How many segments can VXLAN address, and why?</summary><p>About 16 million, because the VXLAN ID (VNID) is 24 bits. VLANs top out at 4,096.</p></details>
+            <details class="q"><summary><span class="n">4</span>Which links are not allowed in an ACI fabric?</summary><p>Leaf-to-leaf and spine-to-spine fabric links. Every leaf connects to every spine only.</p></details>
+            <details class="q"><summary><span class="n">5</span>What happens to a fabric port that is cabled wrongly?</summary><p>LLDP detects the wiring issue and the port is suspended.</p></details>
+            <details class="q"><summary><span class="n">6</span>Match the protocol to its job: IS-IS, COOP, MP-BGP.</summary><p>IS-IS = VTEP reachability in the underlay. COOP = endpoint database on the spines. MP-BGP = external routes across the fabric (spines are route reflectors).</p></details>
+            <details class="q"><summary><span class="n">7</span>All three APICs lose power. Does traffic stop?</summary><p>No. The APIC is the management plane only; switches keep forwarding. You just can't change configuration.</p></details>
+            <details class="q"><summary><span class="n">8</span>A 3-node APIC cluster loses two nodes. What state is the last one in?</summary><p>Read-only: each shard has three replicas and needs a majority to accept writes.</p></details>
+            <details class="q"><summary><span class="n">9</span>Which wizard values need a factory reset to change?</summary><p>Fabric ID and infra VLAN (and the TEP pool cannot be changed in place either).</p></details>
+            <details class="q"><summary><span class="n">10</span>Why should you plan Node IDs carefully?</summary><p>A Node ID is permanent and referenced throughout policy. Changing it means decommissioning the switch.</p></details>
+            <details class="q"><summary><span class="n">11</span>First CLI command to run when a switch won't join the fabric?</summary><p><code>show discoveryissues</code> on the switch console.</p></details>
+            <details class="q"><summary><span class="n">12</span>Name four things the Multi-Pod IPN must support.</summary><p>VLAN-4 sub-interfaces to spines, OSPF or eBGP, larger MTU (+50 bytes, jumbo recommended), DHCP relay to the APICs, PIM Bidir multicast, and QoS for control traffic (any four).</p></details>
+            <details class="q"><summary><span class="n">13</span>What does Multi-Site's ISN not need that the IPN does?</summary><p>Multicast and DHCP relay. Spines use head-end replication for BUM traffic.</p></details>
+            <details class="q"><summary><span class="n">14</span>Maximum RTT for Multi-Pod and for remote leaf?</summary><p>50 ms between pods; 300 ms to a remote leaf.</p></details>
+            <details class="q"><summary><span class="n">15</span>Why enable Global AES Passphrase Encryption before taking backups?</summary><p>Without it, exported configs omit passwords and credentials, so restores break integrations.</p></details>
+            <details class="q"><summary><span class="n">16</span>What does Enforce Subnet Check do?</summary><p>Stops the fabric learning endpoint IPs that don't belong to a BD subnet in the VRF.</p></details>
+            <details class="q"><summary><span class="n">17</span>What must you change before NetFlow works on a leaf?</summary><p>The TCAM preference: set Fabric Node Controls to NetFlow Priority.</p></details>
+            <details class="q"><summary><span class="n">18</span>Put the access-policy objects in order from switch to VLAN.</summary><p>Switch profile → interface profile → interface selector → interface policy group → AAEP → domain → VLAN pool.</p></details>
+            <details class="q"><summary><span class="n">19</span>A policy group has LACP and LLDP set but no AAEP. What happens?</summary><p>No traffic passes. The AAEP is mandatory.</p></details>
+            <details class="q"><summary><span class="n">20</span>Which object links tenant policy to access policy?</summary><p>The domain (physical, L3, L2 or VMM), associated with the EPG on one side and the AAEP on the other.</p></details>
+            <details class="q"><summary><span class="n">21</span>How do ACI vPC peers exchange state without a peer-link?</summary><p>Through the spines (fabric control plane). The pair shares an anycast VTEP; there is no peer-link or keepalive link.</p></details>
+            <details class="q"><summary><span class="n">22</span>What is the pervasive anycast gateway?</summary><p>With unicast routing on a BD, the subnet gateway is an SVI on every leaf where the BD is deployed, so each host's gateway is its local leaf.</p></details>
+            <details class="q"><summary><span class="n">23</span>Two endpoints are in different EPGs with no contract. Can they talk?</summary><p>No. Inter-EPG traffic is denied by default (intra-EPG is allowed).</p></details>
+            <details class="q"><summary><span class="n">24</span>In a contract, which side starts the connection?</summary><p>The consumer. The provider offers the service.</p></details>
+            <details class="q"><summary><span class="n">25</span>What does a zoning rule match on?</summary><p>Source pcTag, destination pcTag and a filter ID (protocol/ports), with an action. Not IP addresses.</p></details>
+            <details class="q"><summary><span class="n">26</span>You need DNS reachable from every EPG in a VRF with one contract. What do you use?</summary><p>vzAny as the consumer of a contract provided by the DNS EPG.</p></details>
+            <details class="q"><summary><span class="n">27</span>What is the difference between a uSeg EPG and an ESG?</summary><p>A uSeg EPG reclassifies endpoints from a parent EPG by attribute. An ESG groups endpoints by subnet or tag across the whole VRF, independent of EPGs and BDs.</p></details>
+        </div>
+    </section>
+
+    <nav class="part-nav no-print" aria-label="Other parts">
+        <a class="next" href="cisco-aci-study-guide-part-2.html"><div class="lbl">Part 2 →</div><div class="ttl">Packet forwarding, L2/L3 external connectivity, PBR, VMware and Kubernetes, automation</div></a>
+    </nav>
+
+    <div class="guide-end">
+        <a href="notes.html" class="btn btn-ghost"><i class="fas fa-arrow-left"></i> All study notes</a>
+        <a href="#" class="btn btn-ghost" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><i class="fas fa-arrow-up"></i> Back to top</a>
+    </div>
+
+</main>
+
+<!-- ══ FOOTER ════════════════════════════ -->
+<footer>
+    <div class="container footer-inner">
+        <span class="footer-copy">© <span data-year>2026</span> Gowtham Saminathan. All rights reserved.</span>
+        <div class="footer-socials">
+            <a href="mailto:mail@gowthams.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            <a href="https://linkedin.com/in/gowthamsaminathan" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/GowthamSaminathan" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        </div>
+    </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+<script>
+    // ── Self-test show/hide ───────────────────────
+    const qs = document.querySelectorAll('#quiz details');
+    document.getElementById('show-all').addEventListener('click', () => qs.forEach(d => d.open = true));
+    document.getElementById('hide-all').addEventListener('click', () => qs.forEach(d => d.open = false));
+
+    // ── Save as PDF (opens answers so they print) ─
+    document.getElementById('print-btn').addEventListener('click', () => {
+        const was = Array.from(qs).map(d => d.open);
+        qs.forEach(d => d.open = true);
+        window.print();
+        qs.forEach((d, i) => d.open = was[i]);
+    });
+</script>
+</body>
+</html>
