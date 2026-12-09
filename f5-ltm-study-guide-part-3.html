@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F5 BIG-IP LTM Study Guide Part 3: Load Balancing, Persistence and Advanced Monitors — Gowtham Saminathan</title>
+    <meta name="description" content="Study notes for F5 BIG-IP LTM part 3: dynamic load balancing, priority group activation, fallback host, cookie and universal persistence, match across, and advanced health monitors, with a self-test.">
+    <link rel="canonical" href="https://gowthams.com/f5-ltm-study-guide-part-3.html">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Gowtham Saminathan">
+    <meta property="og:title" content="F5 BIG-IP LTM Study Guide — Part 3">
+    <meta property="og:description" content="Dynamic load balancing, priority groups, cookie and universal persistence, match across, and advanced health monitors — with a 25-question self-test.">
+    <meta property="og:url" content="https://gowthams.com/f5-ltm-study-guide-part-3.html">
+    <meta property="og:image" content="https://gowthams.com/assets/img/og-f5-ltm-part-3.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="article:modified_time" content="2026-12-09">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="F5 BIG-IP LTM Study Guide — Part 3">
+    <meta name="twitter:description" content="Dynamic load balancing, priority groups, cookie and universal persistence, match across, and advanced health monitors — with a 25-question self-test.">
+    <meta name="twitter:image" content="https://gowthams.com/assets/img/og-f5-ltm-part-3.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/site.css">
+    <style>
+        .guide-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.9rem 1.2rem; margin-top:1.2rem; font-size:.8rem; color:var(--text-dim); }
+        .guide-actions span { display:inline-flex; align-items:center; gap:.4rem; }
+        .crumbs { font-size:.8rem; color:var(--text-dim); margin-bottom:1.2rem; display:flex; gap:.45rem; flex-wrap:wrap; }
+        .crumbs a { color:var(--primary); font-weight:500; }
+        .flow { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem; margin:.6rem 0 1rem; }
+        .flow .step { font-size:.8rem; font-weight:600; color:var(--text); background:var(--bg-subtle); border:1px solid var(--border); border-radius:8px; padding:.35rem .7rem; }
+        .flow .arr { color:var(--text-dim); font-weight:700; }
+        .diagram .good-line { stroke:var(--green); stroke-width:1.5; fill:none; }
+        .part-nav { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.6rem; }
+        .part-nav a { display:block; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--r); padding:1rem 1.2rem; transition:border-color .2s; }
+        .part-nav a:hover { border-color:var(--primary); }
+        .part-nav .lbl { font-size:.72rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:.1em; font-weight:700; }
+        .part-nav .ttl { font-size:.92rem; font-weight:600; color:var(--text); }
+        .part-nav .next { text-align:right; grid-column:2; }
+        @media (max-width:680px) { .part-nav { grid-template-columns:1fr; } .part-nav .next { grid-column:1; } }
+        .refs { margin-top:1.4rem; padding:1rem 1.15rem; border:1px dashed var(--border); border-radius:10px; background:var(--bg-subtle); }
+        .refs h4 { font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--primary); margin-bottom:.5rem; display:flex; align-items:center; gap:.4rem; }
+        .refs ul { margin:0 0 0 1.1rem; }
+        .refs li { font-size:.85rem; margin-bottom:.25rem; }
+        .refs a { color:var(--primary); font-weight:500; }
+        .refs a:hover { text-decoration:underline; }
+        [data-theme="dark"] .refs a, [data-theme="dark"] .refs h4, [data-theme="dark"] .toc a { color:#a5b4fc; }
+        .refs .v { font-size:.68rem; font-weight:600; color:var(--text-dim); border:1px solid var(--border); border-radius:4px; padding:0 .3rem; margin-left:.35rem; white-space:nowrap; }
+        .version-note { display:flex; gap:.7rem; align-items:flex-start; margin-top:1.2rem; padding:.85rem 1rem; border-radius:10px; background:var(--primary-bg); font-size:.84rem; color:var(--text-muted); line-height:1.6; max-width:720px; }
+        .version-note i { color:var(--primary); margin-top:.2rem; }
+        @media print { .refs a::after { content:" (" attr(href) ")"; font-size:.7rem; color:#555; word-break:break-all; } }
+        .diagram .acc-line { stroke:var(--primary); stroke-width:1.5; fill:none; }
+        .diagram .acc { fill:var(--primary); }
+        [data-theme="dark"] .diagram .acc { fill:#a5b4fc; }
+        .guide-end { display:flex; flex-wrap:wrap; gap:.75rem; justify-content:space-between; align-items:center; }
+        html { scroll-padding-top:calc(var(--nav-h) + 1rem); }
+        h1 { font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,2.8rem); line-height:1.15; }
+        h2 { font-family:'Playfair Display',serif; font-size:clamp(1.4rem,2.5vw,1.75rem); line-height:1.2; margin-bottom:.8rem; }
+        h3 { font-size:1rem; font-weight:700; margin:1.5rem 0 .6rem; }
+        p { color:var(--text-muted); line-height:1.75; margin-bottom:.75rem; font-size:.92rem; }
+        strong { color:var(--text); font-weight:600; }
+        code { font-family:'JetBrains Mono',monospace; font-size:.82em; background:var(--bg-subtle); border:1px solid var(--border); border-radius:5px; padding:.08rem .35rem; color:var(--text); }
+        pre { background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; padding:1rem 1.1rem; overflow-x:auto; margin:.5rem 0 1rem; }
+        pre code { background:none; border:none; padding:0; font-size:.8rem; line-height:1.7; }
+        ul, ol { margin:0 0 1rem 1.3rem; }
+        li { color:var(--text-muted); font-size:.92rem; line-height:1.7; margin-bottom:.35rem; }
+
+        .container { max-width:900px; margin:0 auto; padding:0 2rem; }
+        /* Header */
+        .page-header { padding-top:calc(var(--nav-h) + 3rem); padding-bottom:2rem; }
+        .page-header h1 { margin-bottom:.6rem; }
+        .page-header p { max-width:640px; }
+        .back-link { display:flex; width:fit-content; align-items:center; gap:.4rem; font-size:.82rem; font-weight:500; color:var(--primary); margin-bottom:1.5rem; }
+        .meta-row { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:1rem; }
+        .tag { display:inline-block; font-size:.72rem; font-weight:600; padding:.2rem .65rem; border-radius:999px; background:var(--primary-bg); color:var(--primary); }
+
+        /* Cards */
+        .card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--r-lg); padding:1.9rem 1.8rem; margin-bottom:1.6rem; }
+        .toc ol { columns:2; column-gap:2rem; margin-bottom:0; }
+        .toc li { break-inside:avoid; }
+        .toc a { color:var(--primary); font-weight:500; }
+        .toc a:hover { text-decoration:underline; }
+
+        /* Tables */
+        .table-wrap { overflow-x:auto; margin:.5rem 0 1.1rem; }
+        table { width:100%; border-collapse:collapse; font-size:.85rem; }
+        th, td { padding:.55rem .65rem; text-align:left; border-bottom:1px solid var(--border); vertical-align:top; }
+        th { font-weight:700; color:var(--text); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; background:var(--bg-subtle); }
+        td { color:var(--text-muted); }
+        td strong { color:var(--text); }
+        .seq td, .seq th { text-align:center; }
+
+        /* Callouts */
+        .callout { border-radius:10px; padding:.9rem 1.1rem; margin:1rem 0; font-size:.88rem; color:var(--text-muted); }
+        .callout strong { display:block; margin-bottom:.2rem; }
+        .callout.tip { background:var(--primary-bg); }
+        .callout.warn { background:var(--amber-bg); }
+        .callout.story { background:var(--bg-subtle); border-left:3px solid var(--primary); }
+
+        /* Diagram */
+        .diagram { width:100%; height:auto; display:block; margin:1rem 0 .5rem; }
+        .diagram .box { fill:none; stroke:var(--text-dim); stroke-width:1.25; }
+        .diagram .ink { fill:var(--text); }
+        .diagram .quiet { fill:var(--text-muted); }
+        .diagram .bad { fill:var(--red); }
+        .diagram .good { fill:var(--green); }
+        .diagram .line { stroke:var(--text-dim); stroke-width:1.25; fill:none; }
+        .diagram .bad-line { stroke:var(--red); stroke-width:1.5; fill:none; }
+        .diagram .div { stroke:var(--text-dim); stroke-dasharray:4 4; }
+        .caption { font-size:.8rem; color:var(--text-dim); text-align:center; margin-bottom:1rem; }
+
+        /* Self-test */
+        details.q { border:1px solid var(--border); border-radius:10px; padding:.75rem 1rem; margin-bottom:.6rem; background:var(--bg-card); }
+        details.q summary { cursor:pointer; font-size:.9rem; font-weight:600; color:var(--text); list-style:none; display:flex; gap:.6rem; }
+        details.q summary::-webkit-details-marker { display:none; }
+        details.q summary .n { color:var(--primary); min-width:1.6rem; }
+        details.q[open] summary { margin-bottom:.4rem; }
+        details.q p { margin:0 0 0 2.2rem; }
+        .test-actions { display:flex; gap:.6rem; margin-bottom:1rem; }
+        .btn { display:inline-flex; align-items:center; gap:.5rem; padding:.5rem 1rem; border-radius:8px; font-size:.8rem; font-weight:600; color:var(--text); border:1.5px solid var(--border); }
+        .btn:hover { border-color:var(--primary); color:var(--primary); }
+
+        @media (max-width:680px) {
+            .container { padding:0 1.1rem; }
+            .card { padding:1.4rem 1.15rem; }
+            .toc ol { columns:1; }
+        }
+        @media print {
+            .back-link, .test-actions, .guide-actions, .guide-end { display:none !important; }
+            details.q p { display:block; }
+            .page-header { padding-top:0; }
+            .card { break-inside:avoid-page; border:none; padding:0; }
+            details.q { break-inside:avoid; }
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+<!-- ══ NAV ══════════════════════════════ -->
+<nav id="navbar">
+    <div class="container nav-inner">
+        <a href="index.html" class="nav-logo">Gowtham Saminathan</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#projects">Projects</a></li>
+            <li><a href="notes.html" class="active">Notes</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><i class="fas fa-moon" id="theme-icon"></i></button>
+            <button class="icon-btn hamburger" id="hamburger" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+        </div>
+    </div>
+</nav>
+<div id="mobile-nav">
+    <a href="index.html">Home</a>
+    <a href="index.html#projects">Projects</a>
+    <a href="notes.html">Notes</a>
+    <a href="index.html#contact">Contact</a>
+</div>
+
+<!-- ══ HEADER ═══════════════════════════ -->
+<header class="page-header">
+    <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>›</span><a href="notes.html">Notes</a><span>›</span><span>F5 BIG-IP LTM · Part 3</span></nav>
+        <div class="eyebrow">Study Notes · Part 3</div>
+        <h1>F5 BIG-IP LTM: Load Balancing, Persistence &amp; Advanced Monitors</h1>
+        <p>Part 3 of the LTM notes: a review of the basics, dynamic load balancing methods, priority group activation and fallback host, cookie and other persistence methods, Match Across settings, and advanced health monitor options.</p>
+        <div class="meta-row">
+            <span class="tag primary">F5 BIG-IP</span><span class="tag green">v17.1</span><span class="tag primary">LTM</span><span class="tag primary">Persistence</span><span class="tag primary">Monitors</span><span class="tag primary">Exam Prep</span>
+        </div>
+        <div class="version-note"><i class="fas fa-code-branch"></i><div><strong>Version:</strong> written for <strong>BIG-IP (TMOS) v17.1</strong>, the version used in the F5 v17 course labs. Concepts apply to v15–v21, but menu paths, defaults and command options can differ between versions. Each section ends with links to F5's own documentation; the tag beside each link shows the manual version (<em>KB</em> = F5 knowledge article, <em>current</em> = latest manual).</div></div>
+        <div class="guide-actions">
+            <span><i class="far fa-calendar"></i> Updated <time datetime="2026-12-09">9 Dec 2026</time></span>
+            <span><i class="far fa-clock"></i> 17 min read</span>
+            <button class="btn btn-ghost btn-sm" id="print-btn" type="button"><i class="fas fa-file-pdf"></i> Save as PDF</button>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <nav class="card toc" aria-label="Contents">
+        <h2>Contents</h2>
+        <ol>
+            <li><a href="#facts">Key facts to memorise</a></li>
+            <li><a href="#review">Review: things worth re-learning</a></li>
+            <li><a href="#lb">Dynamic load balancing</a></li>
+            <li><a href="#pga">Priority Group Activation and Fallback Host</a></li>
+            <li><a href="#cookie">Cookie persistence</a></li>
+            <li><a href="#persist">Other persistence methods</a></li>
+            <li><a href="#match">Match Across settings</a></li>
+            <li><a href="#monitors">Advanced health monitors</a></li>
+            <li><a href="#test">Self-test</a></li>
+        </ol>
+    </nav>
+
+    <!-- 1 -->
+    <section class="card" id="facts">
+        <h2>Key facts to memorise</h2>
+        <ol>
+            <li>Every dynamic method falls back to <strong>Round Robin</strong> on a tie.</li>
+            <li><strong>Least Connections</strong> is the sensible default for most real applications.</li>
+            <li><strong>Weighted Least Connections</strong> needs a <strong>connection limit</strong> on every member.</li>
+            <li><strong>(member)</strong> methods count per IP:port; <strong>(node)</strong> methods count everything on that IP across all pools.</li>
+            <li><strong>Priority Group Activation:</strong> the highest priority group serves traffic until fewer than the <strong>minimum active members</strong> are available.</li>
+            <li><strong>Fallback Host</strong> lives in the <strong>HTTP profile</strong>: it redirects users when no pool member is available.</li>
+            <li><strong>Cookie persistence needs an HTTP profile.</strong> Use <strong>Cookie Insert</strong>, give the cookie a custom name, and set cookie encryption to <strong>required</strong>.</li>
+            <li>Cookie Insert stores the server in the <strong>cookie</strong>, not in BIG-IP's persistence table.</li>
+            <li><strong>SSL persistence</strong> breaks when the SSL session renegotiates; only use it for short sessions.</li>
+            <li><strong>Match Across Services</strong> = same virtual address, different ports. <strong>Virtual Servers</strong> = different virtual addresses. <strong>Pools</strong> = a virtual server that picks between pools (iRule/policy).</li>
+            <li>An HTTP monitor's receive string must appear within the <strong>first 5,120 bytes</strong> of the response.</li>
+            <li><strong>Receive Disable String</strong> marks a member <em>disabled</em> (drains), not down. <strong>Time Until Up</strong> waits before marking a recovered member up.</li>
+        </ol>
+    </section>
+
+    <!-- 2 -->
+    <section class="card" id="review">
+        <h2>Review: things worth re-learning</h2>
+        <p>The day opened with a review of Parts 1 and 2. These points were new or worth repeating:</p>
+        <ul>
+            <li><strong>A virtual server doesn't always need a pool.</strong> A port 80 virtual server may only hold an iRule that redirects to HTTPS. An iRule or local traffic policy can also choose between several pools ("intelligent pool selection").</li>
+            <li><strong>All members down:</strong> the pool and virtual server show offline, but the virtual server still listens — clients connect and then fail.</li>
+            <li><strong>Yellow triangle</strong> on a member = it's up but has reached its <strong>connection limit</strong>. Limits suit apps licensed per concurrent session (e.g. RDP, Citrix).</li>
+            <li><strong>FTP needs an FTP profile.</strong> FTP control runs on port 21 but data comes back on a different port. Without the profile, BIG-IP drops that data connection (it's default deny). The profile tells it to expect it.</li>
+            <li><strong>Server default gateway = BIG-IP:</strong> outbound connections from servers are then routed through BIG-IP too. That needs a forwarding virtual server, covered in the next session.</li>
+            <li><strong>Config files:</strong> <code>bigip.conf</code> (traffic objects, synced), <code>bigip_base.conf</code> (interfaces, VLANs, self IPs, HA settings, hostname), <code>bigip_user.conf</code> (users), BigDB (system variables), <code>bigip.license</code> (licence).</li>
+            <li><strong>Viewing config:</strong> running config with <code>list ltm virtual</code>; saved (startup) config with <code>cat /config/bigip.conf</code>.</li>
+            <li><strong>Backups</strong> are stored in <code>/var/local/ucs</code> (UCS) and <code>/var/local/scf</code> (SCF).</li>
+            <li><strong>HTTP profile limits:</strong> you can cap header count and size there; larger responses are simply chunked.</li>
+            <li><strong>Exam tip:</strong> in persistence questions, read the whole persistence table first. A client with a valid record skips load balancing completely — F5 exams like to test exactly this.</li>
+        </ul>
+    </section>
+
+    <!-- 3 -->
+    <section class="card" id="lb">
+        <h2>Dynamic load balancing</h2>
+        <p>Static methods (Round Robin, Ratio — see <a href="f5-ltm-study-guide.html#lb">Part 1</a>) follow a fixed pattern. Dynamic methods use live statistics to choose the next member.</p>
+        <div class="table-wrap"><table>
+            <tr><th>Method</th><th>Picks the member with…</th><th>Good for</th></tr>
+            <tr><td><strong>Least Connections</strong></td><td>The fewest current connections</td><td>Most applications — the usual choice</td></tr>
+            <tr><td><strong>Weighted Least Connections</strong></td><td>The lowest connections as a <strong>percentage of its connection limit</strong> (limit required on every member)</td><td>Servers of different capacity</td></tr>
+            <tr><td><strong>Ratio Least Connections</strong></td><td>Least connections, weighted by ratio</td><td>Mixed server sizes</td></tr>
+            <tr><td><strong>Fastest</strong></td><td>The fewest outstanding (unanswered) Layer 7 requests</td><td>Quick transactions, APIs</td></tr>
+            <tr><td><strong>Least Sessions</strong></td><td>The fewest persistence records</td><td>Long, all-day sessions (e.g. accounting apps); needs a persistence profile that uses the persistence table</td></tr>
+            <tr><td><strong>Observed</strong></td><td>A dynamic ratio from connection counts observed over time</td><td>Rarely used</td></tr>
+            <tr><td><strong>Predictive</strong></td><td>Like Observed, but favours members whose performance is improving</td><td>Rarely used</td></tr>
+            <tr><td><strong>Dynamic Ratio</strong></td><td>Ratios from server-side performance data (e.g. SNMP/WMI monitors)</td><td>Specialised setups</td></tr>
+        </table></div>
+        <ul>
+            <li><strong>Ties</strong> (e.g. several members at 0 connections) are broken with Round Robin.</li>
+            <li><strong>Member vs node:</strong> Least Connections <strong>(member)</strong> counts connections to that IP:port; <strong>(node)</strong> counts all connections to that IP across every pool. Example: node 2 is in an HTTP pool and an HTTPS pool. With (member) only its HTTP connections count; with (node) its HTTPS connections count too. Servers rarely host several services today, so in practice both usually behave the same.</li>
+            <li><strong>Connection limit:</strong> set per member. When reached, the member shows a yellow triangle and takes no new connections.</li>
+        </ul>
+<pre><code>modify ltm pool http_pool load-balancing-mode least-connections-member
+modify ltm pool http_pool members modify { 172.16.20.1:80 { connection-limit 100 } }</code></pre>
+        <div class="callout tip"><strong>Lab tip</strong>To see connection limits in action, test with <strong>SSH (port 22)</strong> rather than HTTP. Web requests finish instantly, but SSH sessions stay open, so you can easily reach a limit of 3.</div>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://my.f5.com/manage/s/article/K6406" target="_blank" rel="noopener">K6406: Least Connections, Fastest, Observed and Predictive</a><span class="v">KB</span></li><li><a href="https://my.f5.com/manage/s/article/K12105" target="_blank" rel="noopener">K12105: Overview of Least Sessions load balancing</a><span class="v">KB</span></li><li><a href="https://community.f5.com/kb/technicalarticles/lightboard-lessons-local-traffic-manager-load-balancing-algorithms/285508" target="_blank" rel="noopener">Lightboard Lessons: LTM load balancing algorithms (videos)</a></li><li><a href="https://techdocs.f5.com/en-us/bigip-21-1-0/big-ip-local-traffic-management-basics/about-pools.html" target="_blank" rel="noopener">About Pools — F5 manual</a><span class="v">current</span></li></ul></div>
+    </section>
+
+    <!-- 4 -->
+    <section class="card" id="pga">
+        <h2>Priority Group Activation and Fallback Host</h2>
+        <h3>Priority Group Activation (PGA)</h3>
+        <p>PGA keeps some members on standby. Each member gets a <strong>priority group</strong> number; the <strong>highest</strong> group takes all traffic until fewer than the <strong>minimum active members</strong> are available. Then the next group is added.</p>
+        <div class="table-wrap"><table>
+            <tr><th>Pool of 6 · minimum active = 2</th><th>Members serving traffic</th></tr>
+            <tr><td>All healthy: 3 members in group 10, 3 in group 5</td><td>Only the 3 in group 10</td></tr>
+            <tr><td>One group-10 member fails (2 left)</td><td>Still only group 10 — 2 is not below the minimum</td></tr>
+            <tr><td>A second group-10 member fails (1 left)</td><td>Group 10's survivor <strong>plus all of group 5</strong></td></tr>
+            <tr><td>Group 5 split into 5, 4, 3 instead</td><td>Only the next highest group (5) joins, one group at a time</td></tr>
+        </table></div>
+        <ul>
+            <li>When the failed members recover, the lower group drains gracefully — like <em>Disabled</em>: no new connections, but persistent and active ones continue.</li>
+            <li><strong>Typical use:</strong> one pool stretched across two data centres on a shared VLAN — use the local servers and cross the link only if too many fail. Also: "use the new servers, fall back to the old ones."</li>
+            <li>Today GSLB (BIG-IP DNS) usually does this job better, but PGA still appears in exams and odd requirements.</li>
+        </ul>
+<pre><code>modify ltm pool http_pool min-active-members 2 members modify { 172.16.20.1:80 { priority-group 10 } 172.16.20.4:80 { priority-group 5 } }</code></pre>
+
+        <h3>Fallback Host</h3>
+        <p>A setting in the <strong>HTTP profile</strong>. If the pool has no available members, BIG-IP sends the user an HTTP redirect to this URL — typically a "we're under maintenance, try again later" page hosted elsewhere.</p>
+<pre><code>create ltm profile http http_with_fallback defaults-from http fallback-host "https://sorry.example.com/"</code></pre>
+        <ul>
+            <li>Web applications only (it's an HTTP redirect). An iRule can do the same and can even serve the page itself.</li>
+        </ul>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://techdocs.f5.com/en-us/bigip-21-1-0/big-ip-local-traffic-management-basics/about-pools.html" target="_blank" rel="noopener">About Pools (priority group activation)</a><span class="v">current</span></li><li><a href="https://techdocs.f5.com/en-us/bigip-16-1-0/big-ip-local-traffic-management-profiles-reference.html" target="_blank" rel="noopener">LTM Profiles Reference (HTTP profile, Fallback Host)</a><span class="v">v16.1–17.1</span></li></ul></div>
+    </section>
+
+    <!-- 5 -->
+    <section class="card" id="cookie">
+        <h2>Cookie persistence</h2>
+        <p>Cookie persistence is the most important persistence method for public web apps: unlike source address affinity, it isn't fooled by many users sharing one IP behind CGNAT or proxies. <strong>It needs an HTTP profile</strong> on the virtual server.</p>
+
+        <svg class="diagram" viewBox="0 0 760 300" role="img" aria-label="Cookie insert: BIG-IP adds a cookie naming the server, and the browser brings it back" font-family="Inter, sans-serif" font-size="13">
+            <defs><marker id="c-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+            <marker id="c-ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker></defs>
+            <text class="ink" x="24" y="28" font-size="15" font-weight="600">Cookie Insert: BIG-IP writes the server into a cookie; the browser brings it back</text>
+            <rect class="box" x="24" y="48" width="140" height="40" rx="8"/><text class="ink" x="94" y="73" text-anchor="middle" font-weight="600">Browser</text>
+            <rect class="box" x="310" y="48" width="140" height="40" rx="8"/><text class="ink" x="380" y="73" text-anchor="middle" font-weight="600">BIG-IP</text>
+            <rect class="box" x="596" y="48" width="140" height="40" rx="8"/><text class="ink" x="666" y="73" text-anchor="middle" font-weight="600">Server 2</text>
+            <line class="div" x1="94" y1="88" x2="94" y2="284"/><line class="div" x1="380" y1="88" x2="380" y2="284"/><line class="div" x1="666" y1="88" x2="666" y2="284"/>
+            <path class="line" d="M94 116H378" marker-end="url(#c-ar)"/><text class="quiet" x="237" y="108" text-anchor="middle" font-size="11.5">1 · first request, no cookie</text>
+            <path class="line" d="M380 140H664" marker-end="url(#c-ar)"/><text class="quiet" x="523" y="132" text-anchor="middle" font-size="11.5">2 · load balanced to server 2</text>
+            <path class="line" d="M666 164H382" marker-end="url(#c-ar)"/><text class="quiet" x="523" y="156" text-anchor="middle" font-size="11.5">3 · response</text>
+            <path class="acc-line" d="M380 196H96" marker-end="url(#c-ac)"/><text class="acc" x="237" y="188" text-anchor="middle" font-size="11.5" font-weight="600">4 · response + Set-Cookie (server 2)</text>
+            <path class="acc-line" d="M94 236H378" marker-end="url(#c-ac)"/><text class="acc" x="237" y="228" text-anchor="middle" font-size="11.5" font-weight="600">5 · next request carries the cookie</text>
+            <path class="line" d="M380 260H664" marker-end="url(#c-ar)"/><text class="quiet" x="523" y="252" text-anchor="middle" font-size="11.5">6 · sent straight to server 2</text>
+        </svg>
+        <p class="caption">No load-balancing decision at step 6 while the cookie is valid — even after the browser opens new connections.</p>
+
+        <h3>Four cookie methods</h3>
+        <div class="table-wrap"><table>
+            <tr><th>Method</th><th>Who creates the cookie</th><th>In practice</th></tr>
+            <tr><td><strong>Cookie Insert</strong></td><td>BIG-IP creates it and writes the server into it</td><td>Use this one, almost always</td></tr>
+            <tr><td><strong>Cookie Rewrite</strong></td><td>The app sends a blank cookie; BIG-IP fills in the value</td><td>Rare; no real benefit over Insert</td></tr>
+            <tr><td><strong>Cookie Passive</strong></td><td>The app writes the full cookie value itself, in BIG-IP's format</td><td>Rare</td></tr>
+            <tr><td><strong>Cookie Hash</strong></td><td>The app's own cookie (e.g. a session ID) is hashed into a persistence record</td><td>When the app already has a unique session cookie</td></tr>
+        </table></div>
+        <div class="callout tip"><strong>Not the same as the app's session cookie</strong>Apps set their own cookies (e.g. <code>JSESSIONID</code>) for logins and carts. BIG-IP's persistence cookie is separate: the application never reads it. It exists only so BIG-IP can send the user back to the same server.</div>
+
+        <h3>Settings that matter</h3>
+        <ul>
+            <li><strong>Expiration:</strong> default is a session cookie (gone when the browser closes). Set a time if users should return to the same server later — e.g. a shopping cart that survives a browser restart.</li>
+            <li><strong>Always Send Cookie:</strong> re-sends the cookie on every response, so its expiry keeps moving forward while the user is active.</li>
+            <li><strong>Default name and value:</strong> the cookie is called <code>BIGipServer&lt;pool name&gt;</code>, and its value is the server's IP and port, only lightly encoded (e.g. <code>1677787402.36895.0000</code>). Anyone can decode it and learn your internal IPs, ports and pool names.</li>
+            <li><strong>Always harden it:</strong> give the cookie a <strong>custom name</strong>, and set <strong>Cookie Encryption Use Policy = required</strong> with a passphrase (any random string — nobody needs to remember it).</li>
+        </ul>
+<pre><code>create ltm persistence cookie app_cookie defaults-from cookie method insert cookie-name app_srv cookie-encryption required cookie-encryption-passphrase "&lt;random string&gt;"
+modify ltm virtual http_vs profiles add { http } persist replace-all-with { app_cookie } fallback-persistence source_addr</code></pre>
+        <ul>
+            <li>Check it with your browser's developer tools (Application/Storage › Cookies). An encrypted value is a long random-looking string.</li>
+            <li><strong>Fallback persistence:</strong> a backup method if the main one can't be used (e.g. the client refuses cookies). Source address affinity is the usual choice.</li>
+            <li>Cookie Insert keeps nothing in BIG-IP's persistence table — the cookie itself holds the record. So it needs no persistence mirroring in an HA pair.</li>
+            <li>A client can deliberately reuse one cookie value to push lots of requests at a single server. Keep rate limiting and DoS protection in mind.</li>
+        </ul>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://my.f5.com/manage/s/article/K6917" target="_blank" rel="noopener">K6917: Overview of BIG-IP persistence cookie encoding</a><span class="v">KB</span></li><li><a href="https://community.f5.com/kb/technicalarticles/cookie-persistence-and-troubleshooting/277940" target="_blank" rel="noopener">Cookie Persistence and Troubleshooting — DevCentral</a></li><li><a href="https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/manuals/product/ltm-profiles-reference-11-6-0/5.html" target="_blank" rel="noopener">Session Persistence Profiles — F5 manual</a><span class="v">v11.6</span></li></ul></div>
+    </section>
+
+    <!-- 6 -->
+    <section class="card" id="persist">
+        <h2>Other persistence methods</h2>
+        <div class="table-wrap"><table>
+            <tr><th>Method</th><th>Persists on</th><th>Notes</th></tr>
+            <tr><td><strong>Source address affinity</strong></td><td>Client IP (optional mask)</td><td>Internal apps; avoid for public apps (<a href="f5-ltm-study-guide-part-2.html#persistence">Part 2</a>)</td></tr>
+            <tr><td><strong>Destination address affinity</strong></td><td>Destination IP</td><td>Mainly link/cache load balancing</td></tr>
+            <tr><td><strong>SSL</strong></td><td>SSL session ID</td><td>Lost when the session renegotiates or the client reconnects — short sessions only</td></tr>
+            <tr><td><strong>SIP</strong></td><td>SIP Call-ID</td><td>VoIP and media streaming</td></tr>
+            <tr><td><strong>Universal</strong></td><td>Any value an iRule extracts from the traffic</td><td>Very flexible — a header, a URI parameter, a cookie, or a combination</td></tr>
+            <tr><td><strong>Hash</strong></td><td>A hash of data an iRule collects</td><td>Similar to Universal</td></tr>
+            <tr><td><strong>Microsoft RDP</strong></td><td>RDP routing token / session data</td><td>Remote Desktop farms</td></tr>
+        </table></div>
+
+        <h3>Universal persistence example</h3>
+        <p>An iRule finds <code>user=</code> in the URI and uses the next characters as the persistence key, so every request with <code>user=abc</code> goes to the same server:</p>
+<pre><code>when HTTP_REQUEST {
+    persist uie [findstr [HTTP::uri] "user=" 5 "&amp;"]
+}</code></pre>
+        <ul>
+            <li>Create a persistence profile of type <strong>Universal</strong> and select the iRule. A local traffic policy can do similar work.</li>
+            <li>A real deployment would use something less sensitive than a username in the URI — the idea is that any value you can find in the traffic can become the key. Combining values (e.g. client IP + session cookie) can even make session hijacking harder.</li>
+            <li><strong>Persistence records</strong> can be viewed in tmsh (<code>show ltm persistence persist-records</code>); in the GUI they are hidden by default — see <a href="f5-ltm-study-guide-part-2.html#persistence">Part 2</a>.</li>
+        </ul>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/manuals/product/ltm-profiles-reference-11-6-0/5.html" target="_blank" rel="noopener">Session Persistence Profiles — F5 manual</a><span class="v">v11.6</span></li><li><a href="https://clouddocs.f5.com/cli/tmsh-reference/latest/modules/ltm/ltm_persistence_persist-records.html" target="_blank" rel="noopener">tmsh: ltm persistence persist-records</a><span class="v">tmsh ref</span></li></ul></div>
+    </section>
+
+    <!-- 7 -->
+    <section class="card" id="match">
+        <h2>Match Across settings</h2>
+        <p>By default, a persistence record only applies to the virtual server that created it. The <strong>Match Across</strong> options in a persistence profile let records be shared. The pool member (IP and port) the record points to must exist in the target pool.</p>
+        <div class="table-wrap"><table>
+            <tr><th>Setting</th><th>Shares records between…</th><th>Example</th></tr>
+            <tr><td><strong>Match Across Services</strong></td><td>Virtual servers on the <strong>same virtual address</strong>, different ports</td><td>Shopping on <code>10.1.10.100:80</code>, checkout on <code>10.1.10.100:443</code> — the user stays on the server holding their cart</td></tr>
+            <tr><td><strong>Match Across Virtual Servers</strong></td><td>Virtual servers on <strong>different virtual addresses</strong></td><td>Same as above, but checkout runs on a different IP</td></tr>
+            <tr><td><strong>Match Across Pools</strong></td><td>All pools a virtual server can choose (via an iRule or policy)</td><td>An iRule sends users to a UAE, US or UK pool by location. A shopper starts in Dubai, then reconnects from New York: their existing record wins over the iRule, so they keep their cart</td></tr>
+        </table></div>
+        <ul>
+            <li>Match Across Services is the one you'll actually see in production; the other two are rare.</li>
+            <li>For true global steering, GSLB or F5 Distributed Cloud (anycast) does a better job than stretching persistence across regions.</li>
+        </ul>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://my.f5.com/manage/s/article/K5837" target="_blank" rel="noopener">K5837: Match Across options for session persistence</a><span class="v">KB</span></li><li><a href="https://community.f5.com/discussions/technicalforum/match-across-services-virtual-servers-and-pools/51119" target="_blank" rel="noopener">Match Across Services, Virtual Servers and Pools — DevCentral</a></li></ul></div>
+    </section>
+
+    <!-- 8 -->
+    <section class="card" id="monitors">
+        <h2>Advanced health monitors</h2>
+        <h3>Monitor categories</h3>
+        <ul>
+            <li><strong>Address, service and content checks</strong> — the ones you'll use most (<a href="f5-ltm-study-guide-part-2.html#monitors">Part 2</a>).</li>
+            <li><strong>Path checks</strong> — can I reach a destination <em>through</em> a specific link? Used in link load balancing (e.g. "reach f5.com via ISP 1", "via ISP 2").</li>
+            <li><strong>Application checks</strong> — full protocol conversations (SMTP, FTP and more).</li>
+            <li><strong>Performance checks</strong> — gather load data (e.g. SNMP CPU, disk) for Dynamic Ratio; used more in BIG-IP DNS.</li>
+        </ul>
+
+        <h3>HTTP send and receive strings: more rules</h3>
+        <ul>
+            <li>The request can be a <code>GET</code>, a <code>POST</code> or a <code>HEAD</code> (headers only). Always include the HTTP version (<code>HTTP/1.1</code>) — many servers reject requests without one.</li>
+            <li>The receive string can be a regular expression and can match <strong>headers as well as the body</strong>.</li>
+            <li><strong>The 5,120-byte rule:</strong> BIG-IP only reads the first 5,120 bytes of the response. A string near the bottom of a large page will never match, and the member stays down. Pick text near the top, or use an external monitor.</li>
+            <li>Be specific: matching just <code>Server</code> could match "Internal <em>Server</em> Error".</li>
+        </ul>
+
+        <h3>Receive Disable String: maintenance without phone calls</h3>
+        <p>Give app teams a tiny health file that contains one word, and match on it:</p>
+<pre><code>create ltm monitor http mon_app_health defaults-from http send "GET /health.html HTTP/1.1\r\nHost: app.example.com\r\nConnection: Close\r\n\r\n" recv "UP" recv-disable "MAINTENANCE"</code></pre>
+        <div class="table-wrap"><table>
+            <tr><th>File contains</th><th>Member status</th></tr>
+            <tr><td><code>UP</code></td><td>Up (green)</td></tr>
+            <tr><td><code>MAINTENANCE</code></td><td><strong>Disabled</strong> (black) — drains: active and persistent connections continue, no new ones</td></tr>
+            <tr><td>Neither / no reply</td><td>Down (red)</td></tr>
+        </table></div>
+        <ul>
+            <li>Both a Receive String and a Receive Disable String must be set, and the two must not both match the same response.</li>
+            <li>App teams (or their CI/CD pipeline) edit the file before and after deployments — no tickets, no calls to the F5 team. The risk: they control availability, so agree change-control rules first.</li>
+            <li>Returning HTTP 500/503 from a health endpoint also works, but marks the member <strong>down</strong> (harsh) rather than draining it, unless the page exists only for health checks.</li>
+        </ul>
+
+        <h3>Alias address and port</h3>
+        <p>A monitor can check a <strong>different port (or IP)</strong> than the one carrying traffic. A core banking system treated health checks to its service ports as an attack, so all 27 pools per country were monitored on one dedicated health port (9999) instead — if that port answered, every service on the box was healthy.</p>
+<pre><code>create ltm monitor tcp mon_alias_9999 defaults-from tcp destination *:9999</code></pre>
+        <ul>
+            <li>The risk: the health port can be up while the real service is down. Test it carefully.</li>
+            <li>Also useful for dependencies: a web tier with a directly attached database once looked healthy for weeks while the databases were down. An extra alias monitor on the database port fixed it.</li>
+        </ul>
+
+        <h3>Several monitors: Availability Requirement</h3>
+        <p>On a pool (Advanced view), choose whether a member must pass <strong>all</strong> monitors (default) or <strong>at least N</strong>.</p>
+<pre><code>modify ltm pool isp_gateways monitor "min 1 of { mon_path_isp1 mon_path_isp2 }"</code></pre>
+        <ul>
+            <li>"All" suits web + database checks (both must work). "At least 1" suits redundant paths, such as two ISP links.</li>
+        </ul>
+
+        <h3>Scripted and external monitors</h3>
+        <ul>
+            <li><strong>Built-in application monitors</strong> exist for SMTP, FTP (logs in and downloads a file), and many more. Before the SMTP monitor existed, the same check (connect, <code>HELO</code>, expect <code>250</code>, <code>QUIT</code>) was written as a send/expect script.</li>
+            <li><strong>Scripted monitor:</strong> a simple send/expect conversation over a TCP connection.</li>
+            <li><strong>External monitor:</strong> any script (bash, Perl and others) uploaded under <strong>System › File Management › External Monitor Program File List</strong>, then referenced by an External monitor. <strong>Variables</strong> (host names, user names, URLs) are set in the monitor, so one script serves many apps.</li>
+            <li>One team ran an hourly external monitor that checked Windows servers' disk space and services; if anything looked wrong it took the server out of the pool and an SNMP trap alerted the team.</li>
+        </ul>
+
+        <h3>Manual Resume</h3>
+        <p>With Manual Resume on, a member that fails and then recovers stays <strong>offline</strong> until an admin enables it again.</p>
+        <ul>
+            <li><strong>Use for:</strong> active/active databases or anything that must be back <strong>in sync</strong> before taking traffic.</li>
+            <li><strong>Risk:</strong> a switch firmware upgrade briefly cuts every server — they all stay offline until someone remembers to re-enable them.</li>
+        </ul>
+
+        <h3>Advanced timers</h3>
+        <div class="table-wrap"><table>
+            <tr><th>Timer</th><th>What it does</th><th>Verdict</th></tr>
+            <tr><td><strong>Up Interval</strong></td><td>Checks a healthy member less often (e.g. every 10 s instead of 5 s)</td><td>Careful: the <strong>timeout doesn't change</strong>, so a 16 s timeout with a 10 s up interval gives the member only one chance to answer</td></tr>
+            <tr><td><strong>Time Until Up</strong></td><td>Waits a set time after a member first passes before marking it up</td><td>Useful: lets a recovering server start its dependent services and connectors before traffic hits it. Trade-off: a critical service that blipped for a second also waits</td></tr>
+        </table></div>
+<pre><code>modify ltm monitor http mon_app_health time-until-up 120
+modify ltm monitor http mon_app_health manual-resume enabled</code></pre>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://my.f5.com/manage/s/article/K3451" target="_blank" rel="noopener">K3451: HTTP monitor reads only the first 5,120 bytes</a><span class="v">KB</span></li><li><a href="https://my.f5.com/manage/s/article/K3618" target="_blank" rel="noopener">K3618: HTTP monitors match headers and body</a><span class="v">KB</span></li><li><a href="https://my.f5.com/manage/s/article/K12818" target="_blank" rel="noopener">K12818: Receive Disable String</a><span class="v">KB</span></li><li><a href="https://techdocs.f5.com/en-us/bigip-16-0-0/big-ip-local-traffic-manager-monitors-reference/monitors-concepts.html" target="_blank" rel="noopener">Monitors Concepts (Manual Resume, Time Until Up)</a><span class="v">v16–17.1</span></li><li><a href="https://techdocs.f5.com/en-us/bigip-21-1-0/big-ip-local-traffic-manager-monitors-reference/monitors-tasks.html" target="_blank" rel="noopener">Monitors Tasks (Up Interval, Time Until Up settings)</a><span class="v">current</span></li><li><a href="https://cdn.f5.com/product/bugtracker/ID1287045.html" target="_blank" rel="noopener">Bug 1287045: in-TMM monitors and Receive Disable String</a></li></ul></div>
+    </section>
+
+    <!-- 9 -->
+    <section class="card" id="test">
+        <h2>Self-test</h2>
+        <p>Tap a question to reveal the answer.</p>
+        <div class="test-actions">
+            <button class="btn" id="show-all"><i class="fas fa-eye"></i> Show all</button>
+            <button class="btn" id="hide-all"><i class="fas fa-eye-slash"></i> Hide all</button>
+        </div>
+        <div id="quiz">
+            <details class="q"><summary><span class="n">1</span>Does a virtual server always need a default pool?</summary><p>No — e.g. a port 80 VS with only a redirect iRule, or an iRule/policy that picks pools.</p></details>
+            <details class="q"><summary><span class="n">2</span>What does a yellow triangle on a pool member mean?</summary><p>It's up but has reached its connection limit.</p></details>
+            <details class="q"><summary><span class="n">3</span>Why does an FTP virtual server need an FTP profile?</summary><p>Data returns on a different port than control (21); the profile lets BIG-IP expect and allow it.</p></details>
+            <details class="q"><summary><span class="n">4</span>What does Least Connections do on a tie?</summary><p>Falls back to Round Robin.</p></details>
+            <details class="q"><summary><span class="n">5</span>What must you configure for Weighted Least Connections?</summary><p>A connection limit on every member.</p></details>
+            <details class="q"><summary><span class="n">6</span>What does Fastest measure?</summary><p>Outstanding (unanswered) Layer 7 requests per member.</p></details>
+            <details class="q"><summary><span class="n">7</span>What does Least Sessions count?</summary><p>Persistence records per member.</p></details>
+            <details class="q"><summary><span class="n">8</span>Least Connections (member) vs (node)?</summary><p>(member) counts that IP:port; (node) counts every connection to that IP across all pools.</p></details>
+            <details class="q"><summary><span class="n">9</span>PGA, minimum active 2: three members in group 10 and three in group 5. One group-10 member fails. Does group 5 activate?</summary><p>No — 2 remain, which is not below the minimum.</p></details>
+            <details class="q"><summary><span class="n">10</span>Where is Fallback Host configured?</summary><p>In the HTTP profile.</p></details>
+            <details class="q"><summary><span class="n">11</span>What profile must exist before cookie persistence works?</summary><p>An HTTP profile.</p></details>
+            <details class="q"><summary><span class="n">12</span>Which cookie method should you normally use?</summary><p>Cookie Insert.</p></details>
+            <details class="q"><summary><span class="n">13</span>What is the default persistence cookie name, and why change it?</summary><p><code>BIGipServer&lt;pool&gt;</code>; its lightly encoded value reveals internal IPs, ports and pool names. Rename it and require encryption.</p></details>
+            <details class="q"><summary><span class="n">14</span>Does Cookie Insert use the persistence table?</summary><p>No — the cookie holds the information.</p></details>
+            <details class="q"><summary><span class="n">15</span>Why is SSL persistence only for short sessions?</summary><p>A new or renegotiated SSL session gets a new ID, so persistence is lost.</p></details>
+            <details class="q"><summary><span class="n">16</span>Which persistence type uses an iRule to choose any value as the key?</summary><p>Universal.</p></details>
+            <details class="q"><summary><span class="n">17</span>HTTP on :80 and HTTPS on :443 of the same virtual address must share persistence. Which setting?</summary><p>Match Across Services.</p></details>
+            <details class="q"><summary><span class="n">18</span>A VS chooses pools by iRule and must honour existing records in any of them. Which setting?</summary><p>Match Across Pools.</p></details>
+            <details class="q"><summary><span class="n">19</span>How far into a response does an HTTP monitor look?</summary><p>The first 5,120 bytes (headers and body).</p></details>
+            <details class="q"><summary><span class="n">20</span>A response matches the Receive Disable String. What happens?</summary><p>The member is marked disabled: no new connections, active and persistent ones continue.</p></details>
+            <details class="q"><summary><span class="n">21</span>What is an alias port in a monitor?</summary><p>Checking a different port (or IP) than the one carrying traffic.</p></details>
+            <details class="q"><summary><span class="n">22</span>Two ISP path monitors on a pool — what availability requirement?</summary><p>At least 1 of 2.</p></details>
+            <details class="q"><summary><span class="n">23</span>What does Manual Resume do, and what is its risk?</summary><p>Keeps a recovered member offline until an admin enables it; after an outage everything stays down until someone remembers.</p></details>
+            <details class="q"><summary><span class="n">24</span>Why can Up Interval be risky?</summary><p>The timeout stays the same, so a longer interval gives a member fewer chances to answer.</p></details>
+            <details class="q"><summary><span class="n">25</span>What does Time Until Up do?</summary><p>Waits a set time after the first successful check before marking the member up.</p></details>
+        </div>
+    </section>
+
+    <nav class="part-nav no-print" aria-label="Other parts">
+        <a href="f5-ltm-study-guide-part-2.html"><div class="lbl">← Part 2</div><div class="ttl">Monitors, profiles, SSL, persistence, logging and operations</div></a>
+    </nav>
+
+    <div class="guide-end">
+        <a href="notes.html" class="btn btn-ghost"><i class="fas fa-arrow-left"></i> All study notes</a>
+        <a href="#" class="btn btn-ghost" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><i class="fas fa-arrow-up"></i> Back to top</a>
+    </div>
+
+</main>
+
+<!-- ══ FOOTER ════════════════════════════ -->
+<footer>
+    <div class="container footer-inner">
+        <span class="footer-copy">© <span data-year>2026</span> Gowtham Saminathan. All rights reserved.</span>
+        <div class="footer-socials">
+            <a href="mailto:mail@gowthams.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            <a href="https://linkedin.com/in/gowthamsaminathan" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/GowthamSaminathan" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        </div>
+    </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+<script>
+    // ── Self-test show/hide ───────────────────────
+    const qs = document.querySelectorAll('#quiz details');
+    document.getElementById('show-all').addEventListener('click', () => qs.forEach(d => d.open = true));
+    document.getElementById('hide-all').addEventListener('click', () => qs.forEach(d => d.open = false));
+
+    // ── Save as PDF (opens answers so they print) ─
+    document.getElementById('print-btn').addEventListener('click', () => {
+        const was = Array.from(qs).map(d => d.open);
+        qs.forEach(d => d.open = true);
+        window.print();
+        qs.forEach((d, i) => d.open = was[i]);
+    });
+</script>
+</body>
+</html>
