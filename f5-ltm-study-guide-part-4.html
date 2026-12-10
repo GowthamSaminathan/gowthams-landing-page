@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F5 BIG-IP LTM Study Guide Part 4: Virtual Servers, SNATs, Network and High Availability — Gowtham Saminathan</title>
+    <meta name="description" content="Virtual server types, forwarding and reject virtual servers, virtual server precedence, SNAT pools and listeners, packet filters, VLANs, SNMP and high availability (traffic groups, ConfigSync, mirroring) — with a 25-question self-test.">
+    <link rel="canonical" href="https://gowthams.com/f5-ltm-study-guide-part-4.html">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Gowtham Saminathan">
+    <meta property="og:title" content="F5 BIG-IP LTM Study Guide — Part 4">
+    <meta property="og:description" content="Virtual server types, forwarding and reject virtual servers, virtual server precedence, SNAT pools and listeners, packet filters, VLANs, SNMP and high availability (traffic groups, ConfigSync, mirroring) — with a 25-question self-test.">
+    <meta property="og:url" content="https://gowthams.com/f5-ltm-study-guide-part-4.html">
+    <meta property="og:image" content="https://gowthams.com/assets/img/og-f5-ltm-part-4.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="article:modified_time" content="2026-12-09">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="F5 BIG-IP LTM Study Guide — Part 4">
+    <meta name="twitter:description" content="Virtual server types, forwarding and reject virtual servers, virtual server precedence, SNAT pools and listeners, packet filters, VLANs, SNMP and high availability (traffic groups, ConfigSync, mirroring) — with a 25-question self-test.">
+    <meta name="twitter:image" content="https://gowthams.com/assets/img/og-f5-ltm-part-4.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/site.css">
+    <style>
+        .guide-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.9rem 1.2rem; margin-top:1.2rem; font-size:.8rem; color:var(--text-dim); }
+        .guide-actions span { display:inline-flex; align-items:center; gap:.4rem; }
+        .crumbs { font-size:.8rem; color:var(--text-dim); margin-bottom:1.2rem; display:flex; gap:.45rem; flex-wrap:wrap; }
+        .crumbs a { color:var(--primary); font-weight:500; }
+        .flow { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem; margin:.6rem 0 1rem; }
+        .flow .step { font-size:.8rem; font-weight:600; color:var(--text); background:var(--bg-subtle); border:1px solid var(--border); border-radius:8px; padding:.35rem .7rem; }
+        .flow .arr { color:var(--text-dim); font-weight:700; }
+        .diagram .good-line { stroke:var(--green); stroke-width:1.5; fill:none; }
+        .part-nav { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.6rem; }
+        .part-nav a { display:block; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--r); padding:1rem 1.2rem; transition:border-color .2s; }
+        .part-nav a:hover { border-color:var(--primary); }
+        .part-nav .lbl { font-size:.72rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:.1em; font-weight:700; }
+        .part-nav .ttl { font-size:.92rem; font-weight:600; color:var(--text); }
+        .part-nav .next { text-align:right; grid-column:2; }
+        @media (max-width:680px) { .part-nav { grid-template-columns:1fr; } .part-nav .next { grid-column:1; } }
+        .refs { margin-top:1.4rem; padding:1rem 1.15rem; border:1px dashed var(--border); border-radius:10px; background:var(--bg-subtle); }
+        .refs h4 { font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--primary); margin-bottom:.5rem; display:flex; align-items:center; gap:.4rem; }
+        .refs ul { margin:0 0 0 1.1rem; }
+        .refs li { font-size:.85rem; margin-bottom:.25rem; }
+        .refs a { color:var(--primary); font-weight:500; }
+        .refs a:hover { text-decoration:underline; }
+        [data-theme="dark"] .refs a, [data-theme="dark"] .refs h4, [data-theme="dark"] .toc a { color:#a5b4fc; }
+        .refs .v { font-size:.68rem; font-weight:600; color:var(--text-dim); border:1px solid var(--border); border-radius:4px; padding:0 .3rem; margin-left:.35rem; white-space:nowrap; }
+        .version-note { display:flex; gap:.7rem; align-items:flex-start; margin-top:1.2rem; padding:.85rem 1rem; border-radius:10px; background:var(--primary-bg); font-size:.84rem; color:var(--text-muted); line-height:1.6; max-width:720px; }
+        .version-note i { color:var(--primary); margin-top:.2rem; }
+        @media print { .refs a::after { content:" (" attr(href) ")"; font-size:.7rem; color:#555; word-break:break-all; } }
+        .diagram .acc-line { stroke:var(--primary); stroke-width:1.5; fill:none; }
+        .diagram .acc { fill:var(--primary); }
+        [data-theme="dark"] .diagram .acc { fill:#a5b4fc; }
+        .guide-end { display:flex; flex-wrap:wrap; gap:.75rem; justify-content:space-between; align-items:center; }
+        html { scroll-padding-top:calc(var(--nav-h) + 1rem); }
+        h1 { font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,2.8rem); line-height:1.15; }
+        h2 { font-family:'Playfair Display',serif; font-size:clamp(1.4rem,2.5vw,1.75rem); line-height:1.2; margin-bottom:.8rem; }
+        h3 { font-size:1rem; font-weight:700; margin:1.5rem 0 .6rem; }
+        p { color:var(--text-muted); line-height:1.75; margin-bottom:.75rem; font-size:.92rem; }
+        strong { color:var(--text); font-weight:600; }
+        code { font-family:'JetBrains Mono',monospace; font-size:.82em; background:var(--bg-subtle); border:1px solid var(--border); border-radius:5px; padding:.08rem .35rem; color:var(--text); }
+        pre { background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; padding:1rem 1.1rem; overflow-x:auto; margin:.5rem 0 1rem; }
+        pre code { background:none; border:none; padding:0; font-size:.8rem; line-height:1.7; }
+        ul, ol { margin:0 0 1rem 1.3rem; }
+        li { color:var(--text-muted); font-size:.92rem; line-height:1.7; margin-bottom:.35rem; }
+
+        .container { max-width:900px; margin:0 auto; padding:0 2rem; }
+        /* Header */
+        .page-header { padding-top:calc(var(--nav-h) + 3rem); padding-bottom:2rem; }
+        .page-header h1 { margin-bottom:.6rem; }
+        .page-header p { max-width:640px; }
+        .back-link { display:flex; width:fit-content; align-items:center; gap:.4rem; font-size:.82rem; font-weight:500; color:var(--primary); margin-bottom:1.5rem; }
+        .meta-row { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:1rem; }
+        .tag { display:inline-block; font-size:.72rem; font-weight:600; padding:.2rem .65rem; border-radius:999px; background:var(--primary-bg); color:var(--primary); }
+
+        /* Cards */
+        .card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--r-lg); padding:1.9rem 1.8rem; margin-bottom:1.6rem; }
+        .toc ol { columns:2; column-gap:2rem; margin-bottom:0; }
+        .toc li { break-inside:avoid; }
+        .toc a { color:var(--primary); font-weight:500; }
+        .toc a:hover { text-decoration:underline; }
+
+        /* Tables */
+        .table-wrap { overflow-x:auto; margin:.5rem 0 1.1rem; }
+        table { width:100%; border-collapse:collapse; font-size:.85rem; }
+        th, td { padding:.55rem .65rem; text-align:left; border-bottom:1px solid var(--border); vertical-align:top; }
+        th { font-weight:700; color:var(--text); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; background:var(--bg-subtle); }
+        td { color:var(--text-muted); }
+        td strong { color:var(--text); }
+        .seq td, .seq th { text-align:center; }
+
+        /* Callouts */
+        .callout { border-radius:10px; padding:.9rem 1.1rem; margin:1rem 0; font-size:.88rem; color:var(--text-muted); }
+        .callout strong { display:block; margin-bottom:.2rem; }
+        .callout.tip { background:var(--primary-bg); }
+        .callout.warn { background:var(--amber-bg); }
+        .callout.story { background:var(--bg-subtle); border-left:3px solid var(--primary); }
+
+        /* Diagram */
+        .diagram { width:100%; height:auto; display:block; margin:1rem 0 .5rem; }
+        .diagram .box { fill:none; stroke:var(--text-dim); stroke-width:1.25; }
+        .diagram .ink { fill:var(--text); }
+        .diagram .quiet { fill:var(--text-muted); }
+        .diagram .bad { fill:var(--red); }
+        .diagram .good { fill:var(--green); }
+        .diagram .line { stroke:var(--text-dim); stroke-width:1.25; fill:none; }
+        .diagram .bad-line { stroke:var(--red); stroke-width:1.5; fill:none; }
+        .diagram .div { stroke:var(--text-dim); stroke-dasharray:4 4; }
+        .caption { font-size:.8rem; color:var(--text-dim); text-align:center; margin-bottom:1rem; }
+
+        /* Self-test */
+        details.q { border:1px solid var(--border); border-radius:10px; padding:.75rem 1rem; margin-bottom:.6rem; background:var(--bg-card); }
+        details.q summary { cursor:pointer; font-size:.9rem; font-weight:600; color:var(--text); list-style:none; display:flex; gap:.6rem; }
+        details.q summary::-webkit-details-marker { display:none; }
+        details.q summary .n { color:var(--primary); min-width:1.6rem; }
+        details.q[open] summary { margin-bottom:.4rem; }
+        details.q p { margin:0 0 0 2.2rem; }
+        .test-actions { display:flex; gap:.6rem; margin-bottom:1rem; }
+        .btn { display:inline-flex; align-items:center; gap:.5rem; padding:.5rem 1rem; border-radius:8px; font-size:.8rem; font-weight:600; color:var(--text); border:1.5px solid var(--border); }
+        .btn:hover { border-color:var(--primary); color:var(--primary); }
+
+        @media (max-width:680px) {
+            .container { padding:0 1.1rem; }
+            .card { padding:1.4rem 1.15rem; }
+            .toc ol { columns:1; }
+        }
+        @media print {
+            .back-link, .test-actions, .guide-actions, .guide-end { display:none !important; }
+            details.q p { display:block; }
+            .page-header { padding-top:0; }
+            .card { break-inside:avoid-page; border:none; padding:0; }
+            details.q { break-inside:avoid; }
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+<!-- ══ NAV ══════════════════════════════ -->
+<nav id="navbar">
+    <div class="container nav-inner">
+        <a href="index.html" class="nav-logo">Gowtham Saminathan</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#projects">Projects</a></li>
+            <li><a href="notes.html" class="active">Notes</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><i class="fas fa-moon" id="theme-icon"></i></button>
+            <button class="icon-btn hamburger" id="hamburger" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+        </div>
+    </div>
+</nav>
+<div id="mobile-nav">
+    <a href="index.html">Home</a>
+    <a href="index.html#projects">Projects</a>
+    <a href="notes.html">Notes</a>
+    <a href="index.html#contact">Contact</a>
+</div>
+
+<!-- ══ HEADER ═══════════════════════════ -->
+<header class="page-header">
+    <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>›</span><a href="notes.html">Notes</a><span>›</span><span>F5 BIG-IP LTM · Part 4</span></nav>
+        <div class="eyebrow">Study Notes · Part 4</div>
+        <h1>F5 BIG-IP LTM: Virtual Servers, SNATs, Network &amp; High Availability</h1>
+        <p>Part 4 of the LTM notes: other virtual server types, how BIG-IP picks a virtual server, SNAT pools and listeners, the order of processing, VLANs, trunks, packet filters, route domains, SNMP, and building an HA cluster with traffic groups, ConfigSync and mirroring.</p>
+        <div class="meta-row">
+            <span class="tag primary">F5 BIG-IP</span><span class="tag green">v17.1</span><span class="tag primary">LTM</span><span class="tag primary">SNAT</span><span class="tag primary">High Availability</span><span class="tag primary">Exam Prep</span>
+        </div>
+        <div class="version-note"><i class="fas fa-code-branch"></i><div><strong>Version:</strong> written for <strong>BIG-IP (TMOS) v17.1</strong>, the version used in the F5 v17 course labs. Concepts apply to v15–v21, but menu paths, defaults and command options can differ between versions. Each section ends with links to F5's own documentation; the tag beside each link shows the manual version (<em>KB</em> = F5 knowledge article, <em>current</em> = latest manual).</div></div>
+        <div class="guide-actions">
+            <span><i class="far fa-calendar"></i> Updated <time datetime="2026-12-10">10 Dec 2026</time></span>
+            <span><i class="far fa-clock"></i> 20 min read</span>
+            <button class="btn btn-ghost btn-sm" id="print-btn" type="button"><i class="fas fa-file-pdf"></i> Save as PDF</button>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <nav class="card toc" aria-label="Contents">
+        <h2>Contents</h2>
+        <ol>
+            <li><a href="#facts">Key facts to memorise</a></li>
+            <li><a href="#vstypes">Virtual server types</a></li>
+            <li><a href="#fwd">Forwarding and reject virtual servers</a></li>
+            <li><a href="#precedence">Which virtual server wins?</a></li>
+            <li><a href="#snat">SNAT pools, SNAT listeners and order of processing</a></li>
+            <li><a href="#network">VLANs, trunks and restricting access</a></li>
+            <li><a href="#pf">Packet filters, port lockdown and route domains</a></li>
+            <li><a href="#snmp">SNMP and alerts</a></li>
+            <li><a href="#ha">High availability: clusters and traffic groups</a></li>
+            <li><a href="#build">Building the cluster, sync and failover</a></li>
+            <li><a href="#mirror">Connection and persistence mirroring</a></li>
+            <li><a href="#test">Self-test</a></li>
+        </ol>
+    </nav>
+
+    <!-- 1 -->
+    <section class="card" id="facts">
+        <h2>Key facts to memorise</h2>
+        <ol>
+            <li><strong>Standard</strong> is the normal virtual server type (full proxy, up to Layer 7). <strong>Performance (Layer 4)</strong> only load balances, using the FastL4 profile.</li>
+            <li><strong>Forwarding (IP)</strong> virtual servers route traffic with no address translation. They have no pool.</li>
+            <li><strong>Reject</strong> virtual servers refuse matching traffic (TCP reset). Packet filters are usually a cleaner way to block.</li>
+            <li>Virtual server matching goes from <strong>most specific to least specific</strong>: destination address first, then source address, then port.</li>
+            <li><strong>Order of processing:</strong> connection table → packet filters → virtual servers → SNATs → NATs → self IPs → drop.</li>
+            <li>Prefer a <strong>SNAT pool per virtual server</strong> over Automap: it's easy to grow, and a packet capture tells you which app it was.</li>
+            <li>A <strong>SNAT listener</strong> (SNAT object) translates by <em>source</em> address for traffic that matches no virtual server.</li>
+            <li>Packet filters must be <strong>enabled globally</strong> first. They don't affect the management port.</li>
+            <li><strong>Port Lockdown</strong> on self IPs should be <strong>Allow None</strong> unless a service (e.g. HA) needs a port.</li>
+            <li>Custom SNMP alerts go in <code>/config/user_alert.conf</code>. Never edit <code>/etc/alertd/alert.conf</code>.</li>
+            <li>A <strong>traffic group</strong> is a set of floating objects (virtual addresses, SNAT addresses, floating self IPs) that fail over together.</li>
+            <li>HA ports: <strong>TCP 4353</strong> (ConfigSync / device trust), <strong>UDP 1026</strong> (network failover heartbeat), <strong>TCP 1029–1155</strong> (mirroring, one port per traffic group).</li>
+            <li>Default sync type: <strong>Manual with Incremental Sync</strong>. The <strong>initial sync is always a full sync</strong>.</li>
+            <li>Mirrored persistence records on the standby show an <strong>age of 0</strong>.</li>
+        </ol>
+    </section>
+
+    <!-- 2 -->
+    <section class="card" id="vstypes">
+        <h2>Virtual server types</h2>
+        <p>99% of the time you'll use a <strong>Standard</strong> virtual server: that is what BIG-IP's full-proxy features are for. The other types exist for jobs where you want BIG-IP to touch traffic less, or to act as a router.</p>
+        <div class="table-wrap"><table>
+            <tr><th>Type</th><th>What it does</th><th>Typical use</th></tr>
+            <tr><td><strong>Standard</strong></td><td>Full proxy: two TCP connections, processing up to Layer 7 (HTTP, SSL, iRules, persistence…)</td><td>Almost everything</td></tr>
+            <tr><td><strong>Performance (Layer 4)</strong></td><td>Load balances at Layer 4 only, using the <code>fastL4</code> profile. Can use hardware acceleration.</td><td>"Just load balance, don't touch the traffic." Uses far less memory and CPU.</td></tr>
+            <tr><td><strong>Performance (HTTP)</strong></td><td>Layer 4 speed with limited HTTP awareness (<code>fasthttp</code> profile)</td><td>Simple, high-volume HTTP</td></tr>
+            <tr><td><strong>Forwarding (IP)</strong></td><td>Routes packets by the routing table. No pool, no address translation.</td><td>BIG-IP acting as a router or default gateway</td></tr>
+            <tr><td><strong>Forwarding (Layer 2)</strong></td><td>Forwards frames like a wire/bridge (used with VLAN groups)</td><td>Transparent, bump-in-the-wire setups</td></tr>
+            <tr><td><strong>Reject</strong></td><td>Refuses matching traffic (TCP reset)</td><td>Blocking one destination or port</td></tr>
+        </table></div>
+        <p>v17.1 also lists Stateless, Internal, Message Routing and DHCP types. They're for specialised modules and aren't covered in the LTM admin course.</p>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://clouddocs.f5.com/cli/tmsh-reference/latest/modules/ltm/ltm_virtual.html" target="_blank" rel="noopener">tmsh: ltm virtual (ip-forward, l2-forward, reject options)</a><span class="v">tmsh ref</span></li></ul></div>
+    </section>
+
+    <!-- 3 -->
+    <section class="card" id="fwd">
+        <h2>Forwarding and reject virtual servers</h2>
+        <h3>Forwarding (IP) virtual server</h3>
+        <p>By default BIG-IP is <strong>default deny</strong>: traffic to an address it has no listener for is rejected. In the lab, the client was given a route to the server network (172.16.0.0/16) via BIG-IP's floating external self IP. Pinging or browsing straight to a server (e.g. 172.16.20.1) still failed, because nothing was listening for that destination.</p>
+        <p>A forwarding IP virtual server for <code>172.16.0.0/16</code>, any port, creates that listener. BIG-IP now routes the traffic to the connected internal network <strong>without changing the source or destination address</strong>. It has no pool and almost no settings: all it does is forward.</p>
+<pre><code>create ltm virtual fwd_to_internal destination 172.16.0.0:any mask 255.255.0.0 \
+    ip-forward ip-protocol any profiles replace-all-with { fastL4 }</code></pre>
+
+        <h3>Reject virtual server</h3>
+        <p>Now say traffic to one server on port 80 must be blocked. A <strong>reject</strong> virtual server for <code>172.16.20.2:80</code> does that: matching TCP connections get a reset ("connection refused"). Other ports to the same server still match the forwarding virtual server and work.</p>
+        <p>There's a catch. Creating any virtual server also creates a <strong>virtual address</strong>, and BIG-IP answers ARP for it. Here that address belongs to a real server, so BIG-IP and the server would both claim 172.16.20.2. Switches drop conflicting entries, and the server becomes unreachable for everyone. So turn <strong>ARP off on that virtual address</strong>.</p>
+<pre><code>create ltm virtual reject_srv2_http destination 172.16.20.2:80 ip-protocol tcp reject
+modify ltm virtual-address 172.16.20.2 arp disabled</code></pre>
+        <div class="callout tip"><strong>ARP has nothing to do with ports</strong>ARP only maps an IP to a MAC address. Disabling it doesn't stop BIG-IP from seeing the traffic: clients still route to the server network through BIG-IP, so their packets still arrive. BIG-IP just stops claiming the server's IP on the local network. The reject virtual server still blocks port 80; every other port is forwarded as normal.</div>
+        <div class="callout warn"><strong>A cleaner way to block</strong>Reject virtual servers work, but they're messy: extra virtual addresses and ARP settings to remember. A <a href="#pf">packet filter</a> rule does the same job with one line and can log every hit.</div>
+
+        <h3>Wildcard (transparent) virtual servers and Auto Last Hop</h3>
+        <ul>
+            <li>A <strong>wildcard</strong> virtual server listens on <code>0.0.0.0/0</code>, any port. It's used when BIG-IP is the servers' default gateway and must send outbound traffic to a pool of next hops: firewalls or ISP routers.</li>
+            <li>Here <strong>address translation is disabled</strong>: the pool member is just a hop toward the real destination (e.g. google.com), so the destination address must stay unchanged.</li>
+            <li><strong>Auto Last Hop</strong> (on by default) sends return traffic back to the MAC address the request came from, ignoring the routing table. It can save you when routing is asymmetric (traffic enters one way and the route back goes elsewhere).</li>
+            <li>For outbound internet access you'll normally add a SNAT pool of public addresses to that wildcard virtual server too (see below).</li>
+        </ul>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://my.f5.com/manage/s/article/K13876" target="_blank" rel="noopener">K13876: Overview of the Auto Last Hop setting</a><span class="v">KB</span></li><li><a href="https://community.f5.com/kb/technicalarticles/lightboard-lessons-auto-last-hop/288767" target="_blank" rel="noopener">Lightboard Lessons: Auto Last Hop (video)</a></li><li><a href="https://clouddocs.f5.com/cli/tmsh-reference/latest/modules/ltm/ltm_virtual.html" target="_blank" rel="noopener">tmsh: ltm virtual</a><span class="v">tmsh ref</span></li></ul></div>
+    </section>
+
+    <!-- 4 -->
+    <section class="card" id="precedence">
+        <h2>Which virtual server wins?</h2>
+        <p>When several virtual servers could match a new connection, BIG-IP picks the <strong>most specific</strong> one. Since v11.3 it compares, in this order:</p>
+        <ol>
+            <li><strong>Destination address</strong>: the longest mask wins (a host /32 beats a /24, which beats 0.0.0.0/0).</li>
+            <li><strong>Source address</strong>: if destinations tie, the most specific source wins.</li>
+            <li><strong>Port</strong>: if both tie, a specific port beats "any port".</li>
+        </ol>
+        <div class="table-wrap"><table>
+            <tr><th>Rank</th><th>Destination</th><th>Example</th></tr>
+            <tr><td>1</td><td>Host : port</td><td><code>172.16.20.2:80</code></td></tr>
+            <tr><td>2</td><td>Host : any</td><td><code>172.16.20.2:*</code></td></tr>
+            <tr><td>3</td><td>Network : port</td><td><code>172.16.0.0/16:80</code></td></tr>
+            <tr><td>4</td><td>Network : any</td><td><code>172.16.0.0/16:*</code></td></tr>
+            <tr><td>5</td><td>Wildcard : port</td><td><code>0.0.0.0/0:80</code></td></tr>
+            <tr><td>6</td><td>Wildcard : any</td><td><code>0.0.0.0/0:*</code></td></tr>
+        </table></div>
+        <p><strong>Lab example:</strong> with the forwarding virtual server (172.16.0.0/16, any port) and the reject virtual server (172.16.20.2:80), a client going to 172.16.20.2:80 hits the reject. A client going to 172.16.20.2:443 doesn't match the reject, so it falls through to the forwarding virtual server.</p>
+        <div class="callout tip"><strong>Exam tip</strong>Expect "three clients, three virtual servers — which one handles each client?" questions. Compare the destination mask first, then the source, and look at the port last.</div>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://my.f5.com/manage/s/article/K14800" target="_blank" rel="noopener">K14800: Order of precedence for virtual server matching (11.3.0 and later)</a><span class="v">KB</span></li></ul></div>
+    </section>
+
+    <!-- 5 -->
+    <section class="card" id="snat">
+        <h2>SNAT pools, SNAT listeners and order of processing</h2>
+        <h3>SNAT pool instead of Automap</h3>
+        <p>Automap (<a href="f5-ltm-study-guide.html">Part 1</a>) uses BIG-IP's self IPs (floating first) as the source address. A <strong>SNAT pool</strong> lets you choose the addresses yourself. A good habit is one SNAT pool per virtual server, named after it:</p>
+<pre><code>create ltm snatpool http_vs_snatpool members add { 172.16.X.150 172.16.X.151 }
+modify ltm virtual http_vs source-address-translation { type snat pool http_vs_snatpool }</code></pre>
+        <ul>
+            <li><strong>Pick addresses the servers can reply to</strong>: normally on the server-side (egress) VLAN, or routed back to BIG-IP.</li>
+            <li><strong>Control:</strong> a busy app nearing the ~64K connections-per-address limit just gets another address.</li>
+            <li><strong>Troubleshooting:</strong> seeing 172.16.X.150 in a capture tells you immediately which application it is.</li>
+            <li><strong>Avoid</strong> one giant SNAT pool shared by every application: you lose both benefits.</li>
+        </ul>
+
+        <h3>SNAT listeners (SNAT objects)</h3>
+        <p>A virtual server is a <strong>destination</strong> listener. A standalone SNAT object is a <strong>source</strong> listener: it matches traffic by who sent it, for traffic that matches no virtual server. You set:</p>
+        <ul>
+            <li><strong>Origin addresses:</strong> which sources to translate (e.g. 172.16.0.0/16).</li>
+            <li><strong>Translation:</strong> a single address, a SNAT pool, or Automap.</li>
+            <li><strong>VLAN traffic:</strong> which VLANs it listens on.</li>
+        </ul>
+<pre><code>create ltm snat outbound_snat origins add { 172.16.0.0/16 } translation 10.10.X.200 \
+    vlans add { internal } vlans-enabled</code></pre>
+        <p><strong>Use case:</strong> giving selected internal networks a public address to reach the internet. In practice, a <strong>wildcard virtual server with a SNAT pool</strong> and a source-address restriction does the same thing with less to manage, which is why standalone SNAT listeners are rarely seen today.</p>
+
+        <h3>Order of processing</h3>
+        <svg class="diagram" viewBox="0 0 760 150" role="img" aria-label="Order of processing: connection table, packet filters, virtual servers, SNATs, NATs, self IPs, drop" font-family="Inter, sans-serif" font-size="12.5">
+            <defs><marker id="o-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker></defs>
+            <text class="ink" x="16" y="24" font-size="15" font-weight="600">A new packet is checked against each in turn; the first match handles it</text>
+            <rect class="box" x="16" y="50" width="88" height="56" rx="8"/><text class="ink" x="60" y="74" text-anchor="middle" font-weight="600">Connection</text><text class="ink" x="60" y="91" text-anchor="middle" font-weight="600">table</text>
+            <rect class="box" x="122" y="50" width="88" height="56" rx="8"/><text class="ink" x="166" y="74" text-anchor="middle" font-weight="600">Packet</text><text class="ink" x="166" y="91" text-anchor="middle" font-weight="600">filters</text>
+            <rect class="box" x="228" y="50" width="88" height="56" rx="8" style="stroke:var(--primary)"/><text class="acc" x="272" y="74" text-anchor="middle" font-weight="600">Virtual</text><text class="acc" x="272" y="91" text-anchor="middle" font-weight="600">servers</text>
+            <rect class="box" x="334" y="50" width="88" height="56" rx="8"/><text class="ink" x="378" y="83" text-anchor="middle" font-weight="600">SNATs</text>
+            <rect class="box" x="440" y="50" width="88" height="56" rx="8"/><text class="ink" x="484" y="83" text-anchor="middle" font-weight="600">NATs</text>
+            <rect class="box" x="546" y="50" width="88" height="56" rx="8"/><text class="ink" x="590" y="83" text-anchor="middle" font-weight="600">Self IPs</text>
+            <rect class="box" x="652" y="50" width="88" height="56" rx="8" style="stroke:var(--red)"/><text class="bad" x="696" y="83" text-anchor="middle" font-weight="600">Drop</text>
+            <path class="line" d="M104 78H120" marker-end="url(#o-ar)"/><path class="line" d="M210 78H226" marker-end="url(#o-ar)"/><path class="line" d="M316 78H332" marker-end="url(#o-ar)"/><path class="line" d="M422 78H438" marker-end="url(#o-ar)"/><path class="line" d="M528 78H544" marker-end="url(#o-ar)"/><path class="line" d="M634 78H650" marker-end="url(#o-ar)"/>
+            <text class="quiet" x="60" y="128" text-anchor="middle" font-size="11">existing flows</text>
+            <text class="quiet" x="272" y="128" text-anchor="middle" font-size="11">most specific first</text>
+            <text class="quiet" x="378" y="128" text-anchor="middle" font-size="11">source listeners</text>
+            <text class="quiet" x="696" y="128" text-anchor="middle" font-size="11">default deny</text>
+        </svg>
+        <p class="caption">Packets that belong to an existing connection are handled from the connection table straight away.</p>
+        <p>The <strong>Filter established connections</strong> packet filter option changes that: with it enabled, packet filter rules also apply to packets of existing connections. It is off by default.</p>
+
+        <h3>Servers on the same VLAN</h3>
+        <p>Scenario: a web server and an app server sit in the same VLAN. Clients reach the web tier through a web virtual server; the web server calls the app tier through an app virtual server. The app server sees the web server's real IP as the source and, since it's on its own subnet, replies to it <strong>directly</strong>, bypassing BIG-IP. The web server drops the reply because it came from the wrong address.</p>
+        <p><strong>Quick fix:</strong> SNAT on the app virtual server, so replies return through BIG-IP. <strong>Real fix:</strong> put web and app tiers in separate VLANs. Mixing tiers in one VLAN is also a security problem. (An iRule can SNAT only this case; that's covered with iRules.)</p>
+
+        <h3>Address translation summary</h3>
+        <div class="table-wrap"><table>
+            <tr><th>Object</th><th>Translates</th><th>Mapping</th></tr>
+            <tr><td>Standard virtual server</td><td>Destination (to the pool member)</td><td>One-to-one, both directions</td></tr>
+            <tr><td>SNAT</td><td>Source</td><td>Many-to-one (or many-to-few)</td></tr>
+            <tr><td>NAT</td><td>Source and destination</td><td>One-to-one, both directions</td></tr>
+            <tr><td>Forwarding IP / wildcard virtual server</td><td>Nothing (translation disabled)</td><td>—</td></tr>
+        </table></div>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://my.f5.com/manage/s/article/K9038" target="_blank" rel="noopener">K9038: Order of precedence for local traffic object listeners</a><span class="v">KB</span></li><li><a href="https://clouddocs.f5.com/cli/tmsh-reference/latest/modules/ltm/ltm_snat.html" target="_blank" rel="noopener">tmsh: ltm snat</a><span class="v">tmsh ref</span></li><li><a href="https://clouddocs.f5.com/cli/tmsh-reference/latest/modules/ltm/ltm_snatpool.html" target="_blank" rel="noopener">tmsh: ltm snatpool</a><span class="v">tmsh ref</span></li></ul></div>
+    </section>
+
+    <!-- 6 -->
+    <section class="card" id="network">
+        <h2>VLANs, trunks and restricting access</h2>
+        <h3>VLAN tagging and trunks</h3>
+        <ul>
+            <li>A <strong>VLAN tag</strong> (802.1Q) adds an ID to each frame so one link can carry many VLANs.</li>
+            <li>"One interface, one untagged VLAN" is old practice. Today you carry <strong>many tagged VLANs on a trunk</strong>.</li>
+            <li>On BIG-IP, a <strong>trunk</strong> is what other vendors call a port channel (link aggregation), optionally with <strong>LACP</strong>.</li>
+            <li>Order of work: <strong>create the trunk first</strong> (choose its interfaces), then create each VLAN with a tag and add the trunk as a <strong>tagged</strong> interface.</li>
+        </ul>
+<pre><code>create net trunk trunk1 interfaces add { 1.1 1.2 } lacp enabled
+create net vlan app_vlan tag 100 interfaces add { trunk1 { tagged } }</code></pre>
+
+        <h3>Ways to restrict who reaches a virtual server</h3>
+        <div class="table-wrap"><table>
+            <tr><th>Method</th><th>How</th></tr>
+            <tr><td>VLAN and tunnel traffic</td><td>Enable the virtual server on (or disable it on) chosen VLANs. Default: all VLANs and tunnels.</td></tr>
+            <tr><td>Source address</td><td>The virtual server's Source field: only matching clients</td></tr>
+            <tr><td>iRules</td><td>Any logic you can script</td></tr>
+            <tr><td>Local traffic policies</td><td>Rule-based, no scripting</td></tr>
+            <tr><td>Packet filters</td><td>Layer 3/4 rules for traffic arriving on TMM interfaces (next section)</td></tr>
+        </table></div>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://clouddocs.f5.com/cli/tmsh-reference/latest/modules/net/net_trunk.html" target="_blank" rel="noopener">tmsh: net trunk</a><span class="v">tmsh ref</span></li><li><a href="https://clouddocs.f5.com/cli/tmsh-reference/latest/modules/net/net_vlan.html" target="_blank" rel="noopener">tmsh: net vlan</a><span class="v">tmsh ref</span></li></ul></div>
+    </section>
+
+    <!-- 7 -->
+    <section class="card" id="pf">
+        <h2>Packet filters, port lockdown and route domains</h2>
+        <h3>Packet filters</h3>
+        <p>Packet filters are an underrated tool: a simple Layer 3/4 firewall in front of everything else. To block HTTPS to one server instead of using a reject virtual server:</p>
+<pre><code>modify sys db packetfilter value enable
+create net packet-filter block_srv3_https order 1 action reject logging enabled \
+    rule "(dst host 172.16.20.3) and (dst port 443)"</code></pre>
+        <ul>
+            <li>Packet filtering is <strong>disabled by default</strong>; enable it globally first (Network › Packet Filters › General). The <strong>Unhandled Packet Action</strong> defaults to Accept; leave it unless you've written allow rules for everything you need.</li>
+            <li>Rules are checked in <strong>order</strong>, lowest number first. Actions: <strong>Accept</strong>, <strong>Discard</strong> (silent drop), <strong>Reject</strong> (drop and tell the sender), <strong>Continue</strong> (log or count, then check the next rule).</li>
+            <li>Rules can match source, destination, port, protocol and VLAN, using BPF syntax (the same syntax as tcpdump).</li>
+            <li>Per-rule <strong>logging</strong> records every hit, which is useful for proving what was blocked.</li>
+            <li>A good use: allow SSH/HTTPS to self IPs only from admin networks.</li>
+        </ul>
+        <div class="callout warn"><strong>Correction: packet filters don't cover the management port</strong>Packet filters only see traffic on TMM (data-plane) interfaces. To restrict the management port, set allowed networks for the GUI and SSH: <code>modify sys httpd allow replace-all-with { 192.168.X.0/24 }</code> and <code>modify sys sshd allow replace-all-with { 192.168.X.0/24 }</code> (the Setup Utility's SSH access setting does the same for SSH).</div>
+
+        <h3>Port lockdown</h3>
+        <ul>
+            <li>Port Lockdown controls which services a <strong>self IP</strong> answers on: Allow None, Allow Default, Allow All, or Allow Custom.</li>
+            <li><strong>Never</strong> open 443 or 22 on traffic self IPs. Manage BIG-IP through the management port.</li>
+            <li>Use <strong>Allow None</strong>, or Allow Custom with just what HA needs (TCP 4353, UDP 1026, the mirroring ports) on the HA self IP.</li>
+        </ul>
+<pre><code>modify net self 10.10.X.31 allow-service none</code></pre>
+        <p><strong>Appliance mode</strong> is a licence option that removes bash and root access. It still exists, but is rarely used: without bash you lose most troubleshooting tools.</p>
+
+        <h3>Route domains</h3>
+        <ul>
+            <li>Route domains are like VRFs: separate routing tables on one BIG-IP, so <strong>the same IP can exist more than once</strong>.</li>
+            <li>Addresses in a route domain carry a <strong>%ID</strong> suffix, e.g. <code>10.1.1.10%1</code>. Everything without a suffix is in route domain 0 (the default).</li>
+            <li>Traffic stays inside its route domain unless you allow it out, e.g. through a parent route domain or address translation.</li>
+            <li>Mostly used for multi-tenant designs and overlapping customer networks; less common now that networks are better segmented.</li>
+        </ul>
+<pre><code>create net route-domain rd1 id 1 vlans add { app_vlan }</code></pre>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://clouddocs.f5.com/cli/tmsh-reference/latest/modules/net/net_packet-filter.html" target="_blank" rel="noopener">tmsh: net packet-filter (syntax and examples)</a><span class="v">tmsh ref</span></li><li><a href="https://techdocs.f5.com/en-us/bigip-14-1-0/big-ip-tmos-routing-administration-14-1-0/packet-filters.html" target="_blank" rel="noopener">Packet Filters — TMOS Routing Administration</a><span class="v">v14.1</span></li><li><a href="https://clouddocs.f5.com/cli/tmsh-reference/latest/modules/net/net_route-domain.html" target="_blank" rel="noopener">tmsh: net route-domain</a><span class="v">tmsh ref</span></li></ul></div>
+    </section>
+
+    <!-- 8 -->
+    <section class="card" id="snmp">
+        <h2>SNMP and alerts</h2>
+        <ul>
+            <li>BIG-IP sends alerts through the <strong>alertd</strong> service: it watches log messages and sends SNMP traps (or email) when one matches.</li>
+            <li>Built-in traps live in <code>/etc/alertd/alert.conf</code>. <strong>Don't edit it.</strong></li>
+            <li><strong>Custom traps</strong> go in <code>/config/user_alert.conf</code>, with a name and match string that don't duplicate a built-in one. A favourite admin exam question.</li>
+            <li>Point traps at your monitoring server by adding a trap destination; allow your NMS to poll the agent.</li>
+            <li>F5's MIB files can be downloaded from the GUI's Welcome page.</li>
+            <li>Syslog levels and remote logging were covered in <a href="f5-ltm-study-guide-part-2.html">Part 2</a>.</li>
+        </ul>
+<pre><code>modify sys snmp allowed-addresses add { 192.168.X.0/24 }
+modify sys snmp traps add { nms { host 192.168.X.50 community public version 2c } }</code></pre>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://my.f5.com/manage/s/article/K3727" target="_blank" rel="noopener">K3727: Configuring custom SNMP traps</a><span class="v">KB</span></li><li><a href="https://community.f5.com/kb/technicalarticles/custom-snmp-traps/277039" target="_blank" rel="noopener">Custom SNMP Traps — DevCentral</a></li></ul></div>
+    </section>
+
+    <!-- 9 -->
+    <section class="card" id="ha">
+        <h2>High availability: clusters and traffic groups</h2>
+        <p>Setting up HA on BIG-IP takes a few clicks. What matters is understanding <strong>what fails over and why</strong>.</p>
+        <h3>Device Service Clustering (DSC)</h3>
+        <ul>
+            <li>Since TMOS v11, BIG-IP HA is built from <strong>device groups</strong>. A <strong>Sync-Failover</strong> group shares configuration and fails over between members.</li>
+            <li>Groups can be active-standby or <strong>active-active</strong> (with multiple traffic groups), and can hold more than two devices.</li>
+            <li>Active-active is worth it: both boxes do work, and you have more spare capacity if something (like an attack) hits.</li>
+            <li><strong>Network failover</strong> (heartbeats over the network) is the method to use. Hardware serial-cable failover only supports two devices and doesn't exist for virtual editions or tenants.</li>
+        </ul>
+
+        <h3>Traffic groups and floating objects</h3>
+        <p>Two things are shared in a cluster:</p>
+        <ul>
+            <li><strong>Configuration</strong> (virtual servers, pools, nodes, monitors, profiles) is kept identical by ConfigSync.</li>
+            <li><strong>Failover objects</strong> — virtual addresses, SNAT/NAT addresses and floating self IPs — are grouped into a <strong>traffic group</strong>. A traffic group is active on one device at a time. If that device fails, another takes over the whole group and starts answering for those addresses.</li>
+        </ul>
+        <svg class="diagram" viewBox="0 0 760 200" role="img" aria-label="Active-active: traffic group 1 active on BIG-IP 1, traffic group 2 active on BIG-IP 2, each standby on the other" font-family="Inter, sans-serif" font-size="12.5">
+            <text class="ink" x="16" y="24" font-size="15" font-weight="600">Active-active = one traffic group active on each device</text>
+            <rect class="box" x="40" y="44" width="300" height="140" rx="10"/><text class="ink" x="190" y="68" text-anchor="middle" font-weight="600">BIG-IP 1</text>
+            <rect class="box" x="420" y="44" width="300" height="140" rx="10"/><text class="ink" x="570" y="68" text-anchor="middle" font-weight="600">BIG-IP 2</text>
+            <rect x="60" y="84" width="260" height="40" rx="8" style="fill:var(--primary-bg);stroke:var(--primary)"/><text class="acc" x="190" y="109" text-anchor="middle" font-weight="600">traffic-group-1 · ACTIVE (app 1)</text>
+            <rect class="box" x="60" y="134" width="260" height="36" rx="8" style="stroke-dasharray:4 4"/><text class="quiet" x="190" y="157" text-anchor="middle">traffic-group-2 · standby</text>
+            <rect class="box" x="440" y="84" width="260" height="40" rx="8" style="stroke-dasharray:4 4"/><text class="quiet" x="570" y="109" text-anchor="middle">traffic-group-1 · standby</text>
+            <rect x="440" y="134" width="260" height="36" rx="8" style="fill:var(--primary-bg);stroke:var(--primary)"/><text class="acc" x="570" y="157" text-anchor="middle" font-weight="600">traffic-group-2 · ACTIVE (app 2)</text>
+            <path class="line" d="M340 114H420" style="stroke-dasharray:4 4"/><text class="quiet" x="380" y="106" text-anchor="middle" font-size="11">heartbeat</text>
+        </svg>
+        <p class="caption">Each group still fails over on its own: if BIG-IP 1 dies, traffic-group-1 moves to BIG-IP 2.</p>
+        <ul>
+            <li><strong>traffic-group-1</strong> exists by default: everything you've created so far is in it.</li>
+            <li><strong>traffic-group-local-only</strong> holds non-floating objects (static self IPs). They never move. Put a virtual address there and it can't fail over.</li>
+            <li>To make app 2 active on the other box: create <strong>traffic-group-2</strong>, move app 2's virtual address, SNAT addresses and any floating self IPs it needs into it, and make it active on device 2.</li>
+            <li>You change a virtual server's traffic group through its <strong>virtual address</strong>, not the virtual server itself.</li>
+        </ul>
+<pre><code>create cm traffic-group traffic-group-2
+modify ltm virtual-address 10.10.X.120 traffic-group traffic-group-2
+modify ltm snat-translation 172.16.X.150 traffic-group traffic-group-2</code></pre>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://techdocs.f5.com/en-us/bigip-16-1-0/big-ip-service-provider-diameter-administration/managing-failover.html" target="_blank" rel="noopener">Managing Failover — traffic groups, HA groups, auto-failback</a><span class="v">v16.1</span></li><li><a href="https://devcentral.f5.com/s/articles/scalen-a-network-architect-engineers-unofficial-guide-to-scalen-clustering" target="_blank" rel="noopener">ScaleN: unofficial guide to BIG-IP clustering — DevCentral</a></li></ul></div>
+    </section>
+
+    <!-- 10 -->
+    <section class="card" id="build">
+        <h2>Building the cluster, sync and failover</h2>
+        <h3>Before you start</h3>
+        <ul>
+            <li><strong>Same software version.</strong> Running the same version and hotfix is the supported state; mismatches should exist only during a rolling upgrade.</li>
+            <li><strong>Same licensed and provisioned modules</strong> on each device.</li>
+            <li><strong>Same VLAN names and interfaces</strong>, plus a static self IP on each VLAN.</li>
+            <li><strong>NTP configured on every device, plus the same time zone.</strong> NTP doesn't set the time zone. If clocks drift apart, trust and ConfigSync fail ("Peer Time Out of Sync"). The class lab used a public NTP server; real networks should use two or more internal ones.</li>
+            <li><strong>Device certificates valid.</strong> Device names can be changed later.</li>
+            <li>The devices can reach each other on the HA ports below. Usually they share a network, but check any firewalls or micro-segmentation in between.</li>
+        </ul>
+        <div class="table-wrap"><table>
+            <tr><th>Port</th><th>Used for</th></tr>
+            <tr><td><strong>TCP 4353</strong></td><td>iQuery: device trust and ConfigSync</td></tr>
+            <tr><td><strong>UDP 1026</strong></td><td>Network failover heartbeat</td></tr>
+            <tr><td><strong>TCP 1029–1155</strong></td><td>Connection and persistence mirroring: each traffic group gets its own port</td></tr>
+        </table></div>
+
+        <h3>Steps</h3>
+        <ol>
+            <li><strong>Check device connectivity settings</strong> on each box: ConfigSync address (a static self IP, not management), failover addresses (HA self IP plus management as a backup), mirroring addresses.</li>
+            <li><strong>Establish device trust:</strong> Device Management › Device Trust › Device Trust Members › Add. Retrieve the peer's certificate, confirm it, and add the device. The devices form a common <strong>trust domain</strong> and share a CA certificate for secure communication. They're still standalone at this point.</li>
+            <li><strong>Create a Sync-Failover device group</strong> containing both devices. Only trusted devices are offered.</li>
+            <li><strong>Do the initial sync</strong> from the device that has the configuration (the status shows <em>Awaiting Initial Sync</em>). Choose "Push the selected device configuration to the group".</li>
+        </ol>
+<pre><code>(tmos)# modify /cm trust-domain /Common/Root add-device { ca-device true \
+         device-name bigipY.f5trn.com device-ip 192.168.Y.31 username admin password &lt;password&gt; }
+(tmos)# create /cm device-group sync_failover_dg devices add { bigipX.f5trn.com bigipY.f5trn.com } type sync-failover
+(tmos)# run /cm config-sync to-group sync_failover_dg
+(tmos)# show /cm failover-status</code></pre>
+        <ul>
+            <li><strong>Peer vs subordinate:</strong> a peer can add more devices to the trust; a subordinate can't. Normally add everything as peers.</li>
+            <li>After the group is created, one device becomes active and one standby. Don't be surprised if the device you built the group on goes standby.</li>
+            <li>The initial sync overwrites the other device's config, including the <strong>admin password</strong>. Pick the right direction: syncing from the empty box wipes your config. The Overview page recommends a direction; read it.</li>
+        </ul>
+
+        <h3>Sync types</h3>
+        <div class="table-wrap"><table>
+            <tr><th>Type</th><th>Notes</th></tr>
+            <tr><td><strong>Manual with Incremental Sync</strong> (default)</td><td>You push changes when ready; only the changes (deltas) are sent. Recommended.</td></tr>
+            <tr><td>Manual with Full Sync</td><td>Sends the whole configuration every time</td></tr>
+            <tr><td>Automatic with Incremental Sync</td><td>Every change syncs immediately, including mistakes. Risky.</td></tr>
+        </table></div>
+        <p>Manual sync is your safety net: if you break something on one box, the other still holds the good configuration. The first sync after building the group is always a <strong>full</strong> sync.</p>
+        <p><strong>Not synchronized:</strong> device-specific settings such as hostname, management IP, interfaces, trunks, VLANs, non-floating self IPs and licence. Floating self IPs <em>are</em> synced. (These all live in <code>bigip_base.conf</code>, but that file holds both kinds, so "nothing in bigip_base.conf syncs" isn't quite right.)</p>
+
+        <h3>Choosing which device is active</h3>
+        <ul>
+            <li>Each traffic group's <strong>failover method</strong>:
+                <ul>
+                    <li><strong>Failover using Preferred Device Order and then Load Aware</strong> (default, recommended): uses your HA order if you set one, otherwise BIG-IP picks the device with the most spare capacity.</li>
+                    <li><strong>Failover to Device With Best HA Score</strong>: uses HA groups that score health (e.g. trunk links or pool members up).</li>
+                </ul>
+            </li>
+            <li>Set an explicit order when you need one. Example: four devices across two data centres, where failover must stay in the same data centre first.</li>
+            <li><strong>Auto-failback</strong> returns a traffic group to its preferred device when that device recovers. Many people leave it off: it means two failovers instead of one.</li>
+        </ul>
+
+        <h3>What triggers failover</h3>
+        <ul>
+            <li><strong>Heartbeat loss:</strong> peers stop hearing each other on UDP 1026.</li>
+            <li><strong>System fail-safe:</strong> a critical service (e.g. tmm) stops. Actions are preconfigured under System › High Availability › Fail-safe; leave them unless you have a reason.</li>
+            <li><strong>Gateway fail-safe, VLAN fail-safe and HA groups:</strong> optional triggers you configure.</li>
+            <li><strong>Manual:</strong> Device Management › Traffic Groups › Force to Standby, or <code>run /sys failover standby traffic-group traffic-group-1</code>.</li>
+        </ul>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://my.f5.com/manage/s/article/K13946" target="_blank" rel="noopener">K13946: Troubleshooting ConfigSync and device service clustering</a><span class="v">KB</span></li><li><a href="https://my.f5.com/manage/s/article/K21259300" target="_blank" rel="noopener">K21259300: Items not synchronized during ConfigSync</a><span class="v">KB</span></li><li><a href="https://my.f5.com/manage/s/article/K9057" target="_blank" rel="noopener">K9057: Port and protocol used for network failover</a><span class="v">KB</span></li><li><a href="https://techdocs.f5.com/en-us/bigip-14-1-0/big-ip-device-service-clustering-administration-14-1-0/managing-configuration-synchronization.html" target="_blank" rel="noopener">Managing Configuration Synchronization — F5 manual</a><span class="v">v14.1</span></li></ul></div>
+    </section>
+
+    <!-- 11 -->
+    <section class="card" id="mirror">
+        <h2>Connection and persistence mirroring</h2>
+        <p>Failover alone isn't fully stateful. The new active device doesn't know the existing connections or persistence records, so clients reconnect and may land on a different server. <strong>Mirroring</strong> copies the connection table and persistence table to the next-active device.</p>
+        <ul>
+            <li>Enable it <strong>per virtual server</strong> (Connection Mirroring) and/or <strong>per persistence profile</strong> (Mirror Persistence).</li>
+            <li>Set a <strong>mirroring address</strong> on each device (primary, optional secondary). It must be a self IP; the <strong>management address can't be used</strong>. A dedicated HA VLAN is ideal, with an internal VLAN as secondary.</li>
+            <li>Each traffic group mirrors on its own TCP port in the 1029–1155 range.</li>
+            <li>Mirrored <strong>persistence records on the standby show an age of 0</strong>. They don't count down there; they're removed when the active device's record expires, and start ageing only after a failover. (Exam favourite.)</li>
+            <li>Mirroring costs CPU and bandwidth. Only enable it for applications that really need stateful failover, such as long-lived connections. Most web apps simply reconnect.</li>
+        </ul>
+<pre><code>modify cm device bigipX.f5trn.com mirror-ip 172.16.X.31
+modify ltm virtual http_vs mirror enabled
+modify ltm persistence source-addr src_persist_mirror mirror enabled</code></pre>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://my.f5.com/manage/s/article/K9337" target="_blank" rel="noopener">K9337: Mirrored persistence entries on the standby show an age of 0</a><span class="v">KB</span></li><li><a href="https://my.f5.com/manage/s/article/K7225" target="_blank" rel="noopener">K7225: Transport protocol used for connection and persistence mirroring</a><span class="v">KB</span></li><li><a href="https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/manuals/product/big-ip-device-service-clustering-administration-14-0-0/07.html" target="_blank" rel="noopener">Managing Connection Mirroring — F5 manual</a><span class="v">v14.0</span></li></ul></div>
+    </section>
+
+    <!-- 12 -->
+    <section class="card" id="test">
+        <h2>Self-test</h2>
+        <p>Tap a question to reveal the answer.</p>
+        <div class="test-actions">
+            <button class="btn" id="show-all"><i class="fas fa-eye"></i> Show all</button>
+            <button class="btn" id="hide-all"><i class="fas fa-eye-slash"></i> Hide all</button>
+        </div>
+        <div id="quiz">
+            <details class="q"><summary><span class="n">1</span>Which virtual server type only load balances at Layer 4, using the FastL4 profile?</summary><p>Performance (Layer 4).</p></details>
+            <details class="q"><summary><span class="n">2</span>Does a forwarding IP virtual server translate addresses?</summary><p>No — it routes traffic with source and destination unchanged, and has no pool.</p></details>
+            <details class="q"><summary><span class="n">3</span>Why disable ARP on the virtual address of a reject virtual server for a real server's IP?</summary><p>Otherwise BIG-IP and the server both claim the IP, causing an ARP conflict that breaks the server for everyone.</p></details>
+            <details class="q"><summary><span class="n">4</span>Reject VS on 172.16.20.2:80 and forwarding VS on 172.16.0.0/16:any. Where does 172.16.20.2:443 go?</summary><p>To the forwarding virtual server — the reject only matches port 80.</p></details>
+            <details class="q"><summary><span class="n">5</span>In virtual server matching, what is compared first: destination, source or port?</summary><p>Destination address (longest mask), then source, then port.</p></details>
+            <details class="q"><summary><span class="n">6</span>Rank: 0.0.0.0/0:80, 10.1.1.5:*, 10.1.1.0/24:80.</summary><p>10.1.1.5:* → 10.1.1.0/24:80 → 0.0.0.0/0:80.</p></details>
+            <details class="q"><summary><span class="n">7</span>Why is address translation disabled on a wildcard virtual server whose pool holds firewalls?</summary><p>The firewall is only a hop; the destination (e.g. a website) must stay unchanged.</p></details>
+            <details class="q"><summary><span class="n">8</span>What does Auto Last Hop do?</summary><p>Sends return traffic to the MAC address the request arrived from, regardless of the routing table.</p></details>
+            <details class="q"><summary><span class="n">9</span>Two reasons to prefer a SNAT pool per virtual server over Automap?</summary><p>Easy to add addresses (port exhaustion) and easy to identify the app in captures.</p></details>
+            <details class="q"><summary><span class="n">10</span>What three things do you set on a SNAT listener?</summary><p>Origin addresses, translation (address, SNAT pool or Automap), and the VLANs it listens on.</p></details>
+            <details class="q"><summary><span class="n">11</span>List BIG-IP's order of processing for a packet.</summary><p>Connection table → packet filters → virtual servers → SNATs → NATs → self IPs → drop.</p></details>
+            <details class="q"><summary><span class="n">12</span>Web and app servers share a VLAN and app replies bypass BIG-IP. Quick fix and real fix?</summary><p>Quick: SNAT on the app virtual server. Real: separate the tiers into different VLANs.</p></details>
+            <details class="q"><summary><span class="n">13</span>What does BIG-IP call a port channel?</summary><p>A trunk (optionally with LACP).</p></details>
+            <details class="q"><summary><span class="n">14</span>You create packet filter rules but nothing is blocked. What did you forget?</summary><p>To enable packet filtering globally (it's off by default).</p></details>
+            <details class="q"><summary><span class="n">15</span>Can packet filters restrict access to the management port?</summary><p>No. Use the httpd and sshd allow lists for management access.</p></details>
+            <details class="q"><summary><span class="n">16</span>What Port Lockdown setting should traffic self IPs normally use?</summary><p>Allow None (or Allow Custom with only the HA ports on the HA self IP).</p></details>
+            <details class="q"><summary><span class="n">17</span>What does <code>10.1.1.10%2</code> mean?</summary><p>Address 10.1.1.10 in route domain 2.</p></details>
+            <details class="q"><summary><span class="n">18</span>Where do custom SNMP traps go?</summary><p><code>/config/user_alert.conf</code> (never <code>/etc/alertd/alert.conf</code>).</p></details>
+            <details class="q"><summary><span class="n">19</span>Name three types of object a traffic group can contain.</summary><p>Virtual addresses, SNAT/NAT addresses, floating self IPs.</p></details>
+            <details class="q"><summary><span class="n">20</span>How do you make active-active work?</summary><p>Create a second traffic group, move app 2's floating objects into it, and make it active on the other device.</p></details>
+            <details class="q"><summary><span class="n">21</span>Which ports do ConfigSync, network failover and mirroring use?</summary><p>TCP 4353, UDP 1026, TCP 1029–1155 (per traffic group).</p></details>
+            <details class="q"><summary><span class="n">22</span>Why must NTP and time zones match before building a cluster?</summary><p>Large clock differences break device trust and ConfigSync; NTP doesn't set the time zone.</p></details>
+            <details class="q"><summary><span class="n">23</span>Default sync type, and what is the first sync always?</summary><p>Manual with Incremental Sync; the initial sync is always full.</p></details>
+            <details class="q"><summary><span class="n">24</span>Do floating self IPs sync? Do VLANs?</summary><p>Floating self IPs yes; VLANs and non-floating self IPs no.</p></details>
+            <details class="q"><summary><span class="n">25</span>What age do mirrored persistence records show on the standby?</summary><p>0 seconds.</p></details>
+        </div>
+    </section>
+
+    <nav class="part-nav no-print" aria-label="Other parts">
+        <a href="f5-ltm-study-guide-part-3.html"><div class="lbl">← Part 3</div><div class="ttl">Load balancing, persistence and advanced monitors</div></a>
+    </nav>
+
+    <div class="guide-end">
+        <a href="notes.html" class="btn btn-ghost"><i class="fas fa-arrow-left"></i> All study notes</a>
+        <a href="#" class="btn btn-ghost" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><i class="fas fa-arrow-up"></i> Back to top</a>
+    </div>
+
+</main>
+
+<!-- ══ FOOTER ════════════════════════════ -->
+<footer>
+    <div class="container footer-inner">
+        <span class="footer-copy">© <span data-year>2026</span> Gowtham Saminathan. All rights reserved.</span>
+        <div class="footer-socials">
+            <a href="mailto:mail@gowthams.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            <a href="https://linkedin.com/in/gowthamsaminathan" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/GowthamSaminathan" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        </div>
+    </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+<script>
+    // ── Self-test show/hide ───────────────────────
+    const qs = document.querySelectorAll('#quiz details');
+    document.getElementById('show-all').addEventListener('click', () => qs.forEach(d => d.open = true));
+    document.getElementById('hide-all').addEventListener('click', () => qs.forEach(d => d.open = false));
+
+    // ── Save as PDF (opens answers so they print) ─
+    document.getElementById('print-btn').addEventListener('click', () => {
+        const was = Array.from(qs).map(d => d.open);
+        qs.forEach(d => d.open = true);
+        window.print();
+        qs.forEach((d, i) => d.open = was[i]);
+    });
+</script>
+</body>
+</html>
