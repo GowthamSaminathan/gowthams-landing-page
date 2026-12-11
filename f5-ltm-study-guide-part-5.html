@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F5 BIG-IP LTM Study Guide Part 5: Profiles, iRules, Policies and Security — Gowtham Saminathan</title>
+    <meta name="description" content="TCP, FTP and HTTP profiles, X-Forwarded-For, HTTP/2, OneConnect, compression, caching, iRules, local traffic policies, SYN cookies, eviction policies and security headers — with a 25-question self-test.">
+    <link rel="canonical" href="https://gowthams.com/f5-ltm-study-guide-part-5.html">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Gowtham Saminathan">
+    <meta property="og:title" content="F5 BIG-IP LTM Study Guide — Part 5">
+    <meta property="og:description" content="TCP, FTP and HTTP profiles, X-Forwarded-For, HTTP/2, OneConnect, compression, caching, iRules, local traffic policies, SYN cookies, eviction policies and security headers — with a 25-question self-test.">
+    <meta property="og:url" content="https://gowthams.com/f5-ltm-study-guide-part-5.html">
+    <meta property="og:image" content="https://gowthams.com/assets/img/og-f5-ltm-part-5.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="article:modified_time" content="2026-12-09">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="F5 BIG-IP LTM Study Guide — Part 5">
+    <meta name="twitter:description" content="TCP, FTP and HTTP profiles, X-Forwarded-For, HTTP/2, OneConnect, compression, caching, iRules, local traffic policies, SYN cookies, eviction policies and security headers — with a 25-question self-test.">
+    <meta name="twitter:image" content="https://gowthams.com/assets/img/og-f5-ltm-part-5.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/site.css">
+    <style>
+        .guide-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.9rem 1.2rem; margin-top:1.2rem; font-size:.8rem; color:var(--text-dim); }
+        .guide-actions span { display:inline-flex; align-items:center; gap:.4rem; }
+        .crumbs { font-size:.8rem; color:var(--text-dim); margin-bottom:1.2rem; display:flex; gap:.45rem; flex-wrap:wrap; }
+        .crumbs a { color:var(--primary); font-weight:500; }
+        .flow { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem; margin:.6rem 0 1rem; }
+        .flow .step { font-size:.8rem; font-weight:600; color:var(--text); background:var(--bg-subtle); border:1px solid var(--border); border-radius:8px; padding:.35rem .7rem; }
+        .flow .arr { color:var(--text-dim); font-weight:700; }
+        .diagram .good-line { stroke:var(--green); stroke-width:1.5; fill:none; }
+        .part-nav { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.6rem; }
+        .part-nav a { display:block; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--r); padding:1rem 1.2rem; transition:border-color .2s; }
+        .part-nav a:hover { border-color:var(--primary); }
+        .part-nav .lbl { font-size:.72rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:.1em; font-weight:700; }
+        .part-nav .ttl { font-size:.92rem; font-weight:600; color:var(--text); }
+        .part-nav .next { text-align:right; grid-column:2; }
+        @media (max-width:680px) { .part-nav { grid-template-columns:1fr; } .part-nav .next { grid-column:1; } }
+        .refs { margin-top:1.4rem; padding:1rem 1.15rem; border:1px dashed var(--border); border-radius:10px; background:var(--bg-subtle); }
+        .refs h4 { font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--primary); margin-bottom:.5rem; display:flex; align-items:center; gap:.4rem; }
+        .refs ul { margin:0 0 0 1.1rem; }
+        .refs li { font-size:.85rem; margin-bottom:.25rem; }
+        .refs a { color:var(--primary); font-weight:500; }
+        .refs a:hover { text-decoration:underline; }
+        [data-theme="dark"] .refs a, [data-theme="dark"] .refs h4, [data-theme="dark"] .toc a { color:#a5b4fc; }
+        .refs .v { font-size:.68rem; font-weight:600; color:var(--text-dim); border:1px solid var(--border); border-radius:4px; padding:0 .3rem; margin-left:.35rem; white-space:nowrap; }
+        .version-note { display:flex; gap:.7rem; align-items:flex-start; margin-top:1.2rem; padding:.85rem 1rem; border-radius:10px; background:var(--primary-bg); font-size:.84rem; color:var(--text-muted); line-height:1.6; max-width:720px; }
+        .version-note i { color:var(--primary); margin-top:.2rem; }
+        @media print { .refs a::after { content:" (" attr(href) ")"; font-size:.7rem; color:#555; word-break:break-all; } }
+        .diagram .acc-line { stroke:var(--primary); stroke-width:1.5; fill:none; }
+        .diagram .acc { fill:var(--primary); }
+        [data-theme="dark"] .diagram .acc { fill:#a5b4fc; }
+        .guide-end { display:flex; flex-wrap:wrap; gap:.75rem; justify-content:space-between; align-items:center; }
+        html { scroll-padding-top:calc(var(--nav-h) + 1rem); }
+        h1 { font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,2.8rem); line-height:1.15; }
+        h2 { font-family:'Playfair Display',serif; font-size:clamp(1.4rem,2.5vw,1.75rem); line-height:1.2; margin-bottom:.8rem; }
+        h3 { font-size:1rem; font-weight:700; margin:1.5rem 0 .6rem; }
+        p { color:var(--text-muted); line-height:1.75; margin-bottom:.75rem; font-size:.92rem; }
+        strong { color:var(--text); font-weight:600; }
+        code { font-family:'JetBrains Mono',monospace; font-size:.82em; background:var(--bg-subtle); border:1px solid var(--border); border-radius:5px; padding:.08rem .35rem; color:var(--text); }
+        pre { background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; padding:1rem 1.1rem; overflow-x:auto; margin:.5rem 0 1rem; }
+        pre code { background:none; border:none; padding:0; font-size:.8rem; line-height:1.7; }
+        ul, ol { margin:0 0 1rem 1.3rem; }
+        li { color:var(--text-muted); font-size:.92rem; line-height:1.7; margin-bottom:.35rem; }
+
+        .container { max-width:900px; margin:0 auto; padding:0 2rem; }
+        /* Header */
+        .page-header { padding-top:calc(var(--nav-h) + 3rem); padding-bottom:2rem; }
+        .page-header h1 { margin-bottom:.6rem; }
+        .page-header p { max-width:640px; }
+        .back-link { display:flex; width:fit-content; align-items:center; gap:.4rem; font-size:.82rem; font-weight:500; color:var(--primary); margin-bottom:1.5rem; }
+        .meta-row { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:1rem; }
+        .tag { display:inline-block; font-size:.72rem; font-weight:600; padding:.2rem .65rem; border-radius:999px; background:var(--primary-bg); color:var(--primary); }
+
+        /* Cards */
+        .card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--r-lg); padding:1.9rem 1.8rem; margin-bottom:1.6rem; }
+        .toc ol { columns:2; column-gap:2rem; margin-bottom:0; }
+        .toc li { break-inside:avoid; }
+        .toc a { color:var(--primary); font-weight:500; }
+        .toc a:hover { text-decoration:underline; }
+
+        /* Tables */
+        .table-wrap { overflow-x:auto; margin:.5rem 0 1.1rem; }
+        table { width:100%; border-collapse:collapse; font-size:.85rem; }
+        th, td { padding:.55rem .65rem; text-align:left; border-bottom:1px solid var(--border); vertical-align:top; }
+        th { font-weight:700; color:var(--text); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; background:var(--bg-subtle); }
+        td { color:var(--text-muted); }
+        td strong { color:var(--text); }
+        .seq td, .seq th { text-align:center; }
+
+        /* Callouts */
+        .callout { border-radius:10px; padding:.9rem 1.1rem; margin:1rem 0; font-size:.88rem; color:var(--text-muted); }
+        .callout strong { display:block; margin-bottom:.2rem; }
+        .callout.tip { background:var(--primary-bg); }
+        .callout.warn { background:var(--amber-bg); }
+        .callout.story { background:var(--bg-subtle); border-left:3px solid var(--primary); }
+
+        /* Diagram */
+        .diagram { width:100%; height:auto; display:block; margin:1rem 0 .5rem; }
+        .diagram .box { fill:none; stroke:var(--text-dim); stroke-width:1.25; }
+        .diagram .ink { fill:var(--text); }
+        .diagram .quiet { fill:var(--text-muted); }
+        .diagram .bad { fill:var(--red); }
+        .diagram .good { fill:var(--green); }
+        .diagram .line { stroke:var(--text-dim); stroke-width:1.25; fill:none; }
+        .diagram .bad-line { stroke:var(--red); stroke-width:1.5; fill:none; }
+        .diagram .div { stroke:var(--text-dim); stroke-dasharray:4 4; }
+        .caption { font-size:.8rem; color:var(--text-dim); text-align:center; margin-bottom:1rem; }
+
+        /* Self-test */
+        details.q { border:1px solid var(--border); border-radius:10px; padding:.75rem 1rem; margin-bottom:.6rem; background:var(--bg-card); }
+        details.q summary { cursor:pointer; font-size:.9rem; font-weight:600; color:var(--text); list-style:none; display:flex; gap:.6rem; }
+        details.q summary::-webkit-details-marker { display:none; }
+        details.q summary .n { color:var(--primary); min-width:1.6rem; }
+        details.q[open] summary { margin-bottom:.4rem; }
+        details.q p { margin:0 0 0 2.2rem; }
+        .test-actions { display:flex; gap:.6rem; margin-bottom:1rem; }
+        .btn { display:inline-flex; align-items:center; gap:.5rem; padding:.5rem 1rem; border-radius:8px; font-size:.8rem; font-weight:600; color:var(--text); border:1.5px solid var(--border); }
+        .btn:hover { border-color:var(--primary); color:var(--primary); }
+
+        @media (max-width:680px) {
+            .container { padding:0 1.1rem; }
+            .card { padding:1.4rem 1.15rem; }
+            .toc ol { columns:1; }
+        }
+        @media print {
+            .back-link, .test-actions, .guide-actions, .guide-end { display:none !important; }
+            details.q p { display:block; }
+            .page-header { padding-top:0; }
+            .card { break-inside:avoid-page; border:none; padding:0; }
+            details.q { break-inside:avoid; }
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+<!-- ══ NAV ══════════════════════════════ -->
+<nav id="navbar">
+    <div class="container nav-inner">
+        <a href="index.html" class="nav-logo">Gowtham Saminathan</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#projects">Projects</a></li>
+            <li><a href="notes.html" class="active">Notes</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><i class="fas fa-moon" id="theme-icon"></i></button>
+            <button class="icon-btn hamburger" id="hamburger" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+        </div>
+    </div>
+</nav>
+<div id="mobile-nav">
+    <a href="index.html">Home</a>
+    <a href="index.html#projects">Projects</a>
+    <a href="notes.html">Notes</a>
+    <a href="index.html#contact">Contact</a>
+</div>
+
+<!-- ══ HEADER ═══════════════════════════ -->
+<header class="page-header">
+    <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>›</span><a href="notes.html">Notes</a><span>›</span><span>F5 BIG-IP LTM · Part 5</span></nav>
+        <div class="eyebrow">Study Notes · Part 5</div>
+        <h1>F5 BIG-IP LTM: Profiles, iRules, Policies &amp; Security</h1>
+        <p>Part 5, the last day of the LTM course: TCP, FTP and HTTP profiles, HTTP/2, OneConnect, compression and caching, iRules, local traffic policies, and Layer 4 and Layer 7 security, plus where to go next for F5 certification.</p>
+        <div class="meta-row">
+            <span class="tag primary">F5 BIG-IP</span><span class="tag green">v17.1</span><span class="tag primary">LTM</span><span class="tag primary">iRules</span><span class="tag primary">Security</span><span class="tag primary">Exam Prep</span>
+        </div>
+        <div class="version-note"><i class="fas fa-code-branch"></i><div><strong>Version:</strong> written for <strong>BIG-IP (TMOS) v17.1</strong>, the version used in the F5 v17 course labs. Concepts apply to v15–v21, but menu paths, defaults and command options can differ between versions. Each section ends with links to F5's own documentation; the tag beside each link shows the manual version (<em>KB</em> = F5 knowledge article, <em>current</em> = latest manual).</div></div>
+        <div class="guide-actions">
+            <span><i class="far fa-calendar"></i> Updated <time datetime="2026-12-11">11 Dec 2026</time></span>
+            <span><i class="far fa-clock"></i> 21 min read</span>
+            <button class="btn btn-ghost btn-sm" id="print-btn" type="button"><i class="fas fa-file-pdf"></i> Save as PDF</button>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <nav class="card toc" aria-label="Contents">
+        <h2>Contents</h2>
+        <ol>
+            <li><a href="#facts">Key facts to memorise</a></li>
+            <li><a href="#profiles">Profile basics, TCP and FTP profiles</a></li>
+            <li><a href="#http">HTTP profile: X-Forwarded-For, chunking and HTTP/2</a></li>
+            <li><a href="#oneconnect">OneConnect</a></li>
+            <li><a href="#accel">Compression, caching and the stream profile</a></li>
+            <li><a href="#irules">iRules</a></li>
+            <li><a href="#ltp">Local traffic policies</a></li>
+            <li><a href="#sec4">Security at Layer 4: SYN cookies, limits and eviction</a></li>
+            <li><a href="#sec7">Security at Layer 7: headers, HSTS and simple attack blocking</a></li>
+            <li><a href="#cert">Next steps: F5 certification</a></li>
+            <li><a href="#test">Self-test</a></li>
+        </ol>
+    </nav>
+
+    <div class="callout tip"><strong>About this part</strong>Parts of today's session weren't captured on the recording (the start of the security chapter and some of the iRule lab material). Those gaps are filled from F5's documentation and the standard course content, and are marked <em>(filled in)</em>.</div>
+
+    <!-- 1 -->
+    <section class="card" id="facts">
+        <h2>Key facts to memorise</h2>
+        <ol>
+            <li>Every virtual server has a <strong>Layer 4 profile</strong> (TCP, UDP or FastL4). Other profiles build on top of it.</li>
+            <li>Default profiles live in <code>/config/profile_base.conf</code>. Never change them; create a child profile. Custom profiles live in <code>bigip.conf</code> and sync across the cluster.</li>
+            <li>Use <code>f5-tcp-wan</code> or <code>f5-tcp-mobile</code> on the client side and <code>f5-tcp-lan</code> on the server side.</li>
+            <li><strong>X-Forwarded-For</strong> is an HTTP profile setting. It tells servers the real client IP when you SNAT.</li>
+            <li><strong>HTTP/2:</strong> client side since v11.6, full proxy (both sides) since v14.1. No OneConnect or connection mirroring in full-proxy mode.</li>
+            <li><strong>OneConnect</strong> reuses idle server-side connections. Defaults: max size 10,000, max age 86,400 s, max reuse 1,000.</li>
+            <li><strong>Compression:</strong> BIG-IP removes <code>Accept-Encoding</code> on the way to the server, so the server returns uncompressed data, and BIG-IP compresses it for the client.</li>
+            <li><strong>Web acceleration</strong> (caching) default max age is 3,600 s. Be strict about what you include.</li>
+            <li><strong>iRules</strong> are TCL scripts that run on events, e.g. <code>HTTP_REQUEST</code>. F5 Support checks the commands, not your logic.</li>
+            <li>If an iRule or policy <strong>always picks a pool</strong>, the virtual server's default pool is unnecessary.</li>
+            <li><strong>Local traffic policies</strong> go Draft → Published, and you can't edit a published policy. Strategies: first-match, best-match, all-match.</li>
+            <li>SYN cookies start only once the <strong>SYN check threshold</strong> is reached.</li>
+            <li>Default eviction policy: reaping starts at <strong>85%</strong> (low water) and is most aggressive at <strong>95%</strong> (high water) of memory.</li>
+        </ol>
+    </section>
+
+    <!-- 2 -->
+    <section class="card" id="profiles">
+        <h2>Profile basics, TCP and FTP profiles</h2>
+        <h3>Profile rules</h3>
+        <ul>
+            <li>As a full proxy, BIG-IP has separate <strong>client-side</strong> and <strong>server-side</strong> connections. Every virtual server has at least a Layer 4 profile.</li>
+            <li><strong>Start with the basics</strong> and add profiles one at a time. If something breaks, remove profiles until it works again; the last one you removed is the problem.</li>
+            <li>Profiles are grouped by type: services, persistence, protocol, SSL, authentication, other. <strong>Tip:</strong> open Local Traffic › Profiles › Services and use the drop-down menu; it lists every type, which the left-hand menu doesn't.</li>
+            <li><strong>Default profiles</strong> (<code>/config/profile_base.conf</code>) can be edited but can't be deleted. Editing them is a classic cause of "nothing changed but the app broke": every child profile inherits the change. F5 updates can also change their values.</li>
+            <li><strong>Custom profiles</strong> keep a parent-child link. Settings you don't override follow the parent. Create them on one device and sync; don't hand-build "the same" profile on each box.</li>
+        </ul>
+        <div class="callout tip"><strong>Habit</strong>Keep a backup copy of the default profiles. If someone modifies one, you can compare and restore.</div>
+
+        <h3>TCP profiles</h3>
+        <p>Because the two sides are separate TCP connections, each can be tuned for its own network: a slow, lossy internet or mobile client on one side, a fast data-centre LAN on the other. This still makes a real difference, especially on poor last-mile links.</p>
+        <div class="table-wrap"><table>
+            <tr><th>Profile</th><th>Use</th></tr>
+            <tr><td><code>f5-tcp-wan</code></td><td>Client side, internet/WAN clients</td></tr>
+            <tr><td><code>f5-tcp-mobile</code></td><td>Client side, mobile clients</td></tr>
+            <tr><td><code>f5-tcp-lan</code></td><td>Server side, data-centre LAN</td></tr>
+            <tr><td><code>f5-tcp-progressive</code></td><td>General-purpose, pushes TCP aggressively; not tuned for WAN or LAN</td></tr>
+        </table></div>
+        <p>Set it once (client profile + server profile on the virtual server) and you rarely touch it again. Avoid the old "legacy" TCP profiles.</p>
+<pre><code>modify ltm virtual http_vs profiles replace-all-with { \
+    f5-tcp-wan { context clientside } f5-tcp-lan { context serverside } http }</code></pre>
+        <p>The full proxy also shields servers: BIG-IP only opens a server connection after the client completes its handshake <em>and</em> sends a request. A SYN flood therefore hits BIG-IP, never the servers. It also handles lost packets and reordering itself, so servers always receive data in order.</p>
+        <p>BIG-IP can also translate between <strong>IPv4 and IPv6</strong> in either direction (e.g. an IPv6 virtual server with an IPv4 pool).</p>
+
+        <h3>FTP profile</h3>
+        <p>In <strong>active FTP</strong>, the client connects to port 21, then the server opens a data connection <em>from port 20</em> back to the client. BIG-IP is default deny, and nothing listens for that, so the transfer fails. Adding the <strong>FTP profile</strong> to the virtual server makes BIG-IP watch the control channel and allow the matching data connection. You can also set a different data port.</p>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://www.devcentral.f5.com/s/articles/f5-unveils-new-built-in-tcp-profiles-25175" target="_blank" rel="noopener">F5 Unveils New Built-In TCP Profiles (f5-tcp-wan/lan/mobile/progressive) — DevCentral</a></li><li><a href="https://clouddocs.f5.com/cli/tmsh-reference/latest/modules/ltm/ltm_profile_tcp.html" target="_blank" rel="noopener">tmsh: ltm profile tcp</a><span class="v">tmsh ref</span></li><li><a href="https://techdocs.f5.com/en-us/bigip-21-1-0/big-ip-local-traffic-management-profiles-reference/services-profiles.html" target="_blank" rel="noopener">Services profiles (HTTP, FTP…) — profiles reference</a><span class="v">current</span></li></ul></div>
+    </section>
+
+    <!-- 3 -->
+    <section class="card" id="http">
+        <h2>HTTP profile: X-Forwarded-For, chunking and HTTP/2</h2>
+        <h3>X-Forwarded-For</h3>
+        <p>With SNAT, servers see BIG-IP's address, not the client's. If the application needs the real client IP, enable <strong>Insert X-Forwarded-For</strong> in a custom HTTP profile. BIG-IP adds an <code>X-Forwarded-For: &lt;client IP&gt;</code> header to each request. It's an industry standard (firewalls and other proxies use it too), and web servers can log it.</p>
+<pre><code>create ltm profile http http_xff defaults-from http insert-xforwarded-for enabled
+modify ltm virtual http_vs profiles add { http_xff } profiles delete { http }</code></pre>
+
+        <h3>Chunking</h3>
+        <ul>
+            <li><strong>Chunked transfer encoding</strong> (HTTP/1.1) lets a server send a body in pieces when it doesn't know the total size in advance.</li>
+            <li>The HTTP profile decides what BIG-IP does with chunked content. In v17.1 the response options are <strong>Sustain</strong> (default), <strong>Rechunk</strong> and <strong>Unchunk</strong>.</li>
+            <li>Features that change the body (compression, stream rewriting, security inspection) must reassemble the chunks first.</li>
+            <li>That matters for security: attackers split payloads into chunks (or send them out of order) so that a device checking each piece misses the attack, which only appears once the server reassembles it. Inspecting the whole reassembled body defeats this.</li>
+        </ul>
+
+        <h3>HTTP/2</h3>
+        <ul>
+            <li>HTTP/2 grew out of Google's <strong>SPDY</strong> project (announced 2009) and was standardised in 2015 (RFC 7540, now RFC 9113). It keeps HTTP/1.1's methods, headers and status codes.</li>
+            <li><strong>Multiplexing:</strong> many requests and responses share one connection at the same time, in both directions.</li>
+            <li><strong>Binary framing</strong> for headers and bodies.</li>
+            <li><strong>Header compression</strong> with HPACK (not gzip/deflate).</li>
+            <li>The client and server <strong>negotiate</strong> the version (via ALPN in TLS). If either side can't do HTTP/2, they fall back to HTTP/1.1.</li>
+        </ul>
+        <div class="table-wrap"><table>
+            <tr><th>Version</th><th>BIG-IP HTTP/2 support</th></tr>
+            <tr><td>v11.6+</td><td>Client side only (BIG-IP talks HTTP/1.1 to servers)</td></tr>
+            <tr><td>v14.1+</td><td>Full proxy: HTTP/2 on both sides</td></tr>
+        </table></div>
+        <p><strong>Full-proxy limits:</strong> no OneConnect and no connection mirroring; some persistence types (Hash, SSL) aren't supported; some iRule commands don't work.</p>
+        <p>With HTTP/2 on the client side only, one client connection can carry several requests. Each request is load balanced to the pool like any other, unless persistence keeps the client on one server, so think about persistence (usually cookie) for stateful apps.</p>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://clouddocs.f5.com/cli/tmsh-reference/latest/modules/ltm/ltm_profile_http.html" target="_blank" rel="noopener">tmsh: ltm profile http (insert-xforwarded-for, chunking, hsts)</a><span class="v">tmsh ref</span></li><li><a href="https://devcentral.f5.com/s/articles/ltm-http-profile-option-response-chunking" target="_blank" rel="noopener">LTM HTTP profile option: response chunking — DevCentral</a></li><li><a href="https://techdocs.f5.com/en-us/bigip-15-0-0/big-ip-http2-full-proxy-config-session-persistence/http2-full-proxy-configuring-session-persistence/http2-full-proxy-configuration-constraints.html" target="_blank" rel="noopener">HTTP/2 full-proxy configuration constraints</a><span class="v">v15.0</span></li><li><a href="https://my.f5.com/manage/s/article/K04412053" target="_blank" rel="noopener">K04412053: Overview of the BIG-IP HTTP/2 profile</a><span class="v">KB</span></li></ul></div>
+    </section>
+
+    <!-- 4 -->
+    <section class="card" id="oneconnect">
+        <h2>OneConnect</h2>
+        <p>Without OneConnect, each client connection gets its own server-side connection. With it, BIG-IP keeps idle server-side connections open and <strong>reuses</strong> them for new requests, even from different clients. It sends HTTP requests (Layer 7) over existing TCP connections (Layer 4). Servers spend far less effort opening and closing connections.</p>
+        <svg class="diagram" viewBox="0 0 760 210" role="img" aria-label="OneConnect: many client connections share a few reused server-side connections" font-family="Inter, sans-serif" font-size="12.5">
+            <defs><marker id="oc-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker></defs>
+            <text class="ink" x="16" y="24" font-size="15" font-weight="600">Many client connections → a few reused server connections</text>
+            <g class="quiet" font-size="12">
+                <rect class="box" x="16" y="44" width="110" height="26" rx="6"/><text x="71" y="62" text-anchor="middle">Client 1</text>
+                <rect class="box" x="16" y="78" width="110" height="26" rx="6"/><text x="71" y="96" text-anchor="middle">Client 2</text>
+                <rect class="box" x="16" y="112" width="110" height="26" rx="6"/><text x="71" y="130" text-anchor="middle">Client 3</text>
+                <rect class="box" x="16" y="146" width="110" height="26" rx="6"/><text x="71" y="164" text-anchor="middle">Client 4 …10,000</text>
+            </g>
+            <rect x="290" y="60" width="160" height="96" rx="10" style="fill:var(--primary-bg);stroke:var(--primary)"/>
+            <text class="acc" x="370" y="100" text-anchor="middle" font-weight="600">BIG-IP</text><text class="acc" x="370" y="118" text-anchor="middle" font-size="11.5">OneConnect reuse pool</text>
+            <path class="line" d="M126 57L288 88" marker-end="url(#oc-ar)"/><path class="line" d="M126 91L288 100" marker-end="url(#oc-ar)"/><path class="line" d="M126 125L288 114" marker-end="url(#oc-ar)"/><path class="line" d="M126 159L288 128" marker-end="url(#oc-ar)"/>
+            <rect class="box" x="620" y="56" width="120" height="30" rx="6"/><text class="ink" x="680" y="76" text-anchor="middle">Server 1</text>
+            <rect class="box" x="620" y="94" width="120" height="30" rx="6"/><text class="ink" x="680" y="114" text-anchor="middle">Server 2</text>
+            <rect class="box" x="620" y="132" width="120" height="30" rx="6"/><text class="ink" x="680" y="152" text-anchor="middle">Server 3</text>
+            <path class="acc-line" d="M450 90L618 71" marker-end="url(#oc-ar)"/><path class="acc-line" d="M450 108L618 109" marker-end="url(#oc-ar)"/><path class="acc-line" d="M450 126L618 147" marker-end="url(#oc-ar)"/>
+            <text class="quiet" x="534" y="190" text-anchor="middle" font-size="11">one kept-alive connection per server, reused</text>
+            <text class="quiet" x="16" y="196" font-size="11">thousands of client connections</text>
+        </svg>
+        <ul>
+            <li><strong>Load balancing still works normally:</strong> the method picks the server; BIG-IP just uses an open connection to it instead of opening a new one.</li>
+            <li><strong>Source mask</strong> (source prefix length) decides who may share a connection:
+                <ul>
+                    <li><code>0.0.0.0</code> (default): all clients share, which gives the most reuse.</li>
+                    <li><code>255.255.255.255</code>: only requests from the same client IP share a connection.</li>
+                    <li>With SNAT, the mask is applied to the translated (SNAT) address.</li>
+                </ul>
+            </li>
+            <li><strong>Limits:</strong> a new server connection opens when any limit is hit. Max size 10,000 idle connections, max age 86,400 s (one day), max reuse 1,000 requests per connection.</li>
+            <li>Needs an HTTP profile, and is mainly for HTTP applications.</li>
+        </ul>
+        <p><strong>Real-world example:</strong> a national prepaid-electricity system was collapsing because voucher vendors opened ever more API sessions, and each one became another back-end connection. OneConnect funnelled them into a handful of server connections and kept the system up.</p>
+<pre><code>create ltm profile one-connect oneconnect_all defaults-from oneconnect source-mask 0.0.0.0
+modify ltm virtual http_vs profiles add { oneconnect_all }</code></pre>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://my.f5.com/manage/s/article/K7208" target="_blank" rel="noopener">K7208: Overview of the OneConnect profile</a><span class="v">KB</span></li><li><a href="https://devcentral.f5.com/s/articles/what-is-http-part-vii-oneconnect-28758" target="_blank" rel="noopener">What is HTTP Part VII — OneConnect (DevCentral)</a></li><li><a href="https://clouddocs.f5.com/cli/tmsh-reference/latest/modules/ltm/ltm_profile_one-connect.html" target="_blank" rel="noopener">tmsh: ltm profile one-connect</a><span class="v">tmsh ref</span></li></ul></div>
+    </section>
+
+    <!-- 5 -->
+    <section class="card" id="accel">
+        <h2>Compression, caching and the stream profile</h2>
+        <h3>HTTP compression</h3>
+        <ul>
+            <li>Compression dates from slow links, but browsers still expect it, and it takes CPU work off the servers.</li>
+            <li>The trick: BIG-IP <strong>removes the <code>Accept-Encoding</code> header</strong> before passing the request on. The server thinks the client can't decompress, so it sends uncompressed data.</li>
+            <li>BIG-IP then compresses the response for the client, using hardware where available.</li>
+            <li>The <strong>Keep Accept Encoding</strong> option (off by default) lets the server compress instead.</li>
+            <li>The defaults suit a normal website. Exclude URIs or content types that break or don't benefit (images and video are already compressed).</li>
+        </ul>
+
+        <h3>Caching (Web Acceleration profile)</h3>
+        <p>BIG-IP sets aside memory and serves repeat requests for static objects (logos, images, CSS) itself, instead of fetching them from the server every time. For a busy site that can save gigabytes of server traffic.</p>
+        <ul>
+            <li>Key settings:
+                <ul>
+                    <li><strong>Cache size</strong>: size it from the objects you'll cache.</li>
+                    <li><strong>Maximum age</strong>: default 3,600 s. A few minutes is often enough to get most of the benefit while content stays fresh.</li>
+                    <li><strong>URI include / exclude / pinned</strong> lists.</li>
+                </ul>
+            </li>
+            <li>When an object reaches its maximum age it's removed, and the next request fetches a fresh copy.</li>
+            <li><strong>Be very specific about what you cache.</strong> One admin cached all <code>.pdf</code> files on an employee self-service portal. Every user who opened "their" payslip got his, because the files shared a name.</li>
+            <li>Cache only public, static content. Never cache personalised responses.</li>
+        </ul>
+<pre><code>create ltm profile web-acceleration static_cache defaults-from optimized-caching \
+    cache-max-age 300 cache-uri-include replace-all-with { ".*\.(png|jpg|gif|css|js)$" }
+delete ltm profile ramcache static_cache      # clears this profile's cached objects</code></pre>
+        <div class="callout warn"><strong>Careful</strong><code>delete ltm profile ramcache &lt;name&gt;</code> only empties the cache; the profile stays. Check the include pattern against real URIs before using it in production.</div>
+
+        <h3>Stream profile</h3>
+        <p>A simple <strong>find and replace</strong> on the payload, e.g. rewriting <code>http://</code> links to <code>https://</code>. It replaced many simple content-rewriting iRules. More complex rewrites still need an iRule (or a rewrite profile). If the server compresses responses, the stream profile can't read them, so pair it with a compression profile (which strips <code>Accept-Encoding</code>) or remove that header.</p>
+<pre><code>create ltm profile stream http_to_https defaults-from stream source "http://" target "https://"</code></pre>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://my.f5.com/manage/s/article/K15434" target="_blank" rel="noopener">K15434: Overview of the HTTP Compression profile</a><span class="v">KB</span></li><li><a href="https://clouddocs.f5.com/cli/tmsh-reference/latest/modules/ltm/ltm_profile_web-acceleration.html" target="_blank" rel="noopener">tmsh: ltm profile web-acceleration</a><span class="v">tmsh ref</span></li><li><a href="https://my.f5.com/manage/s/article/K8115" target="_blank" rel="noopener">K8115: Overview of the Stream profile</a><span class="v">KB</span></li></ul></div>
+    </section>
+
+    <!-- 6 -->
+    <section class="card" id="irules">
+        <h2>iRules</h2>
+        <p>iRules are scripts in <strong>TCL</strong> (Tool Command Language) that let you inspect and act on almost anything in the traffic: choose a pool, rewrite headers, redirect, log, set variables. This flexibility is one of BIG-IP's biggest differentiators.</p>
+        <h3>How they work: event → condition → action</h3>
+        <ul>
+            <li>Code runs when an <strong>event</strong> fires: <code>CLIENT_ACCEPTED</code> (connection), <code>HTTP_REQUEST</code>, <code>HTTP_RESPONSE</code>, <code>LB_SELECTED</code> and many more.</li>
+            <li>Choose events carefully. Logging on <code>HTTP_REQUEST</code> runs for every request (thousands per client); <code>CLIENT_ACCEPTED</code> runs once per connection.</li>
+            <li><strong>Profile dependencies still apply.</strong> An iRule that reads the URI needs an HTTP profile on the virtual server, or it won't work.</li>
+        </ul>
+        <h3>Common uses</h3>
+        <ul>
+            <li>Conditional pool selection and conditional SNAT.</li>
+            <li>HTTP → HTTPS redirects. BIG-IP ships one ready-made: <code>_sys_https_redirect</code>. It's the most-used iRule.</li>
+            <li>Universal persistence (<a href="f5-ltm-study-guide-part-3.html#persist">Part 3</a>), X-Forwarded-For, custom error pages, logging.</li>
+        </ul>
+<pre><code>when HTTP_REQUEST {
+    if { [IP::addr [IP::client_addr] equals 10.10.0.0/16] } {
+        snat 172.16.X.200
+        pool internal_pool
+    } else {
+        snat automap
+        pool external_pool
+    }
+}</code></pre>
+        <div class="callout tip"><strong>Exam favourite</strong>This iRule <em>always</em> picks a pool (if/else), so traffic can never reach the virtual server's default pool. "How can this configuration be improved?" → <strong>remove the default pool</strong>. The same goes for an HTTP→HTTPS redirect virtual server: it never needs a pool.</div>
+
+        <h3>Do your homework</h3>
+        <p>A classic broken example: send <code>User-Agent</code> containing "Mozilla" to one pool and "MSIE" to another. The logic looks fine, but <strong>almost every browser's User-Agent starts with <code>Mozilla/5.0</code></strong> (Chrome, Edge and Safari included, for historical compatibility), so everyone lands in the first pool. Check real traffic (browser DevTools › Network › request headers) before writing conditions.</p>
+
+        <h3>Guidelines</h3>
+        <ul>
+            <li>F5's advice: <strong>use an iRule only when nothing else will do</strong>, including local traffic policies.</li>
+            <li><strong>Support:</strong> F5 Support will confirm a command does what it should, but won't debug your iRule's logic; that's a paid professional-services job. AI assistants are now very good at drafting iRules, but you still test them.</li>
+            <li>iRules can easily <strong>bypass security</strong> (e.g. forward traffic into a segment it shouldn't reach). Test thoroughly before production.</li>
+            <li>An iRule attached to a virtual server can be <strong>edited live</strong>. One typo affects production immediately; local traffic policies fixed this.</li>
+            <li>Some things only an iRule can do. Example: hiding everything after the hostname in the browser's address bar by moving the URI into an encrypted custom header and restoring it on the response.</li>
+        </ul>
+
+        <h3>Logging from an iRule</h3>
+<pre><code>when HTTP_REQUEST {
+    log local0. "Client [IP::client_addr] requested [HTTP::host][HTTP::uri]"
+}</code></pre>
+        <p><code>local0</code> writes to <code>/var/log/ltm</code>. For heavy logging, send to a remote server with high-speed logging (<code>HSL::</code> commands, <a href="f5-ltm-study-guide-part-2.html">Part 2</a>).</p>
+
+        <h3>Writing and learning iRules</h3>
+        <ul>
+            <li><strong>Where to write:</strong> the on-box editor (Local Traffic › iRules) has syntax checking, auto-complete and built-in help. Visual Studio Code with the F5 extension is popular. The older iRule Editor is still on DevCentral.</li>
+            <li><strong>iRules reference</strong> on clouddocs: every event, command, function and operator, with examples you can copy.</li>
+            <li><strong>DevCentral CodeShare:</strong> community iRules for almost every idea. Log in with your MyF5 account for full access.</li>
+            <li>The editor only checks <em>syntax</em>. It can't check your logic, because conditions depend on live traffic.</li>
+            <li>To attach an iRule: virtual server › Resources › iRules › Manage.</li>
+        </ul>
+        <p><em>(filled in)</em> The iRules labs: a simple redirect, conditional load balancing, conditional SNAT, adding X-Forwarded-For, and a custom 403 response:</p>
+<pre><code>when HTTP_REQUEST {
+    if { [HTTP::uri] starts_with "/admin" } {
+        HTTP::respond 403 content "Access denied" "Content-Type" "text/plain"
+    }
+}</code></pre>
+        <p>Also on clouddocs: F5 Automation Toolchain docs — Declarative Onboarding (DO) and Application Services 3 (AS3, whole apps as JSON) — plus OpenAPI references.</p>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://clouddocs.f5.com/api/irules/" target="_blank" rel="noopener">iRules reference (events, commands, examples)</a><span class="v">current</span></li><li><a href="https://clouddocs.f5.com/api/irules/HTTP_REQUEST.html" target="_blank" rel="noopener">iRules: HTTP_REQUEST event</a></li><li><a href="https://clouddocs.f5.com/products/extensions/f5-appsvcs-extension/latest/" target="_blank" rel="noopener">AS3 (Application Services 3) documentation</a><span class="v">current</span></li></ul></div>
+    </section>
+
+    <!-- 7 -->
+    <section class="card" id="ltp">
+        <h2>Local traffic policies</h2>
+        <p>Local traffic policies (LTPs) do most of what simple iRules do, but you build them from drop-down menus instead of code. They're <strong>supported by F5</strong>, they're harder to get wrong, and they're the recommended choice.</p>
+        <h3>Draft and published</h3>
+        <ul>
+            <li>A new policy is a <strong>draft</strong>: edit it, add rules, test the logic.</li>
+            <li>To use it you must <strong>publish</strong> it. A <strong>published policy can't be edited</strong>; to change it, copy it to a new draft, edit, and publish again.</li>
+            <li>That makes it impossible to change a policy that's live on a virtual server by accident, unlike iRules.</li>
+        </ul>
+        <h3>Matching strategy</h3>
+        <div class="table-wrap"><table>
+            <tr><th>Strategy</th><th>Behaviour</th></tr>
+            <tr><td><strong>First-match</strong></td><td>Runs the first rule (top to bottom) that matches, like a firewall</td></tr>
+            <tr><td><strong>Best-match</strong></td><td>Runs the most specific matching rule</td></tr>
+            <tr><td><strong>All-match</strong></td><td>Runs every matching rule. If actions conflict, the best-match rule's action wins</td></tr>
+        </table></div>
+        <h3>Rules: condition + action, at a point in the flow</h3>
+        <ul>
+            <li><strong>Conditions:</strong> HTTP host, URI, header, User-Agent, Referer, HTTP version, method, TCP address (client or server side), geolocation (country, region, organisation), SSL and more.</li>
+            <li><strong>When:</strong> request, response, client accepted, etc.</li>
+            <li><strong>Actions:</strong> forward to a pool or node, redirect, reset the connection, insert or remove headers, log, set a variable, enable or disable features.</li>
+            <li>A rule with <strong>no conditions</strong> at the end of a first- or best-match policy acts as the default rule.</li>
+        </ul>
+        <p><strong>Class demo: block old HTTP versions</strong></p>
+        <ol>
+            <li>Create a draft policy (strategy: first-match).</li>
+            <li>Add a rule: condition <em>HTTP Version › version › is any of › 0.9, 1.0</em> at <em>request</em>, action <em>Disable / reset the connection</em> (clients see "connection reset").</li>
+            <li>Publish the policy.</li>
+            <li>Attach it: virtual server › Resources › Policies.</li>
+        </ol>
+        <p>The first attempt failed because HTTP conditions <strong>require an HTTP profile</strong> on the virtual server, and the GUI says so when you attach the policy.</p>
+<pre><code>publish ltm policy Drafts/block_old_http
+modify ltm virtual http_vs policies add { block_old_http }</code></pre>
+        <p>Performance is about the same as an equivalent iRule. What matters is the logic, e.g. evaluating at connection time instead of on every request.</p>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://techdocs.f5.com/en-us/bigip-15-1-0/big-ip-local-traffic-management-getting-started-with-policies/introducing-local-traffic-policies.html" target="_blank" rel="noopener">Introducing Local Traffic Policies — F5 manual</a><span class="v">v15.1</span></li><li><a href="https://community.f5.com/t/ltm-policy-matching-strategies/64116" target="_blank" rel="noopener">LTM Policy — Matching Strategies (DevCentral)</a></li><li><a href="https://clouddocs.f5.com/cli/tmsh-reference/latest/modules/ltm/ltm_policy.html" target="_blank" rel="noopener">tmsh: ltm policy</a><span class="v">tmsh ref</span></li></ul></div>
+    </section>
+
+    <!-- 8 -->
+    <section class="card" id="sec4">
+        <h2>Security at Layer 4: SYN cookies, limits and eviction</h2>
+        <p><em>(filled in)</em> BIG-IP starts from a strong position: it's <strong>default deny</strong> (only configured listeners accept traffic), and as a full proxy it shields servers from TCP-level attacks.</p>
+        <h3>SYN flood protection (SYN cookies)</h3>
+        <ul>
+            <li>A SYN flood fills the connection table with half-open connections.</li>
+            <li>Once half-open connections pass the <strong>SYN check threshold</strong>, BIG-IP stops reserving table space. It answers each SYN with a SYN-ACK carrying a specially calculated sequence number (the <strong>SYN cookie</strong>).</li>
+            <li>Only a client that replies with the correct ACK gets a real connection. Spoofed sources never reply, so they cost nothing.</li>
+            <li>Below the threshold, the handshake is normal; not every connection gets a cookie.</li>
+            <li>Servers never see any of it.</li>
+            <li>On supported hardware (and rSeries/VELOS tenants), SYN cookies are handled in the <strong>FPGA</strong>, not the CPU. Software SYN cookies work on every platform.</li>
+            <li>Global protection is on by default. You can also set it per virtual server.</li>
+        </ul>
+        <p>SYN floods are still common. In one case, a hospital under repeated SYN floods was protected simply by putting a BIG-IP in line as a hop.</p>
+
+        <h3>Connection limits and eviction policies</h3>
+        <ul>
+            <li><strong>Connection limits</strong> on a virtual server, pool member or node cap how many connections it accepts.</li>
+            <li><strong>Eviction policies</strong> decide which connections to drop when resources run low. The global <code>default-eviction-policy</code> watches <strong>memory</strong>:
+                <ul>
+                    <li>at <strong>85%</strong> (low water) it starts removing idle and oldest connections;</li>
+                    <li>it gets more aggressive towards <strong>95%</strong> (high water).</li>
+                </ul>
+                This often saves a box with a memory leak.
+            </li>
+            <li>You can also apply eviction policies to virtual servers and route domains.</li>
+            <li><strong>Strategies:</strong> bias idle, bias oldest, low-priority virtual servers, low-priority ports, low-priority countries (keep revenue-earning apps or home-country users alive under stress), and <strong>slow flow</strong> detection.</li>
+            <li>Slow flow detection kills connections that send data too slowly, which defeats <strong>Slowloris / slow POST</strong> attacks. Those are hard to spot otherwise, because each request looks legitimate.</li>
+            <li><strong>Long-lived connection abuse:</strong> some attacks open connections slowly over days to stay under flood thresholds. Cap idle timeouts (TCP profile) so they can't build up.</li>
+            <li>ICMP and TCP reset floods are rate-limited too.</li>
+        </ul>
+<pre><code>create ltm eviction-policy web_eviction low-water 80 high-water 90 \
+    slow-flow { enabled true threshold-bps 50 } strategies { bias-idle { enabled true } }</code></pre>
+
+        <h3>Where each defence sits in the flow</h3>
+        <svg class="diagram" viewBox="0 0 760 140" role="img" aria-label="Processing order: hardware SYN cookies, packet filters, software SYN cookies and limits, virtual server lookup, Layer 7 iRules and policies" font-family="Inter, sans-serif" font-size="12.5">
+            <defs><marker id="s-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker></defs>
+            <text class="ink" x="16" y="24" font-size="15" font-weight="600">Drop bad traffic as early (and cheaply) as possible</text>
+            <rect class="box" x="16" y="46" width="128" height="56" rx="8"/><text class="ink" x="80" y="70" text-anchor="middle" font-weight="600">HW SYN cookies</text><text class="quiet" x="80" y="88" text-anchor="middle" font-size="11">FPGA, no CPU</text>
+            <rect class="box" x="166" y="46" width="128" height="56" rx="8" style="stroke:var(--primary)"/><text class="acc" x="230" y="70" text-anchor="middle" font-weight="600">Packet filters</text><text class="quiet" x="230" y="88" text-anchor="middle" font-size="11">L3/L4 rules</text>
+            <rect class="box" x="316" y="46" width="128" height="56" rx="8"/><text class="ink" x="380" y="70" text-anchor="middle" font-weight="600">SW SYN cookies</text><text class="quiet" x="380" y="88" text-anchor="middle" font-size="11">limits, eviction</text>
+            <rect class="box" x="466" y="46" width="128" height="56" rx="8"/><text class="ink" x="530" y="70" text-anchor="middle" font-weight="600">Virtual server</text><text class="quiet" x="530" y="88" text-anchor="middle" font-size="11">lookup</text>
+            <rect class="box" x="616" y="46" width="128" height="56" rx="8"/><text class="ink" x="680" y="70" text-anchor="middle" font-weight="600">Layer 7</text><text class="quiet" x="680" y="88" text-anchor="middle" font-size="11">iRules, policies, LB</text>
+            <path class="line" d="M144 74H164" marker-end="url(#s-ar)"/><path class="line" d="M294 74H314" marker-end="url(#s-ar)"/><path class="line" d="M444 74H464" marker-end="url(#s-ar)"/><path class="line" d="M594 74H614" marker-end="url(#s-ar)"/>
+            <text class="quiet" x="380" y="128" text-anchor="middle" font-size="11">cheaper ←——— where to block ———→ more expensive</text>
+        </svg>
+        <p class="caption">So to block a known bad address, a <strong>packet filter</strong> beats a reject virtual server: it acts earlier and wastes nothing on later lookups. A perimeter firewall is better still.</p>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://techdocs.f5.com/en-us/bigip-17-1-0/big-ip-system-dos-protection-and-protocol-firewall-implementations/preventing-attacks-with-eviction-policies-and-connection-limits.html" target="_blank" rel="noopener">Preventing attacks with eviction policies and connection limits</a><span class="v">v17.1</span></li><li><a href="https://clouddocs.f5.com/cli/tmsh-reference/latest/modules/ltm/ltm_eviction-policy.html" target="_blank" rel="noopener">tmsh: ltm eviction-policy</a><span class="v">tmsh ref</span></li><li><a href="https://my.f5.com/manage/s/article/K15821" target="_blank" rel="noopener">K15821: Overview of eviction policies</a><span class="v">KB</span></li></ul></div>
+    </section>
+
+    <!-- 9 -->
+    <section class="card" id="sec7">
+        <h2>Security at Layer 7: headers, HSTS and simple attack blocking</h2>
+        <h3>Remove revealing headers</h3>
+        <p>Response headers such as <code>Server: Apache/2.4.29</code> or <code>X-Powered-By: PHP/5.4.4</code> tell attackers exactly which known vulnerabilities to try. Strip them from every web virtual server.</p>
+        <h3>Add security headers (OWASP Secure Headers Project)</h3>
+        <div class="table-wrap"><table>
+            <tr><th>Header</th><th>Effect</th></tr>
+            <tr><td><code>X-Content-Type-Options: nosniff</code></td><td>Browser must not guess (sniff) content types</td></tr>
+            <tr><td><code>X-Frame-Options: SAMEORIGIN</code></td><td>Page can only be framed by its own site (anti-clickjacking)</td></tr>
+            <tr><td><code>Content-Security-Policy</code></td><td>Controls where scripts, frames etc. may load from; the modern replacement for older headers</td></tr>
+            <tr><td><code>Strict-Transport-Security</code></td><td>Browser must use HTTPS for this site from now on</td></tr>
+            <tr><td><s><code>X-XSS-Protection</code></s></td><td>Deprecated; browsers ignore it. Use CSP instead</td></tr>
+        </table></div>
+<pre><code>when HTTP_RESPONSE {
+    HTTP::header remove "Server"
+    HTTP::header remove "X-Powered-By"
+    if { !([HTTP::header exists "X-Content-Type-Options"]) } {
+        HTTP::header insert "X-Content-Type-Options" "nosniff"
+    }
+    if { !([HTTP::header exists "X-Frame-Options"]) } {
+        HTTP::header insert "X-Frame-Options" "SAMEORIGIN"
+    }
+}</code></pre>
+        <p>The <code>!</code> means "not": add the header only if the server didn't already send it. A local traffic policy can do the same, or the web servers can add the headers themselves.</p>
+        <h3>HSTS</h3>
+        <p>HSTS makes browsers upgrade every request for the site to HTTPS, including links a developer accidentally left as <code>http://</code>. You no longer need an iRule: enable <strong>HTTP Strict Transport Security</strong> in the HTTP profile of an HTTPS virtual server (one with a client SSL profile).</p>
+<pre><code>create ltm profile http http_hsts defaults-from http hsts { mode enabled maximum-age 16070400 }</code></pre>
+        <h3>Block simple attacks</h3>
+        <ul>
+            <li><strong>Directory traversal</strong> (<code>../../etc/passwd</code>): reject requests whose path contains <code>..</code>. The course example returns an error page and logs the client IP; a TCP reset (<code>reject</code>) gives an attacker less.</li>
+            <li><strong>Range header attack</strong> ("Apache Killer", CVE-2011-3192): a request with hundreds of byte ranges makes the server build hundreds of partial responses until it falls over. Strip <code>Range</code> headers with more than 5 ranges, or reset the connection.</li>
+        </ul>
+<pre><code>when HTTP_REQUEST {
+    if { [HTTP::path] contains ".." } {
+        log local0. "Traversal attempt from [IP::client_addr]: [HTTP::uri]"
+        reject
+    }
+    if { [HTTP::header exists "Range"] and \
+         ([llength [split [HTTP::header "Range"] ","]] > 5) } {
+        HTTP::header remove "Range"
+    }
+}</code></pre>
+        <p>This is basic protection. The real tool for application security is <strong>BIG-IP Advanced WAF</strong> (covered in the WAF course), but LTM iRules and policies help when there's no WAF.</p>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://owasp.org/www-project-secure-headers/" target="_blank" rel="noopener">OWASP Secure Headers Project</a></li><li><a href="https://clouddocs.f5.com/api/irules/HTTP__header.html" target="_blank" rel="noopener">iRules: HTTP::header</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security" target="_blank" rel="noopener">Strict-Transport-Security — MDN</a></li></ul></div>
+    </section>
+
+    <!-- 10 -->
+    <section class="card" id="cert">
+        <h2>Next steps: F5 certification</h2>
+        <ul>
+            <li><strong>F5 Certified Administrator, BIG-IP (F5-CA):</strong> since May 2025, five short online exams (F5CAB1–5) taken in any order. The old <strong>101 and 201 exams are retired</strong>, so you no longer need 101 first.</li>
+            <li><strong>LTM Specialist (F5-CTS LTM):</strong> exams <strong>301a</strong> (Architect, Setup, Deploy) and <strong>301b</strong> (Maintain and Troubleshoot). 301b is known for tricky wording; read every question carefully.</li>
+            <li>Other specialists: DNS (302), ASM/WAF (303), APM (304). Passing them leads to the Solution Expert (F5-CSE) level.</li>
+            <li><strong>Free learning:</strong> after logging in with your MyF5 account, the F5 education portal has getting-started courses and some free certifications.</li>
+        </ul>
+        <p><strong>Related F5 products mentioned:</strong> F5 Distributed Cloud (XC, from the Volterra acquisition) includes cloud DDoS scrubbing centres and a CDN. Using it for volumetric DDoS, plus Advanced WAF close to the application, is a common design.</p>
+        <div class="refs"><h4><i class="fas fa-book"></i> Learn more</h4><ul><li><a href="https://education.f5.com/learning-path/view/9" target="_blank" rel="noopener">F5 Certified Administrator, BIG-IP — exam path</a><span class="v">current</span></li><li><a href="https://community.f5.com/kb/devcentralnews/the-new-f5-certified-big-ip-administrator-certification-exams-now-live/340911" target="_blank" rel="noopener">The new F5 Certified BIG-IP Administrator exams (DevCentral)</a></li></ul></div>
+    </section>
+
+    <!-- 11 -->
+    <section class="card" id="test">
+        <h2>Self-test</h2>
+        <p>Tap a question to reveal the answer.</p>
+        <div class="test-actions">
+            <button class="btn" id="show-all"><i class="fas fa-eye"></i> Show all</button>
+            <button class="btn" id="hide-all"><i class="fas fa-eye-slash"></i> Hide all</button>
+        </div>
+        <div id="quiz">
+            <details class="q"><summary><span class="n">1</span>Why should you never edit the default <code>http</code> profile?</summary><p>Every child profile inherits the change, so unrelated applications can break.</p></details>
+            <details class="q"><summary><span class="n">2</span>Which TCP profiles suit the client and server side of a typical internet app?</summary><p><code>f5-tcp-wan</code> (or <code>f5-tcp-mobile</code>) client side, <code>f5-tcp-lan</code> server side.</p></details>
+            <details class="q"><summary><span class="n">3</span>Why does active FTP fail without the FTP profile?</summary><p>The server opens the data connection from port 20; BIG-IP has no listener for it (default deny). The FTP profile allows it.</p></details>
+            <details class="q"><summary><span class="n">4</span>Where do you enable X-Forwarded-For, and why?</summary><p>In a custom HTTP profile; with SNAT, it tells servers the real client IP.</p></details>
+            <details class="q"><summary><span class="n">5</span>From which version does BIG-IP support HTTP/2 on both client and server sides?</summary><p>v14.1 (client side only since v11.6).</p></details>
+            <details class="q"><summary><span class="n">6</span>Name two features not supported with HTTP/2 full proxy.</summary><p>OneConnect and connection mirroring (also Hash/SSL persistence).</p></details>
+            <details class="q"><summary><span class="n">7</span>What does OneConnect do?</summary><p>Reuses idle server-side connections for new requests, so servers handle far fewer connections.</p></details>
+            <details class="q"><summary><span class="n">8</span>OneConnect source mask 0.0.0.0 vs 255.255.255.255?</summary><p>0.0.0.0: all clients share connections. /32: only the same client IP reuses a connection.</p></details>
+            <details class="q"><summary><span class="n">9</span>OneConnect defaults for max size, max age, max reuse?</summary><p>10,000 connections, 86,400 seconds, 1,000 reuses.</p></details>
+            <details class="q"><summary><span class="n">10</span>How does BIG-IP make the server send uncompressed responses?</summary><p>It removes the Accept-Encoding header from the request (unless Keep Accept Encoding is on).</p></details>
+            <details class="q"><summary><span class="n">11</span>Default maximum age in a Web Acceleration profile?</summary><p>3,600 seconds.</p></details>
+            <details class="q"><summary><span class="n">12</span>What went wrong with caching all .pdf files on an HR portal?</summary><p>Personal documents with the same name were served from cache to other users. Only cache public, static content.</p></details>
+            <details class="q"><summary><span class="n">13</span>What does the stream profile do?</summary><p>Simple find-and-replace on the payload.</p></details>
+            <details class="q"><summary><span class="n">14</span>What language are iRules written in?</summary><p>TCL (Tool Command Language).</p></details>
+            <details class="q"><summary><span class="n">15</span>An iRule uses if/else to pick a pool every time. How do you improve the virtual server?</summary><p>Remove the default pool; it can never be used.</p></details>
+            <details class="q"><summary><span class="n">16</span>Why does a "User-Agent contains Mozilla" rule send everyone to one pool?</summary><p>Almost all browsers include "Mozilla/5.0" in their User-Agent.</p></details>
+            <details class="q"><summary><span class="n">17</span>An iRule reads the URI but does nothing. Likely cause?</summary><p>No HTTP profile on the virtual server.</p></details>
+            <details class="q"><summary><span class="n">18</span>Where does <code>log local0.</code> write?</summary><p><code>/var/log/ltm</code>.</p></details>
+            <details class="q"><summary><span class="n">19</span>Can you edit a published local traffic policy?</summary><p>No. Copy it to a draft, edit, and publish again.</p></details>
+            <details class="q"><summary><span class="n">20</span>Name the three LTP matching strategies.</summary><p>First-match, best-match, all-match.</p></details>
+            <details class="q"><summary><span class="n">21</span>When does BIG-IP start sending SYN cookies?</summary><p>Once half-open connections reach the SYN check threshold.</p></details>
+            <details class="q"><summary><span class="n">22</span>Default eviction policy low and high water marks?</summary><p>85% and 95% (of memory, for the global context).</p></details>
+            <details class="q"><summary><span class="n">23</span>Which eviction strategy defeats Slowloris?</summary><p>Slow flow detection.</p></details>
+            <details class="q"><summary><span class="n">24</span>Why remove the Server and X-Powered-By headers?</summary><p>They reveal software versions that attackers can match to known vulnerabilities.</p></details>
+            <details class="q"><summary><span class="n">25</span>What replaced the 101 + 201 exams for F5-CA?</summary><p>Five F5CAB exams (from May 2025), taken in any order.</p></details>
+        </div>
+    </section>
+
+    <nav class="part-nav no-print" aria-label="Other parts">
+        <a href="f5-ltm-study-guide-part-4.html"><div class="lbl">← Part 4</div><div class="ttl">Virtual servers, SNATs, network and high availability</div></a>
+    </nav>
+
+    <div class="guide-end">
+        <a href="notes.html" class="btn btn-ghost"><i class="fas fa-arrow-left"></i> All study notes</a>
+        <a href="#" class="btn btn-ghost" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><i class="fas fa-arrow-up"></i> Back to top</a>
+    </div>
+
+</main>
+
+<!-- ══ FOOTER ════════════════════════════ -->
+<footer>
+    <div class="container footer-inner">
+        <span class="footer-copy">© <span data-year>2026</span> Gowtham Saminathan. All rights reserved.</span>
+        <div class="footer-socials">
+            <a href="mailto:mail@gowthams.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            <a href="https://linkedin.com/in/gowthamsaminathan" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/GowthamSaminathan" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        </div>
+    </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+<script>
+    // ── Self-test show/hide ───────────────────────
+    const qs = document.querySelectorAll('#quiz details');
+    document.getElementById('show-all').addEventListener('click', () => qs.forEach(d => d.open = true));
+    document.getElementById('hide-all').addEventListener('click', () => qs.forEach(d => d.open = false));
+
+    // ── Save as PDF (opens answers so they print) ─
+    document.getElementById('print-btn').addEventListener('click', () => {
+        const was = Array.from(qs).map(d => d.open);
+        qs.forEach(d => d.open = true);
+        window.print();
+        qs.forEach((d, i) => d.open = was[i]);
+    });
+</script>
+</body>
+</html>
