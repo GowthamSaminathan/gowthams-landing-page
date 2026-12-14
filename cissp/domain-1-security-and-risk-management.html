@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CISSP Domain 1: Security and Risk Management — Gowtham Saminathan</title>
     <meta name="claude:search" content="CISSP Domain 1 study notes on security and risk management: CIA triad, IAAA, governance, frameworks, law, evidence, intellectual property, privacy and GDPR, third parties and ethics. Each topic has a practical note for network and security engineers, simple diagrams and a self-test with reveal answers. A study guide page in the style of a technical notes site.">
-    <meta name="description" content="CISSP Domain 1 study notes: CIA triad, IAAA, governance, frameworks, law, evidence, IP, privacy and GDPR, third parties and ethics, with practical notes and a self-test.">
+    <meta name="description" content="CISSP Domain 1 study notes for beginners and experts: CIA, governance, policies, frameworks, risk management, threat modeling, law, investigations, privacy, supply chain, personnel security, business continuity, awareness and ethics, with memory hooks and a 46-question self-test.">
     <link rel="canonical" href="https://gowthams.com/cissp/domain-1-security-and-risk-management.html">
     <meta name="theme-color" content="#4f46e5">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Gowtham Saminathan">
     <meta property="og:title" content="CISSP Domain 1: Security and Risk Management">
-    <meta property="og:description" content="CIA, IAAA, governance, frameworks, law, evidence, IP, privacy and ethics, tied to real network and security work, with a 26-question self-test.">
+    <meta property="og:description" content="Every ISC2 Domain 1 objective explained in plain words first, then exam detail, with memory hooks, look-alike terms and a 46-question self-test.">
     <meta property="og:url" content="https://gowthams.com/cissp/domain-1-security-and-risk-management.html">
     <meta property="og:image" content="https://gowthams.com/assets/img/og-cissp-d1.jpg">
     <meta property="og:image:width" content="1200">
@@ -80,12 +80,13 @@
         td { color:var(--text-muted); }
         td strong { color:var(--text); }
         .callout { border-radius:10px; padding:.9rem 1.1rem; margin:1rem 0; font-size:.88rem; color:var(--text-muted); }
-        .callout strong { display:block; margin-bottom:.2rem; }
+        .callout > strong:first-child { display:block; margin-bottom:.25rem; }
+        .callout strong { color:var(--text); }
         .callout.tip { background:var(--primary-bg); }
         .callout.warn { background:var(--amber-bg); }
         .callout.story { background:var(--bg-subtle); border-left:3px solid var(--primary); }
         .callout.practice { background:var(--green-bg); border-left:3px solid var(--green); }
-        .callout.practice strong { color:var(--green); }
+        .callout.practice > strong:first-child { color:var(--green); }
         .callout i { margin-right:.35rem; }
         .terms { display:flex; flex-wrap:wrap; gap:.35rem; margin:.2rem 0 .9rem; padding:0; list-style:none; }
         .terms li { margin:0; font-size:.74rem; font-weight:500; color:var(--text-muted); background:var(--bg-subtle); border:1px solid var(--border); border-radius:5px; padding:.1rem .5rem; }
@@ -125,6 +126,37 @@
             .card { break-inside:avoid-page; border:none; padding:0; }
             details.q { break-inside:avoid; }
         }
+            /* Reading layers */
+        .ref { display:inline-block; font-size:.68rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--text-dim); margin-bottom:.35rem; }
+        .lvl { display:inline-flex; align-items:center; gap:.4rem; font-size:.7rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:.22rem .65rem; border-radius:999px; margin:.4rem 0 .7rem; }
+        .lvl.b { background:var(--green-bg); color:var(--green); }
+        .lvl.e { background:var(--primary-bg); color:var(--primary); }
+        .lvl.p { background:var(--bg-subtle); color:var(--text-muted); border:1px solid var(--border); }
+        [data-theme="dark"] .lvl.e { color:#a5b4fc; }
+        .plain { background:var(--bg-subtle); border:1px solid var(--border); border-radius:12px; padding:1rem 1.15rem .4rem; margin:.4rem 0 1.1rem; }
+        .plain .lvl { margin-top:0; }
+        .layers { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+        .layers > div { background:var(--bg-subtle); border:1px solid var(--border); border-radius:12px; padding:.9rem 1rem .2rem; }
+        .layers p { font-size:.86rem; }
+        .callout.hook { background:var(--amber-bg); border-left:3px solid var(--amber); }
+        .callout.hook > strong:first-child { color:var(--amber); }
+        .callout.hook b { color:var(--text); }
+        #lookalike table.look td:first-child, #lookalike table.look td:nth-child(2) { white-space:nowrap; }
+        details.q.check { margin-top:1.1rem; border-style:dashed; }
+        details.q.check summary .n { min-width:1.2rem; }
+        @media (max-width:860px) { .layers { grid-template-columns:1fr; } }
+        @media (max-width:680px) {
+            .flow { flex-direction:column; gap:.3rem; }
+            .flow .step { flex:none; }
+            .flow .arr { transform:rotate(90deg); line-height:1; }
+            .test-actions { flex-wrap:wrap; }
+            details.q p { margin-left:0; }
+            table { font-size:.8rem; }
+            th, td { padding:.5rem .5rem; }
+            #lookalike table.look td:first-child, #lookalike table.look td:nth-child(2) { white-space:normal; }
+            .page-header { padding-top:calc(var(--nav-h) + 1.8rem); }
+            .lvl { font-size:.66rem; }
+        }
     </style>
 </head>
 <body data-theme="light">
@@ -158,14 +190,14 @@
         <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>›</span><a href="../notes.html">Notes</a><span>›</span><a href="index.html">CISSP</a><span>›</span><span>Domain 1</span></nav>
         <div class="eyebrow">CISSP · Domain 1 of 8</div>
         <h1>Security and Risk Management</h1>
-        <p>The foundation domain: what security protects (CIA), how access works (IAAA), who decides and who is accountable, the frameworks and laws that shape those decisions, how evidence is handled, privacy, third parties and ethics. Every topic ends with an <strong>In practice</strong> note that ties it to day-to-day network and security work, because the exam asks you to think like a security manager, not to recite definitions.</p>
+        <p>The foundation domain: what security protects, who decides, how risk is measured and treated, the laws and frameworks that shape decisions, and the people, suppliers and continuity plans behind it all. Each topic starts in plain words with an everyday comparison, then gives the full exam detail, a memory hook, an exam tip, an <strong>In practice</strong> note from real network and security work, and one quick question to test yourself.</p>
         <div class="meta-row">
-            <span class="tag primary">CISSP</span><span class="tag green">Domain 1</span><span class="tag primary">Governance</span><span class="tag primary">Risk</span><span class="tag primary">Law &amp; Privacy</span><span class="tag primary">Exam Prep</span>
+            <span class="tag primary">CISSP</span><span class="tag green">Domain 1</span><span class="tag primary">Governance</span><span class="tag primary">Risk</span><span class="tag primary">Law &amp; Privacy</span><span class="tag primary">BCP</span><span class="tag primary">Exam Prep</span>
         </div>
-        <div class="version-note"><i class="fas fa-code-branch"></i><div><strong>Exam outline:</strong> written against the ISC2 CISSP outline in force since April 2024, where Domain 1 carries about <strong>16%</strong> of the exam. Laws and standards change, so each section links to the official source. Dates and numbers below were checked in December 2026.</div></div>
+        <div class="version-note"><i class="fas fa-code-branch"></i><div><strong>Exam outline:</strong> written against the ISC2 CISSP outline in force since April 2024, where Domain 1 carries about <strong>16%</strong> of the exam. Laws and standards change, so each section links to the official source. Every ISC2 objective from 1.1 to 1.12 is covered (the grey label on each topic shows which). Dates and numbers were checked against primary sources in December 2026.</div></div>
         <div class="guide-actions">
             <span><i class="far fa-calendar"></i> Updated <time datetime="2026-12-14">14 Dec 2026</time></span>
-            <span><i class="far fa-clock"></i> 22 min read</span>
+            <span><i class="far fa-clock"></i> 45 min read</span>
             <button class="btn btn-ghost btn-sm" id="print-btn" type="button"><i class="fas fa-file-pdf"></i> Save as PDF</button>
         </div>
     </div>
@@ -176,50 +208,127 @@
     <nav class="card toc" aria-label="Contents">
         <h2>Contents</h2>
         <ol>
+            <li><a href="#how">How to read this page</a></li>
+            <li><a href="#bigpicture">Domain 1 in one minute</a></li>
             <li><a href="#facts">Key facts to memorise</a></li>
-            <li><a href="#cia">CIA triad and DAD</a></li>
+            <li><a href="#lookalike">Look-alike terms side by side</a></li>
+            <li><a href="#cia">CIA, authenticity and non-repudiation</a></li>
             <li><a href="#controls">Protecting integrity and availability</a></li>
             <li><a href="#iaaa">IAAA and access control</a></li>
-            <li><a href="#governance">Governance, management and risk appetite</a></li>
-            <li><a href="#defense">Defense in depth and control types</a></li>
+            <li><a href="#governance">Governance, roles and risk appetite</a></li>
+            <li><a href="#policy">Policies, standards, procedures, guidelines</a></li>
             <li><a href="#frameworks">Frameworks and standards</a></li>
-            <li><a href="#law">Types of law</a></li>
             <li><a href="#care">Due diligence, due care and negligence</a></li>
-            <li><a href="#evidence">Evidence and investigations</a></li>
-            <li><a href="#ip">Intellectual property</a></li>
-            <li><a href="#privacy">Privacy laws and GDPR</a></li>
-            <li><a href="#thirdparty">Third parties, acquisitions and divestitures</a></li>
+            <li><a href="#risk">Risk management</a></li>
+            <li><a href="#defense">Control types and defense in depth</a></li>
+            <li><a href="#threat">Threat modeling</a></li>
+            <li><a href="#law">Laws, cybercrime and compliance</a></li>
+            <li><a href="#investigations">Investigation types</a></li>
+            <li><a href="#evidence">Evidence and chain of custody</a></li>
+            <li><a href="#ip">Intellectual property and licensing</a></li>
+            <li><a href="#privacy">Privacy laws and data transfers</a></li>
+            <li><a href="#supply">Supply chain and third-party risk</a></li>
+            <li><a href="#personnel">Personnel security</a></li>
+            <li><a href="#bcp">Business continuity requirements</a></li>
+            <li><a href="#awareness">Awareness, training and education</a></li>
             <li><a href="#ethics">ISC2 Code of Ethics</a></li>
             <li><a href="#test">Self-test</a></li>
         </ol>
     </nav>
 
-    <!-- 1 -->
+    <section class="card" id="how">
+        <h2>How to read this page</h2>
+        <p>Every topic is written in three layers, so you can stop at the depth you need.</p>
+        <div class="layers">
+            <div><span class="lvl b"><i class="fas fa-seedling"></i> Start here</span><p>Plain words, an everyday comparison and why it matters. No background needed.</p></div>
+            <div><span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span><p>The exact ISC2 terms, the look-alike terms the exam mixes up, numbers to memorise and the traps.</p></div>
+            <div><span class="lvl p"><i class="fas fa-network-wired"></i> In practice</span><p>How the idea shows up in real network and security work.</p></div>
+        </div>
+        <p style="margin-top:1rem">Each topic also has a yellow <strong>Memory hook</strong> (a short phrase or picture to remember it by), an <strong>Exam tip or trap</strong>, and ends with one <strong>Test yourself</strong> question. The full 46-question self-test is at the end.</p>
+        <p>The small grey label above each heading (for example <span class="ref">ISC2 1.9</span>) is the matching objective in the official exam outline, so you can check nothing is missing.</p>
+    </section>
+
+    <section class="card" id="bigpicture">
+        <h2>Domain 1 in one minute</h2>
+        <div class="plain">
+            <span class="lvl b"><i class="fas fa-seedling"></i> Start here</span>
+            <p>Think of a company's security programme like running a bank branch. You must know <strong>what you are protecting</strong> (the money and customer records), <strong>who is in charge</strong> and who is allowed into the vault, <strong>which rules and laws</strong> you must follow, <strong>what could go wrong</strong> and how likely it is, <strong>what you will do</strong> if the branch has to close for a week, and <strong>how your staff should behave</strong>.</p>
+            <p>Domain 1 is that whole picture. It is the most "management" of the eight domains: it asks you to think like the person who decides and is accountable, not only the person who configures the firewall.</p>
+        </div>
+        <div class="flow" role="list">
+            <div class="step" role="listitem"><b>What we protect</b>CIA, assets, data</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Who decides</b>Governance, roles, policy</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>What could go wrong</b>Risk, threats, controls</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Rules we must follow</b>Law, privacy, contracts</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>People and continuity</b>Staff, suppliers, BCP, ethics</div>
+        </div>
+        <div class="callout tip"><strong><i class="fas fa-user-tie"></i>Manager mindset, the rule behind most answers</strong>On the exam you are an adviser to the business. Human safety comes first. Then pick the answer that supports business goals, follows policy and the law, involves senior management for risk decisions, and fixes the cause rather than the symptom. "Fix it yourself right now" is rarely the best answer.</div>
+    </section>
+
     <section class="card" id="facts">
         <h2>Key facts to memorise</h2>
         <ol>
             <li><strong>CIA</strong> = Confidentiality, Integrity, Availability. Its opposite, <strong>DAD</strong> = Disclosure, Alteration, Destruction.</li>
             <li><strong>MFA</strong> means factors from <strong>different types</strong>: something you know, have, or are. Password + PIN is still single-factor.</li>
-            <li><strong>Non-repudiation</strong> = authentication + integrity. A <strong>digital signature</strong> gives it; a shared-key HMAC does not.</li>
-            <li><strong>Least privilege</strong> limits <em>what</em> you can do. <strong>Need to know</strong> limits <em>which data</em> you can see, even with the right clearance.</li>
-            <li>The <strong>board and senior management</strong> are ultimately accountable for security. Accountability can't be delegated; tasks can.</li>
-            <li><strong>Risk appetite</strong> (set by governance) is how much risk the organisation is willing to take. <strong>Risk tolerance</strong> is the acceptable variation around it, managed day to day.</li>
-            <li><strong>ISO 27001</strong> is the ISMS standard you certify against. <strong>ISO 27002</strong> is control guidance: 93 controls in 4 themes (2022 edition).</li>
+            <li><strong>Non-repudiation</strong> = proof of origin + integrity. A <strong>digital signature</strong> gives it; a shared-key HMAC does not.</li>
+            <li>The <strong>board and senior management</strong> are ultimately accountable. Tasks can be delegated; accountability can't.</li>
+            <li><strong>Policy</strong> (mandatory, high level) → <strong>standard</strong> (mandatory, specific) → <strong>baseline</strong> (minimum configuration) → <strong>procedure</strong> (mandatory steps) → <strong>guideline</strong> (optional advice).</li>
+            <li><strong>SLE = AV × EF</strong> and <strong>ALE = SLE × ARO</strong>. A safeguard is worth it when ALE before − ALE after − its yearly cost is positive.</li>
+            <li>Risk responses: <strong>mitigate, transfer, accept, avoid</strong>. Ignoring a risk is never acceptable. Transferring moves cost, not accountability.</li>
+            <li><strong>Total risk − controls gap = residual risk</strong>. Senior management must formally accept residual risk.</li>
+            <li><strong>STRIDE</strong> = Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege.</li>
+            <li><strong>ISO 27001</strong> is certifiable; <strong>ISO 27002</strong> is guidance (93 controls, 4 themes). <strong>NIST CSF 2.0</strong> has six functions, starting with <strong>Govern</strong>.</li>
             <li><strong>PCI DSS</strong> is a contract with the card brands, not a law.</li>
-            <li>Criminal law: <strong>beyond a reasonable doubt</strong>. Civil law: <strong>preponderance of the evidence</strong>.</li>
-            <li><strong>Due diligence</strong> = research and planning before you act. <strong>Due care</strong> = doing what a prudent person would do. Failing due care = <strong>negligence</strong>.</li>
-            <li>Logs are <strong>hearsay</strong>, but courts usually accept them as <strong>business records</strong> when kept in the normal course of business.</li>
-            <li><strong>Enticement</strong> (a honeypot) is legal. <strong>Entrapment</strong> (persuading someone to commit a crime they didn't intend) is not.</li>
+            <li>Criminal: <strong>beyond a reasonable doubt</strong>. Civil: <strong>preponderance of the evidence</strong>.</li>
+            <li><strong>Due diligence</strong> = research and plan. <strong>Due care</strong> = act as a prudent person. Missing due care = <strong>negligence</strong>.</li>
+            <li><strong>RTO + WRT ≤ MTD</strong>. <strong>RPO</strong> = how much data, measured in time, you can afford to lose.</li>
             <li>Patent 20 years. Copyright = author's life + 70 years. Trademark 10 years, renewable. Trade secret: as long as it stays secret.</li>
             <li><strong>GDPR</strong>: breach notice to the supervisory authority within <strong>72 hours</strong>; fines up to <strong>€20 million or 4%</strong> of worldwide annual turnover, whichever is higher.</li>
             <li>ISC2 canons, in order: <strong>society → act honourably → principals → profession</strong>.</li>
         </ol>
     </section>
 
-    <!-- 2 -->
+    <section class="card" id="lookalike">
+        <h2>Look-alike terms side by side</h2>
+        <p>The exam loves pairs that sound alike. Learn them together, with one word that tells them apart.</p>
+        <div class="table-wrap"><table class="look">
+            <thead><tr><th>This</th><th>vs that</th><th>The difference in one line</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Threat</strong></td><td><strong>Vulnerability</strong></td><td>Threat = who or what could harm (burglar). Vulnerability = the weakness (open door). Risk = how likely and how bad.</td></tr>
+                <tr><td><strong>Due diligence</strong></td><td><strong>Due care</strong></td><td>Diligence = <em>thinking</em> and research. Care = <em>doing</em> it.</td></tr>
+                <tr><td><strong>Governance</strong></td><td><strong>Management</strong></td><td>Governance sets direction (what, why). Management executes (how).</td></tr>
+                <tr><td><strong>Risk appetite</strong></td><td><strong>Risk tolerance</strong></td><td>Appetite = how much risk overall. Tolerance = acceptable deviation around it.</td></tr>
+                <tr><td><strong>Data owner</strong></td><td><strong>Data custodian</strong></td><td>Owner decides and is accountable. Custodian protects it day to day.</td></tr>
+                <tr><td><strong>Policy</strong></td><td><strong>Procedure</strong></td><td>Policy = what and why, high level. Procedure = step by step how.</td></tr>
+                <tr><td><strong>Standard</strong></td><td><strong>Guideline</strong></td><td>Standard is mandatory. Guideline is optional advice.</td></tr>
+                <tr><td><strong>Least privilege</strong></td><td><strong>Need to know</strong></td><td>Least privilege limits <em>actions</em>. Need to know limits <em>data</em>.</td></tr>
+                <tr><td><strong>Authentication</strong></td><td><strong>Authorization</strong></td><td>Authentication = prove who you are. Authorization = what you may do.</td></tr>
+                <tr><td><strong>Integrity</strong></td><td><strong>Non-repudiation</strong></td><td>Integrity = unchanged. Non-repudiation = unchanged <em>and</em> provably from the sender.</td></tr>
+                <tr><td><strong>Corrective</strong></td><td><strong>Recovery</strong></td><td>Corrective fixes the immediate issue. Recovery restores normal operations.</td></tr>
+                <tr><td><strong>Deterrent</strong></td><td><strong>Preventive</strong></td><td>Deterrent discourages (must be seen). Preventive physically or logically stops.</td></tr>
+                <tr><td><strong>Total risk</strong></td><td><strong>Residual risk</strong></td><td>Total = before controls. Residual = what is left after controls.</td></tr>
+                <tr><td><strong>RTO</strong></td><td><strong>RPO</strong></td><td>RTO = <em>time</em> to restore. RPO = <em>data</em> you can lose.</td></tr>
+                <tr><td><strong>SLR</strong></td><td><strong>SLA</strong></td><td>SLR = what you require. SLA = what the provider signs.</td></tr>
+                <tr><td><strong>Enticement</strong></td><td><strong>Entrapment</strong></td><td>Enticement (honeypot) is legal. Entrapment (talking someone into a crime) is not.</td></tr>
+                <tr><td><strong>Copyright</strong></td><td><strong>Patent</strong></td><td>Copyright protects the expression, automatically. Patent protects the invention, 20 years, needs disclosure.</td></tr>
+                <tr><td><strong>Awareness</strong></td><td><strong>Training</strong></td><td>Awareness = what (everyone). Training = how (a role). Education = why (professionals).</td></tr>
+                <tr><td><strong>Data controller</strong></td><td><strong>Data processor</strong></td><td>Controller decides why and how. Processor acts on the controller's instructions.</td></tr>
+                <tr><td><strong>STRIDE</strong></td><td><strong>DREAD</strong></td><td>STRIDE names threat types. DREAD scores them.</td></tr>
+            </tbody>
+        </table></div>
+    </section>
+
     <section class="card" id="cia">
-        <h2>CIA triad and DAD</h2>
-        <p>Every security control protects at least one of three properties. <strong>Confidentiality</strong> keeps data away from people who shouldn't see it. <strong>Integrity</strong> keeps data accurate and unchanged unless an authorised person changes it. <strong>Availability</strong> keeps systems and data usable when they are needed. The attacker's goals are the mirror image, <strong>DAD</strong>.</p>
+        <span class="ref">ISC2 1.2</span>
+        <h2>CIA, authenticity and non-repudiation</h2>
+        <div class="plain">
+            <span class="lvl b"><i class="fas fa-seedling"></i> Start here</span>
+            <p>Security exists to protect three things about information. <strong>Confidentiality</strong>: only the right people can see it. <strong>Integrity</strong>: nobody changed it without permission. <strong>Availability</strong>: it is there when you need it.</p>
+            <p><strong>Think of it like</strong> a sealed letter in a post box. Confidentiality is the sealed envelope, integrity is the tamper-proof seal, and availability is the post office actually delivering it on time.</p>
+            <p><strong>Why it matters:</strong> every control, incident and exam question maps back to one of these three. If you can name which one is at risk, you can usually find the right answer.</p>
+        </div>
+        <div class="callout hook"><strong><i class="fas fa-lightbulb"></i>Memory hook</strong><b>C</b>an <b>I</b> <b>A</b>ccess it? Seal, tamper strip, delivery. Opposites spell <b>DAD</b>: Disclosure, Alteration, Destruction.</div>
+        <span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span>
         <svg class="diagram" viewBox="0 0 480 380" role="img" aria-labelledby="cia-t">
             <title id="cia-t">CIA triad with its opposite, DAD</title>
             <polygon points="240,58 70,300 410,300" class="sub"/>
@@ -237,78 +346,103 @@
             <text x="240" y="232" text-anchor="middle" font-size="13" class="quiet">more of one often</text>
             <text x="240" y="250" text-anchor="middle" font-size="13" class="quiet">costs another</text>
         </svg>
-        <p class="caption">Each side of the triad has an attack that defeats it.</p>
+        <p class="caption">Each side of the triad has an attack that defeats it: DAD.</p>
+        <p>Two more properties sit in the same objective. <strong>Authenticity</strong> means data or a message really comes from the claimed source and is genuine. <strong>Non-repudiation</strong> means the sender can't credibly deny sending it: it combines proof of origin (authenticity) with integrity, and is usually delivered by a <strong>digital signature</strong> made with a private key only the signer holds.</p>
         <h3>Data states</h3>
-        <p>Data needs protecting in three states: <strong>at rest</strong> (on disk, in a database, on a backup tape), <strong>in motion</strong> (crossing a network), and <strong>in use</strong> (in memory while being processed). Encryption covers the first two well; data in use is the hardest to protect.</p>
-        <h3>Words that turn up with confidentiality</h3>
-        <p><strong>Cryptanalysis</strong> is breaking encryption without the key. <strong>Steganography</strong> hides that a message exists at all, for example inside an image file.</p>
-        <ul class="terms"><li>CIA</li><li>DAD</li><li>at rest</li><li>in motion</li><li>in use</li><li>cryptanalysis</li><li>steganography</li></ul>
-        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Map every incident to a letter before you act. A DDoS on the internet edge or a spanning-tree loop is an <strong>availability</strong> problem. An ARP-spoofing man-in-the-middle is <strong>confidentiality and integrity</strong>. An undocumented ACL change that opens a path is an <strong>integrity</strong> problem for the configuration itself. Naming the property tells you which controls failed and who needs to hear about it.</div>
-        <div class="callout warn"><strong>Exam trap</strong>When a question says "most important", read the scenario: for a hospital's patient monitors or a power grid, availability and integrity usually outrank confidentiality.</div>
+        <p>Data needs protecting <strong>at rest</strong> (disk, database, backup), <strong>in motion / in transit</strong> (crossing a network) and <strong>in use</strong> (in memory while processed). Encryption handles the first two well; data in use is the hardest to protect.</p>
+        <p>Confidentiality also brings in <strong>cryptanalysis</strong> (breaking encryption without the key) and <strong>steganography</strong> (hiding that a message exists, for example inside an image).</p>
+        <ul class="terms"><li>CIA</li><li>DAD</li><li>authenticity</li><li>non-repudiation</li><li>at rest</li><li>in transit</li><li>in use</li><li>cryptanalysis</li><li>steganography</li></ul>
+        <div class="callout warn"><strong>Exam trap</strong>"Most important" depends on the scenario. For patient monitors, power grids or industrial control systems, integrity and availability usually outrank confidentiality, and human safety outranks all three.</div>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Map every incident to a letter first. A DDoS or a spanning-tree loop hits <strong>availability</strong>. ARP spoofing or a rogue DHCP server is <strong>confidentiality and integrity</strong>. An undocumented ACL change hits the <strong>integrity</strong> of the configuration. Signed firmware and signed config backups give you <strong>authenticity</strong>.</div>
+        <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: Hospital patient monitors go offline after a network change. Which part of the triad is hit first?</summary><p>Availability. For life-safety systems, availability and integrity usually matter more than confidentiality.</p></details>
     </section>
 
-    <!-- 3 -->
     <section class="card" id="controls">
+        <span class="ref">ISC2 1.2</span>
         <h2>Protecting integrity and availability</h2>
+        <div class="plain">
+            <span class="lvl b"><i class="fas fa-seedling"></i> Start here</span>
+            <p><strong>Integrity</strong> controls prove something hasn't changed. <strong>Availability</strong> controls keep things running when a part fails.</p>
+            <p><strong>Think of it like</strong> a fingerprint and a spare tyre. A hash is a fingerprint of a file: change one bit and the fingerprint changes. Redundancy is the spare tyre: you hope not to need it, but the trip continues if you do.</p>
+        </div>
+        <div class="callout hook"><strong><i class="fas fa-lightbulb"></i>Memory hook</strong>Hash = <b>fingerprint</b>, redundancy = <b>spare tyre</b>. "No single point of failure" includes people and power.</div>
+        <span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span>
         <div class="table-wrap"><table>
             <thead><tr><th>Goal</th><th>Common controls</th><th>Notes</th></tr></thead>
             <tbody>
-                <tr><td><strong>Integrity</strong></td><td>Hashes, checksums (CRC), digital signatures, change control</td><td>MD5 and SHA-1 are broken for security use; use SHA-2 or SHA-3. A CRC catches accidents, not attackers.</td></tr>
-                <tr><td><strong>Availability</strong></td><td>Redundancy, RAID, UPS and generators, high availability clusters, patching, IDS/IPS, SLAs</td><td>Plan for failure of each single component, power and people included.</td></tr>
+                <tr><td><strong>Integrity</strong></td><td>Hashes, checksums (CRC), digital signatures, message authentication codes, change control</td><td>MD5 and SHA-1 are broken for security use; use SHA-2 or SHA-3. A CRC catches accidents, not attackers.</td></tr>
+                <tr><td><strong>Availability</strong></td><td>Redundancy, RAID, UPS and generators, high availability clusters, backups, patching, IDS/IPS, SLAs</td><td>Remove single points of failure, including power and key people.</td></tr>
             </tbody>
         </table></div>
-        <ul class="terms"><li>hash</li><li>SHA-2</li><li>CRC</li><li>digital signature</li><li>RAID</li><li>UPS</li><li>HA</li><li>SLA</li></ul>
-        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Check the vendor's published SHA-256 hash before you load a new switch or firewall image: that is integrity. Dual power supplies on separate UPS feeds, HSRP/VRRP gateways, port-channels and HA firewall pairs are availability. An SLA with your ISP is availability on paper; test the failover link so it is availability in reality.</div>
+        <ul class="terms"><li>hash</li><li>SHA-2</li><li>CRC</li><li>digital signature</li><li>RAID</li><li>UPS</li><li>HA</li><li>single point of failure</li></ul>
+        <div class="callout warn"><strong>Exam tip</strong>A CRC or a plain hash catches accidental changes. Against an attacker who can recompute the hash, you need a keyed MAC or a digital signature.</div>
+
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Check the vendor's published SHA-256 hash before loading a new switch or firewall image: that is integrity. Dual power supplies on separate UPS feeds, HSRP/VRRP gateways, port-channels and HA firewall pairs are availability. Test the ISP failover link on a schedule, or the SLA is availability on paper only.</div>
+        <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: You download a firewall image and the vendor's SHA-256 doesn't match yours. What does that tell you, and what do you do?</summary><p>Integrity failed: the file is corrupted or tampered with. Don't install it; download again from the official source and verify.</p></details>
     </section>
 
-    <!-- 4 -->
     <section class="card" id="iaaa">
+        <span class="ref">Course topic · tested in depth in Domain 5</span>
         <h2>IAAA and access control</h2>
-        <p>Access to anything follows four steps. Miss one and the others lose their value.</p>
-        <div class="flow" role="list">
-            <div class="step" role="listitem"><b>Identification</b>Who do you claim to be? A username or badge.</div><span class="arr" aria-hidden="true">→</span>
-            <div class="step" role="listitem"><b>Authentication</b>Prove it: something you know, have, or are.</div><span class="arr" aria-hidden="true">→</span>
-            <div class="step" role="listitem"><b>Authorization</b>What are you allowed to do?</div><span class="arr" aria-hidden="true">→</span>
-            <div class="step" role="listitem"><b>Accountability</b>What did you actually do? Audit logs.</div>
+        <div class="plain">
+            <span class="lvl b"><i class="fas fa-seedling"></i> Start here</span>
+            <p>Getting access to anything takes four steps: say who you are, prove it, get told what you may do, and have your actions recorded.</p>
+            <p><strong>Think of it like</strong> checking into a hotel. You give your name (identification), show your passport (authentication), get a key card that opens only your room and the gym (authorization), and the door system logs every time the card is used (accountability).</p>
+            <p><strong>Why it matters:</strong> if any step is weak, the others lose their value. A perfect password is useless if everyone shares the same account.</p>
         </div>
-        <h3>Authentication factor types</h3>
+        <div class="callout hook"><strong><i class="fas fa-lightbulb"></i>Memory hook</strong><b>I</b> say, <b>A</b> prove, <b>A</b> allowed, <b>A</b> logged. Factors: <b>know, have, are</b> (KHA). MFA = two <em>different</em> letters.</div>
+        <span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span>
+        <div class="flow" role="list">
+            <div class="step" role="listitem"><b>Identification</b>Claim an identity: username, badge.</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Authentication</b>Prove it: know, have, are.</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Authorization</b>What you may do.</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Accountability</b>What you did: audit logs.</div>
+        </div>
         <div class="table-wrap"><table>
-            <thead><tr><th>Type</th><th>Meaning</th><th>Examples</th></tr></thead>
+            <thead><tr><th>Factor</th><th>Meaning</th><th>Examples</th></tr></thead>
             <tbody>
                 <tr><td><strong>Type 1</strong></td><td>Something you know</td><td>Password, PIN, passphrase, security question</td></tr>
-                <tr><td><strong>Type 2</strong></td><td>Something you have</td><td>Smart card, hardware token, phone authenticator app</td></tr>
+                <tr><td><strong>Type 2</strong></td><td>Something you have</td><td>Smart card, hardware token, authenticator app</td></tr>
                 <tr><td><strong>Type 3</strong></td><td>Something you are</td><td>Fingerprint, face, iris, voice</td></tr>
             </tbody>
         </table></div>
+        <p>Location ("somewhere you are") and behaviour ("something you do") are sometimes added as context, but the exam's core three are the types above.</p>
         <h3>Authorization models</h3>
         <ul>
             <li><strong>DAC</strong> (discretionary): the owner decides who gets access. Typical file shares.</li>
-            <li><strong>MAC</strong> (mandatory): labels and clearances decide; users can't change them. Military and government.</li>
+            <li><strong>MAC</strong> (mandatory): labels and clearances decide; users can't change them.</li>
             <li><strong>RBAC</strong> (role-based): access follows the job role.</li>
             <li><strong>ABAC</strong> (attribute-based): rules on attributes of user, resource and context, such as department, device health and time.</li>
             <li><strong>Rule-based</strong>: the same rule for everyone, like a firewall ACL.</li>
         </ul>
-        <h3>Related terms</h3>
-        <p><strong>Least privilege</strong> gives only the rights needed for the job. <strong>Need to know</strong> limits access to specific data even when someone's clearance would allow it. <strong>Non-repudiation</strong> means a person can't credibly deny an action: it needs strong authentication plus integrity. A <strong>subject</strong> is the active party (a user or process); an <strong>object</strong> is the passive thing being accessed (a file or device).</p>
-        <ul class="terms"><li>identification</li><li>authentication</li><li>authorization</li><li>accountability</li><li>MFA</li><li>DAC</li><li>MAC</li><li>RBAC</li><li>ABAC</li><li>rule-based</li><li>least privilege</li><li>need to know</li><li>non-repudiation</li><li>subject</li><li>object</li></ul>
-        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>TACACS+ on network devices is IAAA in one protocol: per-user logins (identification), AD or token checks (authentication), per-command authorization by privilege level, and accounting records of every command. Shared local "admin" accounts break identification and accountability, which is why auditors flag them. Read-only roles for the NOC and change-window-only write access are least privilege in action.</div>
-        <div class="callout warn"><strong>Exam trap</strong>Password + security question is <strong>not</strong> MFA: both are Type 1. Smart card + PIN <strong>is</strong> MFA.</div>
+        <p><strong>Least privilege</strong> limits <em>what you can do</em> to what the job needs. <strong>Need to know</strong> limits <em>which data</em> you can see, even when your clearance would allow more. A <strong>subject</strong> is the active party (a user or process); an <strong>object</strong> is the passive thing accessed (a file or device).</p>
+        <ul class="terms"><li>identification</li><li>authentication</li><li>authorization</li><li>accountability</li><li>MFA</li><li>DAC</li><li>MAC</li><li>RBAC</li><li>ABAC</li><li>least privilege</li><li>need to know</li><li>subject</li><li>object</li></ul>
+        <div class="callout warn"><strong>Exam trap</strong>Password + security question is <strong>not</strong> MFA: both are Type 1. Smart card + PIN <strong>is</strong> MFA. Accountability needs <strong>unique</strong> identities; shared accounts destroy it.</div>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>TACACS+ on network devices is IAAA in one protocol: per-user logins, AD or token checks, per-command authorization by privilege level, and accounting of every command. Shared local "admin" accounts break identification and accountability, which is why auditors flag them.</div>
+        <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: A login asks for a password and then a code from an authenticator app. Is that MFA, and which types?</summary><p>Yes: Type 1 (something you know) plus Type 2 (something you have).</p></details>
     </section>
 
-    <!-- 5 -->
     <section class="card" id="governance">
-        <h2>Governance, management and risk appetite</h2>
-        <p><strong>Governance</strong> sets direction and checks results; <strong>management</strong> plans and runs the work inside that direction. In COBIT 2019 terms, governance is <strong>Evaluate, Direct and Monitor (EDM)</strong>; management is <strong>Plan (APO), Build (BAI), Run (DSS) and Monitor (MEA)</strong>.</p>
+        <span class="ref">ISC2 1.3</span>
+        <h2>Governance, roles and risk appetite</h2>
+        <div class="plain">
+            <span class="lvl b"><i class="fas fa-seedling"></i> Start here</span>
+            <p><strong>Governance</strong> is deciding direction and checking results. <strong>Management</strong> is doing the work inside that direction.</p>
+            <p><strong>Think of it like</strong> a cricket team. The selectors and captain (governance) choose the strategy and how aggressive to be; the coach and players (management) train and play to that plan, and report back.</p>
+            <p><strong>Why it matters:</strong> security only gets budget and authority when it serves the business's goals and is backed from the top.</p>
+        </div>
+        <div class="callout hook"><strong><i class="fas fa-lightbulb"></i>Memory hook</strong><b>G</b>overnance <b>G</b>uides, <b>M</b>anagement <b>M</b>oves. Owner = <b>O</b>wns the decision; custodian = <b>C</b>ares for it daily.</div>
+        <span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span>
         <svg class="diagram" viewBox="0 0 480 300" role="img" aria-labelledby="gov-t">
             <title id="gov-t">Governance directs management, management reports back</title>
             <rect x="20" y="16" width="440" height="96" rx="14" class="pribg"/>
             <text x="40" y="46" font-size="16" font-weight="700" class="pri">Governance</text>
-            <text x="40" y="68" font-size="13" class="ink">Board and senior leadership</text>
+            <text x="40" y="68" font-size="13" class="ink">Board, senior leadership, steering committee</text>
             <text x="40" y="88" font-size="13" class="quiet">Evaluate · Direct · Monitor · sets risk appetite</text>
             <rect x="20" y="188" width="440" height="96" rx="14" class="sub"/>
             <text x="40" y="218" font-size="16" font-weight="700" class="ink">Management</text>
             <text x="40" y="240" font-size="13" class="ink">CISO, IT and security managers</text>
-            <text x="40" y="260" font-size="13" class="quiet">Plan · Build · Run · Monitor · works within tolerance</text>
+            <text x="40" y="260" font-size="13" class="quiet">Plan · Build · Run · Monitor · within tolerance</text>
             <path d="M150 116 V182" class="priline" marker-end="url(#ah)"/>
             <text x="162" y="154" font-size="12.5" class="quiet">direction, policy</text>
             <path d="M330 184 V118" class="line" marker-end="url(#ah2)"/>
@@ -318,209 +452,642 @@
                 <marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="quiet"/></marker>
             </defs>
         </svg>
-        <p class="caption">Governance decides how much risk is acceptable; management keeps risk inside that line.</p>
-        <h3>Risk appetite</h3>
-        <p>Organisations sit somewhere between <strong>risk-aggressive</strong>, <strong>risk-neutral</strong> and <strong>risk-averse</strong> (note the spelling: averse, not adverse). A start-up may be aggressive; a bank is usually averse. <strong>Risk tolerance</strong> is how far results may move from that appetite before someone must act.</p>
-        <h3>Top-down, and who is who</h3>
-        <p>Security programmes work <strong>top-down</strong>: leadership sets policy and funds it. Bottom-up efforts, where engineers try to secure things without backing, stall when they need budget or authority. Senior leadership stays <strong>ultimately liable</strong>. Typical roles: CEO (whole organisation), CFO (money), CIO (IT strategy), CTO (technology), CSO or CISO (security programme).</p>
-        <ul class="terms"><li>governance</li><li>management</li><li>COBIT EDM</li><li>APO</li><li>BAI</li><li>DSS</li><li>MEA</li><li>risk appetite</li><li>risk tolerance</li><li>risk-averse</li><li>top-down</li><li>CISO</li></ul>
-        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>When an application team asks for an "any-any" firewall exception, the engineer's job is not to say yes or no alone. Document the risk, propose a narrower rule, and send the decision to the <strong>risk owner</strong> who can accept it. That is management working within the appetite governance set, and it is the habit a senior role is hired for.</div>
+        <p class="caption">COBIT 2019: governance is Evaluate, Direct, Monitor (EDM); management is Plan (APO), Build (BAI), Run (DSS), Monitor (MEA).</p>
+        <h3>Alignment with the business</h3>
+        <p>Security must support the organisation's <strong>mission, goals and objectives</strong>. Plans come in three horizons: <strong>strategic</strong> (about 3 to 5 years, long-term direction), <strong>tactical</strong> (about a year, projects that deliver the strategy) and <strong>operational</strong> (short-term, day-to-day tasks). Programmes work <strong>top-down</strong>: leadership sets policy and funds it; bottom-up efforts stall without authority.</p>
+        <h3>Organisational processes</h3>
+        <p><strong>Governance committees</strong> (a security steering committee, the board's audit committee) give oversight. <strong>Acquisitions</strong> bring in unknown networks, accounts and risks, so assess before you connect. <strong>Divestitures</strong> need clean separation: remove access, split data, recover assets.</p>
+        <h3>Roles and responsibilities</h3>
+        <ul>
+            <li><strong>Senior management / board</strong>: ultimately accountable; approve policy and accept risk.</li>
+            <li><strong>CISO / CSO</strong>: runs the security programme. Others: CEO, CFO, CIO, CTO, CPO (privacy).</li>
+            <li><strong>Data owner</strong>: a business leader accountable for a data set; decides its classification and who may access it.</li>
+            <li><strong>Data custodian</strong>: IT staff who protect it day to day (backups, permissions, patching).</li>
+            <li><strong>Users</strong>: follow policy. <strong>Auditors</strong>: independently check that controls work.</li>
+        </ul>
+        <h3>Risk appetite and tolerance</h3>
+        <p><strong>Risk appetite</strong>: how much risk the organisation is willing to accept to reach its goals, set by governance. Organisations range from <strong>risk-aggressive</strong> to <strong>risk-neutral</strong> to <strong>risk-averse</strong> (averse, not "adverse"). <strong>Risk tolerance</strong>: the acceptable variation around that appetite, managed day to day.</p>
+        <ul class="terms"><li>governance</li><li>management</li><li>COBIT EDM</li><li>strategic</li><li>tactical</li><li>operational</li><li>steering committee</li><li>data owner</li><li>data custodian</li><li>risk appetite</li><li>risk tolerance</li><li>top-down</li></ul>
+        <div class="callout warn"><strong>Exam trap</strong>The data <strong>owner</strong> decides classification and access; the <strong>custodian</strong> implements protection. IT is usually the custodian, not the owner.</div>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>When an application team asks for an "any-any" firewall rule, don't decide alone. Document the risk, propose a narrower rule, and send the decision to the <strong>risk owner</strong> who can accept it. That is management working inside governance's appetite, and it is the habit senior roles are hired for.</div>
+        <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: Who is ultimately accountable for protecting a company's customer data?</summary><p>Senior management (the board and executives). They can delegate tasks, never accountability.</p></details>
     </section>
 
-    <!-- 6 -->
-    <section class="card" id="defense">
-        <h2>Defense in depth and control types</h2>
-        <p>No single control is enough. <strong>Defense in depth</strong> layers different kinds of control so one failure doesn't expose the asset. Controls fall into three groups: <strong>administrative</strong> (policies, training, background checks), <strong>physical</strong> (locks, badges, guards, CCTV) and <strong>technical</strong> (firewalls, IDS/IPS, encryption, MFA).</p>
-        <svg class="diagram" viewBox="0 0 480 320" role="img" aria-labelledby="did-t">
-            <title id="did-t">Defense in depth: layers around the data</title>
-            <rect x="10" y="10" width="460" height="300" rx="22" class="sub"/>
-            <text x="30" y="38" font-size="14" font-weight="700" class="ink">Administrative</text>
-            <text x="30" y="56" font-size="12.5" class="quiet">policy · training · background checks</text>
-            <rect x="50" y="72" width="380" height="226" rx="18" class="card-bg"/>
-            <text x="70" y="98" font-size="14" font-weight="700" class="ink">Physical</text>
-            <text x="70" y="116" font-size="12.5" class="quiet">badges · locked racks · CCTV</text>
-            <rect x="90" y="132" width="300" height="154" rx="16" class="pribg"/>
-            <text x="110" y="158" font-size="14" font-weight="700" class="pri">Technical</text>
-            <text x="110" y="176" font-size="12.5" class="quiet">firewall · IPS · MFA · encryption</text>
-            <rect x="160" y="196" width="160" height="72" rx="14" class="pri"/>
-            <text x="240" y="230" text-anchor="middle" font-size="15" font-weight="700" class="white">Data</text>
-            <text x="240" y="250" text-anchor="middle" font-size="12" class="white">the asset</text>
-        </svg>
-        <p class="caption">An attacker has to beat every layer; you only need one to hold.</p>
-        <ul class="terms"><li>defense in depth</li><li>administrative</li><li>physical</li><li>technical</li></ul>
-        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>A data centre switch is protected by the acceptable-use and change policies (administrative), the badge-controlled cage and locked rack (physical), and SSH-only management on an out-of-band VLAN with AAA and ACLs (technical). If any one layer slips, such as a contractor left alone in the cage, the others still stand.</div>
+    <section class="card" id="policy">
+        <span class="ref">ISC2 1.6</span>
+        <h2>Policies, standards, procedures, guidelines</h2>
+        <div class="plain">
+            <span class="lvl b"><i class="fas fa-seedling"></i> Start here</span>
+            <p>Security rules are written at different levels of detail, from a short statement of intent down to step-by-step instructions.</p>
+            <p><strong>Think of it like</strong> road rules. The law says "drive safely" (policy). The speed limit is 60 km/h (standard). Every car must have working brakes and lights (baseline). The driving test checklist is the procedure. "Leave a two-second gap" is a guideline: good advice, not enforced.</p>
+            <p><strong>Why it matters:</strong> when something goes wrong, the first question is "what did the policy say, and was it followed?"</p>
+        </div>
+        <div class="callout hook"><strong><i class="fas fa-lightbulb"></i>Memory hook</strong>Pyramid from top: <b>P</b>olicy, <b>S</b>tandard, <b>B</b>aseline, <b>P</b>rocedure, and the optional <b>G</b>uideline on the side. "Please Stay Back, Pay Gently".</div>
+        <span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Document</th><th>Mandatory?</th><th>What it does</th><th>Example</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Policy</strong></td><td>Yes</td><td>High-level intent: what and why. Approved by senior management. Technology-neutral, changes rarely.</td><td>"All remote access must be strongly authenticated."</td></tr>
+                <tr><td><strong>Standard</strong></td><td>Yes</td><td>Specific requirement that supports the policy.</td><td>"Remote access uses MFA and AES-256."</td></tr>
+                <tr><td><strong>Baseline</strong></td><td>Yes</td><td>Minimum security configuration for a system type.</td><td>A hardened switch template or CIS Benchmark level.</td></tr>
+                <tr><td><strong>Procedure</strong></td><td>Yes</td><td>Step-by-step how-to.</td><td>"How to onboard a new VPN user."</td></tr>
+                <tr><td><strong>Guideline</strong></td><td>No</td><td>Recommended practice; flexible.</td><td>"Prefer passphrases over complex short passwords."</td></tr>
+            </tbody>
+        </table></div>
+        <p>Policies come in kinds: <strong>organisational (programme) policy</strong> sets the overall security programme; <strong>issue-specific</strong> policies cover one topic, such as email or acceptable use; <strong>system-specific</strong> policies cover one system. Review them on a schedule and after major changes.</p>
+        <ul class="terms"><li>policy</li><li>standard</li><li>baseline</li><li>procedure</li><li>guideline</li><li>acceptable use policy</li><li>issue-specific policy</li><li>system-specific policy</li></ul>
+        <div class="callout warn"><strong>Exam trap</strong>Guidelines are the only optional item. A policy says <em>what</em>, a procedure says <em>how</em>. Policies should not name products.</div>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Your golden switch config template is a <strong>baseline</strong>; the "SSH only, no Telnet" rule is a <strong>standard</strong>; the change-window runbook is a <strong>procedure</strong>. When an audit finds Telnet enabled, the finding cites the standard, so knowing which document says what makes audits faster.</div>
+        <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: "Use AES-256 for all VPN tunnels": policy, standard, procedure or guideline?</summary><p>Standard: a specific, mandatory requirement that supports a policy.</p></details>
     </section>
 
-    <!-- 7 -->
     <section class="card" id="frameworks">
+        <span class="ref">ISC2 1.3</span>
         <h2>Frameworks and standards</h2>
-        <p>Frameworks give a common structure so you don't design a security programme from scratch. Know what each one is <em>for</em>; the exam asks which fits a situation.</p>
+        <div class="plain">
+            <span class="lvl b"><i class="fas fa-seedling"></i> Start here</span>
+            <p>A framework is a ready-made structure for a security programme, so you don't start from a blank page.</p>
+            <p><strong>Think of it like</strong> a building code. You could design a safe house yourself, but following the code means you don't forget the fire exits, and inspectors know what to check.</p>
+            <p><strong>Why it matters:</strong> customers, regulators and auditors ask "which framework do you follow?" The exam asks which one fits a situation.</p>
+        </div>
+        <div class="callout hook"><strong><i class="fas fa-lightbulb"></i>Memory hook</strong>NIST CSF 2.0 functions: <b>G</b>et <b>I</b>n, <b>P</b>rotect, <b>D</b>etect, <b>R</b>espond, <b>R</b>ecover (GIPDRR). ISO 27001 = the exam you <b>pass</b> (certify); 27002 = the <b>study guide</b> (controls).</div>
+        <span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span>
         <div class="table-wrap"><table>
             <thead><tr><th>Name</th><th>What it is for</th></tr></thead>
             <tbody>
-                <tr><td><strong>ISO/IEC 27001</strong></td><td>Requirements for an information security management system (ISMS). Certifiable. Runs on Plan-Do-Check-Act.</td></tr>
-                <tr><td><strong>ISO/IEC 27002</strong></td><td>Guidance on controls. 2022 edition: 93 controls in 4 themes (organisational, people, physical, technological).</td></tr>
-                <tr><td><strong>ISO/IEC 27004 / 27005</strong></td><td>27004: measuring the ISMS (metrics). 27005: information security risk management.</td></tr>
-                <tr><td><strong>ISO 27799</strong></td><td>Applying 27002 to health information (PHI).</td></tr>
+                <tr><td><strong>ISO/IEC 27001</strong></td><td>Requirements for an information security management system (ISMS). Certifiable. Plan-Do-Check-Act.</td></tr>
+                <tr><td><strong>ISO/IEC 27002</strong></td><td>Control guidance. 2022 edition: 93 controls in 4 themes (organisational, people, physical, technological).</td></tr>
+                <tr><td><strong>ISO 27004 / 27005 / 27799</strong></td><td>Measuring the ISMS / information security risk management / applying 27002 to health data.</td></tr>
+                <tr><td><strong>ISO 31000</strong></td><td>General enterprise risk management, not only IT.</td></tr>
+                <tr><td><strong>NIST CSF 2.0</strong></td><td>Cybersecurity Framework (2024). Six functions: <strong>Govern, Identify, Protect, Detect, Respond, Recover</strong>. Voluntary, widely used.</td></tr>
+                <tr><td><strong>NIST SP 800-53</strong></td><td>Catalogue of security and privacy controls (Rev. 5).</td></tr>
+                <tr><td><strong>NIST SP 800-37 (RMF)</strong></td><td>Risk Management Framework: Prepare, Categorise, Select, Implement, Assess, Authorise, Monitor.</td></tr>
                 <tr><td><strong>COBIT</strong></td><td>Governance and management of enterprise IT (ISACA).</td></tr>
                 <tr><td><strong>COSO</strong></td><td>Internal control for the whole organisation, especially financial reporting.</td></tr>
+                <tr><td><strong>SABSA</strong></td><td>Business-driven security architecture: a layered matrix that starts from business requirements.</td></tr>
                 <tr><td><strong>ITIL</strong></td><td>IT service management: incident, problem, change, service levels.</td></tr>
                 <tr><td><strong>OCTAVE</strong></td><td>Self-directed risk assessment run by the organisation's own team.</td></tr>
-                <tr><td><strong>FRAP</strong></td><td>Facilitated Risk Analysis Process: a quick, qualitative review of one system or unit at a time by an internal panel.</td></tr>
-                <tr><td><strong>PCI DSS</strong></td><td>Card-data security rules set by the card brands through the PCI Security Standards Council. Binding by contract, not by law.</td></tr>
+                <tr><td><strong>FRAP</strong></td><td>Facilitated Risk Analysis Process: quick, qualitative review of one system or unit at a time.</td></tr>
+                <tr><td><strong>PCI DSS</strong></td><td>Card-data security rules from the card brands (PCI SSC). Binding by contract, not law.</td></tr>
+                <tr><td><strong>FedRAMP</strong></td><td>US government authorisation programme for cloud services used by federal agencies.</td></tr>
             </tbody>
         </table></div>
-        <ul class="terms"><li>ISMS</li><li>PDCA</li><li>ISO 27001</li><li>ISO 27002</li><li>COBIT</li><li>COSO</li><li>ITIL</li><li>OCTAVE</li><li>FRAP</li><li>PCI DSS</li></ul>
-        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>PCI DSS is where network engineers meet frameworks first: segmenting the cardholder data environment so fewer systems are in scope, and reviewing firewall and router rule sets on a schedule (at least every six months in PCI DSS v4.0). ITIL change management is the reason your 2 a.m. maintenance window needs an approved change ticket and a rollback plan.</div>
-        <div class="callout warn"><strong>Exam trap</strong>You get <strong>certified</strong> against ISO 27001, not 27002. COBIT is about IT goals; COSO is about the whole organisation.</div>
+        <ul class="terms"><li>ISMS</li><li>PDCA</li><li>ISO 27001</li><li>ISO 27002</li><li>ISO 31000</li><li>NIST CSF</li><li>SP 800-53</li><li>RMF</li><li>COBIT</li><li>COSO</li><li>SABSA</li><li>ITIL</li><li>OCTAVE</li><li>FRAP</li><li>PCI DSS</li><li>FedRAMP</li></ul>
+        <div class="callout warn"><strong>Exam trap</strong>You get <strong>certified</strong> against ISO 27001, not 27002. COBIT is about IT; COSO is about the whole organisation. NIST CSF 2.0 added <strong>Govern</strong>; older material lists only five functions.</div>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>PCI DSS is where network engineers meet frameworks first: segmenting the cardholder data environment to shrink scope, and reviewing firewall and router rule sets on a schedule (at least every six months in PCI DSS v4.0). ITIL change management is why the 2 a.m. maintenance window needs an approved change and a rollback plan.</div>
         <div class="refs"><h4><i class="fas fa-book-open"></i> Sources</h4><ul>
             <li><a href="https://www.iso.org/standard/27001" target="_blank" rel="noopener">ISO/IEC 27001</a> <span class="v">ISO</span></li>
+            <li><a href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener">NIST Cybersecurity Framework</a> <span class="v">NIST</span></li>
             <li><a href="https://www.pcisecuritystandards.org/" target="_blank" rel="noopener">PCI Security Standards Council</a> <span class="v">PCI SSC</span></li>
         </ul></div>
+        <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: A company wants a certificate it can show customers for its information security management system. Which standard?</summary><p>ISO/IEC 27001. ISO 27002 is guidance and is not certified against.</p></details>
     </section>
 
-    <!-- 8 -->
-    <section class="card" id="law">
-        <h2>Types of law</h2>
-        <div class="table-wrap"><table>
-            <thead><tr><th>Type</th><th>Purpose</th><th>Burden of proof / example</th></tr></thead>
+    <section class="card" id="care">
+        <span class="ref">ISC2 1.3</span>
+        <h2>Due diligence, due care and negligence</h2>
+        <div class="plain">
+            <span class="lvl b"><i class="fas fa-seedling"></i> Start here</span>
+            <p><strong>Due diligence</strong> is doing your homework before you act. <strong>Due care</strong> is then actually doing what a sensible person would do.</p>
+            <p><strong>Think of it like</strong> buying a used car. Checking its history and getting a mechanic to inspect it is due diligence. Servicing it and fixing the brakes once you own it is due care. Driving it with brakes you knew were failing is negligence.</p>
+        </div>
+        <div class="callout hook"><strong><i class="fas fa-lightbulb"></i>Memory hook</strong>Diligence = <b>D</b>o your homework. Care = <b>C</b>arry it out. Skip the care = negligence.</div>
+        <span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span>
+        <div class="flow" role="list">
+            <div class="step" role="listitem"><b>Due diligence</b>Research and plan: assess the risk, vet the vendor, read the standard.</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Due care</b>Act as a prudent person would: apply controls, patch, monitor.</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Negligence</b>Due care was missing and harm followed: legal liability.</div>
+        </div>
+        <p>The <strong>prudent person rule</strong> asks what a reasonable professional in the same position would have done. Showing due care is the main defence against negligence claims.</p>
+        <ul class="terms"><li>due diligence</li><li>due care</li><li>prudent person</li><li>negligence</li><li>liability</li></ul>
+        <div class="callout warn"><strong>Exam tip</strong>Showing due care is the main defence against a negligence claim: you did what a prudent person would do.</div>
+
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Reading a vendor advisory, scanning for affected devices and planning the upgrade is due diligence. Upgrading the firewalls within your patch policy is due care. Leaving a known critical VPN flaw unpatched for months is what gets called negligence after a breach.</div>
+        <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: Your team reads a vendor advisory and scans for affected routers. Due diligence or due care?</summary><p>Due diligence (research and planning). Patching them is due care.</p></details>
+    </section>
+    <section class="card" id="risk">
+        <span class="ref">ISC2 1.9</span>
+        <h2>Risk management</h2>
+        <div class="plain">
+            <span class="lvl b"><i class="fas fa-seedling"></i> Start here</span>
+            <p>A <strong>threat</strong> is something that could cause harm. A <strong>vulnerability</strong> is a weakness it could use. <strong>Risk</strong> is the chance that the threat actually uses the weakness, and how bad it would be.</p>
+            <p><strong>Think of it like</strong> your house. A burglar is the threat. An unlocked back door is the vulnerability. The risk is how likely a break-in is and what you would lose. You can fit a lock (mitigate), buy insurance (transfer), decide the old shed isn't worth locking (accept), or not keep cash at home at all (avoid).</p>
+            <p><strong>Why it matters:</strong> no organisation can fix everything. Risk management is how you decide what to fix first and what to live with, and it is the heart of the manager mindset.</p>
+        </div>
+        <div class="callout hook"><strong><i class="fas fa-lightbulb"></i>Memory hook</strong>House: burglar = <b>threat</b>, open door = <b>vulnerability</b>, chance of losing the jewellery = <b>risk</b>. Money: <b>S</b>ingle = <b>A</b>V × <b>E</b>F, then <b>A</b>nnual = SLE × ARO. Responses: <b>MTAA</b> (mitigate, transfer, accept, avoid), never ignore.</div>
+        <span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span>
+        <h3>Words that look alike</h3>
+        <div class="table-wrap"><table class="look">
+            <thead><tr><th>Term</th><th>Meaning</th><th>House example</th></tr></thead>
             <tbody>
-                <tr><td><strong>Criminal</strong></td><td>Punish and deter; prison is possible</td><td>Beyond a reasonable doubt</td></tr>
-                <tr><td><strong>Civil (tort)</strong></td><td>Compensate the victim; money, not prison</td><td>Preponderance of the evidence (more likely than not)</td></tr>
-                <tr><td><strong>Administrative (regulatory)</strong></td><td>Rules made by government agencies</td><td>HIPAA (health), FDA, FAA</td></tr>
-                <tr><td><strong>Private regulation</strong></td><td>Rules you accept by contract</td><td>PCI DSS</td></tr>
-                <tr><td><strong>Customary / religious</strong></td><td>Law based on tradition or religious texts</td><td>Seen in some countries alongside civil law</td></tr>
+                <tr><td><strong>Asset</strong></td><td>Anything of value to protect</td><td>The jewellery</td></tr>
+                <tr><td><strong>Threat</strong></td><td>A potential cause of harm (threat agent or event)</td><td>A burglar, a flood</td></tr>
+                <tr><td><strong>Vulnerability</strong></td><td>A weakness that can be exploited</td><td>Unlocked back door</td></tr>
+                <tr><td><strong>Exposure</strong></td><td>Being open to loss because a threat could exploit a vulnerability</td><td>Jewellery in reach of the open door</td></tr>
+                <tr><td><strong>Risk</strong></td><td>Likelihood × impact of a threat exploiting a vulnerability</td><td>"Likely, and expensive"</td></tr>
+                <tr><td><strong>Safeguard / countermeasure</strong></td><td>A control. Often a safeguard is put in before, a countermeasure in response</td><td>Lock, alarm</td></tr>
             </tbody>
         </table></div>
-        <ul class="terms"><li>criminal law</li><li>civil law</li><li>tort</li><li>administrative law</li><li>beyond reasonable doubt</li><li>preponderance of evidence</li></ul>
-        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>The same incident can lead to all three: a criminal case against the attacker, a civil suit from customers, and a regulator's fine. That is why the first hours of an incident are about preserving evidence and involving legal, not just about restoring service.</div>
-    </section>
-
-    <!-- 9 -->
-    <section class="card" id="care">
-        <h2>Due diligence, due care and negligence</h2>
+        <h3>The process</h3>
         <div class="flow" role="list">
-            <div class="step" role="listitem"><b>Due diligence</b>Research and plan: assess the risk, check the vendor, read the standard.</div><span class="arr" aria-hidden="true">→</span>
-            <div class="step" role="listitem"><b>Due care</b>Act as a prudent person would: apply the controls, patch, monitor.</div><span class="arr" aria-hidden="true">→</span>
-            <div class="step" role="listitem"><b>Negligence</b>What a court calls it when due care was missing and harm followed.</div>
+            <div class="step" role="listitem"><b>Identify</b>Assets, threats, vulnerabilities.</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Assess</b>Likelihood and impact; set the scope.</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Respond</b>Mitigate, transfer, accept, avoid.</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Monitor</b>Measure, report, improve.</div>
         </div>
-        <p>An easy way to hold it: diligence is <strong>thinking</strong> about it, care is <strong>doing</strong> it. The <strong>prudent person rule</strong> asks what a reasonable professional in the same position would have done.</p>
-        <ul class="terms"><li>due diligence</li><li>due care</li><li>prudent person</li><li>negligence</li></ul>
-        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Reading a vendor's security advisory, scanning for affected devices and planning the upgrade is due diligence. Actually upgrading the firewalls within your patch policy is due care. Knowing about a critical VPN vulnerability and leaving it unpatched for months is the kind of gap that gets called negligence after a breach.</div>
+        <p>Scope matters: an assessment of "the data centre network" and one of "the whole company" give different answers. Write down what is in and out of scope before you start. NIST SP 800-30 is the classic guide to running a risk assessment.</p>
+        <h3>Qualitative vs quantitative</h3>
+        <p><strong>Qualitative</strong> analysis ranks risks with words or scores (high, medium, low) using expert judgement, often on a likelihood × impact grid. It is quick and good for intangibles such as reputation. The <strong>Delphi technique</strong> gathers anonymous expert opinions in rounds to reach agreement. <strong>Quantitative</strong> analysis puts money on it, using the formulas below. It is precise but needs good data. Most organisations use both.</p>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Term</th><th>Meaning</th><th>Formula</th><th>Example</th></tr></thead>
+            <tbody>
+                <tr><td><strong>AV</strong></td><td>Asset value</td><td>-</td><td>$100,000 server room</td></tr>
+                <tr><td><strong>EF</strong></td><td>Exposure factor: share of the asset lost in one event</td><td>%</td><td>A flood ruins 40%</td></tr>
+                <tr><td><strong>SLE</strong></td><td>Single loss expectancy: cost of one event</td><td>AV × EF</td><td>$40,000</td></tr>
+                <tr><td><strong>ARO</strong></td><td>Annualised rate of occurrence: events per year</td><td>count/year</td><td>Once every 2 years = 0.5</td></tr>
+                <tr><td><strong>ALE</strong></td><td>Annualised loss expectancy: expected cost per year</td><td>SLE × ARO</td><td>$20,000</td></tr>
+            </tbody>
+        </table></div>
+        <p><strong>Is a control worth it?</strong> Value of safeguard = ALE before − ALE after − annual cost of the safeguard. If a $6,000-a-year pump system cuts the ALE from $20,000 to $5,000, its value is 20,000 − 5,000 − 6,000 = <strong>$9,000 a year</strong>: buy it. A control should never cost more than the asset it protects.</p>
+        <h3>Risk responses (treatment)</h3>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Response</th><th>What it means</th><th>Example</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Mitigate (reduce)</strong></td><td>Add controls to lower likelihood or impact</td><td>Patch, segment, add MFA</td></tr>
+                <tr><td><strong>Transfer (share)</strong></td><td>Move the financial impact to someone else</td><td>Cyber insurance, outsourcing with contract terms</td></tr>
+                <tr><td><strong>Accept</strong></td><td>Live with it, knowingly and in writing, by someone with authority</td><td>Low-value test lab without monitoring</td></tr>
+                <tr><td><strong>Avoid</strong></td><td>Stop the activity that creates the risk</td><td>Don't store card numbers at all</td></tr>
+            </tbody>
+        </table></div>
+        <p><strong>Rejecting or ignoring</strong> a risk (pretending it isn't there) is never acceptable. <strong>Total risk</strong> is the risk before controls; <strong>residual risk</strong> is what remains after them. A popular memory line: total risk = threats × vulnerabilities × asset value, and residual risk = total risk − controls gap. Senior management signs off residual risk; that sign-off is <strong>risk acceptance</strong>.</p>
+        <h3>Assessing, monitoring and improving</h3>
+        <ul>
+            <li><strong>Control assessments</strong> check that security and privacy controls exist, work as intended and meet requirements (for example NIST SP 800-53A).</li>
+            <li><strong>Continuous monitoring and measurement</strong> use metrics: <strong>KPIs</strong> show how well something performs (patch rate); <strong>KRIs</strong> warn that risk is rising (unpatched critical systems growing).</li>
+            <li><strong>Reporting</strong> goes <strong>internally</strong> (risk register, dashboards for the board) and <strong>externally</strong> (regulators, auditors, customers, breach notices).</li>
+            <li><strong>Continuous improvement</strong> is measured with a <strong>risk maturity model</strong>, for example: ad hoc → preliminary → defined → integrated → optimised.</li>
+            <li><strong>Risk frameworks</strong>: ISO 31000 and ISO/IEC 27005, NIST RMF (SP 800-37) and SP 800-30, COBIT, SABSA, PCI DSS.</li>
+            <li><strong>Supply chain risk</strong> and <strong>asset valuation</strong> (cost to replace, revenue it earns, cost of losing it) feed the same process.</li>
+        </ul>
+        <ul class="terms"><li>asset</li><li>threat</li><li>vulnerability</li><li>exposure</li><li>risk</li><li>qualitative</li><li>quantitative</li><li>Delphi</li><li>AV</li><li>EF</li><li>SLE</li><li>ARO</li><li>ALE</li><li>mitigate</li><li>transfer</li><li>accept</li><li>avoid</li><li>total risk</li><li>residual risk</li><li>KPI</li><li>KRI</li><li>risk register</li><li>risk maturity model</li></ul>
+        <div class="callout warn"><strong>Exam trap</strong>Insurance <strong>transfers the cost, never the accountability</strong>: the organisation still owns the breach. "Accept" must be a conscious, documented decision by management, not silence. When asked who accepts risk, the answer is senior management or the risk owner, not the security team.</div>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>An end-of-life core switch that can't be patched: mitigate (ACLs, isolate management, monitor), transfer (extended vendor support contract), accept (documented, with a replacement date) or avoid (replace it). Writing those four options with costs and handing the choice to the risk owner is exactly what a senior network security role does.</div>
+        <div class="refs"><h4><i class="fas fa-book-open"></i> Sources</h4><ul>
+            <li><a href="https://csrc.nist.gov/pubs/sp/800/30/r1/final" target="_blank" rel="noopener">NIST SP 800-30 Rev. 1, Guide for Conducting Risk Assessments</a> <span class="v">NIST</span></li>
+            <li><a href="https://csrc.nist.gov/pubs/sp/800/37/r2/final" target="_blank" rel="noopener">NIST SP 800-37 Rev. 2, Risk Management Framework</a> <span class="v">NIST</span></li>
+        </ul></div>
+        <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: A $50,000 asset, 20% damaged per incident, expected twice a year. What is the ALE?</summary><p>SLE = 50,000 × 0.2 = $10,000. ALE = 10,000 × 2 = $20,000 per year.</p></details>
     </section>
 
-    <!-- 10 -->
+    <section class="card" id="defense">
+        <span class="ref">ISC2 1.9.4</span>
+        <h2>Control types and defense in depth</h2>
+        <div class="plain">
+            <span class="lvl b"><i class="fas fa-seedling"></i> Start here</span>
+            <p>Controls are sorted two ways: <strong>how</strong> they are delivered (people and paper, physical things, or technology) and <strong>when</strong> they act (before, during or after something bad happens).</p>
+            <p><strong>Think of it like</strong> protecting a shop. A "no entry" sign is directive. A guard dog sign deters. A locked door prevents. A CCTV camera detects. Changing the broken lock is corrective. Restoring stock from the warehouse is recovery. Several layers together is defense in depth: a thief must beat all of them.</p>
+        </div>
+        <div class="callout hook"><strong><i class="fas fa-lightbulb"></i>Memory hook</strong>Order in time: <b>D</b>irect, <b>D</b>eter, <b>P</b>revent, <b>D</b>etect, <b>C</b>orrect, <b>R</b>ecover, plus <b>C</b>ompensate when the normal one can't be used. Layers = an onion.</div>
+        <span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span>
+        <svg class="diagram" viewBox="0 0 480 360" role="img" aria-labelledby="did-t">
+            <title id="did-t">Defense in depth: layers of controls around the data</title>
+            <rect x="10" y="10" width="460" height="340" rx="22" class="sub"/>
+            <text x="240" y="40" text-anchor="middle" font-size="14" font-weight="700" class="ink">Administrative</text>
+            <text x="240" y="58" text-anchor="middle" font-size="12" class="quiet">policies, training, background checks</text>
+            <rect x="60" y="76" width="360" height="256" rx="20" class="card-bg"/>
+            <text x="240" y="104" text-anchor="middle" font-size="14" font-weight="700" class="ink">Physical</text>
+            <text x="240" y="122" text-anchor="middle" font-size="12" class="quiet">fences, locks, guards, cameras</text>
+            <rect x="110" y="140" width="260" height="174" rx="18" class="pribg"/>
+            <text x="240" y="168" text-anchor="middle" font-size="14" font-weight="700" class="pri">Technical (logical)</text>
+            <text x="240" y="186" text-anchor="middle" font-size="12" class="quiet">firewalls, MFA, encryption, EDR</text>
+            <circle cx="240" cy="250" r="44" class="pri"/>
+            <text x="240" y="256" text-anchor="middle" font-size="16" font-weight="700" class="white">Data</text>
+        </svg>
+        <p class="caption">An attacker has to get through every layer. A failure in one is caught by the next.</p>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Type (when it acts)</th><th>Purpose</th><th>Examples</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Directive</strong></td><td>Tells people what to do</td><td>Policy, signs, AUP</td></tr>
+                <tr><td><strong>Deterrent</strong></td><td>Discourages an attacker</td><td>Warning banner, visible cameras, guard</td></tr>
+                <tr><td><strong>Preventive</strong></td><td>Stops it happening</td><td>Firewall rule, lock, MFA, separation of duties</td></tr>
+                <tr><td><strong>Detective</strong></td><td>Notices it during or after</td><td>IDS, log review, audit, CCTV recording</td></tr>
+                <tr><td><strong>Corrective</strong></td><td>Fixes the immediate problem</td><td>Antivirus quarantine, patching, killing a session</td></tr>
+                <tr><td><strong>Recovery</strong></td><td>Restores normal operations</td><td>Backups, failover site, rebuild from image</td></tr>
+                <tr><td><strong>Compensating</strong></td><td>An alternative when the main control isn't possible</td><td>Extra monitoring on a legacy system that can't take MFA</td></tr>
+            </tbody>
+        </table></div>
+        <p>Categories (how): <strong>administrative</strong> (also called managerial), <strong>technical</strong> (logical) and <strong>physical</strong>. Every control has both a category and a type: a firewall rule is technical + preventive; a security guard is physical + deterrent, preventive and detective.</p>
+        <ul class="terms"><li>administrative</li><li>technical</li><li>physical</li><li>directive</li><li>deterrent</li><li>preventive</li><li>detective</li><li>corrective</li><li>recovery</li><li>compensating</li><li>defense in depth</li></ul>
+        <div class="callout warn"><strong>Exam trap</strong>Corrective fixes the <em>immediate</em> issue; recovery brings back <em>normal operations</em>. A compensating control is an <em>alternative</em>, not a weaker extra. Deterrent only works if the attacker can see it; preventive works whether they see it or not.</div>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>A typical network stack is defense in depth: edge firewall, IPS, segmented VLANs and internal firewalls, NAC on access ports, host firewalls and EDR, encryption on the data. The login banner on a router is a deterrent and directive control; syslog alerts are detective; an automatic port shutdown by port security is preventive and corrective.</div>
+        <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: A legacy controller can't support MFA, so you add strict ACLs and extra logging around it. What type of control is that?</summary><p>Compensating: an alternative that meets the intent when the primary control isn't possible.</p></details>
+    </section>
+
+    <section class="card" id="threat">
+        <span class="ref">ISC2 1.10</span>
+        <h2>Threat modeling</h2>
+        <div class="plain">
+            <span class="lvl b"><i class="fas fa-seedling"></i> Start here</span>
+            <p>Threat modeling means thinking like an attacker <strong>before</strong> something is built or changed: what could go wrong, and what will we do about it?</p>
+            <p><strong>Think of it like</strong> a homeowner walking around their house and asking "if I were a burglar, how would I get in?" It is cheaper to add a lock while building than after a break-in.</p>
+        </div>
+        <div class="callout hook"><strong><i class="fas fa-lightbulb"></i>Memory hook</strong>STRIDE: <b>S</b>poof, <b>T</b>amper, <b>R</b>epudiate, <b>I</b>nfo leak, <b>D</b>oS, <b>E</b>levate. Each letter breaks one property: authenticity, integrity, non-repudiation, confidentiality, availability, authorization.</div>
+        <span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span>
+        <p>The basic steps: describe the system (diagram, data flows, <strong>trust boundaries</strong>), identify threats, decide responses, and check the work. It is best done early in design and repeated after major changes.</p>
+        <div class="table-wrap"><table>
+            <thead><tr><th>STRIDE letter</th><th>Threat</th><th>Breaks</th><th>Example</th></tr></thead>
+            <tbody>
+                <tr><td><strong>S</strong></td><td>Spoofing</td><td>Authenticity</td><td>Forged sender, ARP spoofing</td></tr>
+                <tr><td><strong>T</strong></td><td>Tampering</td><td>Integrity</td><td>Changing data in transit</td></tr>
+                <tr><td><strong>R</strong></td><td>Repudiation</td><td>Non-repudiation</td><td>"I never sent that" with no logs</td></tr>
+                <tr><td><strong>I</strong></td><td>Information disclosure</td><td>Confidentiality</td><td>Data leak, sniffing</td></tr>
+                <tr><td><strong>D</strong></td><td>Denial of service</td><td>Availability</td><td>DDoS, resource exhaustion</td></tr>
+                <tr><td><strong>E</strong></td><td>Elevation of privilege</td><td>Authorization</td><td>User becomes admin</td></tr>
+            </tbody>
+        </table></div>
+        <ul>
+            <li><strong>STRIDE</strong> (Microsoft): threat categories, used per component or data flow.</li>
+            <li><strong>PASTA</strong> (Process for Attack Simulation and Threat Analysis): risk-centric, seven stages: define objectives, define technical scope, decompose the application, analyse threats, analyse vulnerabilities, model attacks, analyse risk and impact.</li>
+            <li><strong>VAST</strong> (Visual, Agile and Simple Threat): built to scale across agile teams and DevOps.</li>
+            <li><strong>Trike</strong>: risk-based, built around an acceptable-risk model agreed with stakeholders.</li>
+            <li><strong>DREAD</strong>: a scoring model to rank threats: Damage, Reproducibility, Exploitability, Affected users, Discoverability.</li>
+            <li><strong>Attack trees</strong>: the attacker's goal at the root, ways to reach it as branches.</li>
+        </ul>
+        <ul class="terms"><li>threat modeling</li><li>trust boundary</li><li>data flow diagram</li><li>STRIDE</li><li>PASTA</li><li>VAST</li><li>Trike</li><li>DREAD</li><li>attack tree</li></ul>
+        <div class="callout warn"><strong>Exam trap</strong>STRIDE <em>categorises</em> threats; DREAD <em>scores</em> them; PASTA is the <em>risk-centric, seven-stage</em> one. When a question says "early in the design", the answer is usually threat modeling.</div>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Before opening a new partner VPN, draw the flow: partner site → tunnel → DMZ → app server. Walk STRIDE across each hop: can the partner be spoofed (certificates?), can traffic be tampered with (IPsec integrity?), is there logging for repudiation, what does the tunnel expose, can it be flooded, can a partner user reach admin interfaces?</div>
+        <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: A user gains admin rights through a bug. Which STRIDE category?</summary><p>Elevation of privilege (the E).</p></details>
+    </section>
+
+    <section class="card" id="law">
+        <span class="ref">ISC2 1.4</span>
+        <h2>Laws, cybercrime and compliance</h2>
+        <div class="plain">
+            <span class="lvl b"><i class="fas fa-seedling"></i> Start here</span>
+            <p>Security teams don't need to be lawyers, but they need to know which rules apply, what happens if they are broken, and when to call legal.</p>
+            <p><strong>Think of it like</strong> traffic: running a red light can bring a police fine (criminal or administrative), and if you hit someone's car they can sue you for repairs (civil). One event, several kinds of law.</p>
+        </div>
+        <div class="callout hook"><strong><i class="fas fa-lightbulb"></i>Memory hook</strong>Criminal = <b>C</b>ourt + <b>C</b>ell, beyond doubt. Civil = <b>C</b>ash, more likely than not. Administrative = <b>A</b>gency rules.</div>
+        <span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span>
+        <h3>Legal systems around the world</h3>
+        <ul>
+            <li><strong>Common law</strong>: built on judges' past decisions (precedent). US, UK, India, Australia.</li>
+            <li><strong>Civil law (code law)</strong>: built on written codes. Most of continental Europe and Latin America.</li>
+            <li><strong>Religious law</strong>: based on religious texts. <strong>Customary law</strong>: based on long-standing local custom.</li>
+            <li><strong>Mixed</strong>: two or more of the above together.</li>
+        </ul>
+        <h3>Categories of law inside a common-law system</h3>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Category</th><th>Purpose</th><th>Burden of proof / example</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Criminal</strong></td><td>Punish and deter; prison is possible. Brought by the government.</td><td>Beyond a reasonable doubt</td></tr>
+                <tr><td><strong>Civil (tort, contract)</strong></td><td>Compensate the victim; money, not prison. Brought by the injured party.</td><td>Preponderance of the evidence (more likely than not)</td></tr>
+                <tr><td><strong>Administrative (regulatory)</strong></td><td>Rules made by government agencies under a law</td><td>HHS rules under HIPAA; fines and sanctions</td></tr>
+            </tbody>
+        </table></div>
+        <h3>Cybercrime and data breaches (1.4.1)</h3>
+        <p>Computer crime is the computer as <strong>target</strong> (hacking, malware, DoS), as <strong>tool</strong> (fraud, phishing) or as <strong>incidental</strong> (holding evidence of another crime). Cross-border attacks are hard to prosecute because of different laws and <strong>jurisdiction</strong>; the <strong>Budapest Convention</strong> on Cybercrime helps countries cooperate. Most places require <strong>breach notification</strong>: all 50 US states, the GDPR, and sector rules. US public companies must disclose a material cyber incident within <strong>four business days</strong> of deciding it is material (SEC, 2023).</p>
+        <h3>Licensing, import/export and transborder data (1.4.2–1.4.4)</h3>
+        <ul>
+            <li><strong>Import/export controls</strong>: in the US, <strong>ITAR</strong> (State Department) covers defence items and <strong>EAR</strong> (Commerce, BIS) covers commercial and dual-use items, including encryption. The <strong>Wassenaar Arrangement</strong> (about 42 countries) coordinates controls on conventional arms and dual-use goods, including strong cryptography.</li>
+            <li>Some countries also restrict <strong>importing</strong> encryption or require licences to use it.</li>
+            <li><strong>Transborder data flow</strong>: moving personal data across borders. Rules include <strong>data localisation</strong> (data must stay in-country) and transfer tools such as adequacy decisions, contract clauses and binding corporate rules (see privacy below).</li>
+        </ul>
+        <h3>Contractual, industry and regulatory requirements (1.4.6)</h3>
+        <p>Obligations come from <strong>laws and regulations</strong> (GDPR, HIPAA, SOX), <strong>industry standards</strong> (PCI DSS) and <strong>contracts</strong> (customer SLAs, data processing agreements). Compliance means proving you meet all three.</p>
+        <ul class="terms"><li>common law</li><li>civil law</li><li>religious law</li><li>customary law</li><li>criminal law</li><li>tort</li><li>administrative law</li><li>beyond reasonable doubt</li><li>preponderance of evidence</li><li>Budapest Convention</li><li>breach notification</li><li>ITAR</li><li>EAR</li><li>Wassenaar</li><li>data localisation</li><li>transborder data flow</li></ul>
+        <div class="callout warn"><strong>Exam trap</strong>"Civil law" means two things: a <strong>legal system</strong> based on codes (France, Germany) and a <strong>category</strong> of lawsuit between private parties. Read the question for which one it means. PCI DSS is not a law; HIPAA is a law whose detail comes from administrative rules.</div>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>The same incident can lead to all three: a criminal case against the attacker, a civil suit from customers and a regulator's fine. Shipping a firewall or VPN appliance to another country can need an export licence because of its encryption. Check before you move hardware between offices abroad.</div>
+        <div class="refs"><h4><i class="fas fa-book-open"></i> Sources</h4><ul>
+            <li><a href="https://www.sec.gov/newsroom/press-releases/2023-139" target="_blank" rel="noopener">SEC cybersecurity disclosure rules (2023)</a> <span class="v">SEC</span></li>
+            <li><a href="https://www.wassenaar.org/" target="_blank" rel="noopener">The Wassenaar Arrangement</a> <span class="v">Wassenaar</span></li>
+        </ul></div>
+        <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: A customer sues after a breach for compensation. What burden of proof applies?</summary><p>Preponderance of the evidence (more likely than not): it is a civil case.</p></details>
+    </section>
+
+    <section class="card" id="investigations">
+        <span class="ref">ISC2 1.5</span>
+        <h2>Investigation types</h2>
+        <div class="plain">
+            <span class="lvl b"><i class="fas fa-seedling"></i> Start here</span>
+            <p>Not every investigation ends in court. The <strong>type</strong> of investigation decides how careful you must be with evidence and who is in charge.</p>
+            <p><strong>Think of it like</strong> a school. A missing library book is handled by the teacher (administrative). Theft of a laptop goes to the police (criminal). A parent suing over an injury is civil. A school inspector's visit is regulatory.</p>
+        </div>
+        <div class="callout hook"><strong><i class="fas fa-lightbulb"></i>Memory hook</strong><b>A C C R I</b>: Administrative, Criminal, Civil, Regulatory, Industry standards. Strictest evidence: criminal.</div>
+        <span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Type</th><th>Who / why</th><th>Standard of proof</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Administrative (operational)</strong></td><td>Internal: policy breach, outage root cause, staff issue</td><td>Lowest; the organisation decides. Can turn into criminal or civil, so handle evidence carefully from the start</td></tr>
+                <tr><td><strong>Criminal</strong></td><td>Law enforcement, for a crime</td><td>Beyond a reasonable doubt; strictest evidence rules</td></tr>
+                <tr><td><strong>Civil</strong></td><td>One party against another, for compensation</td><td>Preponderance of the evidence</td></tr>
+                <tr><td><strong>Regulatory</strong></td><td>A government regulator, for breaking regulations</td><td>Depends on the regulator; can be close to criminal</td></tr>
+                <tr><td><strong>Industry standards</strong></td><td>An industry body or contract, such as a PCI forensic investigation after card data theft</td><td>Set by the standard or contract</td></tr>
+            </tbody>
+        </table></div>
+        <p>Electronic discovery (<strong>eDiscovery</strong>) is the legal process of finding and handing over electronic records for a case. The EDRM model runs from information governance through identification, preservation, collection, processing, review, analysis, production and presentation. A <strong>legal hold</strong> stops normal deletion of relevant data.</p>
+        <ul class="terms"><li>administrative investigation</li><li>criminal investigation</li><li>civil investigation</li><li>regulatory investigation</li><li>industry standards</li><li>eDiscovery</li><li>legal hold</li></ul>
+        <div class="callout warn"><strong>Exam trap</strong>Treat every investigation as if it could end in court: an internal case can become criminal once you find a crime. Once law enforcement is involved, the organisation loses some control over the timing and the evidence.</div>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>An outage root-cause review is administrative. If the logs then show a deliberate change by an insider, stop, preserve everything (configs, logs, captures) with hashes, and bring in HR and legal before going further.</div>
+        <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: An internal outage review uncovers deliberate sabotage by an insider. What should change?</summary><p>Treat it as a possible criminal case: preserve evidence with chain of custody, and involve HR, legal and possibly law enforcement.</p></details>
+    </section>
     <section class="card" id="evidence">
-        <h2>Evidence and investigations</h2>
+        <span class="ref">ISC2 1.5 · detail in Domain 7</span>
+        <h2>Evidence and chain of custody</h2>
+        <div class="plain">
+            <span class="lvl b"><i class="fas fa-seedling"></i> Start here</span>
+            <p>Evidence only counts if you can prove it is genuine and nobody tampered with it.</p>
+            <p><strong>Think of it like</strong> a parcel tracking history. Every scan shows who held the parcel, when and where. If there is a gap, nobody can promise the contents weren't swapped. The chain of custody is that tracking history for evidence.</p>
+        </div>
+        <div class="callout hook"><strong><i class="fas fa-lightbulb"></i>Memory hook</strong>Evidence must be <b>R</b>elevant, <b>M</b>aterial, <b>C</b>ompetent. Custody = parcel tracking history. Collect the most <b>volatile</b> first (memory before disk).</div>
+        <span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span>
         <h3>Kinds of evidence</h3>
         <ul>
-            <li><strong>Real</strong>: a physical object, such as the hard disk itself (not the data on it).</li>
-            <li><strong>Direct</strong>: testimony from what a witness saw or heard.</li>
-            <li><strong>Circumstantial</strong>: points to a fact indirectly.</li>
-            <li><strong>Corroborative</strong>: supports other evidence; weak on its own.</li>
-            <li><strong>Hearsay</strong>: second-hand. Computer logs are technically hearsay, but in US courts the <strong>business records exception</strong> (Federal Rules of Evidence 803(6)) lets them in when created in the normal course of business.</li>
-            <li><strong>Best evidence rule</strong>: courts prefer the original; a copy is <strong>secondary evidence</strong>.</li>
+            <li><strong>Real</strong>: a physical object, such as the hard disk itself.</li>
+            <li><strong>Documentary</strong>: written records, including printed logs and contracts.</li>
+            <li><strong>Testimonial (direct)</strong>: what a witness saw or heard.</li>
+            <li><strong>Circumstantial</strong>: points to a fact indirectly. <strong>Corroborative</strong>: supports other evidence; weak alone.</li>
+            <li><strong>Hearsay</strong>: second-hand. Computer logs can be hearsay, but in US courts the <strong>business records exception</strong> (Federal Rules of Evidence 803(6)) admits them when created in the normal course of business.</li>
+            <li><strong>Best evidence rule</strong>: courts prefer the original document; a copy is <strong>secondary evidence</strong>.</li>
         </ul>
+        <p>To be admissible, evidence must be <strong>relevant</strong>, <strong>material</strong> (related to the case) and <strong>competent</strong> (legally obtained and reliable).</p>
         <h3>Chain of custody</h3>
-        <p>Record who handled the evidence, when, what was done and where it was stored, from collection to court. Prove integrity by hashing the original and working only on verified copies.</p>
         <div class="flow" role="list">
             <div class="step" role="listitem"><b>Collect</b>Label, photograph, log who and when.</div><span class="arr" aria-hidden="true">→</span>
             <div class="step" role="listitem"><b>Image and hash</b>Bit-for-bit copy; hash original and copy.</div><span class="arr" aria-hidden="true">→</span>
             <div class="step" role="listitem"><b>Analyse the copy</b>Never the original.</div><span class="arr" aria-hidden="true">→</span>
             <div class="step" role="listitem"><b>Store and present</b>Sealed, logged, every hand-off signed.</div>
         </div>
+        <p>Collect in <strong>order of volatility</strong>: the most short-lived first (CPU cache and memory, then network state and running processes, then disk, then backups and archives).</p>
         <h3>Search, monitoring and honeypots</h3>
         <p>In the US, the <strong>Fourth Amendment</strong> limits searches by government; <strong>exigent circumstances</strong> allow seizure without a warrant when evidence is about to be destroyed. Employers should give clear <strong>monitoring notice</strong> (login banners, signed policies). <strong>Enticement</strong> lures someone already intent on attacking, such as a honeypot, and is legal. <strong>Entrapment</strong> persuades someone to commit a crime they had no intent to commit, and is illegal.</p>
-        <ul class="terms"><li>real evidence</li><li>direct</li><li>circumstantial</li><li>corroborative</li><li>hearsay</li><li>business records exception</li><li>best evidence</li><li>secondary evidence</li><li>chain of custody</li><li>exigent circumstances</li><li>enticement</li><li>entrapment</li></ul>
-        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Logs only stand up if they are trustworthy: sync every device to NTP so timestamps line up, send syslog to a central collector the device admins can't edit, and keep retention long enough to cover the investigation. A login banner on every router and switch is the monitoring notice. When you capture packets for an incident, record who took the capture, where and when, and hash the pcap file.</div>
+        <ul class="terms"><li>real evidence</li><li>documentary</li><li>testimonial</li><li>circumstantial</li><li>corroborative</li><li>hearsay</li><li>business records exception</li><li>best evidence</li><li>secondary evidence</li><li>admissible</li><li>chain of custody</li><li>order of volatility</li><li>exigent circumstances</li><li>enticement</li><li>entrapment</li></ul>
+        <div class="callout warn"><strong>Exam trap</strong>Never analyse the original: image it, hash it, work on the copy. Pulling the plug can destroy memory evidence; collect volatile data first unless the attack is causing harm right now.</div>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Logs only stand up if they are trustworthy: sync every device to NTP, send syslog to a central collector the device admins can't edit, and keep retention long enough. A login banner on every router and switch is the monitoring notice. When you capture packets for an incident, record who took it, where and when, and hash the pcap file.</div>
+        <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: Why do investigators hash a disk image before and after analysis?</summary><p>To prove the copy matches the original and nothing changed: integrity of the evidence.</p></details>
     </section>
 
-    <!-- 11 -->
     <section class="card" id="ip">
-        <h2>Intellectual property</h2>
+        <span class="ref">ISC2 1.4.2</span>
+        <h2>Intellectual property and licensing</h2>
+        <div class="plain">
+            <span class="lvl b"><i class="fas fa-seedling"></i> Start here</span>
+            <p>Intellectual property (IP) is valuable work of the mind: code, brands, inventions and secrets. The law protects each kind differently.</p>
+            <p><strong>Think of it like</strong> a restaurant. The menu text and photos are <strong>copyright</strong>. The name and logo are a <strong>trademark</strong>. A new kind of oven they invented is a <strong>patent</strong>. The secret sauce recipe is a <strong>trade secret</strong>.</p>
+        </div>
+        <div class="callout hook"><strong><i class="fas fa-lightbulb"></i>Memory hook</strong>Restaurant: menu text = copyright, logo = trademark, new oven = patent, secret sauce = trade secret. Patent <b>20</b>, trademark <b>10</b> renewable, copyright <b>life + 70</b>.</div>
+        <span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span>
         <div class="table-wrap"><table>
             <thead><tr><th>Type</th><th>Protects</th><th>How long (US)</th></tr></thead>
             <tbody>
-                <tr><td><strong>Copyright</strong></td><td>Expression of an idea: code, books, music. Automatic on creation.</td><td>Author's life + 70 years; works made for hire 95 years from publication (or 120 from creation, whichever ends first)</td></tr>
-                <tr><td><strong>Trademark</strong></td><td>Names, logos, slogans that identify a brand</td><td>10 years, renewable while in use</td></tr>
-                <tr><td><strong>Patent</strong></td><td>Inventions that are novel, useful and non-obvious. Must be disclosed.</td><td>20 years from filing</td></tr>
-                <tr><td><strong>Trade secret</strong></td><td>Valuable information kept secret, such as a recipe or algorithm</td><td>As long as it stays secret (protect it with NDAs and controls)</td></tr>
+                <tr><td><strong>Copyright</strong> ©</td><td>Expression of an idea (code, books, music), not the idea itself. Automatic on creation.</td><td>Author's life + 70 years; works made for hire 95 years from publication or 120 from creation, whichever ends first</td></tr>
+                <tr><td><strong>Trademark</strong> ™ / ®</td><td>Names, logos, slogans that identify a brand</td><td>10 years, renewable while in use</td></tr>
+                <tr><td><strong>Patent</strong></td><td>Inventions that are novel, useful and non-obvious. Must be publicly disclosed.</td><td>20 years from filing (utility patent)</td></tr>
+                <tr><td><strong>Trade secret</strong></td><td>Valuable information kept secret, such as a recipe or algorithm</td><td>As long as it stays secret; protect with NDAs and controls</td></tr>
             </tbody>
         </table></div>
-        <p>Attacks on IP include <strong>software piracy</strong>, <strong>counterfeiting</strong>, <strong>cybersquatting</strong> (registering a domain that matches someone else's brand to profit from it) and <strong>typosquatting</strong> (registering misspellings of a real domain).</p>
-        <ul class="terms"><li>copyright</li><li>trademark</li><li>patent</li><li>trade secret</li><li>piracy</li><li>cybersquatting</li><li>typosquatting</li></ul>
-        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Network OS images and feature licences are copyrighted software: running unlicensed images or sharing them between sites is piracy, and audits find it. On the defensive side, watch for typosquatted domains in DNS and proxy logs; they are a common phishing source.</div>
+        <h3>Software licensing</h3>
+        <ul>
+            <li><strong>Commercial (proprietary)</strong>: you buy a licence to use, not the software. Can be <strong>perpetual</strong> or <strong>subscription</strong>.</li>
+            <li><strong>EULA</strong>: the end-user licence agreement; <strong>click-through</strong> and <strong>shrink-wrap</strong> licences are accepted by clicking or opening.</li>
+            <li><strong>Open source</strong>: source is available under licence terms; <strong>copyleft</strong> licences such as the GPL require derived works to stay open, <strong>permissive</strong> ones such as MIT and Apache do not.</li>
+            <li><strong>Freeware</strong>: free to use, still copyrighted. <strong>Shareware</strong>: try first, pay to keep using.</li>
+        </ul>
+        <p>The US <strong>DMCA</strong> makes it illegal to get around copy protection and gives service providers a safe harbour if they remove infringing content on notice. Attacks on IP include <strong>piracy</strong>, <strong>counterfeiting</strong>, <strong>cybersquatting</strong> (registering a domain that matches someone else's brand to profit from it) and <strong>typosquatting</strong> (registering misspellings of a real domain).</p>
+        <ul class="terms"><li>copyright</li><li>trademark</li><li>patent</li><li>trade secret</li><li>EULA</li><li>open source</li><li>copyleft</li><li>freeware</li><li>shareware</li><li>DMCA</li><li>piracy</li><li>cybersquatting</li><li>typosquatting</li></ul>
+        <div class="callout warn"><strong>Exam trap</strong>A patent requires <strong>public disclosure</strong>, so a secret algorithm you never want revealed is better kept as a trade secret. Copyright protects the code, not the idea behind it.</div>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Network OS images and feature licences are copyrighted software: running unlicensed images or sharing them between sites is piracy, and vendor audits find it. On defence, watch for typosquatted domains in DNS and proxy logs; they are a common phishing source.</div>
+        <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: You want to protect a unique algorithm but never reveal how it works. Patent or trade secret?</summary><p>Trade secret. A patent requires public disclosure and expires after 20 years.</p></details>
     </section>
 
-    <!-- 12 -->
     <section class="card" id="privacy">
-        <h2>Privacy laws and GDPR</h2>
-        <p><strong>PII</strong> is information that identifies a person. <strong>PHI</strong> is health information linked to a person, protected in the US by <strong>HIPAA</strong>.</p>
+        <span class="ref">ISC2 1.4.4–1.4.5</span>
+        <h2>Privacy laws and data transfers</h2>
+        <div class="plain">
+            <span class="lvl b"><i class="fas fa-seedling"></i> Start here</span>
+            <p>Privacy is about people's control over their own personal information: what is collected, why, who sees it and how long it is kept. Security is one of the tools that delivers privacy.</p>
+            <p><strong>Think of it like</strong> lending your house keys to a cleaner. Security is making sure nobody steals the keys. Privacy is making sure the cleaner only uses them to clean, not to read your post.</p>
+        </div>
+        <div class="callout hook"><strong><i class="fas fa-lightbulb"></i>Memory hook</strong>GDPR: <b>72</b> hours, <b>4</b>% or <b>€20M</b>. Controller <b>decides</b>, processor <b>does</b>. Safe Harbor 2015 ✗, Privacy Shield 2020 ✗, DPF 2023 ✓.</div>
+        <span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span>
+        <p><strong>PII</strong> identifies a person. <strong>PHI</strong> is health information linked to a person, protected in the US by <strong>HIPAA</strong>. Under GDPR, the <strong>data controller</strong> decides why and how data is processed; the <strong>data processor</strong> processes it on the controller's behalf; the <strong>data subject</strong> is the person.</p>
         <h3>US laws to recognise</h3>
         <div class="table-wrap"><table>
             <thead><tr><th>Law</th><th>Covers</th></tr></thead>
             <tbody>
-                <tr><td><strong>HIPAA</strong></td><td>Health information held by providers, insurers and their business associates</td></tr>
+                <tr><td><strong>HIPAA</strong> (and HITECH)</td><td>Health information held by providers, insurers and their business associates</td></tr>
                 <tr><td><strong>GLBA</strong></td><td>Customer financial information at financial institutions</td></tr>
                 <tr><td><strong>SOX</strong></td><td>Accuracy of public companies' financial reporting and the controls behind it</td></tr>
+                <tr><td><strong>FISMA</strong></td><td>Security programmes for US federal agencies (uses NIST standards)</td></tr>
                 <tr><td><strong>CFAA</strong> (18 U.S.C. 1030)</td><td>Unauthorised access to protected computers: the main US anti-hacking law</td></tr>
                 <tr><td><strong>ECPA</strong></td><td>Interception of electronic communications</td></tr>
-                <tr><td><strong>USA PATRIOT Act</strong></td><td>Widened government surveillance powers after 2001</td></tr>
-                <tr><td>State breach laws</td><td>Every US state requires notifying affected people after certain breaches</td></tr>
+                <tr><td><strong>COPPA</strong></td><td>Online data of children under 13</td></tr>
+                <tr><td><strong>FERPA</strong></td><td>Student education records</td></tr>
+                <tr><td><strong>CCPA / CPRA</strong></td><td>California consumers' rights to know, delete, correct and opt out of sale or sharing</td></tr>
+                <tr><td>State breach laws</td><td>All 50 states require notifying affected people after certain breaches</td></tr>
             </tbody>
         </table></div>
-        <h3>GDPR</h3>
-        <p>The EU's <strong>General Data Protection Regulation</strong> applies to organisations anywhere that offer goods or services to people in the EU or monitor their behaviour. Key points:</p>
+        <h3>GDPR (EU)</h3>
+        <p>Applies to organisations anywhere that offer goods or services to people in the EU or monitor their behaviour. In force since 25 May 2018, replacing the Data Protection Directive 95/46/EC.</p>
         <ul>
-            <li>Rights of the data subject: access, correction, <strong>erasure</strong> ("right to be forgotten"), <strong>data portability</strong>, objection.</li>
-            <li><strong>Privacy by design and by default</strong>.</li>
-            <li>A <strong>Data Protection Officer (DPO)</strong> for organisations that process sensitive data at scale or monitor people systematically.</li>
-            <li>Breach notice to the supervisory authority within <strong>72 hours</strong> of becoming aware, where feasible.</li>
+            <li>Seven principles: lawfulness, fairness and transparency; purpose limitation; data minimisation; accuracy; storage limitation; integrity and confidentiality; accountability.</li>
+            <li>Rights of the data subject: access, correction, <strong>erasure</strong> ("right to be forgotten"), restriction, <strong>data portability</strong>, objection.</li>
+            <li><strong>Privacy by design and by default</strong>; a <strong>DPIA</strong> (data protection impact assessment) for high-risk processing.</li>
+            <li>A <strong>Data Protection Officer (DPO)</strong> for public bodies and for organisations whose core work is large-scale monitoring or large-scale sensitive data.</li>
+            <li>Breach notice to the supervisory authority within <strong>72 hours</strong> of becoming aware, where feasible; to the people affected without undue delay when the risk to them is high.</li>
             <li>Fines up to <strong>€20 million or 4%</strong> of worldwide annual turnover, whichever is higher.</li>
         </ul>
-        <h3>EU–US data transfers</h3>
-        <p><strong>Safe Harbor</strong> was struck down in 2015 and <strong>Privacy Shield</strong> in 2020 (the Schrems rulings). Since 2023 the <strong>EU–US Data Privacy Framework</strong> is the transfer mechanism for certified US companies. GDPR replaced the older <strong>EU Data Protection Directive</strong> (95/46/EC) in 2018.</p>
-        <h3>Other international points</h3>
-        <p>The <strong>OECD privacy guidelines</strong> set eight principles: collection limitation, data quality, purpose specification, use limitation, security safeguards, openness, individual participation and accountability. The <strong>Wassenaar Arrangement</strong> controls exports of dual-use goods, and strong cryptography is on that list.</p>
-        <ul class="terms"><li>PII</li><li>PHI</li><li>HIPAA</li><li>GLBA</li><li>SOX</li><li>CFAA</li><li>ECPA</li><li>GDPR</li><li>DPO</li><li>right to erasure</li><li>72 hours</li><li>Data Privacy Framework</li><li>OECD</li><li>Wassenaar</li></ul>
-        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Packet captures, NetFlow, proxy and VPN logs all contain personal data: IP addresses, usernames, sometimes full payloads. Treat pcaps like sensitive files, keep them only as long as the investigation needs, and restrict who can open them. If your company serves EU customers, a breach clock of 72 hours means the network team must be able to say quickly what was reached and when.</div>
+        <h3>Other privacy laws named in the outline</h3>
+        <ul>
+            <li><strong>PIPL</strong> (China, 1 November 2021): consent-based, strict rules on moving data out of China.</li>
+            <li><strong>POPIA</strong> (South Africa, enforced from 1 July 2021).</li>
+            <li>Also worth knowing: India's <strong>DPDP Act 2023</strong>, Canada's <strong>PIPEDA</strong>.</li>
+        </ul>
+        <h3>Moving data across borders</h3>
+        <p>GDPR allows transfers out of the EU to a country with an <strong>adequacy decision</strong>, or with safeguards such as <strong>Standard Contractual Clauses (SCCs)</strong> or <strong>Binding Corporate Rules (BCRs)</strong> inside a group of companies. For the US: <strong>Safe Harbor</strong> was struck down in 2015 and <strong>Privacy Shield</strong> in 2020 (the Schrems rulings); since July 2023 the <strong>EU–US Data Privacy Framework</strong> covers certified US companies.</p>
+        <p>The <strong>OECD privacy guidelines</strong> set eight principles: collection limitation, data quality, purpose specification, use limitation, security safeguards, openness, individual participation and accountability.</p>
+        <ul class="terms"><li>PII</li><li>PHI</li><li>data controller</li><li>data processor</li><li>data subject</li><li>HIPAA</li><li>GLBA</li><li>SOX</li><li>FISMA</li><li>CFAA</li><li>ECPA</li><li>COPPA</li><li>FERPA</li><li>CCPA</li><li>GDPR</li><li>DPIA</li><li>DPO</li><li>right to erasure</li><li>72 hours</li><li>PIPL</li><li>POPIA</li><li>adequacy decision</li><li>SCC</li><li>BCR</li><li>Data Privacy Framework</li><li>OECD</li></ul>
+        <div class="callout warn"><strong>Exam trap</strong>The 72-hour GDPR clock is for notifying the <strong>regulator</strong>, counted from when the organisation becomes <strong>aware</strong>. The controller stays responsible even when a processor (such as a cloud provider) causes the breach.</div>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Packet captures, NetFlow, proxy and VPN logs all hold personal data: IP addresses, usernames, sometimes full payloads. Treat pcaps as sensitive, keep them only as long as needed and restrict who can open them. Sending logs to a cloud SIEM in another country is a transborder transfer that legal should approve.</div>
         <div class="refs"><h4><i class="fas fa-book-open"></i> Sources</h4><ul>
             <li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">GDPR, Regulation (EU) 2016/679</a> <span class="v">EUR-Lex</span></li>
             <li><a href="https://www.law.cornell.edu/uscode/text/18/1030" target="_blank" rel="noopener">18 U.S.C. 1030 (CFAA)</a> <span class="v">Cornell LII</span></li>
+            <li><a href="https://oag.ca.gov/privacy/ccpa" target="_blank" rel="noopener">California Consumer Privacy Act</a> <span class="v">California AG</span></li>
         </ul></div>
+        <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: A cloud provider (processor) leaks EU customer data. Who must notify the supervisory authority?</summary><p>The data controller, within 72 hours of becoming aware. The processor must tell the controller without undue delay.</p></details>
     </section>
 
-    <!-- 13 -->
-    <section class="card" id="thirdparty">
-        <h2>Third parties, acquisitions and divestitures</h2>
-        <p>Outsourcing moves the work, not the accountability. Build security into <strong>procurement</strong>: requirements in the contract, an <strong>SLA</strong> with measurable targets, a <strong>right to audit</strong> (or to pen test), and independent <strong>attestation</strong> such as ISO 27001 certification, SOC 2 reports or a PCI DSS attestation of compliance.</p>
-        <p><strong>Acquisitions</strong> bring in unknown networks, accounts and risks: assess before connecting. <strong>Divestitures</strong> need clean separation: remove access, split data, and recover assets.</p>
-        <ul class="terms"><li>procurement</li><li>SLA</li><li>right to audit</li><li>attestation</li><li>SOC 2</li><li>acquisition</li><li>divestiture</li></ul>
-        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Give a managed service provider remote access through a jump host with MFA, session logging and time-limited accounts, never a standing site-to-site tunnel into the core. After an acquisition, connect the new company through a firewall zone with tight rules until its network has been assessed, rather than merging routing tables on day one.</div>
+    <section class="card" id="supply">
+        <span id="thirdparty"></span>
+        <span class="ref">ISC2 1.11 · 1.3.2</span>
+        <h2>Supply chain and third-party risk</h2>
+        <div class="plain">
+            <span class="lvl b"><i class="fas fa-seedling"></i> Start here</span>
+            <p>Every supplier you rely on (hardware makers, software vendors, cloud and managed service providers) becomes part of your security. If they are weak, you are weak.</p>
+            <p><strong>Think of it like</strong> a restaurant's food suppliers. Even a spotless kitchen makes people ill if the fish arrived bad. You inspect deliveries, choose trusted suppliers and write standards into the contract.</p>
+        </div>
+        <div class="callout hook"><strong><i class="fas fa-lightbulb"></i>Memory hook</strong>Supply chain risks: <b>T</b>amper, <b>C</b>ounterfeit, <b>I</b>mplant. Fixes: <b>SBOM</b> = ingredient label, <b>PUF</b> = chip fingerprint, <b>silicon root of trust</b> = locked first boot step.</div>
+        <span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span>
+        <h3>Risks (1.11.1)</h3>
+        <p><strong>Tampering</strong> in transit or at the factory, <strong>counterfeit</strong> hardware and software, <strong>implants</strong> (hidden hardware or code), compromised updates, and the supplier's own suppliers (fourth parties). Outsourcing moves the work, <strong>not the accountability</strong>.</p>
+        <h3>Mitigations (1.11.2)</h3>
+        <ul>
+            <li><strong>Third-party assessment and monitoring</strong>: questionnaires, audits, SOC 2 Type II reports, ISO 27001 certificates, ongoing monitoring.</li>
+            <li><strong>Minimum security requirements</strong> written into contracts; a <strong>right to audit</strong>.</li>
+            <li><strong>Service level requirements (SLR)</strong> are what you need; a <strong>service level agreement (SLA)</strong> is what the supplier contractually promises, with penalties.</li>
+            <li><strong>Silicon root of trust</strong>: an immutable hardware anchor that checks firmware at boot.</li>
+            <li><strong>Physically unclonable function (PUF)</strong>: a unique, unclonable chip "fingerprint" from tiny manufacturing differences, used to identify genuine hardware.</li>
+            <li><strong>Software bill of materials (SBOM)</strong>: a list of every component and library inside a piece of software, so you know quickly if a new flaw affects you.</li>
+            <li>Buy from authorised channels; check hashes and signatures; inspect on receipt.</li>
+        </ul>
+        <p>For <strong>acquisitions</strong>, assess the other company's security before connecting networks; for <strong>divestitures</strong>, remove access, split data and recover assets.</p>
+        <ul class="terms"><li>supply chain</li><li>tampering</li><li>counterfeit</li><li>implant</li><li>SCRM</li><li>SOC 2</li><li>right to audit</li><li>SLR</li><li>SLA</li><li>silicon root of trust</li><li>PUF</li><li>SBOM</li><li>acquisition</li><li>divestiture</li></ul>
+        <div class="callout warn"><strong>Exam trap</strong>SLR = what <em>you require</em>; SLA = what <em>they sign</em>. A SOC 2 <strong>Type II</strong> report tests controls over a period; Type I only checks design at a point in time.</div>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Buy switches and optics only through authorised partners (grey-market gear can be counterfeit), and verify image hashes and secure boot. Give a managed service provider remote access through a jump host with MFA, session logging and time-limited accounts, never a standing tunnel into the core.</div>
+        <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: A new library flaw is announced. Which document tells you fastest which of your applications contain it?</summary><p>The software bill of materials (SBOM).</p></details>
     </section>
 
-    <!-- 14 -->
+    <section class="card" id="personnel">
+        <span class="ref">ISC2 1.8</span>
+        <h2>Personnel security</h2>
+        <div class="plain">
+            <span class="lvl b"><i class="fas fa-seedling"></i> Start here</span>
+            <p>People are both the strongest and the weakest part of security. Personnel security covers the whole life of a job: hiring, working, moving roles and leaving.</p>
+            <p><strong>Think of it like</strong> a bank teller. Checked before hiring, two people to open the vault, made to take holidays so any fraud shows up, and keys taken back on the last day.</p>
+        </div>
+        <div class="callout hook"><strong><i class="fas fa-lightbulb"></i>Memory hook</strong>Bank teller rules: <b>split</b> the job (separation of duties), <b>rotate</b> it, make them <b>take holidays</b>, take the <b>keys back</b> on day one of leaving.</div>
+        <span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span>
+        <div class="flow" role="list">
+            <div class="step" role="listitem"><b>Screening and hiring</b>Job description, background, reference, credit or criminal checks as law allows.</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Onboarding</b>Sign NDA and AUP, training, least-privilege accounts.</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Transfers</b>Remove old access when adding new.</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Termination</b>Disable access at once, recover assets, exit interview.</div>
+        </div>
+        <ul>
+            <li><strong>Employment agreements</strong>: <strong>NDA</strong> (keep secrets, can last after leaving), <strong>AUP</strong> (acceptable use), non-compete where lawful.</li>
+            <li><strong>Separation of duties</strong>: no single person can complete a sensitive task alone, so fraud needs <strong>collusion</strong>.</li>
+            <li><strong>Job rotation</strong>: people move roles, which exposes fraud and builds cover.</li>
+            <li><strong>Mandatory vacation</strong>: forced time off, so hidden fraud surfaces while someone else does the job.</li>
+            <li><strong>Two-person control / dual control</strong> and <strong>M of N control</strong> for the most sensitive actions.</li>
+            <li><strong>Privilege creep</strong>: access piling up over role changes. Fix with access reviews.</li>
+            <li><strong>Termination</strong>: disable accounts at the same time the person is told, especially if unfriendly; collect badges, keys and devices.</li>
+            <li><strong>Vendors, consultants and contractors</strong>: contract terms, NDAs, limited and time-boxed access, supervision, return of data at the end.</li>
+        </ul>
+        <ul class="terms"><li>background check</li><li>NDA</li><li>AUP</li><li>separation of duties</li><li>collusion</li><li>job rotation</li><li>mandatory vacation</li><li>dual control</li><li>M of N</li><li>privilege creep</li><li>onboarding</li><li>termination</li></ul>
+        <div class="callout warn"><strong>Exam trap</strong>Separation of duties <em>prevents</em> fraud by one person; job rotation and mandatory vacation mainly <em>detect</em> it. In a termination question, the best first step is usually disabling access.</div>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>An engineer moving from the network team to the app team should lose TACACS+ admin rights the day they move. One person writes the firewall change, another approves it in the change system: that is separation of duties. Contractor VPN accounts should expire automatically on the contract end date.</div>
+        <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: Which control most directly forces fraud to need collusion?</summary><p>Separation of duties.</p></details>
+    </section>
+
+    <section class="card" id="bcp">
+        <span class="ref">ISC2 1.7 · DR in Domain 7</span>
+        <h2>Business continuity requirements</h2>
+        <div class="plain">
+            <span class="lvl b"><i class="fas fa-seedling"></i> Start here</span>
+            <p>Business continuity planning (BCP) answers: if something big breaks (fire, flood, ransomware), how does the business keep doing its most important work?</p>
+            <p><strong>Think of it like</strong> a family's plan for a power cut: which things must keep working first (the fridge with medicine), how long you can manage without power, and where you go if it lasts too long.</p>
+            <p><strong>Why it matters:</strong> its first purpose is protecting <strong>people</strong>, then the business functions that keep the organisation alive.</p>
+        </div>
+        <div class="callout hook"><strong><i class="fas fa-lightbulb"></i>Memory hook</strong><b>RTO + WRT ≤ MTD</b>. RP<b>O</b> = how much data is <b>O</b>ut (lost). RT<b>O</b> = <b>T</b>ime. The BIA always comes first.</div>
+        <span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span>
+        <h3>Business impact analysis (BIA)</h3>
+        <p>The BIA finds the <strong>critical business functions</strong>, what they depend on, and what it costs when they stop (money, legal, reputation, safety). It sets the recovery targets:</p>
+        <div class="table-wrap"><table class="look">
+            <thead><tr><th>Term</th><th>Plain meaning</th><th>Example</th></tr></thead>
+            <tbody>
+                <tr><td><strong>MTD</strong> (maximum tolerable downtime; also MTPD, MAD)</td><td>Longest the function can be down before the damage is unacceptable</td><td>Online orders: 24 hours</td></tr>
+                <tr><td><strong>RTO</strong> (recovery time objective)</td><td>Target time to get the system back</td><td>8 hours</td></tr>
+                <tr><td><strong>WRT</strong> (work recovery time)</td><td>Time to check data and get the business working again after the system is back</td><td>4 hours</td></tr>
+                <tr><td><strong>RPO</strong> (recovery point objective)</td><td>How much data, measured in time, you can afford to lose</td><td>Backups every 15 minutes → RPO 15 min</td></tr>
+            </tbody>
+        </table></div>
+        <p>The rule: <strong>RTO + WRT ≤ MTD</strong>. A shorter RTO or RPO costs more (hot sites, replication).</p>
+        <h3>External dependencies (1.7.2)</h3>
+        <p>Power, ISPs, cloud providers, suppliers, logistics and key partners. A plan that only covers your own systems fails when the upstream provider fails.</p>
+        <h3>Planning steps (NIST SP 800-34)</h3>
+        <ol>
+            <li>Develop the contingency planning policy (with senior management backing).</li>
+            <li>Conduct the BIA.</li>
+            <li>Identify preventive controls.</li>
+            <li>Create recovery strategies.</li>
+            <li>Develop the plan.</li>
+            <li>Test, train and exercise.</li>
+            <li>Maintain the plan.</li>
+        </ol>
+        <p>Senior management approves and funds the plan. <strong>BCP</strong> keeps the business running; <strong>disaster recovery (DR)</strong> restores IT systems and is a part of it (covered in Domain 7).</p>
+        <ul class="terms"><li>BCP</li><li>BIA</li><li>critical business function</li><li>MTD</li><li>MTPD</li><li>RTO</li><li>RPO</li><li>WRT</li><li>external dependency</li><li>NIST SP 800-34</li><li>DRP</li></ul>
+        <div class="callout warn"><strong>Exam trap</strong>RPO is about <strong>data</strong>, RTO about <strong>time to restore</strong>. The BIA comes before choosing recovery strategies. Human safety is always the top priority in a continuity question.</div>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Network teams own many dependencies the BIA finds: dual ISPs on separate physical paths, DNS and DHCP redundancy, out-of-band console access when the main network is down, and config backups that meet the RPO. Test the failover, don't just draw it.</div>
+        <div class="refs"><h4><i class="fas fa-book-open"></i> Sources</h4><ul>
+            <li><a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final" target="_blank" rel="noopener">NIST SP 800-34 Rev. 1, Contingency Planning Guide</a> <span class="v">NIST</span></li>
+        </ul></div>
+        <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: MTD is 12 hours and work recovery needs 4 hours. What is the longest acceptable RTO?</summary><p>8 hours, because RTO + WRT must not exceed MTD.</p></details>
+    </section>
+
+    <section class="card" id="awareness">
+        <span class="ref">ISC2 1.12</span>
+        <h2>Awareness, training and education</h2>
+        <div class="plain">
+            <span class="lvl b"><i class="fas fa-seedling"></i> Start here</span>
+            <p>Most attacks start with a person clicking, sharing or trusting the wrong thing. A security programme teaches people at three depths, depending on their role.</p>
+            <p><strong>Think of it like</strong> road safety. A poster saying "Buckle up" is awareness. A driving lesson is training. An engineering degree in vehicle safety is education.</p>
+        </div>
+        <div class="callout hook"><strong><i class="fas fa-lightbulb"></i>Memory hook</strong>Awareness = <b>what</b>, training = <b>how</b>, education = <b>why</b>. Success = <b>behaviour</b> changes, not attendance.</div>
+        <span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span>
+        <div class="table-wrap"><table class="look">
+            <thead><tr><th>Level</th><th>Goal</th><th>For whom</th><th>Example</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Awareness</strong></td><td>Know the risk ("what")</td><td>Everyone</td><td>Posters, short videos, newsletters</td></tr>
+                <tr><td><strong>Training</strong></td><td>Build a skill ("how")</td><td>Specific roles</td><td>Secure coding course, incident handler training</td></tr>
+                <tr><td><strong>Education</strong></td><td>Deep understanding ("why")</td><td>Security professionals</td><td>Degrees, certifications like CISSP</td></tr>
+            </tbody>
+        </table></div>
+        <h3>Methods (1.12.1)</h3>
+        <ul>
+            <li><strong>Social engineering</strong> awareness: pretexting, tailgating, vishing.</li>
+            <li><strong>Phishing simulations</strong> with immediate, non-punishing feedback.</li>
+            <li><strong>Security champions</strong>: people inside each team who promote good practice.</li>
+            <li><strong>Gamification</strong>: points, competitions, capture-the-flag events.</li>
+        </ul>
+        <h3>Keep it current (1.12.2) and prove it works (1.12.3)</h3>
+        <p>Review content regularly for new trends such as <strong>AI</strong> (deepfake voice fraud), <strong>cryptocurrency</strong> scams and <strong>blockchain</strong>. Measure effectiveness: phishing click and report rates, incidents caused by staff, quiz scores, completion rates. Training should be given at hiring and at least yearly.</p>
+        <ul class="terms"><li>awareness</li><li>training</li><li>education</li><li>social engineering</li><li>phishing simulation</li><li>security champion</li><li>gamification</li><li>program effectiveness</li></ul>
+        <div class="callout warn"><strong>Exam trap</strong>The best single measure of an awareness programme is a change in behaviour (fewer clicks, more reports), not attendance numbers.</div>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>The service desk is a social engineering target ("I'm the network engineer, reset my MFA"). Train them on call-back verification. A network team that reports suspicious emails quickly and has a security champion is often the first to spot an attack.</div>
+        <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: What is the best measure that a phishing awareness programme works?</summary><p>A falling click rate and a rising report rate over time.</p></details>
+    </section>
+
     <section class="card" id="ethics">
+        <span class="ref">ISC2 1.1</span>
         <h2>ISC2 Code of Ethics</h2>
-        <p>Every CISSP agrees to the ISC2 Code of Ethics. The <strong>preamble</strong> asks members to hold the highest ethical standards. The four <strong>canons</strong> come in priority order; when two conflict, the earlier one wins.</p>
+        <div class="plain">
+            <span class="lvl b"><i class="fas fa-seedling"></i> Start here</span>
+            <p>Security people are trusted with a lot of power: admin passwords, access to private data. A code of ethics sets out how to use that trust.</p>
+            <p><strong>Think of it like</strong> a doctor's oath: patients trust doctors because the whole profession promises to act in their interest.</p>
+        </div>
+        <div class="callout hook"><strong><i class="fas fa-lightbulb"></i>Memory hook</strong>Canons in order: <b>S</b>ociety, <b>H</b>onour, <b>P</b>rincipals, <b>P</b>rofession: "Save Honest People's Professions".</div>
+        <span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span>
+        <p>Every CISSP agrees to the ISC2 Code of Ethics; breaking it can cost the certification. The <strong>preamble</strong> asks for the highest ethical standards. The four <strong>canons</strong> come in priority order; when two conflict, the earlier one wins.</p>
         <div class="flow" role="list">
             <div class="step" role="listitem"><b>1. Society</b>Protect society, the common good, public trust and the infrastructure.</div><span class="arr" aria-hidden="true">→</span>
             <div class="step" role="listitem"><b>2. Act honourably</b>Honestly, justly, responsibly and legally.</div><span class="arr" aria-hidden="true">→</span>
             <div class="step" role="listitem"><b>3. Principals</b>Give diligent, competent service to employers and clients.</div><span class="arr" aria-hidden="true">→</span>
             <div class="step" role="listitem"><b>4. Profession</b>Advance and protect the profession.</div>
         </div>
-        <p>Other codes you may see named: the <strong>Computer Ethics Institute's Ten Commandments of Computer Ethics</strong> and the Internet Architecture Board's <strong>RFC 1087</strong>, "Ethics and the Internet".</p>
-        <ul class="terms"><li>preamble</li><li>four canons</li><li>Ten Commandments of Computer Ethics</li><li>RFC 1087</li></ul>
-        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Admin access lets you read traffic and mailboxes; using it out of curiosity breaks canon 2. If you find a misconfiguration exposing customer data, report it through the right channel even if it is embarrassing for your team: that serves society and your principals at once.</div>
+        <p>Complaints about a member go to the ISC2 Ethics Committee and must be backed by evidence. The outline also covers your <strong>organisational code of ethics</strong>: your employer's own rules of conduct, which a security leader helps write, explain and enforce.</p>
+        <p>Other codes you may see named: the Computer Ethics Institute's <strong>Ten Commandments of Computer Ethics</strong> and the Internet Architecture Board's <strong>RFC 1087</strong>, "Ethics and the Internet".</p>
+        <ul class="terms"><li>preamble</li><li>four canons</li><li>organisational code of ethics</li><li>Ten Commandments of Computer Ethics</li><li>RFC 1087</li></ul>
+        <div class="callout warn"><strong>Exam trap</strong>When answers clash, pick the one that serves the earliest canon: protecting society beats protecting your employer's reputation.</div>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Admin access lets you read traffic and mailboxes; using it out of curiosity breaks canon 2. If you find a misconfiguration exposing customer data, report it through the right channel even if it is embarrassing for your team.</div>
         <div class="refs"><h4><i class="fas fa-book-open"></i> Sources</h4><ul>
             <li><a href="https://www.isc2.org/ethics" target="_blank" rel="noopener">ISC2 Code of Ethics</a> <span class="v">ISC2</span></li>
         </ul></div>
+        <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: Your employer asks you to hide a breach that put the public at risk. Which canon decides?</summary><p>Canon 1, protect society, comes before service to principals (canon 3).</p></details>
     </section>
 
-    <!-- 15 -->
     <section class="card" id="test">
         <h2>Self-test</h2>
-        <p>Scenario questions in the exam's style. Tap a question to reveal the answer.</p>
+        <p>46 scenario questions in the exam's style, covering every topic above. Tap a question to reveal the answer.</p>
         <div class="test-actions">
             <button class="btn" id="show-all" type="button"><i class="fas fa-eye"></i> Show all</button>
             <button class="btn" id="hide-all" type="button"><i class="fas fa-eye-slash"></i> Hide all</button>
@@ -552,6 +1119,26 @@
             <details class="q"><summary><span class="n">24</span>What replaced the EU–US Privacy Shield?</summary><p>The EU–US Data Privacy Framework (2023). Privacy Shield was struck down in 2020; Safe Harbor before it in 2015.</p></details>
             <details class="q"><summary><span class="n">25</span>Your manager asks you to keep quiet about a flaw that puts public safety at risk. Which canon decides?</summary><p>Canon 1, protect society, which outranks duty to your principals (canon 3).</p></details>
             <details class="q"><summary><span class="n">26</span>A cloud provider won't allow your auditors on site. What gives you assurance about its controls?</summary><p>An independent attestation such as a SOC 2 Type II report or ISO 27001 certificate, backed by contract terms (SLA and security requirements).</p></details>
+            <details class="q"><summary><span class="n">27</span>An asset is worth $200,000, a fire would destroy 25% of it, and a fire is expected once every 10 years. What is the ALE?</summary><p>SLE = 200,000 × 0.25 = $50,000. ARO = 0.1. ALE = $5,000 per year.</p></details>
+            <details class="q"><summary><span class="n">28</span>A control costs $8,000 a year and cuts the ALE from $30,000 to $10,000. What is its value?</summary><p>30,000 − 10,000 − 8,000 = $12,000 a year. It is worth buying.</p></details>
+            <details class="q"><summary><span class="n">29</span>The company buys cyber insurance. Which risk response is that, and who is still accountable for a breach?</summary><p>Transfer. The organisation stays accountable; only part of the financial impact moves to the insurer.</p></details>
+            <details class="q"><summary><span class="n">30</span>Who should formally accept residual risk?</summary><p>Senior management or the named risk owner, in writing.</p></details>
+            <details class="q"><summary><span class="n">31</span>Which document is mandatory and gives step-by-step instructions?</summary><p>A procedure.</p></details>
+            <details class="q"><summary><span class="n">32</span>An auditor finds Telnet enabled on a switch although the hardening template forbids it. Which document type was not followed?</summary><p>The baseline (the minimum configuration), which supports the standard.</p></details>
+            <details class="q"><summary><span class="n">33</span>A guard at the gate who checks badges: which control category and which types?</summary><p>Physical category; deterrent, preventive and detective types.</p></details>
+            <details class="q"><summary><span class="n">34</span>In STRIDE, which category covers a user denying they sent a transaction because there are no logs?</summary><p>Repudiation.</p></details>
+            <details class="q"><summary><span class="n">35</span>Which threat modeling method is risk-centric and has seven stages?</summary><p>PASTA.</p></details>
+            <details class="q"><summary><span class="n">36</span>Recovery time objective is 6 hours and work recovery time is 3 hours. What is the minimum MTD this design supports?</summary><p>9 hours (RTO + WRT ≤ MTD).</p></details>
+            <details class="q"><summary><span class="n">37</span>Backups run every 4 hours. What is the best RPO you can promise?</summary><p>4 hours of data loss at most.</p></details>
+            <details class="q"><summary><span class="n">38</span>What is the first step of business continuity planning after management backing?</summary><p>The business impact analysis (BIA), which identifies critical functions and sets MTD, RTO and RPO.</p></details>
+            <details class="q"><summary><span class="n">39</span>An engineer has collected access over three role changes. What is this called and how is it fixed?</summary><p>Privilege creep. Fix with regular access reviews and removing old access at every transfer.</p></details>
+            <details class="q"><summary><span class="n">40</span>Which personnel control mainly detects hidden fraud by making someone else do the job for a while?</summary><p>Mandatory vacation (job rotation does this too).</p></details>
+            <details class="q"><summary><span class="n">41</span>Your requirements say 99.95% uptime; the provider's contract promises 99.9%. Which is the SLR and which the SLA?</summary><p>The SLR is your 99.95% requirement; the SLA is the provider's signed 99.9% promise. They don't match, so renegotiate or accept the gap.</p></details>
+            <details class="q"><summary><span class="n">42</span>Which supply-chain control lets you quickly see if a new open-source library flaw affects your software?</summary><p>A software bill of materials (SBOM).</p></details>
+            <details class="q"><summary><span class="n">43</span>Which US export rules cover commercial and dual-use items such as encryption software?</summary><p>EAR (Export Administration Regulations, Commerce Department). ITAR covers defence items.</p></details>
+            <details class="q"><summary><span class="n">44</span>An internal investigation into a policy breach finds evidence of a crime. What standard of evidence handling should you have used from the start?</summary><p>Criminal-level care: chain of custody and forensically sound copies, because any investigation can end in court.</p></details>
+            <details class="q"><summary><span class="n">45</span>Which is the best measure of an awareness programme's success?</summary><p>Changed behaviour, such as fewer phishing clicks and more reports, not attendance.</p></details>
+            <details class="q"><summary><span class="n">46</span>Under GDPR, who decides why and how personal data is processed?</summary><p>The data controller. The processor acts on the controller's instructions.</p></details>
         </div>
     </section>
 
@@ -565,6 +1152,7 @@
     </div>
 
 </main>
+
 
 <!-- ══ FOOTER ════════════════════════════ -->
 <footer>
