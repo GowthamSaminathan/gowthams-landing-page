@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CISSP Domain 1: Security and Risk Management — Gowtham Saminathan</title>
+    <meta name="claude:search" content="CISSP Domain 1 study notes on security and risk management: CIA triad, IAAA, governance, frameworks, law, evidence, intellectual property, privacy and GDPR, third parties and ethics. Each topic has a practical note for network and security engineers, simple diagrams and a self-test with reveal answers. A study guide page in the style of a technical notes site.">
+    <meta name="description" content="CISSP Domain 1 study notes: CIA triad, IAAA, governance, frameworks, law, evidence, IP, privacy and GDPR, third parties and ethics, with practical notes and a self-test.">
+    <link rel="canonical" href="https://gowthams.com/cissp/domain-1-security-and-risk-management.html">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Gowtham Saminathan">
+    <meta property="og:title" content="CISSP Domain 1: Security and Risk Management">
+    <meta property="og:description" content="CIA, IAAA, governance, frameworks, law, evidence, IP, privacy and ethics, tied to real network and security work, with a 26-question self-test.">
+    <meta property="og:url" content="https://gowthams.com/cissp/domain-1-security-and-risk-management.html">
+    <meta property="og:image" content="https://gowthams.com/assets/img/og-cissp-d1.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="article:modified_time" content="2026-12-14">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="CISSP Domain 1: Security and Risk Management">
+    <meta name="twitter:description" content="CIA, IAAA, governance, law, evidence, privacy and ethics, with practical notes and a self-test.">
+    <meta name="twitter:image" content="https://gowthams.com/assets/img/og-cissp-d1.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/site.css">
+    <style>
+        .guide-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.9rem 1.2rem; margin-top:1.2rem; font-size:.8rem; color:var(--text-dim); }
+        .guide-actions span { display:inline-flex; align-items:center; gap:.4rem; }
+        .crumbs { font-size:.8rem; color:var(--text-dim); margin-bottom:1.2rem; display:flex; gap:.45rem; flex-wrap:wrap; }
+        .crumbs a { color:var(--primary); font-weight:500; }
+        .flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:.45rem; margin:.6rem 0 1rem; }
+        .flow .step { flex:1 1 150px; font-size:.82rem; color:var(--text-muted); background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; padding:.6rem .75rem; }
+        .flow .step b { display:block; color:var(--text); font-size:.86rem; margin-bottom:.15rem; }
+        .flow .arr { color:var(--text-dim); font-weight:700; align-self:center; }
+        .part-nav { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.6rem; }
+        .part-nav a { display:block; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--r); padding:1rem 1.2rem; transition:border-color .2s; }
+        .part-nav a:hover { border-color:var(--primary); }
+        .part-nav .lbl { font-size:.72rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:.1em; font-weight:700; }
+        .part-nav .ttl { font-size:.92rem; font-weight:600; color:var(--text); }
+        .part-nav .next { text-align:right; grid-column:2; }
+        @media (max-width:680px) { .part-nav { grid-template-columns:1fr; } .part-nav .next { grid-column:1; } }
+        .refs { margin-top:1.4rem; padding:1rem 1.15rem; border:1px dashed var(--border); border-radius:10px; background:var(--bg-subtle); }
+        .refs h4 { font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--primary); margin-bottom:.5rem; display:flex; align-items:center; gap:.4rem; }
+        .refs ul { margin:0 0 0 1.1rem; }
+        .refs li { font-size:.85rem; margin-bottom:.25rem; }
+        .refs a { color:var(--primary); font-weight:500; }
+        .refs a:hover { text-decoration:underline; }
+        [data-theme="dark"] .refs a, [data-theme="dark"] .refs h4, [data-theme="dark"] .toc a, [data-theme="dark"] .crumbs a { color:#a5b4fc; }
+        .version-note { display:flex; gap:.7rem; align-items:flex-start; margin-top:1.2rem; padding:.85rem 1rem; border-radius:10px; background:var(--primary-bg); font-size:.84rem; color:var(--text-muted); line-height:1.6; max-width:720px; }
+        .version-note i { color:var(--primary); margin-top:.2rem; }
+        @media print { .refs a::after { content:" (" attr(href) ")"; font-size:.7rem; color:#555; word-break:break-all; } }
+        .guide-end { display:flex; flex-wrap:wrap; gap:.75rem; justify-content:space-between; align-items:center; }
+        html { scroll-padding-top:calc(var(--nav-h) + 1rem); }
+        h1 { font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,2.8rem); line-height:1.15; }
+        h2 { font-family:'Playfair Display',serif; font-size:clamp(1.4rem,2.5vw,1.75rem); line-height:1.2; margin-bottom:.8rem; }
+        h3 { font-size:1rem; font-weight:700; margin:1.5rem 0 .6rem; }
+        p { color:var(--text-muted); line-height:1.75; margin-bottom:.75rem; font-size:.92rem; }
+        strong { color:var(--text); font-weight:600; }
+        ul, ol { margin:0 0 1rem 1.3rem; }
+        li { color:var(--text-muted); font-size:.92rem; line-height:1.7; margin-bottom:.35rem; }
+        .container { max-width:900px; margin:0 auto; padding:0 2rem; }
+        .page-header { padding-top:calc(var(--nav-h) + 3rem); padding-bottom:2rem; }
+        .page-header h1 { margin-bottom:.6rem; }
+        .page-header p { max-width:640px; }
+        .meta-row { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:1rem; }
+        .tag { display:inline-block; font-size:.72rem; font-weight:600; padding:.2rem .65rem; border-radius:999px; background:var(--primary-bg); color:var(--primary); }
+        .card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--r-lg); padding:1.9rem 1.8rem; margin-bottom:1.6rem; }
+        .toc ol { columns:2; column-gap:2rem; margin-bottom:0; }
+        .toc li { break-inside:avoid; }
+        .toc a { color:var(--primary); font-weight:500; }
+        .toc a:hover { text-decoration:underline; }
+        .table-wrap { overflow-x:auto; margin:.5rem 0 1.1rem; }
+        table { width:100%; border-collapse:collapse; font-size:.85rem; }
+        th, td { padding:.55rem .65rem; text-align:left; border-bottom:1px solid var(--border); vertical-align:top; }
+        th { font-weight:700; color:var(--text); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; background:var(--bg-subtle); }
+        td { color:var(--text-muted); }
+        td strong { color:var(--text); }
+        .callout { border-radius:10px; padding:.9rem 1.1rem; margin:1rem 0; font-size:.88rem; color:var(--text-muted); }
+        .callout strong { display:block; margin-bottom:.2rem; }
+        .callout.tip { background:var(--primary-bg); }
+        .callout.warn { background:var(--amber-bg); }
+        .callout.story { background:var(--bg-subtle); border-left:3px solid var(--primary); }
+        .callout.practice { background:var(--green-bg); border-left:3px solid var(--green); }
+        .callout.practice strong { color:var(--green); }
+        .callout i { margin-right:.35rem; }
+        .terms { display:flex; flex-wrap:wrap; gap:.35rem; margin:.2rem 0 .9rem; padding:0; list-style:none; }
+        .terms li { margin:0; font-size:.74rem; font-weight:500; color:var(--text-muted); background:var(--bg-subtle); border:1px solid var(--border); border-radius:5px; padding:.1rem .5rem; }
+        .diagram { width:100%; max-width:560px; height:auto; display:block; margin:1rem auto .5rem; }
+        .diagram text { font-family:'Inter',sans-serif; }
+        .diagram .ink { fill:var(--text); }
+        .diagram .quiet { fill:var(--text-muted); }
+        .diagram .pri { fill:var(--primary); }
+        .diagram .pribg { fill:var(--primary-bg); stroke:var(--primary); stroke-width:1.25; }
+        .diagram .sub { fill:var(--bg-subtle); stroke:var(--border); stroke-width:1.25; }
+        .diagram .card-bg { fill:var(--bg-card); stroke:var(--text-dim); stroke-width:1.25; }
+        .diagram .bad { fill:var(--red); }
+        .diagram .line { stroke:var(--text-dim); stroke-width:1.5; fill:none; }
+        .diagram .priline { stroke:var(--primary); stroke-width:2; fill:none; }
+        .diagram .white { fill:#fff; }
+        [data-theme="dark"] .diagram .pri { fill:#818cf8; }
+        [data-theme="dark"] .diagram .priline { stroke:#818cf8; }
+        .caption { font-size:.8rem; color:var(--text-dim); text-align:center; margin-bottom:1rem; }
+        details.q { border:1px solid var(--border); border-radius:10px; padding:.75rem 1rem; margin-bottom:.6rem; background:var(--bg-card); }
+        details.q summary { cursor:pointer; font-size:.9rem; font-weight:600; color:var(--text); list-style:none; display:flex; gap:.6rem; }
+        details.q summary::-webkit-details-marker { display:none; }
+        details.q summary .n { color:var(--primary); min-width:1.6rem; }
+        details.q[open] summary { margin-bottom:.4rem; }
+        details.q p { margin:0 0 0 2.2rem; }
+        .test-actions { display:flex; gap:.6rem; margin-bottom:1rem; }
+        .btn { display:inline-flex; align-items:center; gap:.5rem; padding:.5rem 1rem; border-radius:8px; font-size:.8rem; font-weight:600; color:var(--text); border:1.5px solid var(--border); }
+        .btn:hover { border-color:var(--primary); color:var(--primary); }
+        @media (max-width:680px) {
+            .container { padding:0 1.1rem; }
+            .card { padding:1.4rem 1.15rem; }
+            .toc ol { columns:1; }
+        }
+        @media print {
+            .crumbs, .test-actions, .guide-actions, .guide-end { display:none !important; }
+            details.q p { display:block; }
+            .page-header { padding-top:0; }
+            .card { break-inside:avoid-page; border:none; padding:0; }
+            details.q { break-inside:avoid; }
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+<!-- ══ NAV ══════════════════════════════ -->
+<nav id="navbar">
+    <div class="container nav-inner">
+        <a href="../index.html" class="nav-logo">Gowtham Saminathan</a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#projects">Projects</a></li>
+            <li><a href="../notes.html" class="active">Notes</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><i class="fas fa-moon" id="theme-icon"></i></button>
+            <button class="icon-btn hamburger" id="hamburger" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+        </div>
+    </div>
+</nav>
+<div id="mobile-nav">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#projects">Projects</a>
+    <a href="../notes.html">Notes</a>
+    <a href="../index.html#contact">Contact</a>
+</div>
+
+<!-- ══ HEADER ═══════════════════════════ -->
+<header class="page-header">
+    <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>›</span><a href="../notes.html">Notes</a><span>›</span><a href="index.html">CISSP</a><span>›</span><span>Domain 1</span></nav>
+        <div class="eyebrow">CISSP · Domain 1 of 8</div>
+        <h1>Security and Risk Management</h1>
+        <p>The foundation domain: what security protects (CIA), how access works (IAAA), who decides and who is accountable, the frameworks and laws that shape those decisions, how evidence is handled, privacy, third parties and ethics. Every topic ends with an <strong>In practice</strong> note that ties it to day-to-day network and security work, because the exam asks you to think like a security manager, not to recite definitions.</p>
+        <div class="meta-row">
+            <span class="tag primary">CISSP</span><span class="tag green">Domain 1</span><span class="tag primary">Governance</span><span class="tag primary">Risk</span><span class="tag primary">Law &amp; Privacy</span><span class="tag primary">Exam Prep</span>
+        </div>
+        <div class="version-note"><i class="fas fa-code-branch"></i><div><strong>Exam outline:</strong> written against the ISC2 CISSP outline in force since April 2024, where Domain 1 carries about <strong>16%</strong> of the exam. Laws and standards change, so each section links to the official source. Dates and numbers below were checked in December 2026.</div></div>
+        <div class="guide-actions">
+            <span><i class="far fa-calendar"></i> Updated <time datetime="2026-12-14">14 Dec 2026</time></span>
+            <span><i class="far fa-clock"></i> 22 min read</span>
+            <button class="btn btn-ghost btn-sm" id="print-btn" type="button"><i class="fas fa-file-pdf"></i> Save as PDF</button>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <nav class="card toc" aria-label="Contents">
+        <h2>Contents</h2>
+        <ol>
+            <li><a href="#facts">Key facts to memorise</a></li>
+            <li><a href="#cia">CIA triad and DAD</a></li>
+            <li><a href="#controls">Protecting integrity and availability</a></li>
+            <li><a href="#iaaa">IAAA and access control</a></li>
+            <li><a href="#governance">Governance, management and risk appetite</a></li>
+            <li><a href="#defense">Defense in depth and control types</a></li>
+            <li><a href="#frameworks">Frameworks and standards</a></li>
+            <li><a href="#law">Types of law</a></li>
+            <li><a href="#care">Due diligence, due care and negligence</a></li>
+            <li><a href="#evidence">Evidence and investigations</a></li>
+            <li><a href="#ip">Intellectual property</a></li>
+            <li><a href="#privacy">Privacy laws and GDPR</a></li>
+            <li><a href="#thirdparty">Third parties, acquisitions and divestitures</a></li>
+            <li><a href="#ethics">ISC2 Code of Ethics</a></li>
+            <li><a href="#test">Self-test</a></li>
+        </ol>
+    </nav>
+
+    <!-- 1 -->
+    <section class="card" id="facts">
+        <h2>Key facts to memorise</h2>
+        <ol>
+            <li><strong>CIA</strong> = Confidentiality, Integrity, Availability. Its opposite, <strong>DAD</strong> = Disclosure, Alteration, Destruction.</li>
+            <li><strong>MFA</strong> means factors from <strong>different types</strong>: something you know, have, or are. Password + PIN is still single-factor.</li>
+            <li><strong>Non-repudiation</strong> = authentication + integrity. A <strong>digital signature</strong> gives it; a shared-key HMAC does not.</li>
+            <li><strong>Least privilege</strong> limits <em>what</em> you can do. <strong>Need to know</strong> limits <em>which data</em> you can see, even with the right clearance.</li>
+            <li>The <strong>board and senior management</strong> are ultimately accountable for security. Accountability can't be delegated; tasks can.</li>
+            <li><strong>Risk appetite</strong> (set by governance) is how much risk the organisation is willing to take. <strong>Risk tolerance</strong> is the acceptable variation around it, managed day to day.</li>
+            <li><strong>ISO 27001</strong> is the ISMS standard you certify against. <strong>ISO 27002</strong> is control guidance: 93 controls in 4 themes (2022 edition).</li>
+            <li><strong>PCI DSS</strong> is a contract with the card brands, not a law.</li>
+            <li>Criminal law: <strong>beyond a reasonable doubt</strong>. Civil law: <strong>preponderance of the evidence</strong>.</li>
+            <li><strong>Due diligence</strong> = research and planning before you act. <strong>Due care</strong> = doing what a prudent person would do. Failing due care = <strong>negligence</strong>.</li>
+            <li>Logs are <strong>hearsay</strong>, but courts usually accept them as <strong>business records</strong> when kept in the normal course of business.</li>
+            <li><strong>Enticement</strong> (a honeypot) is legal. <strong>Entrapment</strong> (persuading someone to commit a crime they didn't intend) is not.</li>
+            <li>Patent 20 years. Copyright = author's life + 70 years. Trademark 10 years, renewable. Trade secret: as long as it stays secret.</li>
+            <li><strong>GDPR</strong>: breach notice to the supervisory authority within <strong>72 hours</strong>; fines up to <strong>€20 million or 4%</strong> of worldwide annual turnover, whichever is higher.</li>
+            <li>ISC2 canons, in order: <strong>society → act honourably → principals → profession</strong>.</li>
+        </ol>
+    </section>
+
+    <!-- 2 -->
+    <section class="card" id="cia">
+        <h2>CIA triad and DAD</h2>
+        <p>Every security control protects at least one of three properties. <strong>Confidentiality</strong> keeps data away from people who shouldn't see it. <strong>Integrity</strong> keeps data accurate and unchanged unless an authorised person changes it. <strong>Availability</strong> keeps systems and data usable when they are needed. The attacker's goals are the mirror image, <strong>DAD</strong>.</p>
+        <svg class="diagram" viewBox="0 0 480 380" role="img" aria-labelledby="cia-t">
+            <title id="cia-t">CIA triad with its opposite, DAD</title>
+            <polygon points="240,58 70,300 410,300" class="sub"/>
+            <circle cx="240" cy="58" r="36" class="pri"/><text x="240" y="66" text-anchor="middle" font-size="24" font-weight="700" class="white">C</text>
+            <circle cx="70" cy="300" r="36" class="pri"/><text x="70" y="308" text-anchor="middle" font-size="24" font-weight="700" class="white">I</text>
+            <circle cx="410" cy="300" r="36" class="pri"/><text x="410" y="308" text-anchor="middle" font-size="24" font-weight="700" class="white">A</text>
+            <text x="290" y="40" font-size="14" font-weight="600" class="ink">Confidentiality</text>
+            <text x="290" y="58" font-size="12.5" class="quiet">only the right people see it</text>
+            <text x="290" y="76" font-size="12.5" font-weight="600" class="bad">vs Disclosure</text>
+            <text x="20" y="356" font-size="14" font-weight="600" class="ink">Integrity</text>
+            <text x="20" y="374" font-size="12.5" class="quiet">accurate, unchanged · <tspan class="bad" font-weight="600">vs Alteration</tspan></text>
+            <text x="460" y="356" text-anchor="end" font-size="14" font-weight="600" class="ink">Availability</text>
+            <text x="460" y="374" text-anchor="end" font-size="12.5" class="quiet">there when needed · <tspan class="bad" font-weight="600">vs Destruction</tspan></text>
+            <text x="240" y="214" text-anchor="middle" font-size="13" class="quiet">Balance them:</text>
+            <text x="240" y="232" text-anchor="middle" font-size="13" class="quiet">more of one often</text>
+            <text x="240" y="250" text-anchor="middle" font-size="13" class="quiet">costs another</text>
+        </svg>
+        <p class="caption">Each side of the triad has an attack that defeats it.</p>
+        <h3>Data states</h3>
+        <p>Data needs protecting in three states: <strong>at rest</strong> (on disk, in a database, on a backup tape), <strong>in motion</strong> (crossing a network), and <strong>in use</strong> (in memory while being processed). Encryption covers the first two well; data in use is the hardest to protect.</p>
+        <h3>Words that turn up with confidentiality</h3>
+        <p><strong>Cryptanalysis</strong> is breaking encryption without the key. <strong>Steganography</strong> hides that a message exists at all, for example inside an image file.</p>
+        <ul class="terms"><li>CIA</li><li>DAD</li><li>at rest</li><li>in motion</li><li>in use</li><li>cryptanalysis</li><li>steganography</li></ul>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Map every incident to a letter before you act. A DDoS on the internet edge or a spanning-tree loop is an <strong>availability</strong> problem. An ARP-spoofing man-in-the-middle is <strong>confidentiality and integrity</strong>. An undocumented ACL change that opens a path is an <strong>integrity</strong> problem for the configuration itself. Naming the property tells you which controls failed and who needs to hear about it.</div>
+        <div class="callout warn"><strong>Exam trap</strong>When a question says "most important", read the scenario: for a hospital's patient monitors or a power grid, availability and integrity usually outrank confidentiality.</div>
+    </section>
+
+    <!-- 3 -->
+    <section class="card" id="controls">
+        <h2>Protecting integrity and availability</h2>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Goal</th><th>Common controls</th><th>Notes</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Integrity</strong></td><td>Hashes, checksums (CRC), digital signatures, change control</td><td>MD5 and SHA-1 are broken for security use; use SHA-2 or SHA-3. A CRC catches accidents, not attackers.</td></tr>
+                <tr><td><strong>Availability</strong></td><td>Redundancy, RAID, UPS and generators, high availability clusters, patching, IDS/IPS, SLAs</td><td>Plan for failure of each single component, power and people included.</td></tr>
+            </tbody>
+        </table></div>
+        <ul class="terms"><li>hash</li><li>SHA-2</li><li>CRC</li><li>digital signature</li><li>RAID</li><li>UPS</li><li>HA</li><li>SLA</li></ul>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Check the vendor's published SHA-256 hash before you load a new switch or firewall image: that is integrity. Dual power supplies on separate UPS feeds, HSRP/VRRP gateways, port-channels and HA firewall pairs are availability. An SLA with your ISP is availability on paper; test the failover link so it is availability in reality.</div>
+    </section>
+
+    <!-- 4 -->
+    <section class="card" id="iaaa">
+        <h2>IAAA and access control</h2>
+        <p>Access to anything follows four steps. Miss one and the others lose their value.</p>
+        <div class="flow" role="list">
+            <div class="step" role="listitem"><b>Identification</b>Who do you claim to be? A username or badge.</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Authentication</b>Prove it: something you know, have, or are.</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Authorization</b>What are you allowed to do?</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Accountability</b>What did you actually do? Audit logs.</div>
+        </div>
+        <h3>Authentication factor types</h3>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Type</th><th>Meaning</th><th>Examples</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Type 1</strong></td><td>Something you know</td><td>Password, PIN, passphrase, security question</td></tr>
+                <tr><td><strong>Type 2</strong></td><td>Something you have</td><td>Smart card, hardware token, phone authenticator app</td></tr>
+                <tr><td><strong>Type 3</strong></td><td>Something you are</td><td>Fingerprint, face, iris, voice</td></tr>
+            </tbody>
+        </table></div>
+        <h3>Authorization models</h3>
+        <ul>
+            <li><strong>DAC</strong> (discretionary): the owner decides who gets access. Typical file shares.</li>
+            <li><strong>MAC</strong> (mandatory): labels and clearances decide; users can't change them. Military and government.</li>
+            <li><strong>RBAC</strong> (role-based): access follows the job role.</li>
+            <li><strong>ABAC</strong> (attribute-based): rules on attributes of user, resource and context, such as department, device health and time.</li>
+            <li><strong>Rule-based</strong>: the same rule for everyone, like a firewall ACL.</li>
+        </ul>
+        <h3>Related terms</h3>
+        <p><strong>Least privilege</strong> gives only the rights needed for the job. <strong>Need to know</strong> limits access to specific data even when someone's clearance would allow it. <strong>Non-repudiation</strong> means a person can't credibly deny an action: it needs strong authentication plus integrity. A <strong>subject</strong> is the active party (a user or process); an <strong>object</strong> is the passive thing being accessed (a file or device).</p>
+        <ul class="terms"><li>identification</li><li>authentication</li><li>authorization</li><li>accountability</li><li>MFA</li><li>DAC</li><li>MAC</li><li>RBAC</li><li>ABAC</li><li>rule-based</li><li>least privilege</li><li>need to know</li><li>non-repudiation</li><li>subject</li><li>object</li></ul>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>TACACS+ on network devices is IAAA in one protocol: per-user logins (identification), AD or token checks (authentication), per-command authorization by privilege level, and accounting records of every command. Shared local "admin" accounts break identification and accountability, which is why auditors flag them. Read-only roles for the NOC and change-window-only write access are least privilege in action.</div>
+        <div class="callout warn"><strong>Exam trap</strong>Password + security question is <strong>not</strong> MFA: both are Type 1. Smart card + PIN <strong>is</strong> MFA.</div>
+    </section>
+
+    <!-- 5 -->
+    <section class="card" id="governance">
+        <h2>Governance, management and risk appetite</h2>
+        <p><strong>Governance</strong> sets direction and checks results; <strong>management</strong> plans and runs the work inside that direction. In COBIT 2019 terms, governance is <strong>Evaluate, Direct and Monitor (EDM)</strong>; management is <strong>Plan (APO), Build (BAI), Run (DSS) and Monitor (MEA)</strong>.</p>
+        <svg class="diagram" viewBox="0 0 480 300" role="img" aria-labelledby="gov-t">
+            <title id="gov-t">Governance directs management, management reports back</title>
+            <rect x="20" y="16" width="440" height="96" rx="14" class="pribg"/>
+            <text x="40" y="46" font-size="16" font-weight="700" class="pri">Governance</text>
+            <text x="40" y="68" font-size="13" class="ink">Board and senior leadership</text>
+            <text x="40" y="88" font-size="13" class="quiet">Evaluate · Direct · Monitor · sets risk appetite</text>
+            <rect x="20" y="188" width="440" height="96" rx="14" class="sub"/>
+            <text x="40" y="218" font-size="16" font-weight="700" class="ink">Management</text>
+            <text x="40" y="240" font-size="13" class="ink">CISO, IT and security managers</text>
+            <text x="40" y="260" font-size="13" class="quiet">Plan · Build · Run · Monitor · works within tolerance</text>
+            <path d="M150 116 V182" class="priline" marker-end="url(#ah)"/>
+            <text x="162" y="154" font-size="12.5" class="quiet">direction, policy</text>
+            <path d="M330 184 V118" class="line" marker-end="url(#ah2)"/>
+            <text x="342" y="154" font-size="12.5" class="quiet">reports, metrics</text>
+            <defs>
+                <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="pri"/></marker>
+                <marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="quiet"/></marker>
+            </defs>
+        </svg>
+        <p class="caption">Governance decides how much risk is acceptable; management keeps risk inside that line.</p>
+        <h3>Risk appetite</h3>
+        <p>Organisations sit somewhere between <strong>risk-aggressive</strong>, <strong>risk-neutral</strong> and <strong>risk-averse</strong> (note the spelling: averse, not adverse). A start-up may be aggressive; a bank is usually averse. <strong>Risk tolerance</strong> is how far results may move from that appetite before someone must act.</p>
+        <h3>Top-down, and who is who</h3>
+        <p>Security programmes work <strong>top-down</strong>: leadership sets policy and funds it. Bottom-up efforts, where engineers try to secure things without backing, stall when they need budget or authority. Senior leadership stays <strong>ultimately liable</strong>. Typical roles: CEO (whole organisation), CFO (money), CIO (IT strategy), CTO (technology), CSO or CISO (security programme).</p>
+        <ul class="terms"><li>governance</li><li>management</li><li>COBIT EDM</li><li>APO</li><li>BAI</li><li>DSS</li><li>MEA</li><li>risk appetite</li><li>risk tolerance</li><li>risk-averse</li><li>top-down</li><li>CISO</li></ul>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>When an application team asks for an "any-any" firewall exception, the engineer's job is not to say yes or no alone. Document the risk, propose a narrower rule, and send the decision to the <strong>risk owner</strong> who can accept it. That is management working within the appetite governance set, and it is the habit a senior role is hired for.</div>
+    </section>
+
+    <!-- 6 -->
+    <section class="card" id="defense">
+        <h2>Defense in depth and control types</h2>
+        <p>No single control is enough. <strong>Defense in depth</strong> layers different kinds of control so one failure doesn't expose the asset. Controls fall into three groups: <strong>administrative</strong> (policies, training, background checks), <strong>physical</strong> (locks, badges, guards, CCTV) and <strong>technical</strong> (firewalls, IDS/IPS, encryption, MFA).</p>
+        <svg class="diagram" viewBox="0 0 480 320" role="img" aria-labelledby="did-t">
+            <title id="did-t">Defense in depth: layers around the data</title>
+            <rect x="10" y="10" width="460" height="300" rx="22" class="sub"/>
+            <text x="30" y="38" font-size="14" font-weight="700" class="ink">Administrative</text>
+            <text x="30" y="56" font-size="12.5" class="quiet">policy · training · background checks</text>
+            <rect x="50" y="72" width="380" height="226" rx="18" class="card-bg"/>
+            <text x="70" y="98" font-size="14" font-weight="700" class="ink">Physical</text>
+            <text x="70" y="116" font-size="12.5" class="quiet">badges · locked racks · CCTV</text>
+            <rect x="90" y="132" width="300" height="154" rx="16" class="pribg"/>
+            <text x="110" y="158" font-size="14" font-weight="700" class="pri">Technical</text>
+            <text x="110" y="176" font-size="12.5" class="quiet">firewall · IPS · MFA · encryption</text>
+            <rect x="160" y="196" width="160" height="72" rx="14" class="pri"/>
+            <text x="240" y="230" text-anchor="middle" font-size="15" font-weight="700" class="white">Data</text>
+            <text x="240" y="250" text-anchor="middle" font-size="12" class="white">the asset</text>
+        </svg>
+        <p class="caption">An attacker has to beat every layer; you only need one to hold.</p>
+        <ul class="terms"><li>defense in depth</li><li>administrative</li><li>physical</li><li>technical</li></ul>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>A data centre switch is protected by the acceptable-use and change policies (administrative), the badge-controlled cage and locked rack (physical), and SSH-only management on an out-of-band VLAN with AAA and ACLs (technical). If any one layer slips, such as a contractor left alone in the cage, the others still stand.</div>
+    </section>
+
+    <!-- 7 -->
+    <section class="card" id="frameworks">
+        <h2>Frameworks and standards</h2>
+        <p>Frameworks give a common structure so you don't design a security programme from scratch. Know what each one is <em>for</em>; the exam asks which fits a situation.</p>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Name</th><th>What it is for</th></tr></thead>
+            <tbody>
+                <tr><td><strong>ISO/IEC 27001</strong></td><td>Requirements for an information security management system (ISMS). Certifiable. Runs on Plan-Do-Check-Act.</td></tr>
+                <tr><td><strong>ISO/IEC 27002</strong></td><td>Guidance on controls. 2022 edition: 93 controls in 4 themes (organisational, people, physical, technological).</td></tr>
+                <tr><td><strong>ISO/IEC 27004 / 27005</strong></td><td>27004: measuring the ISMS (metrics). 27005: information security risk management.</td></tr>
+                <tr><td><strong>ISO 27799</strong></td><td>Applying 27002 to health information (PHI).</td></tr>
+                <tr><td><strong>COBIT</strong></td><td>Governance and management of enterprise IT (ISACA).</td></tr>
+                <tr><td><strong>COSO</strong></td><td>Internal control for the whole organisation, especially financial reporting.</td></tr>
+                <tr><td><strong>ITIL</strong></td><td>IT service management: incident, problem, change, service levels.</td></tr>
+                <tr><td><strong>OCTAVE</strong></td><td>Self-directed risk assessment run by the organisation's own team.</td></tr>
+                <tr><td><strong>FRAP</strong></td><td>Facilitated Risk Analysis Process: a quick, qualitative review of one system or unit at a time by an internal panel.</td></tr>
+                <tr><td><strong>PCI DSS</strong></td><td>Card-data security rules set by the card brands through the PCI Security Standards Council. Binding by contract, not by law.</td></tr>
+            </tbody>
+        </table></div>
+        <ul class="terms"><li>ISMS</li><li>PDCA</li><li>ISO 27001</li><li>ISO 27002</li><li>COBIT</li><li>COSO</li><li>ITIL</li><li>OCTAVE</li><li>FRAP</li><li>PCI DSS</li></ul>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>PCI DSS is where network engineers meet frameworks first: segmenting the cardholder data environment so fewer systems are in scope, and reviewing firewall and router rule sets on a schedule (at least every six months in PCI DSS v4.0). ITIL change management is the reason your 2 a.m. maintenance window needs an approved change ticket and a rollback plan.</div>
+        <div class="callout warn"><strong>Exam trap</strong>You get <strong>certified</strong> against ISO 27001, not 27002. COBIT is about IT goals; COSO is about the whole organisation.</div>
+        <div class="refs"><h4><i class="fas fa-book-open"></i> Sources</h4><ul>
+            <li><a href="https://www.iso.org/standard/27001" target="_blank" rel="noopener">ISO/IEC 27001</a> <span class="v">ISO</span></li>
+            <li><a href="https://www.pcisecuritystandards.org/" target="_blank" rel="noopener">PCI Security Standards Council</a> <span class="v">PCI SSC</span></li>
+        </ul></div>
+    </section>
+
+    <!-- 8 -->
+    <section class="card" id="law">
+        <h2>Types of law</h2>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Type</th><th>Purpose</th><th>Burden of proof / example</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Criminal</strong></td><td>Punish and deter; prison is possible</td><td>Beyond a reasonable doubt</td></tr>
+                <tr><td><strong>Civil (tort)</strong></td><td>Compensate the victim; money, not prison</td><td>Preponderance of the evidence (more likely than not)</td></tr>
+                <tr><td><strong>Administrative (regulatory)</strong></td><td>Rules made by government agencies</td><td>HIPAA (health), FDA, FAA</td></tr>
+                <tr><td><strong>Private regulation</strong></td><td>Rules you accept by contract</td><td>PCI DSS</td></tr>
+                <tr><td><strong>Customary / religious</strong></td><td>Law based on tradition or religious texts</td><td>Seen in some countries alongside civil law</td></tr>
+            </tbody>
+        </table></div>
+        <ul class="terms"><li>criminal law</li><li>civil law</li><li>tort</li><li>administrative law</li><li>beyond reasonable doubt</li><li>preponderance of evidence</li></ul>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>The same incident can lead to all three: a criminal case against the attacker, a civil suit from customers, and a regulator's fine. That is why the first hours of an incident are about preserving evidence and involving legal, not just about restoring service.</div>
+    </section>
+
+    <!-- 9 -->
+    <section class="card" id="care">
+        <h2>Due diligence, due care and negligence</h2>
+        <div class="flow" role="list">
+            <div class="step" role="listitem"><b>Due diligence</b>Research and plan: assess the risk, check the vendor, read the standard.</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Due care</b>Act as a prudent person would: apply the controls, patch, monitor.</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Negligence</b>What a court calls it when due care was missing and harm followed.</div>
+        </div>
+        <p>An easy way to hold it: diligence is <strong>thinking</strong> about it, care is <strong>doing</strong> it. The <strong>prudent person rule</strong> asks what a reasonable professional in the same position would have done.</p>
+        <ul class="terms"><li>due diligence</li><li>due care</li><li>prudent person</li><li>negligence</li></ul>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Reading a vendor's security advisory, scanning for affected devices and planning the upgrade is due diligence. Actually upgrading the firewalls within your patch policy is due care. Knowing about a critical VPN vulnerability and leaving it unpatched for months is the kind of gap that gets called negligence after a breach.</div>
+    </section>
+
+    <!-- 10 -->
+    <section class="card" id="evidence">
+        <h2>Evidence and investigations</h2>
+        <h3>Kinds of evidence</h3>
+        <ul>
+            <li><strong>Real</strong>: a physical object, such as the hard disk itself (not the data on it).</li>
+            <li><strong>Direct</strong>: testimony from what a witness saw or heard.</li>
+            <li><strong>Circumstantial</strong>: points to a fact indirectly.</li>
+            <li><strong>Corroborative</strong>: supports other evidence; weak on its own.</li>
+            <li><strong>Hearsay</strong>: second-hand. Computer logs are technically hearsay, but in US courts the <strong>business records exception</strong> (Federal Rules of Evidence 803(6)) lets them in when created in the normal course of business.</li>
+            <li><strong>Best evidence rule</strong>: courts prefer the original; a copy is <strong>secondary evidence</strong>.</li>
+        </ul>
+        <h3>Chain of custody</h3>
+        <p>Record who handled the evidence, when, what was done and where it was stored, from collection to court. Prove integrity by hashing the original and working only on verified copies.</p>
+        <div class="flow" role="list">
+            <div class="step" role="listitem"><b>Collect</b>Label, photograph, log who and when.</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Image and hash</b>Bit-for-bit copy; hash original and copy.</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Analyse the copy</b>Never the original.</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Store and present</b>Sealed, logged, every hand-off signed.</div>
+        </div>
+        <h3>Search, monitoring and honeypots</h3>
+        <p>In the US, the <strong>Fourth Amendment</strong> limits searches by government; <strong>exigent circumstances</strong> allow seizure without a warrant when evidence is about to be destroyed. Employers should give clear <strong>monitoring notice</strong> (login banners, signed policies). <strong>Enticement</strong> lures someone already intent on attacking, such as a honeypot, and is legal. <strong>Entrapment</strong> persuades someone to commit a crime they had no intent to commit, and is illegal.</p>
+        <ul class="terms"><li>real evidence</li><li>direct</li><li>circumstantial</li><li>corroborative</li><li>hearsay</li><li>business records exception</li><li>best evidence</li><li>secondary evidence</li><li>chain of custody</li><li>exigent circumstances</li><li>enticement</li><li>entrapment</li></ul>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Logs only stand up if they are trustworthy: sync every device to NTP so timestamps line up, send syslog to a central collector the device admins can't edit, and keep retention long enough to cover the investigation. A login banner on every router and switch is the monitoring notice. When you capture packets for an incident, record who took the capture, where and when, and hash the pcap file.</div>
+    </section>
+
+    <!-- 11 -->
+    <section class="card" id="ip">
+        <h2>Intellectual property</h2>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Type</th><th>Protects</th><th>How long (US)</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Copyright</strong></td><td>Expression of an idea: code, books, music. Automatic on creation.</td><td>Author's life + 70 years; works made for hire 95 years from publication (or 120 from creation, whichever ends first)</td></tr>
+                <tr><td><strong>Trademark</strong></td><td>Names, logos, slogans that identify a brand</td><td>10 years, renewable while in use</td></tr>
+                <tr><td><strong>Patent</strong></td><td>Inventions that are novel, useful and non-obvious. Must be disclosed.</td><td>20 years from filing</td></tr>
+                <tr><td><strong>Trade secret</strong></td><td>Valuable information kept secret, such as a recipe or algorithm</td><td>As long as it stays secret (protect it with NDAs and controls)</td></tr>
+            </tbody>
+        </table></div>
+        <p>Attacks on IP include <strong>software piracy</strong>, <strong>counterfeiting</strong>, <strong>cybersquatting</strong> (registering a domain that matches someone else's brand to profit from it) and <strong>typosquatting</strong> (registering misspellings of a real domain).</p>
+        <ul class="terms"><li>copyright</li><li>trademark</li><li>patent</li><li>trade secret</li><li>piracy</li><li>cybersquatting</li><li>typosquatting</li></ul>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Network OS images and feature licences are copyrighted software: running unlicensed images or sharing them between sites is piracy, and audits find it. On the defensive side, watch for typosquatted domains in DNS and proxy logs; they are a common phishing source.</div>
+    </section>
+
+    <!-- 12 -->
+    <section class="card" id="privacy">
+        <h2>Privacy laws and GDPR</h2>
+        <p><strong>PII</strong> is information that identifies a person. <strong>PHI</strong> is health information linked to a person, protected in the US by <strong>HIPAA</strong>.</p>
+        <h3>US laws to recognise</h3>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Law</th><th>Covers</th></tr></thead>
+            <tbody>
+                <tr><td><strong>HIPAA</strong></td><td>Health information held by providers, insurers and their business associates</td></tr>
+                <tr><td><strong>GLBA</strong></td><td>Customer financial information at financial institutions</td></tr>
+                <tr><td><strong>SOX</strong></td><td>Accuracy of public companies' financial reporting and the controls behind it</td></tr>
+                <tr><td><strong>CFAA</strong> (18 U.S.C. 1030)</td><td>Unauthorised access to protected computers: the main US anti-hacking law</td></tr>
+                <tr><td><strong>ECPA</strong></td><td>Interception of electronic communications</td></tr>
+                <tr><td><strong>USA PATRIOT Act</strong></td><td>Widened government surveillance powers after 2001</td></tr>
+                <tr><td>State breach laws</td><td>Every US state requires notifying affected people after certain breaches</td></tr>
+            </tbody>
+        </table></div>
+        <h3>GDPR</h3>
+        <p>The EU's <strong>General Data Protection Regulation</strong> applies to organisations anywhere that offer goods or services to people in the EU or monitor their behaviour. Key points:</p>
+        <ul>
+            <li>Rights of the data subject: access, correction, <strong>erasure</strong> ("right to be forgotten"), <strong>data portability</strong>, objection.</li>
+            <li><strong>Privacy by design and by default</strong>.</li>
+            <li>A <strong>Data Protection Officer (DPO)</strong> for organisations that process sensitive data at scale or monitor people systematically.</li>
+            <li>Breach notice to the supervisory authority within <strong>72 hours</strong> of becoming aware, where feasible.</li>
+            <li>Fines up to <strong>€20 million or 4%</strong> of worldwide annual turnover, whichever is higher.</li>
+        </ul>
+        <h3>EU–US data transfers</h3>
+        <p><strong>Safe Harbor</strong> was struck down in 2015 and <strong>Privacy Shield</strong> in 2020 (the Schrems rulings). Since 2023 the <strong>EU–US Data Privacy Framework</strong> is the transfer mechanism for certified US companies. GDPR replaced the older <strong>EU Data Protection Directive</strong> (95/46/EC) in 2018.</p>
+        <h3>Other international points</h3>
+        <p>The <strong>OECD privacy guidelines</strong> set eight principles: collection limitation, data quality, purpose specification, use limitation, security safeguards, openness, individual participation and accountability. The <strong>Wassenaar Arrangement</strong> controls exports of dual-use goods, and strong cryptography is on that list.</p>
+        <ul class="terms"><li>PII</li><li>PHI</li><li>HIPAA</li><li>GLBA</li><li>SOX</li><li>CFAA</li><li>ECPA</li><li>GDPR</li><li>DPO</li><li>right to erasure</li><li>72 hours</li><li>Data Privacy Framework</li><li>OECD</li><li>Wassenaar</li></ul>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Packet captures, NetFlow, proxy and VPN logs all contain personal data: IP addresses, usernames, sometimes full payloads. Treat pcaps like sensitive files, keep them only as long as the investigation needs, and restrict who can open them. If your company serves EU customers, a breach clock of 72 hours means the network team must be able to say quickly what was reached and when.</div>
+        <div class="refs"><h4><i class="fas fa-book-open"></i> Sources</h4><ul>
+            <li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">GDPR, Regulation (EU) 2016/679</a> <span class="v">EUR-Lex</span></li>
+            <li><a href="https://www.law.cornell.edu/uscode/text/18/1030" target="_blank" rel="noopener">18 U.S.C. 1030 (CFAA)</a> <span class="v">Cornell LII</span></li>
+        </ul></div>
+    </section>
+
+    <!-- 13 -->
+    <section class="card" id="thirdparty">
+        <h2>Third parties, acquisitions and divestitures</h2>
+        <p>Outsourcing moves the work, not the accountability. Build security into <strong>procurement</strong>: requirements in the contract, an <strong>SLA</strong> with measurable targets, a <strong>right to audit</strong> (or to pen test), and independent <strong>attestation</strong> such as ISO 27001 certification, SOC 2 reports or a PCI DSS attestation of compliance.</p>
+        <p><strong>Acquisitions</strong> bring in unknown networks, accounts and risks: assess before connecting. <strong>Divestitures</strong> need clean separation: remove access, split data, and recover assets.</p>
+        <ul class="terms"><li>procurement</li><li>SLA</li><li>right to audit</li><li>attestation</li><li>SOC 2</li><li>acquisition</li><li>divestiture</li></ul>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Give a managed service provider remote access through a jump host with MFA, session logging and time-limited accounts, never a standing site-to-site tunnel into the core. After an acquisition, connect the new company through a firewall zone with tight rules until its network has been assessed, rather than merging routing tables on day one.</div>
+    </section>
+
+    <!-- 14 -->
+    <section class="card" id="ethics">
+        <h2>ISC2 Code of Ethics</h2>
+        <p>Every CISSP agrees to the ISC2 Code of Ethics. The <strong>preamble</strong> asks members to hold the highest ethical standards. The four <strong>canons</strong> come in priority order; when two conflict, the earlier one wins.</p>
+        <div class="flow" role="list">
+            <div class="step" role="listitem"><b>1. Society</b>Protect society, the common good, public trust and the infrastructure.</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>2. Act honourably</b>Honestly, justly, responsibly and legally.</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>3. Principals</b>Give diligent, competent service to employers and clients.</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>4. Profession</b>Advance and protect the profession.</div>
+        </div>
+        <p>Other codes you may see named: the <strong>Computer Ethics Institute's Ten Commandments of Computer Ethics</strong> and the Internet Architecture Board's <strong>RFC 1087</strong>, "Ethics and the Internet".</p>
+        <ul class="terms"><li>preamble</li><li>four canons</li><li>Ten Commandments of Computer Ethics</li><li>RFC 1087</li></ul>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Admin access lets you read traffic and mailboxes; using it out of curiosity breaks canon 2. If you find a misconfiguration exposing customer data, report it through the right channel even if it is embarrassing for your team: that serves society and your principals at once.</div>
+        <div class="refs"><h4><i class="fas fa-book-open"></i> Sources</h4><ul>
+            <li><a href="https://www.isc2.org/ethics" target="_blank" rel="noopener">ISC2 Code of Ethics</a> <span class="v">ISC2</span></li>
+        </ul></div>
+    </section>
+
+    <!-- 15 -->
+    <section class="card" id="test">
+        <h2>Self-test</h2>
+        <p>Scenario questions in the exam's style. Tap a question to reveal the answer.</p>
+        <div class="test-actions">
+            <button class="btn" id="show-all" type="button"><i class="fas fa-eye"></i> Show all</button>
+            <button class="btn" id="hide-all" type="button"><i class="fas fa-eye-slash"></i> Hide all</button>
+        </div>
+        <div id="quiz">
+            <details class="q"><summary><span class="n">1</span>Ransomware encrypts a file server. Nothing was copied out. Which part of the CIA triad is mainly affected?</summary><p>Availability: the data is still there but can't be used. (Integrity is also touched, since the files were changed.)</p></details>
+            <details class="q"><summary><span class="n">2</span>Which DAD element is the opposite of integrity?</summary><p>Alteration.</p></details>
+            <details class="q"><summary><span class="n">3</span>A VPN asks for a password and then a PIN. Is that multi-factor authentication?</summary><p>No. Both are something you know (Type 1). MFA needs different types.</p></details>
+            <details class="q"><summary><span class="n">4</span>Which gives non-repudiation: an HMAC with a shared key or a digital signature?</summary><p>A digital signature. Only the signer holds the private key; with an HMAC either party could have produced the value.</p></details>
+            <details class="q"><summary><span class="n">5</span>What is the difference between identification and authentication?</summary><p>Identification is claiming an identity (a username). Authentication is proving the claim (password, token, biometric).</p></details>
+            <details class="q"><summary><span class="n">6</span>A senior engineer holds a top-level clearance but isn't on Project X. Which principle stops them reading Project X files?</summary><p>Need to know.</p></details>
+            <details class="q"><summary><span class="n">7</span>Your firewall policy permits traffic by rules applied equally to everyone. Which access control model is that?</summary><p>Rule-based access control.</p></details>
+            <details class="q"><summary><span class="n">8</span>Who is ultimately accountable for security in an organisation?</summary><p>Senior management and the board. They can delegate tasks, not accountability.</p></details>
+            <details class="q"><summary><span class="n">9</span>What is the difference between risk appetite and risk tolerance?</summary><p>Appetite is how much risk the organisation is willing to accept overall, set by governance. Tolerance is the acceptable variation around that appetite.</p></details>
+            <details class="q"><summary><span class="n">10</span>Evaluate, Direct and Monitor belong to governance or to management in COBIT?</summary><p>Governance. Management is Plan, Build, Run and Monitor (APO, BAI, DSS, MEA).</p></details>
+            <details class="q"><summary><span class="n">11</span>Your company wants a certificate to show customers its ISMS is sound. Which standard?</summary><p>ISO/IEC 27001. ISO 27002 is guidance and is not certifiable.</p></details>
+            <details class="q"><summary><span class="n">12</span>How many controls and themes does ISO 27002:2022 have?</summary><p>93 controls in 4 themes: organisational, people, physical and technological.</p></details>
+            <details class="q"><summary><span class="n">13</span>Is PCI DSS a law?</summary><p>No. It is a contractual standard from the card brands (private regulation). Breaking it leads to fines or loss of card processing, not prosecution.</p></details>
+            <details class="q"><summary><span class="n">14</span>Which framework covers internal control for the whole organisation rather than IT?</summary><p>COSO. COBIT is focused on IT.</p></details>
+            <details class="q"><summary><span class="n">15</span>What standard of proof applies in a civil case? In a criminal case?</summary><p>Civil: preponderance of the evidence. Criminal: beyond a reasonable doubt.</p></details>
+            <details class="q"><summary><span class="n">16</span>Before signing with a SOC provider you review its certifications and test reports. Due diligence or due care?</summary><p>Due diligence (research before acting). Enforcing the contract's controls afterwards is due care.</p></details>
+            <details class="q"><summary><span class="n">17</span>Firewall logs are offered in court. What kind of evidence are they and how are they usually admitted?</summary><p>Hearsay, usually admitted under the business records exception because they are created in the normal course of business.</p></details>
+            <details class="q"><summary><span class="n">18</span>You seize a laptop for an investigation. What do you do before analysing it?</summary><p>Record the chain of custody, create a forensic image, hash both original and image, and analyse only the copy.</p></details>
+            <details class="q"><summary><span class="n">19</span>A publicly reachable honeypot records an attacker breaking in. Entrapment or enticement?</summary><p>Enticement, which is legal. Entrapment would mean persuading someone to commit a crime they didn't intend.</p></details>
+            <details class="q"><summary><span class="n">20</span>Your team built a routing algorithm it never wants disclosed. Which protection fits?</summary><p>Trade secret. A patent requires public disclosure and expires after 20 years.</p></details>
+            <details class="q"><summary><span class="n">21</span>How long does a patent last? A copyright for an individual author?</summary><p>Patent: 20 years from filing. Copyright: the author's life plus 70 years.</p></details>
+            <details class="q"><summary><span class="n">22</span>Under GDPR, how quickly must a controller tell the supervisory authority about a qualifying breach?</summary><p>Within 72 hours of becoming aware of it, where feasible.</p></details>
+            <details class="q"><summary><span class="n">23</span>A company in India sells online to customers in Germany. Does GDPR apply?</summary><p>Yes. GDPR applies to organisations outside the EU that offer goods or services to people in the EU or monitor their behaviour there.</p></details>
+            <details class="q"><summary><span class="n">24</span>What replaced the EU–US Privacy Shield?</summary><p>The EU–US Data Privacy Framework (2023). Privacy Shield was struck down in 2020; Safe Harbor before it in 2015.</p></details>
+            <details class="q"><summary><span class="n">25</span>Your manager asks you to keep quiet about a flaw that puts public safety at risk. Which canon decides?</summary><p>Canon 1, protect society, which outranks duty to your principals (canon 3).</p></details>
+            <details class="q"><summary><span class="n">26</span>A cloud provider won't allow your auditors on site. What gives you assurance about its controls?</summary><p>An independent attestation such as a SOC 2 Type II report or ISO 27001 certificate, backed by contract terms (SLA and security requirements).</p></details>
+        </div>
+    </section>
+
+    <nav class="part-nav no-print" aria-label="Other domains">
+        <a class="next" href="index.html"><div class="lbl">Next →</div><div class="ttl">Domain 2: Asset Security (coming soon). See all CISSP notes</div></a>
+    </nav>
+
+    <div class="guide-end">
+        <a href="index.html" class="btn btn-ghost"><i class="fas fa-arrow-left"></i> All CISSP notes</a>
+        <a href="#" class="btn btn-ghost" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><i class="fas fa-arrow-up"></i> Back to top</a>
+    </div>
+
+</main>
+
+<!-- ══ FOOTER ════════════════════════════ -->
+<footer>
+    <div class="container footer-inner">
+        <span class="footer-copy">© <span data-year>2026</span> Gowtham Saminathan. CISSP is a registered mark of ISC2; these are personal study notes, not ISC2 material.</span>
+        <div class="footer-socials">
+            <a href="mailto:mail@gowthams.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            <a href="https://linkedin.com/in/gowthamsaminathan" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/GowthamSaminathan" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        </div>
+    </div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+<script>
+{
+    const qs = document.querySelectorAll('#quiz details');
+    document.getElementById('show-all').addEventListener('click', () => qs.forEach(d => d.open = true));
+    document.getElementById('hide-all').addEventListener('click', () => qs.forEach(d => d.open = false));
+    document.getElementById('print-btn').addEventListener('click', () => {
+        const was = Array.from(qs).map(d => d.open);
+        qs.forEach(d => d.open = true);
+        window.print();
+        qs.forEach((d, i) => d.open = was[i]);
+    });
+}
+</script>
+</body>
+</html>

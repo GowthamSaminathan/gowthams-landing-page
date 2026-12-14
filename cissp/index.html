@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CISSP Study Notes — Gowtham Saminathan</title>
+    <meta name="claude:search" content="Landing page for a set of CISSP study notes: the eight exam domains as cards with their exam weights, a searchable A to Z index of key terms that jumps to the right section, exam facts at a glance, and why practical experience matters. Styled like a technical notes site with a light and dark theme.">
+    <meta name="description" content="CISSP study notes for network and security engineers: all eight domains, a searchable term index, practical notes and self-tests.">
+    <link rel="canonical" href="https://gowthams.com/cissp/">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Gowtham Saminathan">
+    <meta property="og:title" content="CISSP Study Notes">
+    <meta property="og:description" content="All eight CISSP domains with practical notes, a searchable term index and self-tests.">
+    <meta property="og:url" content="https://gowthams.com/cissp/">
+    <meta property="og:image" content="https://gowthams.com/assets/img/og-cissp.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://gowthams.com/assets/img/og-cissp.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/site.css">
+    <style>
+        html { scroll-padding-top:calc(var(--nav-h) + 1rem); }
+        h1 { font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,2.8rem); line-height:1.15; color:var(--text); }
+        h2 { font-family:'Playfair Display',serif; font-size:clamp(1.4rem,2.5vw,1.75rem); line-height:1.2; margin-bottom:.8rem; }
+        p { margin-bottom:.75rem; font-size:.92rem; }
+        strong { color:var(--text); font-weight:600; }
+        .container { max-width:1080px; margin:0 auto; padding:0 2rem; }
+        .page-header { padding:calc(var(--nav-h) + 3rem) 0 2rem; }
+        .page-header h1 { margin-bottom:.6rem; }
+        .page-header p { max-width:660px; }
+        .crumbs { font-size:.8rem; color:var(--text-dim); margin-bottom:1.2rem; display:flex; gap:.45rem; flex-wrap:wrap; }
+        .crumbs a { color:var(--primary); font-weight:500; }
+        [data-theme="dark"] .crumbs a, [data-theme="dark"] .index-list a, [data-theme="dark"] .jump a { color:#a5b4fc; }
+        .card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--r-lg); padding:1.9rem 1.8rem; margin-bottom:1.6rem; }
+        main.container { padding-bottom:5rem; }
+        .jump { display:flex; flex-wrap:wrap; gap:.45rem; margin-top:1.3rem; }
+        .jump a { font-size:.78rem; font-weight:600; padding:.38rem .85rem; border-radius:999px; background:var(--bg-card); border:1px solid var(--border); color:var(--primary); }
+        .jump a:hover { border-color:var(--primary); }
+
+        /* Progress strip */
+        .strip { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:.35rem; margin-top:1.4rem; max-width:660px; }
+        .strip span { height:10px; border-radius:999px; background:var(--border); }
+        .strip span.done { background:var(--primary); }
+        .strip-lbl { font-size:.78rem; color:var(--text-dim); margin-top:.45rem; }
+
+        /* Draft */
+        .draft { border:2px dashed var(--amber); background:var(--amber-bg); }
+        .draft .flag { display:inline-flex; align-items:center; gap:.4rem; font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); margin-bottom:.6rem; }
+
+        /* Why practical */
+        .why { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.2rem; }
+        .why div { border-top:3px solid var(--primary); padding-top:.8rem; }
+        .why h3 { font-size:.98rem; font-weight:700; margin-bottom:.35rem; }
+        .why p { font-size:.86rem; margin:0; }
+
+        /* Facts */
+        .facts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
+        .facts div { background:var(--bg-subtle); border:1px solid var(--border); border-radius:var(--r); padding:1rem; }
+        .facts b { display:block; font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--primary); line-height:1.1; }
+        [data-theme="dark"] .facts b { color:#a5b4fc; }
+        .facts span { font-size:.8rem; color:var(--text-muted); }
+
+        /* Domains */
+        .domains { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+        .dom { display:flex; flex-direction:column; gap:.45rem; padding:1.3rem 1.4rem; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--r); }
+        a.dom { transition:transform .25s, box-shadow .25s, border-color .25s; }
+        a.dom:hover { transform:translateY(-3px); box-shadow:var(--shadow-md); border-color:rgba(79,70,229,.35); }
+        .dom .top { display:flex; justify-content:space-between; gap:.6rem; font-size:.74rem; color:var(--text-dim); font-weight:600; }
+        .dom .t { font-size:1rem; font-weight:700; color:var(--text); line-height:1.35; }
+        .dom .d { font-size:.84rem; color:var(--text-muted); }
+        .dom .bar { height:6px; border-radius:999px; background:var(--bg-subtle); overflow:hidden; }
+        .dom .bar i { display:block; height:100%; background:var(--primary); border-radius:999px; }
+        .dom.soon { opacity:.72; }
+        .dom .cta { font-size:.78rem; font-weight:700; color:var(--primary); }
+        .live { color:var(--green); }
+
+        /* Index */
+        .search { display:flex; align-items:center; gap:.55rem; background:var(--bg-card); border:1px solid var(--border); border-radius:10px; padding:.55rem .85rem; margin-bottom:1.1rem; }
+        .search i { color:var(--text-dim); font-size:.85rem; }
+        .search input { flex:1; border:none; outline:none; background:transparent; font:inherit; font-size:1rem; color:var(--text); min-height:32px; }
+        .search:focus-within { border-color:var(--primary); }
+        .index-list { columns:3; column-gap:2rem; list-style:none; margin:0; padding:0; }
+        .index-list li { break-inside:avoid; font-size:.88rem; padding:.22rem 0; color:var(--text-muted); }
+        .index-list a { color:var(--primary); font-weight:500; }
+        .index-list a:hover { text-decoration:underline; }
+        .index-list .dn { font-size:.7rem; color:var(--text-dim); margin-left:.3rem; }
+        .index-list .letter { font-family:'Playfair Display',serif; font-weight:700; font-size:1.05rem; color:var(--text); padding-top:.6rem; }
+        .empty { display:none; padding:1rem; text-align:center; border:1px dashed var(--border); border-radius:var(--r); }
+        .empty.show { display:block; }
+        .small { font-size:.78rem; color:var(--text-dim); }
+
+        @media (max-width:860px) { .facts { grid-template-columns:repeat(2,minmax(0,1fr)); } .why { grid-template-columns:1fr; } .index-list { columns:2; } }
+        @media (max-width:680px) { .container { padding:0 1.1rem; } .card { padding:1.4rem 1.15rem; } .domains { grid-template-columns:1fr; } .index-list { columns:1; } }
+    </style>
+</head>
+<body data-theme="light">
+
+<nav id="navbar">
+    <div class="container nav-inner">
+        <a href="../index.html" class="nav-logo">Gowtham Saminathan</a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#projects">Projects</a></li>
+            <li><a href="../notes.html" class="active">Notes</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><i class="fas fa-moon" id="theme-icon"></i></button>
+            <button class="icon-btn hamburger" id="hamburger" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+        </div>
+    </div>
+</nav>
+<div id="mobile-nav">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#projects">Projects</a>
+    <a href="../notes.html">Notes</a>
+    <a href="../index.html#contact">Contact</a>
+</div>
+
+<header class="page-header">
+    <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>›</span><a href="../notes.html">Notes</a><span>›</span><span>CISSP</span></nav>
+        <div class="eyebrow">Study Notes · CISSP</div>
+        <h1>CISSP Study Notes</h1>
+        <p>My notes for the ISC2 CISSP exam, one page per domain, written up as I study. Each page has key facts to memorise, simple diagrams, an <strong>In practice</strong> note for every topic from the point of view of a network and security engineer, and a self-test with answers you can reveal.</p>
+        <div class="strip" aria-label="1 of 8 domains published"><span class="done"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="strip-lbl">1 of 8 domains published · updated 14 Dec 2026</div>
+        <nav class="jump" aria-label="On this page">
+            <a href="#domains">Domains</a><a href="#index">A–Z term index</a><a href="#practical">Why practical matters</a><a href="#exam">Exam at a glance</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="card" id="domains">
+        <h2>The eight domains</h2>
+        <p>Weights are each domain's share of the exam in the ISC2 outline in force since April 2024.</p>
+        <div class="domains" id="dom-list">
+            <a class="dom" href="domain-1-security-and-risk-management.html">
+                <div class="top"><span>Domain 1 · 16%</span><span class="live">Published</span></div>
+                <div class="t">Security and Risk Management</div>
+                <div class="d">CIA, IAAA, governance, frameworks, law, evidence, IP, privacy and GDPR, third parties, ethics. 26-question self-test.</div>
+                <div class="bar"><i style="width:100%"></i></div>
+                <span class="cta">Read the notes <i class="fas fa-arrow-right fa-xs"></i></span>
+            </a>
+            <div class="dom soon"><div class="top"><span>Domain 2 · 10%</span><span>Coming soon</span></div><div class="t">Asset Security</div><div class="d">Classification, ownership, data lifecycle, retention and handling.</div><div class="bar"><i style="width:62.5%"></i></div></div>
+            <div class="dom soon"><div class="top"><span>Domain 3 · 13%</span><span>Coming soon</span></div><div class="t">Security Architecture and Engineering</div><div class="d">Security models, secure design, cryptography and PKI, physical security.</div><div class="bar"><i style="width:81.25%"></i></div></div>
+            <div class="dom soon"><div class="top"><span>Domain 4 · 13%</span><span>Coming soon</span></div><div class="t">Communication and Network Security</div><div class="d">Secure network design, protocols, network components and secure channels.</div><div class="bar"><i style="width:81.25%"></i></div></div>
+            <div class="dom soon"><div class="top"><span>Domain 5 · 13%</span><span>Coming soon</span></div><div class="t">Identity and Access Management (IAM)</div><div class="d">Identity lifecycle, federation, authentication and authorisation mechanisms.</div><div class="bar"><i style="width:81.25%"></i></div></div>
+            <div class="dom soon"><div class="top"><span>Domain 6 · 12%</span><span>Coming soon</span></div><div class="t">Security Assessment and Testing</div><div class="d">Audits, vulnerability scans, penetration tests, logs and metrics.</div><div class="bar"><i style="width:75%"></i></div></div>
+            <div class="dom soon"><div class="top"><span>Domain 7 · 13%</span><span>Coming soon</span></div><div class="t">Security Operations</div><div class="d">Investigations, incident response, monitoring, change management, BCP and DR.</div><div class="bar"><i style="width:81.25%"></i></div></div>
+            <div class="dom soon"><div class="top"><span>Domain 8 · 10%</span><span>Coming soon</span></div><div class="t">Software Development Security</div><div class="d">Secure SDLC, application weaknesses, code review and software supply chain.</div><div class="bar"><i style="width:62.5%"></i></div></div>
+        </div>
+    </section>
+
+    <section class="card" id="index">
+        <h2>A–Z term index</h2>
+        <p>Type a term to jump straight to where it is explained. The index grows as each domain is published.</p>
+        <label class="search">
+            <i class="fas fa-magnifying-glass"></i>
+            <input type="search" id="q" placeholder="Search terms, e.g. hearsay, GDPR, RBAC" aria-label="Search CISSP terms" autocomplete="off">
+        </label>
+        <ul class="index-list" id="terms">
+            <!-- To add terms: add [term, page#anchor, domain] rows to the TERMS list in the script at the bottom. -->
+        </ul>
+        <p class="empty" id="empty">No term matches that yet.</p>
+    </section>
+
+    <section class="card" id="practical">
+        <h2>Why practical matters</h2>
+        <div class="why">
+            <div><h3>The exam is scenarios</h3><p>Most questions describe a situation and ask what you should do first or what is best. Knowing how controls behave on a real network makes the right answer easier to spot.</p></div>
+            <div><h3>Terms stick to stories</h3><p>"Due care" is easier to remember as "actually patching the VPN" than as a definition. Each topic here has one concrete example for that reason.</p></div>
+            <div><h3>Senior roles ask "so what?"</h3><p>Interviewers for architect and manager roles want to hear how a concept changes a design, a policy or a risk decision, not the textbook line.</p></div>
+        </div>
+    </section>
+
+    <section class="card" id="exam">
+        <h2>Exam at a glance</h2>
+        <div class="facts">
+            <div><b>100–150</b><span>questions, adaptive (CAT) in English</span></div>
+            <div><b>3 hours</b><span>maximum time</span></div>
+            <div><b>700</b><span>out of 1000 to pass (scaled score)</span></div>
+            <div><b>5 years</b><span>paid work in 2+ domains to certify; a degree or approved credential can waive 1 year</span></div>
+        </div>
+        <p class="small" style="margin-top:1rem">Details change; check the <a href="https://www.isc2.org/certifications/cissp" target="_blank" rel="noopener" style="color:var(--primary);font-weight:500">official ISC2 CISSP page</a> before booking.</p>
+    </section>
+
+</main>
+
+<footer>
+    <div class="container footer-inner">
+        <span class="footer-copy">© <span data-year>2026</span> Gowtham Saminathan. CISSP is a registered mark of ISC2; these are personal study notes, not ISC2 material.</span>
+        <div class="footer-socials">
+            <a href="mailto:mail@gowthams.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            <a href="https://linkedin.com/in/gowthamsaminathan" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/GowthamSaminathan" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        </div>
+    </div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+<script>
+{
+    const D1 = 'domain-1-security-and-risk-management.html';
+    // [term, anchor on the page, domain number]
+    const TERMS = [
+        ['72-hour breach notice (GDPR)', D1 + '#privacy', 1], ['ABAC', D1 + '#iaaa', 1], ['Accountability', D1 + '#iaaa', 1],
+        ['Acquisitions and divestitures', D1 + '#thirdparty', 1], ['Administrative controls', D1 + '#defense', 1], ['Administrative law', D1 + '#law', 1],
+        ['Attestation (SOC 2, ISO)', D1 + '#thirdparty', 1], ['Authentication factor types', D1 + '#iaaa', 1], ['Authorization models', D1 + '#iaaa', 1],
+        ['Availability', D1 + '#cia', 1], ['Best evidence rule', D1 + '#evidence', 1], ['Business records exception', D1 + '#evidence', 1],
+        ['CFAA', D1 + '#privacy', 1], ['Chain of custody', D1 + '#evidence', 1], ['CIA triad', D1 + '#cia', 1],
+        ['Circumstantial evidence', D1 + '#evidence', 1], ['Civil law', D1 + '#law', 1], ['COBIT', D1 + '#governance', 1],
+        ['Code of Ethics (ISC2)', D1 + '#ethics', 1], ['Confidentiality', D1 + '#cia', 1], ['Copyright', D1 + '#ip', 1],
+        ['COSO', D1 + '#frameworks', 1], ['Criminal law', D1 + '#law', 1], ['Cryptanalysis', D1 + '#cia', 1],
+        ['Cybersquatting', D1 + '#ip', 1], ['DAC', D1 + '#iaaa', 1], ['DAD', D1 + '#cia', 1],
+        ['Data states (rest, motion, use)', D1 + '#cia', 1], ['Data Privacy Framework (EU–US)', D1 + '#privacy', 1], ['Defense in depth', D1 + '#defense', 1],
+        ['Digital signature', D1 + '#controls', 1], ['DPO', D1 + '#privacy', 1], ['Due care', D1 + '#care', 1],
+        ['Due diligence', D1 + '#care', 1], ['ECPA', D1 + '#privacy', 1], ['Enticement', D1 + '#evidence', 1],
+        ['Entrapment', D1 + '#evidence', 1], ['Exigent circumstances', D1 + '#evidence', 1], ['FRAP', D1 + '#frameworks', 1],
+        ['GDPR', D1 + '#privacy', 1], ['GLBA', D1 + '#privacy', 1], ['Governance vs management', D1 + '#governance', 1],
+        ['Hashing', D1 + '#controls', 1], ['Hearsay', D1 + '#evidence', 1], ['HIPAA', D1 + '#privacy', 1],
+        ['IAAA', D1 + '#iaaa', 1], ['Identification', D1 + '#iaaa', 1], ['Integrity', D1 + '#cia', 1],
+        ['ISO 27001', D1 + '#frameworks', 1], ['ISO 27002', D1 + '#frameworks', 1], ['ISO 27005', D1 + '#frameworks', 1],
+        ['ITIL', D1 + '#frameworks', 1], ['Least privilege', D1 + '#iaaa', 1], ['MAC', D1 + '#iaaa', 1],
+        ['MFA', D1 + '#iaaa', 1], ['Need to know', D1 + '#iaaa', 1], ['Negligence', D1 + '#care', 1],
+        ['Non-repudiation', D1 + '#iaaa', 1], ['OCTAVE', D1 + '#frameworks', 1], ['OECD privacy principles', D1 + '#privacy', 1],
+        ['Patent', D1 + '#ip', 1], ['PCI DSS', D1 + '#frameworks', 1], ['PHI', D1 + '#privacy', 1],
+        ['Physical controls', D1 + '#defense', 1], ['PII', D1 + '#privacy', 1], ['Preponderance of the evidence', D1 + '#law', 1],
+        ['Privacy Shield', D1 + '#privacy', 1], ['Prudent person rule', D1 + '#care', 1], ['RBAC', D1 + '#iaaa', 1],
+        ['RFC 1087', D1 + '#ethics', 1], ['Right to audit', D1 + '#thirdparty', 1], ['Risk appetite', D1 + '#governance', 1],
+        ['Risk tolerance', D1 + '#governance', 1], ['Rule-based access control', D1 + '#iaaa', 1], ['Safe Harbor', D1 + '#privacy', 1],
+        ['SLA', D1 + '#thirdparty', 1], ['SOX', D1 + '#privacy', 1], ['Steganography', D1 + '#cia', 1],
+        ['Subject and object', D1 + '#iaaa', 1], ['Technical controls', D1 + '#defense', 1], ['Top-down approach', D1 + '#governance', 1],
+        ['Trade secret', D1 + '#ip', 1], ['Trademark', D1 + '#ip', 1], ['Typosquatting', D1 + '#ip', 1],
+        ['Wassenaar Arrangement', D1 + '#privacy', 1]
+    ];
+    TERMS.sort((a, b) => a[0].localeCompare(b[0]));
+    const list = document.getElementById('terms');
+    const empty = document.getElementById('empty');
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const draw = q => {
+        q = q.trim().toLowerCase();
+        const rows = TERMS.filter(t => !q || t[0].toLowerCase().includes(q));
+        let last = '';
+        list.innerHTML = rows.map(t => {
+            const L = /[a-z]/i.test(t[0][0]) ? t[0][0].toUpperCase() : '#';
+            const head = (!q && L !== last) ? '<li class="letter">' + L + '</li>' : '';
+            last = L;
+            return head + '<li><a href="' + esc(t[1]) + '">' + esc(t[0]) + '</a><span class="dn">D' + t[2] + '</span></li>';
+        }).join('');
+        empty.classList.toggle('show', rows.length === 0);
+    };
+    draw('');
+    document.getElementById('q').addEventListener('input', e => draw(e.target.value));
+}
+</script>
+</body>
+</html>
