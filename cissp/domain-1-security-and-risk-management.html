@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CISSP Domain 1: Security and Risk Management — Gowtham Saminathan</title>
     <meta name="claude:search" content="CISSP Domain 1 study notes on security and risk management: CIA triad, IAAA, governance, frameworks, law, evidence, intellectual property, privacy and GDPR, third parties and ethics. Each topic has a practical note for network and security engineers, simple diagrams and a self-test with reveal answers. A study guide page in the style of a technical notes site.">
-    <meta name="description" content="CISSP Domain 1 study notes for beginners and experts: CIA, governance, policies, frameworks, risk management, threat modeling, law, investigations, privacy, supply chain, personnel security, business continuity, awareness and ethics, with memory hooks and a 46-question self-test.">
+    <meta name="description" content="CISSP Domain 1 study notes for beginners and experts: CIA, governance, policies, frameworks, risk management, threat modeling, law, investigations, privacy, supply chain, personnel security, business continuity, awareness and ethics, with memory hooks and a 56-question self-test.">
     <link rel="canonical" href="https://gowthams.com/cissp/domain-1-security-and-risk-management.html">
     <meta name="theme-color" content="#4f46e5">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Gowtham Saminathan">
     <meta property="og:title" content="CISSP Domain 1: Security and Risk Management">
-    <meta property="og:description" content="Every ISC2 Domain 1 objective explained in plain words first, then exam detail, with memory hooks, look-alike terms and a 46-question self-test.">
+    <meta property="og:description" content="Every ISC2 Domain 1 objective explained in plain words first, then exam detail, with memory hooks, look-alike terms and a 56-question self-test.">
     <meta property="og:url" content="https://gowthams.com/cissp/domain-1-security-and-risk-management.html">
     <meta property="og:image" content="https://gowthams.com/assets/img/og-cissp-d1.jpg">
     <meta property="og:image:width" content="1200">
@@ -157,6 +157,13 @@
             .page-header { padding-top:calc(var(--nav-h) + 1.8rem); }
             .lvl { font-size:.66rem; }
         }
+        .heat td, .heat th { text-align:center; }
+        .heat td.L { background: rgba(16,185,129,.18); }
+        .heat td.M { background: rgba(245,158,11,.22); }
+        .heat td.H { background: rgba(249,115,22,.30); }
+        .heat td.X { background: rgba(239,68,68,.35); font-weight:700; }
+        .heat td.mark { outline: 3px solid var(--primary, #4f46e5); outline-offset:-3px; }
+        .heat th.rowh { text-align:left; white-space:nowrap; }
     </style>
 </head>
 <body data-theme="light">
@@ -197,7 +204,7 @@
         <div class="version-note"><i class="fas fa-code-branch"></i><div><strong>Exam outline:</strong> written against the ISC2 CISSP outline in force since April 2024, where Domain 1 carries about <strong>16%</strong> of the exam. Laws and standards change, so each section links to the official source. Every ISC2 objective from 1.1 to 1.12 is covered (the grey label on each topic shows which). Dates and numbers were checked against primary sources in December 2026.</div></div>
         <div class="guide-actions">
             <span><i class="far fa-calendar"></i> Updated <time datetime="2026-12-14">14 Dec 2026</time></span>
-            <span><i class="far fa-clock"></i> 45 min read</span>
+            <span><i class="far fa-clock"></i> 55 min read</span>
             <button class="btn btn-ghost btn-sm" id="print-btn" type="button"><i class="fas fa-file-pdf"></i> Save as PDF</button>
         </div>
     </div>
@@ -244,7 +251,7 @@
             <div><span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span><p>The exact ISC2 terms, the look-alike terms the exam mixes up, numbers to memorise and the traps.</p></div>
             <div><span class="lvl p"><i class="fas fa-network-wired"></i> In practice</span><p>How the idea shows up in real network and security work.</p></div>
         </div>
-        <p style="margin-top:1rem">Each topic also has a yellow <strong>Memory hook</strong> (a short phrase or picture to remember it by), an <strong>Exam tip or trap</strong>, and ends with one <strong>Test yourself</strong> question. The full 46-question self-test is at the end.</p>
+        <p style="margin-top:1rem">Each topic also has a yellow <strong>Memory hook</strong> (a short phrase or picture to remember it by), an <strong>Exam tip or trap</strong>, and ends with one <strong>Test yourself</strong> question. The full 56-question self-test is at the end.</p>
         <p>The small grey label above each heading (for example <span class="ref">ISC2 1.9</span>) is the matching objective in the official exam outline, so you can check nothing is missing.</p>
     </section>
 
@@ -307,6 +314,13 @@
                 <tr><td><strong>Corrective</strong></td><td><strong>Recovery</strong></td><td>Corrective fixes the immediate issue. Recovery restores normal operations.</td></tr>
                 <tr><td><strong>Deterrent</strong></td><td><strong>Preventive</strong></td><td>Deterrent discourages (must be seen). Preventive physically or logically stops.</td></tr>
                 <tr><td><strong>Total risk</strong></td><td><strong>Residual risk</strong></td><td>Total = before controls. Residual = what is left after controls.</td></tr>
+                <tr><td><strong>Residual risk</strong></td><td><strong>Secondary risk</strong></td><td>Residual = the old risk left after controls. Secondary = a <em>new</em> risk the control itself creates.</td></tr>
+                <tr><td><strong>Risk acceptance</strong></td><td><strong>Risk rejection</strong></td><td>Acceptance = a documented decision by management. Rejection = ignoring it. Only acceptance is allowed.</td></tr>
+                <tr><td><strong>Qualitative</strong></td><td><strong>Quantitative</strong></td><td>Quali<em>ty</em> = words and ratings (high, low). Quanti<em>ty</em> = money and numbers (ALE).</td></tr>
+                <tr><td><strong>ALE</strong></td><td><strong>TCO</strong></td><td>ALE = what the <em>risk</em> costs per year. TCO = what the <em>control</em> costs over its life.</td></tr>
+                <tr><td><strong>Administrative</strong></td><td><strong>Directive</strong></td><td>Administrative = a category (how it's delivered: policy, training). Directive = a type (what it does: tells people what to do).</td></tr>
+                <tr><td><strong>Vision</strong></td><td><strong>Mission</strong></td><td>Vision = what we want to become. Mission = who we serve and why, today.</td></tr>
+                <tr><td><strong>Outsourcing</strong></td><td><strong>Offshoring</strong></td><td>Outsourcing = another company does the work. Offshoring = the work is done in another country (different laws).</td></tr>
                 <tr><td><strong>RTO</strong></td><td><strong>RPO</strong></td><td>RTO = <em>time</em> to restore. RPO = <em>data</em> you can lose.</td></tr>
                 <tr><td><strong>SLR</strong></td><td><strong>SLA</strong></td><td>SLR = what you require. SLA = what the provider signs.</td></tr>
                 <tr><td><strong>Enticement</strong></td><td><strong>Entrapment</strong></td><td>Enticement (honeypot) is legal. Entrapment (talking someone into a crime) is not.</td></tr>
@@ -455,6 +469,17 @@
         <p class="caption">COBIT 2019: governance is Evaluate, Direct, Monitor (EDM); management is Plan (APO), Build (BAI), Run (DSS), Monitor (MEA).</p>
         <h3>Alignment with the business</h3>
         <p>Security must support the organisation's <strong>mission, goals and objectives</strong>. Plans come in three horizons: <strong>strategic</strong> (about 3 to 5 years, long-term direction), <strong>tactical</strong> (about a year, projects that deliver the strategy) and <strong>operational</strong> (short-term, day-to-day tasks). Programmes work <strong>top-down</strong>: leadership sets policy and funds it; bottom-up efforts stall without authority.</p>
+        <h3 id="values">From values to daily work</h3>
+        <p>Strategy does not start with plans. It starts with what the organisation believes, and each layer turns the one above it into something more concrete:</p>
+        <div class="flow" role="list">
+            <div class="step" role="listitem"><b>Values</b>Ethics and beliefs: how we behave.</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Vision</b>What we want to become.</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Mission</b>Who we serve and why we exist.</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Strategic objectives</b>Goals, plans and their order.</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Actions and KPIs</b>Owners, resources, deadlines, measured results.</div>
+        </div>
+        <p>The three plan horizons map to three levels of people: <strong>governance</strong> (board, executives) owns the <strong>strategic plan</strong>, reviewed at least once a year; <strong>management</strong> owns the <strong>tactical plan</strong> (the year's projects, hiring, purchases and budgets); <strong>staff</strong> work to the <strong>operational plan</strong>, which is the most detailed and changes most often.</p>
+        <div class="callout hook"><strong><i class="fas fa-lightbulb"></i>Memory hook</strong><b>V</b>ision is where you're <b>V</b>iewing (the future). <b>M</b>ission is what you do every <b>M</b>orning. Plans shrink in time and grow in detail as they go down: 3 to 5 years, about 1 year, this week.</div>
         <h3>Organisational processes</h3>
         <p><strong>Governance committees</strong> (a security steering committee, the board's audit committee) give oversight. <strong>Acquisitions</strong> bring in unknown networks, accounts and risks, so assess before you connect. <strong>Divestitures</strong> need clean separation: remove access, split data, recover assets.</p>
         <h3>Roles and responsibilities</h3>
@@ -467,7 +492,7 @@
         </ul>
         <h3>Risk appetite and tolerance</h3>
         <p><strong>Risk appetite</strong>: how much risk the organisation is willing to accept to reach its goals, set by governance. Organisations range from <strong>risk-aggressive</strong> to <strong>risk-neutral</strong> to <strong>risk-averse</strong> (averse, not "adverse"). <strong>Risk tolerance</strong>: the acceptable variation around that appetite, managed day to day.</p>
-        <ul class="terms"><li>governance</li><li>management</li><li>COBIT EDM</li><li>strategic</li><li>tactical</li><li>operational</li><li>steering committee</li><li>data owner</li><li>data custodian</li><li>risk appetite</li><li>risk tolerance</li><li>top-down</li></ul>
+        <ul class="terms"><li>governance</li><li>management</li><li>COBIT EDM</li><li>strategic</li><li>tactical</li><li>operational</li><li>steering committee</li><li>data owner</li><li>data custodian</li><li>risk appetite</li><li>risk tolerance</li><li>top-down</li><li>values</li><li>vision</li><li>mission</li><li>strategic objectives</li></ul>
         <div class="callout warn"><strong>Exam trap</strong>The data <strong>owner</strong> decides classification and access; the <strong>custodian</strong> implements protection. IT is usually the custodian, not the owner.</div>
         <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>When an application team asks for an "any-any" firewall rule, don't decide alone. Document the risk, propose a narrower rule, and send the decision to the <strong>risk owner</strong> who can accept it. That is management working inside governance's appetite, and it is the habit senior roles are hired for.</div>
         <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: Who is ultimately accountable for protecting a company's customer data?</summary><p>Senior management (the board and executives). They can delegate tasks, never accountability.</p></details>
@@ -495,6 +520,7 @@
             </tbody>
         </table></div>
         <p>Policies come in kinds: <strong>organisational (programme) policy</strong> sets the overall security programme; <strong>issue-specific</strong> policies cover one topic, such as email or acceptable use; <strong>system-specific</strong> policies cover one system. Review them on a schedule and after major changes.</p>
+        <p>Some course slides draw these as a pyramid with guidelines placed between standards and procedures, and leave baselines out. The drawing order varies by author; what the exam checks is <strong>which ones are mandatory</strong> (all except guidelines) and <strong>how specific</strong> each is. A standard can name technology ("every laptop runs the approved 64-bit OS build with at least 16 GB RAM"); a policy should not.</p>
         <ul class="terms"><li>policy</li><li>standard</li><li>baseline</li><li>procedure</li><li>guideline</li><li>acceptable use policy</li><li>issue-specific policy</li><li>system-specific policy</li></ul>
         <div class="callout warn"><strong>Exam trap</strong>Guidelines are the only optional item. A policy says <em>what</em>, a procedure says <em>how</em>. Policies should not name products.</div>
         <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Your golden switch config template is a <strong>baseline</strong>; the "SSH only, no Telnet" rule is a <strong>standard</strong>; the change-window runbook is a <strong>procedure</strong>. When an audit finds Telnet enabled, the finding cites the standard, so knowing which document says what makes audits faster.</div>
@@ -595,9 +621,40 @@
             <div class="step" role="listitem"><b>Respond</b>Mitigate, transfer, accept, avoid.</div><span class="arr" aria-hidden="true">→</span>
             <div class="step" role="listitem"><b>Monitor</b>Measure, report, improve.</div>
         </div>
+        <p>The cycle is <strong>iterative</strong>: what monitoring finds feeds the next round of identification, so it never ends.</p>
+        <h3 id="risk-identify">Before you assess: identification questions</h3>
+        <ul>
+            <li>Who is on the risk management team, and who owns each risk?</li>
+            <li>What is in scope and what is out?</li>
+            <li>Which methods (qualitative, quantitative or both) and which tools will we use?</li>
+            <li>What level of risk is acceptable here? That is the risk appetite set by governance.</li>
+            <li>What are our assets? <strong>Tangible</strong> ones can be touched (hardware, buildings); <strong>intangible</strong> ones cannot (data, trade secrets, reputation, goodwill). Intangibles are harder to value but often worth more.</li>
+        </ul>
         <p>Scope matters: an assessment of "the data centre network" and one of "the whole company" give different answers. Write down what is in and out of scope before you start. NIST SP 800-30 is the classic guide to running a risk assessment.</p>
         <h3>Qualitative vs quantitative</h3>
         <p><strong>Qualitative</strong> analysis ranks risks with words or scores (high, medium, low) using expert judgement, often on a likelihood × impact grid. It is quick and good for intangibles such as reputation. The <strong>Delphi technique</strong> gathers anonymous expert opinions in rounds to reach agreement. <strong>Quantitative</strong> analysis puts money on it, using the formulas below. It is precise but needs good data. Most organisations use both.</p>
+        <p>Every assessment also asks two more questions. <strong>Uncertainty analysis</strong>: how sure are we of these numbers and ratings? Write down the gaps so decision-makers know how firm the result is. <strong>Cost-benefit analysis</strong>: is each fix worth what it costs? Then look at the countermeasures you already have: are they good enough, do they need improving, or do you need new ones?</p>
+        <h3 id="risk-formula">The risk "formulas" (concepts, not real arithmetic)</h3>
+        <ul>
+            <li><strong>Risk = Threat × Vulnerability</strong>. No threat, or no weakness, means no risk.</li>
+            <li><strong>Risk = Threat × Vulnerability × Impact</strong> when you also want to show how bad it would be.</li>
+            <li><strong>Total risk = Threats × Vulnerabilities × Asset value</strong>: the risk before any control.</li>
+            <li><strong>Residual risk = Total risk − Countermeasures</strong>, or more precisely total risk × the controls gap: what is left after controls.</li>
+        </ul>
+        <h3 id="risk-matrix">Qualitative example: the risk matrix</h3>
+        <p>Rate likelihood and impact from 1 to 5, multiply them, and read the band. The bands below are one common scheme; every organisation sets its own.</p>
+        <div class="table-wrap"><table class="heat">
+            <thead><tr><th class="rowh">Likelihood ↓ / Impact →</th><th>1 Negligible</th><th>2 Minor</th><th>3 Moderate</th><th>4 Major</th><th>5 Severe</th></tr></thead>
+            <tbody>
+                <tr><th class="rowh">5 Almost certain</th><td class="M">M 5</td><td class="H">H 10</td><td class="H">H 15</td><td class="X">E 20</td><td class="X">E 25</td></tr>
+                <tr><th class="rowh">4 Likely</th><td class="L">L 4</td><td class="M">M 8</td><td class="H">H 12</td><td class="H mark">H 16</td><td class="X">E 20</td></tr>
+                <tr><th class="rowh">3 Possible</th><td class="L">L 3</td><td class="M">M 6</td><td class="M">M 9</td><td class="H">H 12</td><td class="H">H 15</td></tr>
+                <tr><th class="rowh">2 Unlikely</th><td class="L">L 2</td><td class="L">L 4</td><td class="M">M 6</td><td class="M">M 8</td><td class="H">H 10</td></tr>
+                <tr><th class="rowh">1 Rare</th><td class="L">L 1</td><td class="L">L 2</td><td class="L">L 3</td><td class="L">L 4</td><td class="M">M 5</td></tr>
+            </tbody>
+        </table></div>
+        <p class="caption">Score 1–4 Low (L), 5–9 Medium (M), 10–16 High (H), 20–25 Extreme (E). The outlined cell is the laptop example.</p>
+        <p><strong>Worked example:</strong> a staff laptop. Being stolen or left in a taxi is <em>likely</em> (4). How bad depends on two things: is the disk encrypted, and does it hold personal or health data (PII/PHI)? An encrypted laptop with no sensitive data is a <em>minor</em> loss (2), so the score is 8, Medium. Unencrypted with customer records is <em>major</em> (4): 16, High. High and Extreme risks usually go on to quantitative analysis, and after mitigation should drop to Medium or Low.</p>
         <div class="table-wrap"><table>
             <thead><tr><th>Term</th><th>Meaning</th><th>Formula</th><th>Example</th></tr></thead>
             <tbody>
@@ -609,17 +666,53 @@
             </tbody>
         </table></div>
         <p><strong>Is a control worth it?</strong> Value of safeguard = ALE before − ALE after − annual cost of the safeguard. If a $6,000-a-year pump system cuts the ALE from $20,000 to $5,000, its value is 20,000 − 5,000 − 6,000 = <strong>$9,000 a year</strong>: buy it. A control should never cost more than the asset it protects.</p>
+        <h3 id="risk-examples">Two worked examples</h3>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Term</th><th>Laptop theft (unencrypted)</th><th>Data centre flood</th></tr></thead>
+            <tbody>
+                <tr><td><strong>AV</strong></td><td>$8,000 ($1,500 hardware + $6,500 to handle the exposed personal data)</td><td>$20,000,000</td></tr>
+                <tr><td><strong>EF</strong></td><td>100% (the laptop is gone)</td><td>10% of the site damaged</td></tr>
+                <tr><td><strong>SLE</strong> = AV × EF</td><td>$8,000</td><td>$2,000,000</td></tr>
+                <tr><td><strong>ARO</strong></td><td>20 laptops a year</td><td>Once every 5 years = 0.2</td></tr>
+                <tr><td><strong>ALE</strong> = SLE × ARO</td><td><strong>$160,000 a year</strong></td><td><strong>$400,000 a year</strong></td></tr>
+            </tbody>
+        </table></div>
+        <p class="caption">My own numbers, chosen to be easy to check. Note that an ARO below 1 means "less than once a year".</p>
+        <h3 id="tco">Total cost of ownership (TCO) and whether to buy</h3>
+        <p><strong>TCO</strong> is the full cost of a control over its life: the <strong>upfront</strong> cost plus the <strong>ongoing</strong> cost (licences, support, staff), usually spread per year so you can compare it with the ALE.</p>
+        <p>For the laptops, over a 3-year refresh cycle: full-disk encryption $60,000 upfront + $6,000 a year; remote wipe $15,000 + $3,000 a year; support staff $20,000 a year. Three-year TCO = $78,000 + $24,000 + $60,000 = <strong>$162,000</strong>, or <strong>$54,000 a year</strong>.</p>
+        <p>The controls do not stop the theft, so the $1,500 hardware is still lost: ALE after = 20 × $1,500 = $30,000. Value of the safeguard = 160,000 − 30,000 − 54,000 = <strong>$76,000 a year</strong>. You spend $54,000 to remove $130,000 of expected loss, so it is worth buying.</p>
+        <div class="callout warn"><strong>Exam tip</strong>Compare the control's yearly cost with the <em>loss it removes</em> (ALE before − ALE after), not with the whole ALE. Comparing TCO straight with the full ALE overstates the benefit whenever part of the loss stays, as the hardware does here. If the yearly cost is higher than the loss removed, accepting or transferring may be the better answer.</div>
         <h3>Risk responses (treatment)</h3>
         <div class="table-wrap"><table>
             <thead><tr><th>Response</th><th>What it means</th><th>Example</th></tr></thead>
             <tbody>
                 <tr><td><strong>Mitigate (reduce)</strong></td><td>Add controls to lower likelihood or impact</td><td>Patch, segment, add MFA</td></tr>
                 <tr><td><strong>Transfer (share)</strong></td><td>Move the financial impact to someone else</td><td>Cyber insurance, outsourcing with contract terms</td></tr>
-                <tr><td><strong>Accept</strong></td><td>Live with it, knowingly and in writing, by someone with authority</td><td>Low-value test lab without monitoring</td></tr>
-                <tr><td><strong>Avoid</strong></td><td>Stop the activity that creates the risk</td><td>Don't store card numbers at all</td></tr>
+                <tr><td><strong>Accept</strong></td><td>Live with it, knowingly and in writing, by someone with authority, usually because the fix costs more than the loss</td><td>Low-value test lab without monitoring</td></tr>
+                <tr><td><strong>Avoid</strong></td><td>Stop the activity that creates the risk</td><td>Don't store card numbers at all; don't build in a flood zone</td></tr>
+                <tr><td><strong>Reject (ignore)</strong></td><td>Know the risk is there and do nothing. <strong>Never acceptable</strong>: it leaves the organisation liable</td><td>Knowing about an exposed admin port and leaving it</td></tr>
             </tbody>
         </table></div>
-        <p><strong>Rejecting or ignoring</strong> a risk (pretending it isn't there) is never acceptable. <strong>Total risk</strong> is the risk before controls; <strong>residual risk</strong> is what remains after them. A popular memory line: total risk = threats × vulnerabilities × asset value, and residual risk = total risk − controls gap. Senior management signs off residual risk; that sign-off is <strong>risk acceptance</strong>.</p>
+        <p><strong>Rejecting or ignoring</strong> a risk (pretending it isn't there) is never acceptable. A <strong>secondary risk</strong> is a new risk created by your response: encrypting every laptop adds the risk of users locked out of their data if keys are lost, which you handle with key escrow or recovery keys. <strong>Total risk</strong> is the risk before controls; <strong>residual risk</strong> is what remains after them. A popular memory line: total risk = threats × vulnerabilities × asset value, and residual risk = total risk − controls gap. Senior management signs off residual risk; that sign-off is <strong>risk acceptance</strong>.</p>
+        <h3 id="risk-register">The risk register</h3>
+        <p>A <strong>risk register</strong> is the single list where every known risk is recorded and tracked. Typical columns: category (to group similar risks), an ID number, a short name, likelihood and impact on a number scale, the <strong>risk score</strong> (likelihood × impact, used to rank risks), the planned response, a contingency plan, the score after mitigation, the owner and the due date.</p>
+        <div class="table-wrap"><table>
+            <thead><tr><th>ID</th><th>Risk</th><th>L × I</th><th>Response</th><th>After</th><th>Owner, due</th></tr></thead>
+            <tbody>
+                <tr><td>NET-07</td><td>End-of-life core switch can't be patched</td><td>4 × 4 = 16</td><td>Mitigate: isolate management, ACLs; replace in Q2</td><td>2 × 4 = 8</td><td>Network manager, June</td></tr>
+            </tbody>
+        </table></div>
+        <p>In IT projects the same register supports a simple loop: <strong>identify, analyse, plan the response, monitor, control</strong>.</p>
+        <h3 id="nist80030">NIST SP 800-30: the old 9 steps and the current 4</h3>
+        <p>Many courses teach the 9 steps from the <strong>original 2002</strong> edition. <strong>Rev. 1 (September 2012) replaced it</strong> with four steps. Learn the 9 for recognition, but know that the current guide is organised differently.</p>
+        <div class="table-wrap"><table class="look">
+            <thead><tr><th>2002 edition (9 steps)</th><th>Rev. 1, 2012 (4 steps)</th></tr></thead>
+            <tbody>
+                <tr><td>1 System characterisation (scope, boundaries, data sensitivity)<br>2 Threat identification<br>3 Vulnerability identification<br>4 Control analysis<br>5 Likelihood determination<br>6 Impact analysis<br>7 Risk determination (from 5 and 6)<br>8 Control recommendations<br>9 Results documentation</td><td>1 <strong>Prepare</strong> (purpose, scope, assumptions)<br>2 <strong>Conduct</strong>: identify threat sources and events, identify vulnerabilities and predisposing conditions, determine likelihood, determine impact, determine risk<br>3 <strong>Communicate</strong> the results<br>4 <strong>Maintain</strong> the assessment over time</td></tr>
+            </tbody>
+        </table></div>
+        <div class="callout hook"><strong><i class="fas fa-lightbulb"></i>Memory hook</strong>Old 9: "<b>S</b>ome <b>T</b>eams <b>V</b>alue <b>C</b>lear <b>L</b>ists, <b>I</b>nstead <b>R</b>eading <b>C</b>luttered <b>R</b>eports" (System, Threat, Vulnerability, Control, Likelihood, Impact, Risk, Control recs, Results). New 4: <b>P</b>lease <b>C</b>heck <b>C</b>arefully, <b>M</b>aintain.</div>
         <h3>Assessing, monitoring and improving</h3>
         <ul>
             <li><strong>Control assessments</strong> check that security and privacy controls exist, work as intended and meet requirements (for example NIST SP 800-53A).</li>
@@ -629,7 +722,7 @@
             <li><strong>Risk frameworks</strong>: ISO 31000 and ISO/IEC 27005, NIST RMF (SP 800-37) and SP 800-30, COBIT, SABSA, PCI DSS.</li>
             <li><strong>Supply chain risk</strong> and <strong>asset valuation</strong> (cost to replace, revenue it earns, cost of losing it) feed the same process.</li>
         </ul>
-        <ul class="terms"><li>asset</li><li>threat</li><li>vulnerability</li><li>exposure</li><li>risk</li><li>qualitative</li><li>quantitative</li><li>Delphi</li><li>AV</li><li>EF</li><li>SLE</li><li>ARO</li><li>ALE</li><li>mitigate</li><li>transfer</li><li>accept</li><li>avoid</li><li>total risk</li><li>residual risk</li><li>KPI</li><li>KRI</li><li>risk register</li><li>risk maturity model</li></ul>
+        <ul class="terms"><li>asset</li><li>threat</li><li>vulnerability</li><li>exposure</li><li>risk</li><li>qualitative</li><li>quantitative</li><li>Delphi</li><li>AV</li><li>EF</li><li>SLE</li><li>ARO</li><li>ALE</li><li>mitigate</li><li>transfer</li><li>accept</li><li>avoid</li><li>total risk</li><li>residual risk</li><li>secondary risk</li><li>risk rejection</li><li>tangible asset</li><li>intangible asset</li><li>uncertainty analysis</li><li>risk matrix</li><li>TCO</li><li>NIST SP 800-30</li><li>KPI</li><li>KRI</li><li>risk register</li><li>risk maturity model</li></ul>
         <div class="callout warn"><strong>Exam trap</strong>Insurance <strong>transfers the cost, never the accountability</strong>: the organisation still owns the breach. "Accept" must be a conscious, documented decision by management, not silence. When asked who accepts risk, the answer is senior management or the risk owner, not the security team.</div>
         <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>An end-of-life core switch that can't be patched: mitigate (ACLs, isolate management, monitor), transfer (extended vendor support contract), accept (documented, with a replacement date) or avoid (replace it). Writing those four options with costs and handing the choice to the risk owner is exactly what a senior network security role does.</div>
         <div class="refs"><h4><i class="fas fa-book-open"></i> Sources</h4><ul>
@@ -677,8 +770,9 @@
             </tbody>
         </table></div>
         <p>Categories (how): <strong>administrative</strong> (also called managerial), <strong>technical</strong> (logical) and <strong>physical</strong>. Every control has both a category and a type: a firewall rule is technical + preventive; a security guard is physical + deterrent, preventive and detective.</p>
+        <p><strong>One control, several types.</strong> An IPS blocks attacks (preventive) and can reset a bad session (corrective). Antivirus finds malware (detective) and quarantines it (corrective). Bright lighting deters and helps cameras detect. On the exam, read what the question says the control is <em>doing</em> in that scenario, and pick that type.</p>
         <ul class="terms"><li>administrative</li><li>technical</li><li>physical</li><li>directive</li><li>deterrent</li><li>preventive</li><li>detective</li><li>corrective</li><li>recovery</li><li>compensating</li><li>defense in depth</li></ul>
-        <div class="callout warn"><strong>Exam trap</strong>Corrective fixes the <em>immediate</em> issue; recovery brings back <em>normal operations</em>. A compensating control is an <em>alternative</em>, not a weaker extra. Deterrent only works if the attacker can see it; preventive works whether they see it or not.</div>
+        <div class="callout warn"><strong>Exam trap</strong>Corrective fixes the <em>immediate</em> issue; recovery brings back <em>normal operations</em>. A compensating control is an <em>alternative</em>, not a weaker extra. Some slides label the administrative category "directive"; in ISC2 terms <strong>administrative</strong> is the category (how) and <strong>directive</strong> is a type (when it acts), so keep them apart. Deterrent only works if the attacker can see it; preventive works whether they see it or not.</div>
         <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>A typical network stack is defense in depth: edge firewall, IPS, segmented VLANs and internal firewalls, NAC on access ports, host firewalls and EDR, encryption on the data. The login banner on a router is a deterrent and directive control; syslog alerts are detective; an automatic port shutdown by port security is preventive and corrective.</div>
         <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: A legacy controller can't support MFA, so you add strict ACLs and extra logging around it. What type of control is that?</summary><p>Compensating: an alternative that meets the intent when the primary control isn't possible.</p></details>
     </section>
@@ -970,10 +1064,12 @@
             <li><strong>Mandatory vacation</strong>: forced time off, so hidden fraud surfaces while someone else does the job.</li>
             <li><strong>Two-person control / dual control</strong> and <strong>M of N control</strong> for the most sensitive actions.</li>
             <li><strong>Privilege creep</strong>: access piling up over role changes. Fix with access reviews.</li>
-            <li><strong>Termination</strong>: disable accounts at the same time the person is told, especially if unfriendly; collect badges, keys and devices.</li>
-            <li><strong>Vendors, consultants and contractors</strong>: contract terms, NDAs, limited and time-boxed access, supervision, return of data at the end.</li>
+            <li><strong>Before termination</strong>: for performance or conduct problems, use <strong>progressive discipline</strong> first (coaching, training, documented warnings). It is fairer and protects the organisation if the dismissal is challenged.</li>
+            <li><strong>Termination</strong>: HR and IT agree the timing so accounts are disabled at the same moment the person is told, especially if unfriendly; collect badges, keys and devices.</li>
+            <li><strong>Vendors, consultants and contractors</strong>: make sure they are trained on how you handle data and that their own systems meet your policies and standards; contract terms, NDAs, limited and time-boxed access, supervision, return of data at the end.</li>
+            <li><strong>Outsourcing</strong> (another company does part of your work, such as IT support) can cut cost but needs a full risk assessment first. <strong>Offshoring</strong> (the work is done in another country) adds a legal problem: the provider may not be bound by the same data protection laws, so check data location, transfer rules and your right to audit.</li>
         </ul>
-        <ul class="terms"><li>background check</li><li>NDA</li><li>AUP</li><li>separation of duties</li><li>collusion</li><li>job rotation</li><li>mandatory vacation</li><li>dual control</li><li>M of N</li><li>privilege creep</li><li>onboarding</li><li>termination</li></ul>
+        <ul class="terms"><li>background check</li><li>NDA</li><li>AUP</li><li>separation of duties</li><li>collusion</li><li>job rotation</li><li>mandatory vacation</li><li>dual control</li><li>M of N</li><li>privilege creep</li><li>onboarding</li><li>termination</li><li>progressive discipline</li><li>outsourcing</li><li>offshoring</li></ul>
         <div class="callout warn"><strong>Exam trap</strong>Separation of duties <em>prevents</em> fraud by one person; job rotation and mandatory vacation mainly <em>detect</em> it. In a termination question, the best first step is usually disabling access.</div>
         <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>An engineer moving from the network team to the app team should lose TACACS+ admin rights the day they move. One person writes the firewall change, another approves it in the change system: that is separation of duties. Contractor VPN accounts should expire automatically on the contract end date.</div>
         <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: Which control most directly forces fraud to need collusion?</summary><p>Separation of duties.</p></details>
@@ -1087,7 +1183,7 @@
 
     <section class="card" id="test">
         <h2>Self-test</h2>
-        <p>46 scenario questions in the exam's style, covering every topic above. Tap a question to reveal the answer.</p>
+        <p>56 scenario questions in the exam's style, covering every topic above. Tap a question to reveal the answer.</p>
         <div class="test-actions">
             <button class="btn" id="show-all" type="button"><i class="fas fa-eye"></i> Show all</button>
             <button class="btn" id="hide-all" type="button"><i class="fas fa-eye-slash"></i> Hide all</button>
@@ -1139,6 +1235,16 @@
             <details class="q"><summary><span class="n">44</span>An internal investigation into a policy breach finds evidence of a crime. What standard of evidence handling should you have used from the start?</summary><p>Criminal-level care: chain of custody and forensically sound copies, because any investigation can end in court.</p></details>
             <details class="q"><summary><span class="n">45</span>Which is the best measure of an awareness programme's success?</summary><p>Changed behaviour, such as fewer phishing clicks and more reports, not attendance.</p></details>
             <details class="q"><summary><span class="n">46</span>Under GDPR, who decides why and how personal data is processed?</summary><p>The data controller. The processor acts on the controller's instructions.</p></details>
+            <details class="q"><summary><span class="n">47</span>A laptop worth $1,200 holds personal data that would cost $4,800 to handle if exposed. Thirty go missing a year. What is the ALE?</summary><p>AV = $6,000, EF = 100%, SLE = $6,000. ALE = 6,000 × 30 = $180,000 a year.</p></details>
+            <details class="q"><summary><span class="n">48</span>A building worth $5,000,000 would lose 20% in an earthquake expected once every 10 years. What is the ALE?</summary><p>SLE = $1,000,000. ARO = 0.1. ALE = $100,000 a year.</p></details>
+            <details class="q"><summary><span class="n">49</span>A control costs $40,000 a year and cuts the ALE from $150,000 to $90,000. Should you buy it?</summary><p>Yes. Value = 150,000 − 90,000 − 40,000 = $20,000 a year. It removes $60,000 of loss for $40,000.</p></details>
+            <details class="q"><summary><span class="n">50</span>Your team knows about a risk, decides not to document it and does nothing. Which response is this?</summary><p>Risk rejection (ignoring). It is never acceptable and leaves the organisation liable.</p></details>
+            <details class="q"><summary><span class="n">51</span>After you deploy disk encryption, users risk losing access if they forget the recovery key. What is this new risk called?</summary><p>A secondary risk: one created by the risk response itself.</p></details>
+            <details class="q"><summary><span class="n">52</span>Is a company's reputation a tangible or an intangible asset?</summary><p>Intangible. It can't be touched, but it can be worth more than the hardware.</p></details>
+            <details class="q"><summary><span class="n">53</span>A risk scores Likely (4) × Major (4) on a 5 × 5 matrix. What usually happens next?</summary><p>It is a high risk, so it usually goes on to quantitative analysis and a response that brings it down to medium or low.</p></details>
+            <details class="q"><summary><span class="n">54</span>What are the four steps of a risk assessment in NIST SP 800-30 Rev. 1?</summary><p>Prepare, conduct, communicate, maintain. The 9-step list comes from the 2002 edition it replaced.</p></details>
+            <details class="q"><summary><span class="n">55</span>Which comes first: the organisation's mission or its strategic objectives?</summary><p>The mission. Values lead to the vision, then the mission, then strategic objectives, then actions and KPIs.</p></details>
+            <details class="q"><summary><span class="n">56</span>Your company moves its help desk to a provider in another country. What extra risk does offshoring add beyond outsourcing?</summary><p>The provider may fall under different data protection laws, so data location, transfer rules and the right to audit must be checked.</p></details>
         </div>
     </section>
 
