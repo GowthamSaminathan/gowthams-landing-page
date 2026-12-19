@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CISSP Study Notes — Gowtham Saminathan</title>
     <meta name="claude:search" content="Landing page for a set of CISSP study notes: the eight exam domains as cards with their exam weights, a searchable A to Z index of key terms that jumps to the right section, exam facts at a glance, and why practical experience matters. Styled like a technical notes site with a light and dark theme.">
-    <meta name="description" content="CISSP study notes for network and security engineers: all eight domains, a searchable term index, practical notes and self-tests.">
+    <meta name="description" content="CISSP study notes for security and network professionals: all eight domains, a searchable term index, practical notes and self-tests.">
     <link rel="canonical" href="https://gowthams.com/cissp/">
-    <meta name="theme-color" content="#4f46e5">
+    <meta name="theme-color" content="#f8f9fb">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
     <meta property="og:type" content="website">
@@ -20,14 +20,15 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://gowthams.com/assets/img/og-cissp.jpg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+    <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/fonts.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../assets/css/site.css">
     <style>
         html { scroll-padding-top:calc(var(--nav-h) + 1rem); }
-        h1 { font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,2.8rem); line-height:1.15; color:var(--text); }
-        h2 { font-family:'Playfair Display',serif; font-size:clamp(1.4rem,2.5vw,1.75rem); line-height:1.2; margin-bottom:.8rem; }
+        h1 { font-size:clamp(2rem,4vw,2.8rem); line-height:1.15; color:var(--text); }
+        h2 { font-size:clamp(1.4rem,2.5vw,1.75rem); line-height:1.2; margin-bottom:.8rem; }
         p { margin-bottom:.75rem; font-size:.92rem; }
         strong { color:var(--text); font-weight:600; }
         .container { max-width:1080px; margin:0 auto; padding:0 2rem; }
@@ -36,7 +37,7 @@
         .page-header p { max-width:660px; }
         .crumbs { font-size:.8rem; color:var(--text-dim); margin-bottom:1.2rem; display:flex; gap:.45rem; flex-wrap:wrap; }
         .crumbs a { color:var(--primary); font-weight:500; }
-        [data-theme="dark"] .crumbs a, [data-theme="dark"] .index-list a, [data-theme="dark"] .jump a { color:#a5b4fc; }
+        [data-theme="dark"] .crumbs a, [data-theme="dark"] .index-list a, [data-theme="dark"] .jump a { color:var(--primary); }
         .card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--r-lg); padding:1.9rem 1.8rem; margin-bottom:1.6rem; }
         main.container { padding-bottom:5rem; }
         .jump { display:flex; flex-wrap:wrap; gap:.45rem; margin-top:1.3rem; }
@@ -62,15 +63,15 @@
         /* Facts */
         .facts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
         .facts div { background:var(--bg-subtle); border:1px solid var(--border); border-radius:var(--r); padding:1rem; }
-        .facts b { display:block; font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--primary); line-height:1.1; }
-        [data-theme="dark"] .facts b { color:#a5b4fc; }
+        .facts b { display:block; font-size:1.6rem; color:var(--primary); line-height:1.1; }
+        [data-theme="dark"] .facts b { color:var(--primary); }
         .facts span { font-size:.8rem; color:var(--text-muted); }
 
         /* Domains */
         .domains { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
         .dom { display:flex; flex-direction:column; gap:.45rem; padding:1.3rem 1.4rem; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--r); }
         a.dom { transition:transform .25s, box-shadow .25s, border-color .25s; }
-        a.dom:hover { transform:translateY(-3px); box-shadow:var(--shadow-md); border-color:rgba(79,70,229,.35); }
+        a.dom:hover { transform:translateY(-3px); box-shadow:var(--shadow-md); border-color:var(--primary); }
         .dom .top { display:flex; justify-content:space-between; gap:.6rem; font-size:.74rem; color:var(--text-dim); font-weight:600; }
         .dom .t { font-size:1rem; font-weight:700; color:var(--text); line-height:1.35; }
         .dom .d { font-size:.84rem; color:var(--text-muted); }
@@ -90,7 +91,7 @@
         .index-list a { color:var(--primary); font-weight:500; }
         .index-list a:hover { text-decoration:underline; }
         .index-list .dn { font-size:.7rem; color:var(--text-dim); margin-left:.3rem; }
-        .index-list .letter { font-family:'Playfair Display',serif; font-weight:700; font-size:1.05rem; color:var(--text); padding-top:.6rem; }
+        .index-list .letter { font-weight:700; font-size:1.05rem; color:var(--text); padding-top:.6rem; }
         .empty { display:none; padding:1rem; text-align:center; border:1px dashed var(--border); border-radius:var(--r); }
         .empty.show { display:block; }
         .small { font-size:.78rem; color:var(--text-dim); }
@@ -99,26 +100,29 @@
         @media (max-width:680px) { .container { padding:0 1.1rem; } .card { padding:1.4rem 1.15rem; } .domains { grid-template-columns:1fr; } .index-list { columns:1; } }
     </style>
 </head>
-<body data-theme="light">
+<body class="guide">
+<a class="skip-link" href="#main">Skip to content</a>
 
-<nav id="navbar">
+<nav id="navbar" aria-label="Primary">
     <div class="container nav-inner">
-        <a href="../index.html" class="nav-logo">Gowtham Saminathan</a>
+        <a href="../index.html" class="nav-logo" aria-label="Gowtham Saminathan, home"><span class="nav-mark">GS</span><span>Gowtham Saminathan</span></a>
         <ul class="nav-links">
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="../index.html#projects">Projects</a></li>
-            <li><a href="../notes.html" class="active">Notes</a></li>
+            <li><a href="../index.html#about">About</a></li>
+            <li><a href="../index.html#expertise">Expertise</a></li>
+            <li><a href="../cissp/" class="active" aria-current="page">CISSP</a></li>
+            <li><a href="../notes.html">Notes</a></li>
             <li><a href="../index.html#contact">Contact</a></li>
         </ul>
         <div class="nav-actions">
-            <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><i class="fas fa-moon" id="theme-icon"></i></button>
-            <button class="icon-btn hamburger" id="hamburger" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+            <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch to dark mode"><i class="fas fa-moon" id="theme-icon" aria-hidden="true"></i></button>
+            <button class="icon-btn hamburger" id="hamburger" type="button" aria-label="Open menu"><i class="fas fa-bars" aria-hidden="true"></i></button>
         </div>
     </div>
 </nav>
 <div id="mobile-nav">
     <a href="../index.html">Home</a>
-    <a href="../index.html#projects">Projects</a>
+    <a href="../index.html#expertise">Expertise</a>
+    <a href="../cissp/" class="active">CISSP</a>
     <a href="../notes.html">Notes</a>
     <a href="../index.html#contact">Contact</a>
 </div>
@@ -128,7 +132,7 @@
         <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>›</span><a href="../notes.html">Notes</a><span>›</span><span>CISSP</span></nav>
         <div class="eyebrow">Study Notes · CISSP</div>
         <h1>CISSP Study Notes</h1>
-        <p>My notes for the ISC2 CISSP exam, one page per domain, written up as I study. Every topic starts in <strong>plain words with an everyday comparison</strong>, so a beginner can follow, then gives the <strong>full exam detail</strong>: exact terms, look-alike terms side by side, memory hooks and exam traps. Each topic also has an <strong>In practice</strong> note from the point of view of a network and security engineer and a question to test yourself.</p>
+        <p>My notes for the ISC2 CISSP exam, one page per domain, written up as I study. Every topic starts in <strong>plain words with an everyday comparison</strong>, so a beginner can follow, then gives the <strong>full exam detail</strong>: exact terms, look-alike terms side by side, memory hooks and exam traps. Each topic also has an <strong>In practice</strong> note on how the idea shows up in real network and security work, and a question to test yourself.</p>
         <div class="strip" aria-label="1 of 8 domains published"><span class="done"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
         <div class="strip-lbl">1 of 8 domains published · updated 14 Dec 2026</div>
         <nav class="jump" aria-label="On this page">
@@ -137,7 +141,7 @@
     </div>
 </header>
 
-<main class="container">
+<main class="container" id="main">
 
     <section class="card" id="domains">
         <h2>The eight domains</h2>

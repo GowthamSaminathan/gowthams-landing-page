@@ -3,880 +3,691 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gowtham Saminathan — Network &amp; Security Engineer</title>
-    <meta name="description" content="Network and Security Engineer with 11+ years designing, securing and automating enterprise networks across Palo Alto, Cisco, Juniper, Fortinet, Zscaler and F5.">
+    <title>Gowtham Saminathan — Security &amp; Cloud Architect</title>
+    <meta name="description" content="Security &amp; Cloud Architect with 12+ years across firewalls, F5 load balancing, Akamai CDN/WAF and AWS networking. Studying for the CISSP and building AI-driven automation. Based in Dubai.">
     <link rel="canonical" href="https://gowthams.com/">
-    <meta name="theme-color" content="#4f46e5">
+    <meta name="theme-color" content="#f8f9fb">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
     <!-- Link previews (LinkedIn, WhatsApp, X, Slack) -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Gowtham Saminathan">
-    <meta property="og:title" content="Gowtham Saminathan — Network &amp; Security Engineer">
-    <meta property="og:description" content="11+ years designing, securing and automating enterprise networks. Projects, study notes and contact.">
+    <meta property="og:title" content="Gowtham Saminathan — Security &amp; Cloud Architect">
+    <meta property="og:description" content="Security governance, load balancing and CDN architecture, AWS and AI-driven automation. Studying for the CISSP, with notes published as I go.">
     <meta property="og:url" content="https://gowthams.com/">
     <meta property="og:image" content="https://gowthams.com/assets/img/og-home.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Gowtham Saminathan — Network &amp; Security Engineer">
-    <meta name="twitter:description" content="11+ years designing, securing and automating enterprise networks. Projects, study notes and contact.">
+    <meta name="twitter:title" content="Gowtham Saminathan — Security &amp; Cloud Architect">
+    <meta name="twitter:description" content="Security governance, load balancing and CDN architecture, AWS and AI-driven automation. Studying for the CISSP, with notes published as I go.">
     <meta name="twitter:image" content="https://gowthams.com/assets/img/og-home.jpg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+    <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/fonts.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/site.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Gowtham Saminathan",
+        "url": "https://gowthams.com/",
+        "jobTitle": "Security & Cloud Architect",
+        "sameAs": ["https://www.linkedin.com/in/gowthamsaminathan/", "https://github.com/GowthamSaminathan"],
+        "knowsAbout": ["Security governance", "CISSP", "F5 BIG-IP LTM", "Akamai CDN and WAF", "AWS networking", "Network security automation"]
+    }
+    </script>
     <style>
-        /* ─── Typography ─── */
-        h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.15; color: var(--text); }
-        h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.25rem); line-height: 1.2; color: var(--text); }
-        h3 { font-size: 1.05rem; font-weight: 700; color: var(--text); }
+        /* ─── Page layout ─── */
+        .section { padding: 4.25rem 0; }
+        .section.alt { background: var(--bg-card); border-block: 1px solid var(--border); }
+        .section-head { max-width: 46rem; margin-bottom: 2.25rem; }
+        .section-head h2 { font-size: clamp(1.65rem, 4.6vw, 2.35rem); line-height: 1.15; letter-spacing: -.03em; font-weight: 720; }
+        .section-head p { margin-top: .85rem; font-size: 1.05rem; max-width: 60ch; }
+        @media (min-width: 900px) { .section { padding: 6rem 0; } .section-head { margin-bottom: 3rem; } }
 
-        /* ─── Layout ─── */
-        .container { max-width: 1080px; margin: 0 auto; padding: 0 2rem; }
-        section { padding: 5.5rem 0; }
-
-        .section-sub {
-            font-size: 1rem; color: var(--text-muted);
-            max-width: 520px; margin-top: .5rem; margin-bottom: 2.75rem;
-        }
-
-        /* ─── Card base ─── */
         .card {
             background: var(--bg-card); border: 1px solid var(--border);
-            border-radius: var(--r); transition: transform .25s, box-shadow .25s, border-color .25s;
+            border-radius: var(--r-lg); box-shadow: var(--shadow-sm);
         }
-        .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: rgba(79,70,229,.35); }
-
-        /* ═══════════════════════════════════════
-           HERO  (#home)
-        ═══════════════════════════════════════ */
-        #home {
-            min-height: 100vh; display: flex; align-items: center;
-            padding-top: var(--nav-h); position: relative; overflow: hidden;
-        }
-        .hero-glow {
-            position: absolute; inset: 0; pointer-events: none;
-            background:
-                radial-gradient(ellipse 75% 65% at 72% 48%, rgba(79,70,229,.09) 0%, transparent 65%),
-                radial-gradient(ellipse 55% 70% at 18% 30%, rgba(124,58,237,.07) 0%, transparent 60%);
-        }
-        [data-theme="dark"] .hero-glow {
-            background:
-                radial-gradient(ellipse 75% 65% at 72% 48%, rgba(79,70,229,.18) 0%, transparent 65%),
-                radial-gradient(ellipse 55% 70% at 18% 30%, rgba(124,58,237,.14) 0%, transparent 60%);
-        }
-        .hero-grid-bg {
-            position: absolute; inset: 0; pointer-events: none;
-            background-image:
-                linear-gradient(var(--border) 1px, transparent 1px),
-                linear-gradient(90deg, var(--border) 1px, transparent 1px);
-            background-size: 56px 56px;
-            opacity: .45;
-            -webkit-mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, black 20%, transparent 100%);
-            mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, black 20%, transparent 100%);
-        }
-        .hero-layout {
-            position: relative; width: 100%;
-            display: grid; grid-template-columns: 1fr auto;
-            align-items: center; gap: 4rem; padding: 4rem 0;
-        }
-        .hero-badge {
-            display: inline-flex; align-items: center; gap: .5rem;
-            font-size: .78rem; font-weight: 700; letter-spacing: .05em;
-            color: var(--primary); background: var(--primary-bg);
-            padding: .32rem .9rem; border-radius: 999px; margin-bottom: 1.4rem;
-        }
-        .hero-badge-dot {
-            width: 6px; height: 6px; border-radius: 50%;
-            background: var(--primary); animation: blink 2s ease-in-out infinite;
-        }
-        @keyframes blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.75)} }
-        .hero-title { margin-bottom: 1.1rem; }
-        .hero-title em { font-style: italic; color: var(--primary); }
-        .hero-desc { font-size: 1.05rem; max-width: 500px; margin-bottom: 2rem; line-height: 1.8; }
-        .hero-ctas { display: flex; flex-wrap: wrap; gap: .85rem; margin-bottom: 2.5rem; }
-        .hero-divider { width: 1px; background: var(--border); align-self: stretch; }
-        .hero-stats { display: flex; align-items: center; gap: 2rem; }
-        .stat-val {
-            font-family: 'Playfair Display', serif; font-size: 2rem;
-            font-weight: 800; color: var(--text); line-height: 1;
-        }
-        .stat-label { font-size: .75rem; color: var(--text-dim); margin-top: .2rem; }
-
-        /* Photo */
-        .hero-photo-wrap { position: relative; flex-shrink: 0; }
-        .hero-photo-ring {
-            position: absolute; inset: -3px; border-radius: calc(var(--r-lg) + 3px);
-            background: linear-gradient(135deg, var(--primary) 0%, var(--violet) 100%);
-            opacity: .7; z-index: 0;
-        }
-        .hero-photo {
-            position: relative; z-index: 1;
-            width: 260px; height: 260px; object-fit: cover;
-            border-radius: var(--r-lg);
-        }
-        .hero-chip {
-            position: absolute; z-index: 2;
-            background: var(--bg-card); border: 1px solid var(--border);
-            border-radius: 10px; padding: .45rem .85rem;
-            font-size: .75rem; font-weight: 700; color: var(--text);
-            box-shadow: var(--shadow-md); white-space: nowrap;
-            display: flex; align-items: center; gap: .4rem;
-        }
-        .hero-chip i { color: var(--primary); font-size: .8rem; }
-        .chip-tl { top: -12px; right: -16px; }
-        .chip-br { bottom: -12px; left: -20px; }
-
-        /* ═══════════════════════════════════════
-           RESEARCH  (#research)
-        ═══════════════════════════════════════ */
-        #research { background: var(--bg-subtle); }
-        .research-quote {
-            border-left: 3px solid var(--primary);
-            background: var(--bg-card); border-radius: 0 var(--r) var(--r) 0;
-            padding: 1.25rem 1.5rem; margin-bottom: 3rem;
-        }
-        .research-quote p {
-            font-style: italic; font-size: .975rem; line-height: 1.85; color: var(--text-muted);
-        }
-        .areas-grid {
-            display: grid; grid-template-columns: repeat(3,1fr); gap: 1.1rem;
-            margin-bottom: 3rem;
-        }
-        .area-card { padding: 1.6rem; }
-        .area-icon {
-            width: 42px; height: 42px; border-radius: 10px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1rem; margin-bottom: 1rem;
-        }
-        .ai   { background: var(--primary-bg); color: var(--primary); }
-        .auto { background: var(--violet-bg);  color: var(--violet); }
-        .sec  { background: var(--sky-bg);     color: var(--sky); }
-        .area-card h3 { margin-bottom: .4rem; font-size: .95rem; }
-        .area-card p { font-size: .85rem; }
-
-        /* Paper cards */
-        .papers-header {
-            display: flex; align-items: center; justify-content: space-between;
-            margin-bottom: 1.1rem; flex-wrap: wrap; gap: .5rem;
-        }
-        .papers-header h3 { font-size: .9rem; }
-        .papers-count { font-size: .78rem; color: var(--text-dim); }
-        .paper-card { border-radius: var(--r-lg); overflow: hidden; }
-        .paper-card:hover { transform: none; }
-        .paper-status {
-            padding: .55rem 1.6rem; display: flex; align-items: center; gap: .55rem;
-        }
-        .status-pulse {
-            width: 7px; height: 7px; border-radius: 50%;
-            animation: blink 2s ease-in-out infinite;
-        }
-        .status-label {
-            font-size: .7rem; font-weight: 700; letter-spacing: .1em;
-            text-transform: uppercase;
-        }
-        .paper-body { padding: 1.75rem 1.6rem; }
-        .paper-type {
-            font-size: .68rem; font-weight: 700; letter-spacing: .1em;
-            text-transform: uppercase; color: var(--primary); margin-bottom: .4rem;
-        }
-        .paper-title {
-            font-family: 'Playfair Display', serif; font-size: 1.25rem;
-            font-weight: 700; color: var(--text); line-height: 1.4;
-            margin-bottom: .35rem;
-        }
-        .paper-authors { font-size: .83rem; color: var(--text-muted); margin-bottom: 1.25rem; }
-        .abstract-label {
-            font-size: .68rem; font-weight: 700; letter-spacing: .12em;
-            text-transform: uppercase; color: var(--text-dim); margin-bottom: .4rem;
-        }
-        .paper-abstract { font-size: .875rem; line-height: 1.78; margin-bottom: 1.4rem; }
-        .paper-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.4rem; }
-        .venue-row {
-            display: flex; align-items: center; justify-content: space-between;
-            background: var(--bg-subtle); border-radius: 10px;
-            padding: .9rem 1.1rem; gap: 1rem; flex-wrap: wrap;
-        }
-        .venue-label { font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-dim); margin-bottom: .15rem; }
-        .venue-name { font-size: .875rem; font-weight: 600; color: var(--text); }
-        .venue-alt { font-size: .77rem; color: var(--text-muted); margin-top: .1rem; }
-        .writing-badge {
-            display: inline-flex; align-items: center; gap: .4rem;
-            font-size: .72rem; font-weight: 700; padding: .3rem .8rem;
-            border-radius: 999px; white-space: nowrap;
+        .section.alt .card { background: var(--bg); box-shadow: none; }
+        a.card { transition: border-color .18s, box-shadow .18s, transform .18s; }
+        a.card:hover { border-color: var(--primary); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+        .icon-box {
+            width: 44px; height: 44px; border-radius: 12px; flex: none;
+            display: inline-flex; align-items: center; justify-content: center;
+            background: var(--primary-bg); color: var(--primary); font-size: 1.05rem;
         }
 
-        /* Status variants */
-        .status-writing { background: var(--amber-bg); border-bottom: 1px solid rgba(217,119,6,.2); }
-        .status-writing .status-pulse { background: var(--amber); }
-        .status-writing .status-label { color: var(--amber); }
-        .status-writing .writing-badge { background: var(--amber-bg); color: var(--amber); }
-
-        .status-planned { background: var(--sky-bg); border-bottom: 1px solid rgba(14,165,233,.2); }
-        .status-planned .status-pulse { background: var(--sky); }
-        .status-planned .status-label { color: var(--sky); }
-        .status-planned .writing-badge { background: var(--sky-bg); color: var(--sky); }
-
-        /* Papers grid */
-        .papers-grid { display: flex; flex-direction: column; gap: 1.5rem; }
-        .view-all-papers {
-            display: flex; justify-content: center; margin-top: 1.5rem;
+        /* ─── Hero ─── */
+        #top {
+            position: relative; overflow: hidden;
+            padding: calc(var(--nav-h) + 3rem) 0 3.5rem;
         }
+        #top::before {
+            content: ''; position: absolute; inset: 0; pointer-events: none;
+            background: radial-gradient(60rem 28rem at 85% -10%, var(--primary-bg), transparent 70%);
+        }
+        .hero { position: relative; max-width: 52rem; }
+        .hero-id { display: flex; align-items: center; gap: .85rem; margin-bottom: 1.75rem; }
+        .avatar { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; background: var(--bg-subtle); border: 1px solid var(--border); }
+        .hero-id strong { display: block; font-size: .98rem; color: var(--text); line-height: 1.3; }
+        .hero-id span { display: block; font-size: .85rem; color: var(--text-dim); line-height: 1.3; }
+        .hero h1 {
+            font-size: clamp(2.35rem, 8.2vw, 4.1rem); line-height: 1.04;
+            letter-spacing: -.04em; font-weight: 740; margin-bottom: 1.35rem;
+        }
+        .hero h1 em { font-style: normal; color: var(--primary); }
+        .lead { font-size: clamp(1.05rem, 2.6vw, 1.2rem); line-height: 1.7; color: var(--text-muted); max-width: 44rem; }
+        .lead strong { color: var(--text); }
+        .hero-ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin: 2rem 0 2.25rem; }
+        .hero-ctas .btn { flex: 1 1 13rem; }
+        @media (min-width: 560px) { .hero-ctas .btn { flex: 0 0 auto; } }
+        .facts { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; list-style: none; font-size: .9rem; color: var(--text-dim); }
+        .facts li { display: inline-flex; align-items: center; gap: .5rem; }
+        .facts i { color: var(--primary); font-size: .8rem; }
 
-        /* ═══════════════════════════════════════
-           ABOUT  (#about)
-        ═══════════════════════════════════════ */
-        #about { background: var(--bg); }
-        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
-        .about-text p { margin-bottom: 1rem; font-size: .95rem; }
+        .pillars { position: relative; display: grid; grid-template-columns: 1fr; gap: .75rem; margin-top: 3rem; }
+        .pillar { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.1rem; min-height: 72px; }
+        .pillar b { display: block; font-size: .98rem; color: var(--text); letter-spacing: -.01em; line-height: 1.3; }
+        .pillar small { display: block; font-size: .83rem; color: var(--text-muted); line-height: 1.4; margin-top: .1rem; }
+        @media (min-width: 560px) { .pillars { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1000px) { .pillars { grid-template-columns: repeat(4, 1fr); } }
+
+        /* ─── About ─── */
+        .about-grid { display: grid; gap: 2.5rem; }
+        .about-text p { font-size: 1.05rem; margin-bottom: 1.15rem; max-width: 62ch; }
         .about-text p:last-child { margin-bottom: 0; }
+        .about-text strong { color: var(--text); }
+        .glance { padding: 1.5rem; align-self: start; }
+        .glance h3 { font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 1rem; }
+        .glance dl { display: grid; gap: 1rem; }
+        .glance dt { font-size: .76rem; color: var(--text-dim); font-weight: 600; }
+        .glance dd { font-size: .98rem; color: var(--text); font-weight: 500; line-height: 1.5; }
+        @media (min-width: 900px) { .about-grid { grid-template-columns: 1.6fr 1fr; gap: 4rem; } }
 
-        /* Timeline */
-        .timeline-title {
-            font-size: .7rem; font-weight: 700; letter-spacing: .12em;
-            text-transform: uppercase; color: var(--text-dim); margin-bottom: 1.25rem;
-        }
-        .timeline { position: relative; padding-left: 1.4rem; }
-        .timeline::before {
-            content: ''; position: absolute; left: 0; top: 8px; bottom: 0;
-            width: 2px; background: var(--border); border-radius: 2px;
-        }
-        .tl-item { position: relative; padding-bottom: 1.6rem; }
-        .tl-item:last-child { padding-bottom: 0; }
-        .tl-dot {
-            position: absolute; left: -1.53rem; top: 6px;
-            width: 9px; height: 9px; border-radius: 50%;
-            background: var(--primary); border: 2px solid var(--bg);
-            transition: border-color .3s;
-        }
-        [data-theme="dark"] .tl-dot { border-color: var(--bg); }
-        .tl-period { font-size: .7rem; font-weight: 700; color: var(--primary); letter-spacing: .05em; margin-bottom: .15rem; }
-        .tl-role { font-weight: 700; font-size: .9rem; color: var(--text); margin-bottom: .1rem; }
-        .tl-org { font-size: .8rem; color: var(--text-muted); }
+        /* ─── Expertise ─── */
+        .focus-grid { display: grid; gap: 1.1rem; }
+        .focus { padding: 1.6rem; display: flex; flex-direction: column; gap: .9rem; }
+        .focus h3 { font-size: 1.2rem; letter-spacing: -.02em; line-height: 1.3; }
+        .focus .sub { font-size: .98rem; margin-top: -.4rem; }
+        .focus ul { list-style: none; display: grid; gap: .55rem; }
+        .focus li { position: relative; padding-left: 1.25rem; font-size: .95rem; line-height: 1.6; color: var(--text-muted); }
+        .focus li::before { content: ''; position: absolute; left: 0; top: .62em; width: .5rem; height: .5rem; border-radius: 2px; background: var(--primary); opacity: .7; }
+        .focus .more { margin-top: auto; font-size: .92rem; font-weight: 600; color: var(--primary); display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; width: fit-content; }
+        .focus .more:hover { text-decoration: underline; text-underline-offset: 3px; }
+        .status { display: inline-flex; align-items: center; gap: .4rem; width: fit-content; font-size: .74rem; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; color: var(--amber); background: var(--amber-bg); padding: .2rem .65rem; border-radius: 999px; }
+        .status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+        @media (min-width: 800px) { .focus-grid { grid-template-columns: repeat(2, 1fr); } .focus { padding: 1.9rem; } }
 
-        /* ═══════════════════════════════════════
-           SKILLS  (#skills)
-        ═══════════════════════════════════════ */
-        #skills { background: var(--bg-subtle); }
-        .skills-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.1rem; }
-        .skill-group { padding: 1.5rem; }
-        .skill-group-label {
-            font-size: .7rem; font-weight: 700; letter-spacing: .12em;
-            text-transform: uppercase; color: var(--text-dim);
-            display: flex; align-items: center; gap: .4rem; margin-bottom: 1rem;
+        /* ─── CISSP ─── */
+        .cissp-panel { display: grid; gap: 2rem; padding: 1.75rem; }
+        .cissp-panel h2 { font-size: clamp(1.65rem, 4.6vw, 2.35rem); line-height: 1.15; letter-spacing: -.03em; font-weight: 720; margin-bottom: .9rem; }
+        .cissp-panel p { font-size: 1.03rem; max-width: 52ch; margin-bottom: 1rem; }
+        .cissp-panel .btn { margin-top: .5rem; }
+        .domain-list { list-style: none; display: grid; gap: .45rem; }
+        .domain-list a, .domain-list .d {
+            display: grid; grid-template-columns: 2rem 1fr auto; align-items: center; gap: .75rem;
+            padding: .7rem .9rem; border-radius: var(--r); background: var(--bg); border: 1px solid var(--border);
+            min-height: 48px;
         }
-        .skill-group-label i { color: var(--primary); font-size: .75rem; }
-        .pills { display: flex; flex-wrap: wrap; gap: .45rem; }
-        .pill {
-            font-size: .8rem; font-weight: 500;
-            padding: .28rem .72rem; border-radius: 6px;
-            background: var(--bg-subtle); border: 1px solid var(--border);
-            color: var(--text-muted); transition: all .2s;
-        }
-        .pill:hover { background: var(--primary-bg); color: var(--primary); border-color: transparent; }
+        .domain-list .num { font-size: .8rem; font-weight: 700; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+        .domain-list .name { font-size: .94rem; font-weight: 500; color: var(--text-muted); line-height: 1.35; }
+        .domain-list .meta { font-size: .76rem; font-weight: 600; color: var(--text-dim); white-space: nowrap; }
+        .domain-list .live { border-color: var(--primary); background: var(--primary-bg); }
+        .domain-list .live .num, .domain-list .live .meta { color: var(--primary); }
+        .domain-list .live .name { color: var(--text); font-weight: 650; }
+        .domain-list a.live:hover { box-shadow: var(--shadow-md); }
+        @media (min-width: 900px) { .cissp-panel { grid-template-columns: 1fr 1.15fr; gap: 3.5rem; padding: 2.75rem; align-items: center; } }
 
-        /* Certs */
-        .certs-section { margin-top: 2.75rem; }
-        .certs-label {
-            font-size: .7rem; font-weight: 700; letter-spacing: .12em;
-            text-transform: uppercase; color: var(--text-dim); margin-bottom: 1rem;
+        /* ─── Experience ─── */
+        .timeline { list-style: none; border-top: 1px solid var(--border); }
+        .tl { display: grid; gap: .35rem; padding: 1.35rem 0; border-bottom: 1px solid var(--border); }
+        .tl-period { font-size: .85rem; font-weight: 600; color: var(--primary); font-variant-numeric: tabular-nums; }
+        .tl h3 { font-size: 1.08rem; letter-spacing: -.015em; line-height: 1.35; }
+        .tl h3 span { font-weight: 500; color: var(--text-muted); }
+        .tl p { font-size: .96rem; max-width: 56ch; }
+        .tl-place { font-size: .85rem; color: var(--text-dim); }
+        @media (min-width: 760px) {
+            .tl { grid-template-columns: 11rem 1fr; gap: .25rem 2rem; padding: 1.5rem 0; }
+            .tl-period { padding-top: .15rem; }
+            .tl > div > p { margin-top: .25rem; }
         }
-        .certs-row { display: flex; flex-wrap: wrap; gap: .85rem; }
-        .cert-card {
-            display: flex; align-items: center; gap: .75rem;
-            padding: .85rem 1.25rem;
-        }
-        .cert-logo { font-size: 1.1rem; }
-        .cert-name { font-size: .83rem; font-weight: 700; color: var(--text); }
-        .cert-issuer { font-size: .72rem; color: var(--text-dim); }
+        .how { display: grid; gap: 1.1rem; margin-top: 3rem; }
+        .how h3 { font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--text-dim); grid-column: 1 / -1; }
+        .how-item { padding: 1.25rem 1.3rem; }
+        .how-item b { display: block; color: var(--text); font-size: .98rem; margin-bottom: .3rem; letter-spacing: -.01em; }
+        .how-item p { font-size: .92rem; line-height: 1.6; }
+        @media (min-width: 640px) { .how { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1000px) { .how { grid-template-columns: repeat(4, 1fr); } }
 
-        /* ═══════════════════════════════════════
-           PROJECTS  (#projects)
-        ═══════════════════════════════════════ */
-        #projects { background: var(--bg); }
-        .projects-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.1rem; }
-        .project-card { padding: 1.6rem; display: flex; flex-direction: column; gap: .7rem; }
-        .project-num { font-size: .68rem; font-weight: 700; letter-spacing: .08em; color: var(--text-dim); }
-        .project-title { font-size: .95rem; font-weight: 700; color: var(--text); line-height: 1.35; }
-        .project-desc { font-size: .84rem; flex: 1; }
-        .impact-badge {
-            display: inline-flex; align-items: center; gap: .3rem;
-            font-size: .72rem; font-weight: 700;
-            background: var(--green-bg); color: var(--green);
-            padding: .2rem .6rem; border-radius: 999px; width: fit-content;
-        }
-        .stack-pills { display: flex; flex-wrap: wrap; gap: .35rem; }
-        .stack-pill {
-            font-size: .69rem; font-weight: 500; color: var(--text-dim);
-            background: var(--bg-subtle); padding: .15rem .55rem;
-            border-radius: 5px; border: 1px solid var(--border);
-        }
+        /* ─── Skills & certifications ─── */
+        .skills-grid { display: grid; gap: 1rem; }
+        .skill-group { padding: 1.35rem 1.4rem; }
+        .skill-group h3 { font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--text-dim); margin-bottom: .9rem; display: flex; align-items: center; gap: .5rem; }
+        .skill-group h3 i { color: var(--primary); }
+        .pills { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; }
+        .pill { font-size: .86rem; font-weight: 500; padding: .3rem .75rem; border-radius: 8px; background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-muted); }
+        .pill.key { background: var(--primary-bg); border-color: transparent; color: var(--primary); font-weight: 600; }
+        @media (min-width: 700px) { .skills-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1000px) { .skills-grid { grid-template-columns: repeat(3, 1fr); } }
 
-        /* ═══════════════════════════════════════
-           CONTACT  (#contact)
-        ═══════════════════════════════════════ */
-        #contact { background: var(--bg-subtle); }
-        .contact-wrap { max-width: 560px; }
-        .contact-links { display: flex; flex-direction: column; gap: .85rem; margin-top: 2rem; }
-        .contact-link {
-            display: flex; align-items: center; gap: 1rem;
-            padding: 1rem 1.2rem;
-            color: var(--text); transition: all .2s;
-        }
-        .contact-link:hover { border-color: var(--primary); transform: translateX(5px); }
-        .contact-icon {
-            width: 38px; height: 38px; border-radius: 9px;
-            background: var(--primary-bg); color: var(--primary);
-            display: flex; align-items: center; justify-content: center;
-            font-size: .95rem; flex-shrink: 0;
-        }
-        .ci-sky { background: var(--sky-bg); color: var(--sky); }
-        .ci-dark { background: var(--bg-subtle); color: var(--text); }
-        .contact-meta-label { font-size: .72rem; color: var(--text-dim); }
-        .contact-meta-val { font-size: .88rem; font-weight: 600; color: var(--text); }
-        .contact-arrow { margin-left: auto; color: var(--text-dim); font-size: .8rem; }
+        .certs-head { margin: 3rem 0 1rem; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--text-dim); }
+        .certs { display: grid; gap: .75rem; list-style: none; }
+        .cert { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.1rem; min-height: 72px; }
+        .cert b { display: block; font-size: .95rem; color: var(--text); line-height: 1.35; letter-spacing: -.01em; }
+        .cert small { display: block; font-size: .82rem; color: var(--text-dim); margin-top: .1rem; }
+        .cert.progress { border-style: dashed; border-color: var(--amber); }
+        .cert.progress .icon-box { background: var(--amber-bg); color: var(--amber); }
+        @media (min-width: 640px) { .certs { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1000px) { .certs { grid-template-columns: repeat(3, 1fr); } }
 
-        /* ═══════════════════════════════════════
-           RESPONSIVE
-        ═══════════════════════════════════════ */
-        @media (max-width: 960px) {
-            .hero-layout { grid-template-columns: 1fr; gap: 3rem; }
-            .hero-photo-wrap { display: none; }
-            .areas-grid { grid-template-columns: 1fr; }
-            .about-grid { grid-template-columns: 1fr; gap: 3rem; }
-            .skills-grid { grid-template-columns: 1fr; }
-            .projects-grid { grid-template-columns: repeat(2,1fr); }
-        }
-        @media (max-width: 680px) {
-            section { padding: 4rem 0; }
-            .projects-grid { grid-template-columns: 1fr; }
-            .hero-stats { gap: 1.25rem; }
-        }
+        /* ─── Work ─── */
+        .award { display: flex; align-items: flex-start; gap: 1rem; padding: 1.25rem 1.4rem; margin-bottom: 1.25rem; border-left: 4px solid var(--amber); background: var(--amber-bg); border-radius: var(--r); }
+        .award .icon-box { background: transparent; color: var(--amber); font-size: 1.25rem; width: 32px; height: 32px; }
+        .award b { display: block; color: var(--text); font-size: 1.02rem; letter-spacing: -.01em; }
+        .award span { font-size: .95rem; color: var(--text-muted); }
+        .work-grid { display: grid; gap: 1.1rem; }
+        .work { padding: 1.5rem; display: flex; flex-direction: column; gap: .75rem; }
+        .work .num { font-size: .74rem; font-weight: 700; letter-spacing: .08em; color: var(--text-dim); }
+        .work h3 { font-size: 1.05rem; letter-spacing: -.015em; line-height: 1.35; }
+        .work p { font-size: .95rem; line-height: 1.65; flex: 1; }
+        .impact { display: inline-flex; align-items: center; gap: .4rem; width: fit-content; font-size: .8rem; font-weight: 650; color: var(--green); background: var(--green-bg); padding: .25rem .7rem; border-radius: 999px; }
+        .stack { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; }
+        .stack li { font-size: .76rem; font-weight: 500; color: var(--text-dim); background: var(--bg-subtle); border: 1px solid var(--border); padding: .12rem .55rem; border-radius: 6px; }
+        @media (min-width: 700px) { .work-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1000px) { .work-grid { grid-template-columns: repeat(3, 1fr); } }
+
+        /* ─── Notes ─── */
+        .notes-grid { display: grid; gap: 1.1rem; }
+        .note-feature { padding: 1.6rem; display: flex; flex-direction: column; gap: .8rem; }
+        .note-feature .kicker { font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--primary); }
+        .note-feature h3 { font-size: 1.2rem; letter-spacing: -.02em; line-height: 1.3; }
+        .note-feature p { font-size: .95rem; line-height: 1.65; }
+        .note-feature ul { list-style: none; margin-top: .25rem; border-top: 1px solid var(--border); }
+        .note-feature li a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem 0; min-height: 44px; font-size: .92rem; font-weight: 500; color: var(--text); border-bottom: 1px solid var(--border); }
+        .note-feature li a span { color: var(--text-dim); font-size: .8rem; font-weight: 500; white-space: nowrap; }
+        .note-feature li a:hover { color: var(--primary); }
+        .note-feature .go { margin-top: auto; padding-top: .5rem; font-size: .9rem; font-weight: 600; color: var(--primary); display: inline-flex; gap: .45rem; align-items: center; min-height: 40px; }
+        .note-feature.primary { border-color: var(--primary); }
+        @media (min-width: 900px) { .notes-grid { grid-template-columns: repeat(3, 1fr); } }
+        .notes-more { margin-top: 1.75rem; }
+
+        /* ─── Contact ─── */
+        .contact-grid { display: grid; gap: 2rem; }
+        .contact-links { display: grid; gap: .75rem; }
+        .contact-link { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; min-height: 72px; }
+        .contact-link .label { font-size: .78rem; color: var(--text-dim); display: block; }
+        .contact-link .val { font-size: 1rem; font-weight: 600; color: var(--text); display: block; overflow-wrap: anywhere; }
+        .contact-link .arrow { margin-left: auto; color: var(--text-dim); font-size: .85rem; }
+        .contact-note { font-size: 1.05rem; max-width: 40ch; }
+        @media (min-width: 900px) { .contact-grid { grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; } }
     </style>
 </head>
-<body data-theme="light">
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <!-- ══ NAV ══════════════════════════════ -->
-<nav id="navbar">
+<nav id="navbar" aria-label="Primary">
     <div class="container nav-inner">
-        <a href="#home" class="nav-logo">Gowtham Saminathan</a>
-        <ul class="nav-links" id="nav-links">
-            <li><a href="#about"    data-section="about">About</a></li>
-            <li><a href="#skills"   data-section="skills">Skills</a></li>
-            <li><a href="#projects" data-section="projects">Projects</a></li>
-            <li><a href="#notes"    data-section="notes">Notes</a></li>
-            <li><a href="#contact"  data-section="contact">Contact</a></li>
+        <a href="#top" class="nav-logo" aria-label="Gowtham Saminathan, home"><span class="nav-mark">GS</span><span>Gowtham Saminathan</span></a>
+        <ul class="nav-links">
+            <li><a href="#about"     data-section="about">About</a></li>
+            <li><a href="#expertise" data-section="expertise">Expertise</a></li>
+            <li><a href="#cissp"     data-section="cissp">CISSP</a></li>
+            <li><a href="#notes"     data-section="notes">Notes</a></li>
+            <li><a href="#contact"   data-section="contact">Contact</a></li>
         </ul>
         <div class="nav-actions">
-            <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">
-                <i class="fas fa-moon" id="theme-icon"></i>
-            </button>
-            <button class="icon-btn hamburger" id="hamburger" aria-label="Open menu">
-                <i class="fas fa-bars"></i>
-            </button>
+            <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch to dark mode"><i class="fas fa-moon" id="theme-icon" aria-hidden="true"></i></button>
+            <button class="icon-btn hamburger" id="hamburger" type="button" aria-label="Open menu"><i class="fas fa-bars" aria-hidden="true"></i></button>
         </div>
     </div>
 </nav>
 <div id="mobile-nav">
-    <a href="#about"    class="mob-link">About</a>
-    <a href="#skills"   class="mob-link">Skills</a>
-    <a href="#projects" class="mob-link">Projects</a>
-    <a href="#notes"    class="mob-link">Notes</a>
-    <a href="#contact"  class="mob-link">Contact</a>
+    <a href="#about">About</a>
+    <a href="#expertise">Expertise</a>
+    <a href="#cissp">CISSP</a>
+    <a href="#experience">Experience</a>
+    <a href="#notes">Notes</a>
+    <a href="#contact">Contact</a>
 </div>
 
+<main id="main">
+
 <!-- ══ HERO ═════════════════════════════ -->
-<section id="home">
-    <div class="hero-glow"></div>
-    <div class="hero-grid-bg"></div>
+<section id="top">
     <div class="container">
-        <div class="hero-layout">
-            <div class="reveal">
-                <div class="hero-badge">
-                    <span class="hero-badge-dot"></span>
-                    Network &amp; Security Engineer
-                </div>
-                <h1 class="hero-title">
-                    Secure Networks,<br><em>Automated at Scale</em>
-                </h1>
-                <p class="hero-desc">
-                    11+ years designing, securing and automating enterprise networks across Palo Alto, Cisco, Juniper, Fortinet, Zscaler and F5 — and building the automation that keeps 500+ devices compliant, monitored and easy to run.
-                </p>
-                <div class="hero-ctas">
-                    <a href="#projects" class="btn btn-primary"><i class="fas fa-diagram-project"></i> View Projects</a>
-                    <a href="#contact"  class="btn btn-ghost"><i class="fas fa-envelope"></i> Get in Touch</a>
-                </div>
-                <div class="hero-stats">
-                    <div>
-                        <div class="stat-val">11+</div>
-                        <div class="stat-label">Years in Networking</div>
-                    </div>
-                    <div class="hero-divider"></div>
-                    <div>
-                        <div class="stat-val">500+</div>
-                        <div class="stat-label">Devices Managed</div>
-                    </div>
-                    <div class="hero-divider"></div>
-                    <div>
-                        <div class="stat-val">4</div>
-                        <div class="stat-label">Security Certifications</div>
-                    </div>
+        <div class="hero">
+            <div class="hero-id">
+                <img class="avatar" src="https://avatars.githubusercontent.com/u/10898431?v=4" alt="Gowtham Saminathan" width="52" height="52">
+                <div>
+                    <strong>Gowtham Saminathan</strong>
+                    <span>Security &amp; Cloud Architect · Dubai, UAE</span>
                 </div>
             </div>
-            <div class="hero-photo-wrap reveal reveal-delay-2">
-                <div class="hero-photo-ring"></div>
-                <img src="https://avatars.githubusercontent.com/u/10898431?v=4"
-                     alt="Gowtham Saminathan" class="hero-photo">
-                <div class="hero-chip chip-tl"><i class="fas fa-shield-halved"></i> Security Engineer</div>
-                <div class="hero-chip chip-br"><i class="fas fa-network-wired"></i> Network Engineer</div>
+            <h1>Security architecture for <em>cloud&#8209;scale</em> platforms.</h1>
+            <p class="lead">
+                I design and run secure, highly available infrastructure for banking and airline clients, with <strong>12+ years</strong> across India and the UAE. My focus is <strong>security governance and architecture</strong>, <strong>load balancing and CDN</strong> at the edge, <strong>AWS</strong>, and <strong>AI-driven automation</strong>. I'm currently studying for the <strong>CISSP</strong>.
+            </p>
+            <div class="hero-ctas">
+                <a href="cissp/" class="btn btn-primary"><i class="fas fa-book-open" aria-hidden="true"></i> Read my CISSP notes</a>
+                <a href="#contact" class="btn btn-ghost"><i class="fas fa-envelope" aria-hidden="true"></i> Get in touch</a>
             </div>
-        </div>
-    </div>
-</section>
-
-<!-- ══ RESEARCH (unlinked: hidden, kept for later; research.html still exists) ══ -->
-<section id="research" hidden>
-    <div class="container">
-        <div class="reveal">
-            <div class="eyebrow">Research</div>
-            <h2>LLMs Meet Network Operations</h2>
-            <p class="section-sub">Bridging the gap between industry practice and academic rigor — asking questions production environments never had time to answer.</p>
+            <ul class="facts">
+                <li><i class="fas fa-circle" aria-hidden="true"></i> 12+ years in infrastructure &amp; security</li>
+                <li><i class="fas fa-circle" aria-hidden="true"></i> India &amp; UAE</li>
+                <li><i class="fas fa-circle" aria-hidden="true"></i> Banking &amp; airline clients</li>
+            </ul>
         </div>
 
-        <div class="research-quote reveal">
-            <p>"Networks generate enormous volumes of operational data — logs, configs, telemetry, incident tickets — that human operators cannot process at speed and scale. I believe LLMs, grounded in real-world operational context, can bridge this gap: automating diagnosis, accelerating remediation, and enabling self-healing infrastructure."</p>
-        </div>
-
-        <div class="areas-grid">
-            <div class="card area-card reveal">
-                <div class="area-icon ai"><i class="fas fa-brain"></i></div>
-                <h3>LLMs for NetOps</h3>
-                <p>Benchmarking and fine-tuning large language models for fault diagnosis, log interpretation, root cause analysis, and configuration generation in enterprise networks.</p>
-            </div>
-            <div class="card area-card reveal reveal-delay-1">
-                <div class="area-icon auto"><i class="fas fa-robot"></i></div>
-                <h3>Autonomous Network Agents</h3>
-                <p>Agentic AI systems that plan, execute, and verify multi-step network operations — from intent-based configuration to automated remediation — with minimal human intervention.</p>
-            </div>
-            <div class="card area-card reveal reveal-delay-2">
-                <div class="area-icon sec"><i class="fas fa-shield-alt"></i></div>
-                <h3>AI-Driven Security</h3>
-                <p>Applying AI to anomaly detection, threat classification, and autonomous policy enforcement — grounded in real firewall, IDS, and SIEM data from production environments.</p>
-            </div>
-        </div>
-
-        <!-- Papers -->
-        <div class="reveal">
-            <div class="papers-header">
-                <h3>Papers</h3>
-                <span class="papers-count">2 papers · 1 in progress, 1 planned</span>
-            </div>
-
-            <div class="papers-grid">
-                <!-- Paper 1: NetLLM-Eval -->
-                <div class="card paper-card">
-                    <div class="paper-status status-writing">
-                        <div class="status-pulse"></div>
-                        <span class="status-label">Work in Progress · 2025</span>
-                    </div>
-                    <div class="paper-body">
-                        <div class="paper-type">Research Paper · Benchmarking & Evaluation</div>
-                        <div class="paper-title">NetLLM-Eval: Benchmarking Large Language Models for Automated Fault Diagnosis and Root Cause Analysis in Enterprise Networks</div>
-                        <div class="paper-authors">Gowtham Saminathan</div>
-                        <div class="abstract-label">Abstract</div>
-                        <p class="paper-abstract">
-                            Enterprise network operations generate vast quantities of unstructured data — incident logs, syslog streams, configuration diffs, and ticketing records — that exceed the capacity of human operators to process at speed and scale. This paper introduces <em>NetLLM-Eval</em>, a benchmark framework grounded in real-world enterprise network incidents, covering three core tasks: (1) fault symptom classification from raw syslog and SNMP data, (2) root cause identification from multi-source incident context, and (3) remediation step generation for common network failure scenarios. Drawing from practitioner experience across 500+ managed devices spanning Palo Alto, Cisco, Juniper, and Fortinet platforms, we evaluate GPT-4o, Llama-3, and Mistral under zero-shot, few-shot, and chain-of-thought prompting regimes. Our results demonstrate that domain-adapted prompting yields up to 78% accuracy on fault classification — outperforming zero-shot baselines by 23 percentage points — and identify systematic failure modes in multi-vendor configuration reasoning, providing a reproducible evaluation harness for the research community.
-                        </p>
-                        <div class="paper-tags">
-                            <span class="tag primary">LLM Benchmarking</span>
-                            <span class="tag primary">Network Operations</span>
-                            <span class="tag primary">Fault Diagnosis</span>
-                            <span class="tag primary">Root Cause Analysis</span>
-                            <span class="tag">GPT-4o</span>
-                            <span class="tag">Llama-3</span>
-                            <span class="tag">Mistral</span>
-                            <span class="tag">Syslog / SNMP</span>
-                        </div>
-                        <div class="venue-row">
-                            <div>
-                                <div class="venue-label">Target Venue</div>
-                                <div class="venue-name">IEEE/IFIP NOMS 2026</div>
-                                <div class="venue-alt">Alt: ACM SIGCOMM NetAI Workshop</div>
-                            </div>
-                            <span class="writing-badge"><i class="fas fa-pen-nib"></i> Writing</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Paper 2: Analog LLM -->
-                <div class="card paper-card">
-                    <div class="paper-status status-planned">
-                        <div class="status-pulse"></div>
-                        <span class="status-label">Position Paper · Planned · 2025</span>
-                    </div>
-                    <div class="paper-body">
-                        <div class="paper-type">Position / Roadmap Paper · Analog & Optical Inference</div>
-                        <div class="paper-title">Executing Trained Transformers on Low-Cost Physical Substrates: A Frugal Roadmap for Analog Electronic and Optical Inference</div>
-                        <div class="paper-authors">Gowtham · Independent Researcher</div>
-                        <div class="abstract-label">Abstract</div>
-                        <p class="paper-abstract">
-                            The energy and memory cost of LLM inference is dominated not by arithmetic but by moving weights between memory and processor. Analog in-memory and optical computing eliminate this movement by encoding trained weights as physical quantities. This paper argues the field's binding constraint is the absence of an open toolchain for mapping quantized transformers onto small, noisy, reusable physical tiles. We contribute a reference hybrid analog–digital architecture, a staged sub-$500 implementation methodology, a pre-registered evaluation protocol, and a cost analysis identifying data converters — not analog cores — as the true bottleneck.
-                        </p>
-                        <div class="paper-tags">
-                            <span class="tag primary">Analog Computing</span>
-                            <span class="tag primary">In-Memory Computing</span>
-                            <span class="tag primary">Optical Neural Networks</span>
-                            <span class="tag primary">Transformers</span>
-                            <span class="tag">Quantization</span>
-                            <span class="tag">Frugal Science</span>
-                            <span class="tag">Open Hardware</span>
-                        </div>
-                        <div class="venue-row">
-                            <div>
-                                <div class="venue-label">Type</div>
-                                <div class="venue-name">Position / Roadmap Paper</div>
-                                <div class="venue-alt">No experimental results claimed — design targets & estimates</div>
-                            </div>
-                            <span class="writing-badge"><i class="fas fa-flask"></i> Planned</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="view-all-papers">
-                <a href="research.html" class="btn btn-ghost"><i class="fas fa-arrow-right"></i> View Full Paper Details</a>
-            </div>
+        <div class="pillars" aria-label="Focus areas">
+            <a href="#cissp" class="card pillar">
+                <span class="icon-box"><i class="fas fa-certificate" aria-hidden="true"></i></span>
+                <span><b>CISSP</b><small>In progress · all 8 domains</small></span>
+            </a>
+            <a href="#expertise" class="card pillar">
+                <span class="icon-box"><i class="fab fa-aws" aria-hidden="true"></i></span>
+                <span><b>AWS &amp; cloud scale</b><small>Advanced Networking Specialty</small></span>
+            </a>
+            <a href="#expertise" class="card pillar">
+                <span class="icon-box"><i class="fas fa-globe" aria-hidden="true"></i></span>
+                <span><b>F5 LTM &amp; CDN</b><small>Load balancing, Akamai edge</small></span>
+            </a>
+            <a href="#work" class="card pillar">
+                <span class="icon-box"><i class="fas fa-robot" aria-hidden="true"></i></span>
+                <span><b>AI &amp; automation</b><small>2025 Network Innovation Award</small></span>
+            </a>
         </div>
     </div>
 </section>
 
 <!-- ══ ABOUT ══════════════════════════════ -->
-<section id="about">
+<section class="section alt" id="about">
     <div class="container">
-        <div class="reveal">
+        <div class="section-head">
             <div class="eyebrow">About</div>
-            <h2>The Practitioner's Path</h2>
+            <h2>Where security governance meets platform design</h2>
         </div>
-        <div class="about-grid reveal">
+        <div class="about-grid">
             <div class="about-text">
-                <p>I'm a Network and Security Engineer with over 11 years of hands-on experience designing, securing, and automating large-scale enterprise network infrastructures. I've managed 500+ devices across Palo Alto, Cisco, Juniper, and Fortinet platforms — not in theory, but in production.</p>
-                <p>My focus is keeping networks secure and predictable: firewall and NAT policy, Zero Trust access, load balancing, and hardening that holds up under audit. Where the same problem shows up twice, I automate it — compliance checks, upgrades, log analysis and monitoring.</p>
-                <p>I also write structured study notes as I learn new platforms, and publish them here so other engineers can use them too.</p>
+                <p>I'm a Security &amp; Cloud Architect with over <strong>12 years</strong> of experience designing, securing and operating enterprise data-centre and cloud infrastructure across multi-vendor environments in India and the UAE. The clients I've worked for, in banking and aviation, are the kind where availability and compliance are not optional.</p>
+                <p>My work sits between policy and platform: <strong>next-generation firewall policy</strong> and its lifecycle (including AlgoSec-driven analysis and compliance reporting), <strong>load balancing and SSL offload</strong> on F5 LTM and Citrix ADC, <strong>Akamai CDN and WAF</strong> policy, and <strong>AWS networking</strong>. I write the high- and low-level designs, lead proofs of concept, plan change windows with rollback, and hand over with SOPs and knowledge-transfer sessions.</p>
+                <p>What repeats, I automate: first with Python, and now with AI-driven workflows, which earned a <strong>Network Innovation Award in 2025</strong>. I'm also working through the <strong>CISSP</strong> and publishing my study notes here, domain by domain.</p>
             </div>
+            <aside class="card glance" aria-label="At a glance">
+                <h3>At a glance</h3>
+                <dl>
+                    <div><dt>Focus</dt><dd>Security governance, edge and cloud architecture</dd></div>
+                    <div><dt>Based in</dt><dd>Dubai, UAE</dd></div>
+                    <div><dt>Open to</dt><dd>Security architecture and cloud platform roles, in the UAE or remote</dd></div>
+                    <div><dt>Languages</dt><dd>English, Tamil</dd></div>
+                </dl>
+            </aside>
+        </div>
+    </div>
+</section>
+
+<!-- ══ EXPERTISE ═════════════════════════ -->
+<section class="section" id="expertise">
+    <div class="container">
+        <div class="section-head">
+            <div class="eyebrow">Expertise</div>
+            <h2>What I focus on</h2>
+            <p>Four areas, from the policies that govern a platform to the traffic that runs through it.</p>
+        </div>
+        <div class="focus-grid">
+            <article class="card focus">
+                <span class="icon-box"><i class="fas fa-scale-balanced" aria-hidden="true"></i></span>
+                <span class="status">CISSP in progress</span>
+                <h3>Security governance &amp; architecture</h3>
+                <ul>
+                    <li>Firewall policy design, rule optimisation and lifecycle across Palo Alto, Fortinet, Cisco Firepower and Juniper SRX</li>
+                    <li>AlgoSec-driven policy analysis and compliance reporting across vendors</li>
+                    <li>Zero Trust access with Zscaler, plus VPN and IPsec design</li>
+                    <li>Change control: approved frameworks, CRFs, rollback plans, patching and lifecycle management</li>
+                </ul>
+                <a class="more" href="cissp/">Read my CISSP notes <i class="fas fa-arrow-right fa-xs" aria-hidden="true"></i></a>
+            </article>
+
+            <article class="card focus">
+                <span class="icon-box"><i class="fas fa-globe" aria-hidden="true"></i></span>
+                <h3>Load balancing &amp; CDN architecture</h3>
+                <ul>
+                    <li><strong>F5 BIG-IP LTM</strong> and Citrix ADC: pools, virtual servers, persistence, health monitors and SSL offload</li>
+                    <li><strong>Akamai CDN and WAF</strong>: policy management, tuning and whitelisting</li>
+                    <li>High availability, PR→DR drills and application promotions that keep services up</li>
+                    <li>Troubleshooting load balancer and edge issues during high-severity incidents</li>
+                </ul>
+                <a class="more" href="f5-ltm-study-guide.html">Read my F5 LTM guide <i class="fas fa-arrow-right fa-xs" aria-hidden="true"></i></a>
+            </article>
+
+            <article class="card focus">
+                <span class="icon-box"><i class="fab fa-aws" aria-hidden="true"></i></span>
+                <h3>AWS &amp; cloud-scale systems</h3>
+                <ul>
+                    <li>AWS networking: Application and Network Load Balancers, security groups and cloud VM firewalls</li>
+                    <li>Hybrid cloud security that ties data-centre and cloud policy together</li>
+                    <li>Device and data-centre migrations with minimal downtime</li>
+                    <li><strong>AWS Certified Advanced Networking – Specialty</strong></li>
+                </ul>
+            </article>
+
+            <article class="card focus">
+                <span class="icon-box"><i class="fas fa-robot" aria-hidden="true"></i></span>
+                <h3>AI &amp; automation</h3>
+                <ul>
+                    <li>Python automation of repetitive operations, to cut manual effort and errors</li>
+                    <li>LLM-assisted workflows for L1/L2 tasks, log analysis and knowledge transfer</li>
+                    <li><strong>Network Innovation Award 2025</strong> for AI-driven network automation in Python</li>
+                    <li>Tooling built with Python, Groq, Llama 3, Supabase, Docker and MongoDB</li>
+                </ul>
+                <a class="more" href="#work">See the work <i class="fas fa-arrow-right fa-xs" aria-hidden="true"></i></a>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ══ CISSP ═════════════════════════════ -->
+<section class="section alt" id="cissp">
+    <div class="container">
+        <div class="card cissp-panel">
             <div>
-                <div class="timeline-title">Experience</div>
-                <div class="timeline">
-                    <div class="tl-item">
-                        <div class="tl-dot"></div>
-                        <div class="tl-period">2025 — Present</div>
-                        <div class="tl-role">Network &amp; Security Engineer</div>
-                        <div class="tl-org">Network security, automation &amp; LLM-assisted operations</div>
-                    </div>
-                    <div class="tl-item">
-                        <div class="tl-dot"></div>
-                        <div class="tl-period">2020 — 2025</div>
-                        <div class="tl-role">Senior Network Automation Engineer</div>
-                        <div class="tl-org">Enterprise — Python, LLM Agents, Docker, Monitoring</div>
-                    </div>
-                    <div class="tl-item">
-                        <div class="tl-dot"></div>
-                        <div class="tl-period">2016 — 2020</div>
-                        <div class="tl-role">Network Engineer</div>
-                        <div class="tl-org">Security & Infrastructure — Palo Alto, Cisco, Juniper</div>
-                    </div>
-                    <div class="tl-item">
-                        <div class="tl-dot"></div>
-                        <div class="tl-period">2014 — 2016</div>
-                        <div class="tl-role">Network Analyst</div>
-                        <div class="tl-org">Routing, Switching, BGP, MPLS</div>
-                    </div>
-                </div>
+                <div class="eyebrow">Current focus</div>
+                <h2>Studying for the CISSP</h2>
+                <p>I'm working through all eight CISSP domains and publishing my notes as I go. Each topic starts in plain words, then gives the exam detail, then shows how the idea appears in real security work. Every page ends with a self-test.</p>
+                <p>Domain 1, Security and Risk Management, is live: governance, risk, law, privacy, ethics and continuity, with a 56-question self-test.</p>
+                <a href="cissp/" class="btn btn-primary">Open the CISSP notes <i class="fas fa-arrow-right fa-xs" aria-hidden="true"></i></a>
             </div>
+            <ol class="domain-list" aria-label="The eight CISSP domains">
+                <li><a class="live" href="cissp/domain-1-security-and-risk-management.html"><span class="num">1</span><span class="name">Security and Risk Management</span><span class="meta">16% · Live</span></a></li>
+                <li><div class="d"><span class="num">2</span><span class="name">Asset Security</span><span class="meta">10% · Soon</span></div></li>
+                <li><div class="d"><span class="num">3</span><span class="name">Security Architecture and Engineering</span><span class="meta">13% · Soon</span></div></li>
+                <li><div class="d"><span class="num">4</span><span class="name">Communication and Network Security</span><span class="meta">13% · Soon</span></div></li>
+                <li><div class="d"><span class="num">5</span><span class="name">Identity and Access Management</span><span class="meta">13% · Soon</span></div></li>
+                <li><div class="d"><span class="num">6</span><span class="name">Security Assessment and Testing</span><span class="meta">12% · Soon</span></div></li>
+                <li><div class="d"><span class="num">7</span><span class="name">Security Operations</span><span class="meta">13% · Soon</span></div></li>
+                <li><div class="d"><span class="num">8</span><span class="name">Software Development Security</span><span class="meta">10% · Soon</span></div></li>
+            </ol>
         </div>
     </div>
 </section>
 
-<!-- ══ SKILLS ════════════════════════════ -->
-<section id="skills">
+<!-- ══ EXPERIENCE ════════════════════════ -->
+<section class="section" id="experience">
     <div class="container">
-        <div class="reveal">
-            <div class="eyebrow">Skills</div>
-            <h2>Core Competencies</h2>
-            <p class="section-sub">A decade of multi-vendor, multi-domain expertise — from firewalls and BGP to automation.</p>
+        <div class="section-head">
+            <div class="eyebrow">Experience</div>
+            <h2>Twelve years, two countries</h2>
         </div>
-        <div class="skills-grid reveal">
-            <div class="card skill-group">
-                <div class="skill-group-label"><i class="fas fa-brain"></i> AI & Automation</div>
-                <div class="pills">
-                    <span class="pill">Python</span><span class="pill">LLM Agents</span>
-                    <span class="pill">Groq API</span><span class="pill">Llama 3</span>
-                    <span class="pill">Prompt Engineering</span><span class="pill">Supabase</span>
-                    <span class="pill">Docker</span><span class="pill">MongoDB</span>
+        <ol class="timeline">
+            <li class="tl">
+                <div class="tl-period">Jul 2024 — Present</div>
+                <div>
+                    <h3>Emircom LLC <span>· for Flydubai</span></h3>
+                    <div class="tl-place">Dubai, UAE</div>
+                    <p>Network and security services for an airline client.</p>
                 </div>
-            </div>
-            <div class="card skill-group">
-                <div class="skill-group-label"><i class="fas fa-network-wired"></i> Routing & Switching</div>
-                <div class="pills">
-                    <span class="pill">BGP</span><span class="pill">OSPF</span><span class="pill">MPLS</span>
-                    <span class="pill">HSRP / VRRP</span><span class="pill">VLANs / VxLAN</span>
-                    <span class="pill">VPC</span><span class="pill">STP</span><span class="pill">QoS</span>
+            </li>
+            <li class="tl">
+                <div class="tl-period">Jun 2019 — Jul 2024</div>
+                <div>
+                    <h3>Movate <span>· formerly CSS Corp</span></h3>
+                    <div class="tl-place">Chennai, India</div>
+                    <p>Multi-vendor network and security services for enterprise clients.</p>
                 </div>
-            </div>
-            <div class="card skill-group">
-                <div class="skill-group-label"><i class="fas fa-shield-alt"></i> Security</div>
-                <div class="pills">
-                    <span class="pill">Firewall Policies</span><span class="pill">NAT</span>
-                    <span class="pill">IPsec / GRE</span><span class="pill">IPS / IDS</span>
-                    <span class="pill">WAF</span><span class="pill">Zero Trust</span>
-                    <span class="pill">SSL Inspection</span>
+            </li>
+            <li class="tl">
+                <div class="tl-period">Apr 2016 — Jun 2019</div>
+                <div>
+                    <h3>National Payments Corporation of India</h3>
+                    <div class="tl-place">Chennai, India</div>
+                    <p>IT networks design, as Sr. Associate.</p>
                 </div>
-            </div>
-            <div class="card skill-group">
-                <div class="skill-group-label"><i class="fas fa-server"></i> Platforms</div>
-                <div class="pills">
-                    <span class="pill">Palo Alto</span><span class="pill">Cisco IOS / NX-OS</span>
-                    <span class="pill">Juniper JunOS</span><span class="pill">Fortinet</span>
-                    <span class="pill">Zscaler</span><span class="pill">Citrix</span><span class="pill">F5</span>
+            </li>
+            <li class="tl">
+                <div class="tl-period">Oct 2014 — Mar 2016</div>
+                <div>
+                    <h3>DHII Health Tech <span>· for NPCI</span></h3>
+                    <div class="tl-place">Chennai, India</div>
+                    <p>Level 2 network operations for a payments client.</p>
                 </div>
-            </div>
-        </div>
+            </li>
+            <li class="tl">
+                <div class="tl-period">Jun 2012 — Sep 2014</div>
+                <div>
+                    <h3>P2G Tecch</h3>
+                    <div class="tl-place">Chennai, India</div>
+                    <p>Network operations.</p>
+                </div>
+            </li>
+        </ol>
 
-        <div class="certs-section reveal">
-            <div class="certs-label">Certifications</div>
-            <div class="certs-row">
-                <div class="card cert-card">
-                    <span class="cert-logo" style="color:#e63946;">●</span>
-                    <div><div class="cert-name">PCNSE</div><div class="cert-issuer">Palo Alto Networks</div></div>
-                </div>
-                <div class="card cert-card">
-                    <span class="cert-logo" style="color:#e07b39;">●</span>
-                    <div><div class="cert-name">Cybersecurity Associate</div><div class="cert-issuer">Fortinet</div></div>
-                </div>
-                <div class="card cert-card">
-                    <span class="cert-logo" style="color:#0072c6;">●</span>
-                    <div><div class="cert-name">Digital Transformation Admin</div><div class="cert-issuer">Zscaler</div></div>
-                </div>
-                <div class="card cert-card">
-                    <span class="cert-logo" style="color:#0072c6;">●</span>
-                    <div><div class="cert-name">Zero Trust Associate</div><div class="cert-issuer">Zscaler</div></div>
-                </div>
-            </div>
+        <div class="how">
+            <h3>How I work</h3>
+            <div class="card how-item"><b>Incidents</b><p>Coordinate high-severity resolution across vendors and application teams to protect SLAs.</p></div>
+            <div class="card how-item"><b>Change</b><p>Approved frameworks, change windows with rollback, CRFs, firmware and patching.</p></div>
+            <div class="card how-item"><b>Migration</b><p>Device and data-centre moves across multi-vendor estates, with PR→DR drills.</p></div>
+            <div class="card how-item"><b>Design &amp; handover</b><p>Proofs of concept, HLD and LLD documents, SOPs and knowledge-transfer sessions.</p></div>
         </div>
     </div>
 </section>
 
-<!-- ══ PROJECTS ══════════════════════════ -->
-<section id="projects">
+<!-- ══ SKILLS & CERTIFICATIONS ═══════════ -->
+<section class="section alt" id="skills">
     <div class="container">
-        <div class="reveal">
-            <div class="eyebrow">Projects</div>
-            <h2>Automation at Scale</h2>
-            <p class="section-sub">Production systems built to solve real operational problems — not proof-of-concepts.</p>
+        <div class="section-head">
+            <div class="eyebrow">Skills &amp; certifications</div>
+            <h2>Tools and credentials</h2>
         </div>
-        <div class="projects-grid reveal">
-            <div class="card project-card">
-                <div class="project-num">01</div>
-                <div class="project-title">LLM-Powered Network Automation</div>
-                <p class="project-desc">LLM agents automating L1/L2 tasks, reducing manual workload and enhancing operational scalability across managed environments.</p>
-                <div class="impact-badge"><i class="fas fa-arrow-down fa-xs"></i> 30% manual workload reduction</div>
-                <div class="stack-pills">
-                    <span class="stack-pill">Python</span><span class="stack-pill">Groq</span>
-                    <span class="stack-pill">Llama 3</span><span class="stack-pill">Supabase</span>
-                </div>
+        <div class="skills-grid">
+            <div class="card skill-group">
+                <h3><i class="fas fa-scale-balanced" aria-hidden="true"></i> Security &amp; governance</h3>
+                <ul class="pills">
+                    <li class="pill key">Palo Alto · Panorama</li><li class="pill key">Fortinet</li><li class="pill">Cisco Firepower</li><li class="pill">Juniper SRX</li>
+                    <li class="pill key">Zscaler</li><li class="pill key">AlgoSec</li><li class="pill">VPN &amp; IPsec</li><li class="pill">Policy &amp; compliance</li>
+                </ul>
             </div>
-            <div class="card project-card">
-                <div class="project-num">02</div>
-                <div class="project-title">Agent-Driven Knowledge Platform</div>
-                <p class="project-desc">Platform to streamline knowledge transfer and significantly improve engineer onboarding efficiency across the team.</p>
-                <div class="impact-badge"><i class="fas fa-arrow-up fa-xs"></i> 25% faster onboarding</div>
-                <div class="stack-pills">
-                    <span class="stack-pill">Python</span><span class="stack-pill">Groq</span>
-                    <span class="stack-pill">Llama 3</span><span class="stack-pill">Supabase</span>
-                </div>
+            <div class="card skill-group">
+                <h3><i class="fas fa-globe" aria-hidden="true"></i> Traffic &amp; edge</h3>
+                <ul class="pills">
+                    <li class="pill key">F5 BIG-IP LTM</li><li class="pill key">Citrix ADC</li><li class="pill key">Akamai CDN</li><li class="pill key">Akamai WAF</li>
+                    <li class="pill">SSL offload</li><li class="pill">High availability</li>
+                </ul>
             </div>
-            <div class="card project-card">
-                <div class="project-num">03</div>
-                <div class="project-title">Automated Incident Log Analysis</div>
-                <p class="project-desc">Automated log collection and analysis pipeline improving diagnostic accuracy and reducing mean-time-to-resolve.</p>
-                <div class="impact-badge"><i class="fas fa-arrow-down fa-xs"></i> 40% faster incident response</div>
-                <div class="stack-pills">
-                    <span class="stack-pill">Python</span><span class="stack-pill">Syslog</span>
-                    <span class="stack-pill">SNMP</span>
-                </div>
+            <div class="card skill-group">
+                <h3><i class="fab fa-aws" aria-hidden="true"></i> Cloud</h3>
+                <ul class="pills">
+                    <li class="pill key">AWS ALB</li><li class="pill key">AWS NLB</li><li class="pill key">Security groups</li>
+                    <li class="pill">Cloud VM firewalls</li><li class="pill">Hybrid cloud</li><li class="pill">PR→DR drills</li>
+                </ul>
             </div>
-            <div class="card project-card">
-                <div class="project-num">04</div>
-                <div class="project-title">Device Hardening & Health Reporting</div>
-                <p class="project-desc">Automated device hardening achieving 95% security compliance, eliminating 8 hours of manual reporting per week.</p>
-                <div class="impact-badge"><i class="fas fa-shield-alt fa-xs"></i> 95% compliance score</div>
-                <div class="stack-pills">
-                    <span class="stack-pill">Python</span><span class="stack-pill">Docker</span>
-                    <span class="stack-pill">MongoDB</span>
-                </div>
+            <div class="card skill-group">
+                <h3><i class="fas fa-robot" aria-hidden="true"></i> Automation &amp; AI</h3>
+                <ul class="pills">
+                    <li class="pill key">Python</li><li class="pill key">LLM agents</li><li class="pill">Groq API</li><li class="pill">Llama 3</li>
+                    <li class="pill">Prompt engineering</li><li class="pill">Supabase</li><li class="pill">Docker</li><li class="pill">MongoDB</li>
+                </ul>
             </div>
-            <div class="card project-card">
-                <div class="project-num">05</div>
-                <div class="project-title">Large-Scale Infrastructure Upgrades</div>
-                <p class="project-desc">Scripted upgrade pipeline for 500+ network devices across multi-vendor environments with zero downtime during business hours.</p>
-                <div class="impact-badge"><i class="fas fa-check fa-xs"></i> Zero downtime · 500+ devices</div>
-                <div class="stack-pills">
-                    <span class="stack-pill">Python</span><span class="stack-pill">Netmiko</span>
-                    <span class="stack-pill">NAPALM</span>
-                </div>
+            <div class="card skill-group">
+                <h3><i class="fas fa-chart-line" aria-hidden="true"></i> Operations &amp; observability</h3>
+                <ul class="pills">
+                    <li class="pill">Zabbix</li><li class="pill">Dynatrace</li><li class="pill">Pingdom</li><li class="pill">NetScout</li>
+                    <li class="pill">Symphony AI</li><li class="pill">Zoho Service Desk</li>
+                </ul>
             </div>
-            <div class="card project-card">
-                <div class="project-num">06</div>
-                <div class="project-title">Unified Monitoring Dashboard</div>
-                <p class="project-desc">Single-pane dashboard aggregating telemetry across multiple customer environments for faster detection of critical events.</p>
-                <div class="impact-badge"><i class="fas fa-arrow-down fa-xs"></i> 50% faster event detection</div>
-                <div class="stack-pills">
-                    <span class="stack-pill">Python</span><span class="stack-pill">JavaScript</span>
-                    <span class="stack-pill">MongoDB</span><span class="stack-pill">jQuery</span>
-                </div>
+            <div class="card skill-group">
+                <h3><i class="fas fa-file-lines" aria-hidden="true"></i> Design &amp; delivery</h3>
+                <ul class="pills">
+                    <li class="pill">HLD &amp; LLD</li><li class="pill">Proofs of concept</li><li class="pill">Change management</li>
+                    <li class="pill">SOPs</li><li class="pill">Knowledge transfer</li><li class="pill">Incident management</li>
+                </ul>
             </div>
+        </div>
+
+        <h3 class="certs-head">Certifications</h3>
+        <ul class="certs">
+            <li class="card cert progress"><span class="icon-box"><i class="fas fa-certificate" aria-hidden="true"></i></span><span><b>CISSP</b><small>ISC2 · studying, in progress</small></span></li>
+            <li class="card cert"><span class="icon-box"><i class="fab fa-aws" aria-hidden="true"></i></span><span><b>Advanced Networking – Specialty</b><small>AWS Certified</small></span></li>
+            <li class="card cert"><span class="icon-box"><i class="fas fa-shield-halved" aria-hidden="true"></i></span><span><b>PCNSE</b><small>Palo Alto Networks</small></span></li>
+            <li class="card cert"><span class="icon-box"><i class="fas fa-shield-halved" aria-hidden="true"></i></span><span><b>Certified Associate in Cybersecurity</b><small>Fortinet</small></span></li>
+            <li class="card cert"><span class="icon-box"><i class="fas fa-lock" aria-hidden="true"></i></span><span><b>Zero Trust Associate (ZTCA)</b><small>Zscaler</small></span></li>
+            <li class="card cert"><span class="icon-box"><i class="fas fa-cloud" aria-hidden="true"></i></span><span><b>Digital Transformation Administrator</b><small>Zscaler</small></span></li>
+        </ul>
+    </div>
+</section>
+
+<!-- ══ WORK ══════════════════════════════ -->
+<section class="section" id="work">
+    <div class="container">
+        <div class="section-head">
+            <div class="eyebrow">AI &amp; automation</div>
+            <h2>Automation in practice</h2>
+            <p>Production tooling built to solve real operational problems.</p>
+        </div>
+        <div class="award">
+            <span class="icon-box"><i class="fas fa-award" aria-hidden="true"></i></span>
+            <div><b>Network Innovation Award, 2025</b><span>For AI-driven network automation using Python.</span></div>
+        </div>
+        <div class="work-grid">
+            <article class="card work">
+                <span class="num">01</span>
+                <h3>LLM-powered network automation</h3>
+                <p>LLM agents automating L1/L2 tasks, reducing manual workload and improving scalability across managed environments.</p>
+                <span class="impact"><i class="fas fa-arrow-down fa-xs" aria-hidden="true"></i> 30% manual workload reduction</span>
+                <ul class="stack"><li>Python</li><li>Groq</li><li>Llama 3</li><li>Supabase</li></ul>
+            </article>
+            <article class="card work">
+                <span class="num">02</span>
+                <h3>Agent-driven knowledge platform</h3>
+                <p>A platform that streamlines knowledge transfer and speeds up onboarding across the team.</p>
+                <span class="impact"><i class="fas fa-arrow-up fa-xs" aria-hidden="true"></i> 25% faster onboarding</span>
+                <ul class="stack"><li>Python</li><li>Groq</li><li>Llama 3</li><li>Supabase</li></ul>
+            </article>
+            <article class="card work">
+                <span class="num">03</span>
+                <h3>Automated incident log analysis</h3>
+                <p>Automated log collection and analysis that improves diagnostic accuracy and reduces time to resolve.</p>
+                <span class="impact"><i class="fas fa-arrow-down fa-xs" aria-hidden="true"></i> 40% faster incident response</span>
+                <ul class="stack"><li>Python</li><li>Syslog</li><li>SNMP</li></ul>
+            </article>
+            <article class="card work">
+                <span class="num">04</span>
+                <h3>Device hardening &amp; health reporting</h3>
+                <p>Automated device hardening that reached 95% security compliance and removed 8 hours of manual reporting a week.</p>
+                <span class="impact"><i class="fas fa-shield-halved fa-xs" aria-hidden="true"></i> 95% compliance score</span>
+                <ul class="stack"><li>Python</li><li>Docker</li><li>MongoDB</li></ul>
+            </article>
+            <article class="card work">
+                <span class="num">05</span>
+                <h3>Large-scale infrastructure upgrades</h3>
+                <p>A scripted upgrade pipeline for 500+ network devices across multi-vendor environments, with no downtime during business hours.</p>
+                <span class="impact"><i class="fas fa-check fa-xs" aria-hidden="true"></i> Zero downtime · 500+ devices</span>
+                <ul class="stack"><li>Python</li><li>Netmiko</li><li>NAPALM</li></ul>
+            </article>
+            <article class="card work">
+                <span class="num">06</span>
+                <h3>Unified monitoring dashboard</h3>
+                <p>A single-pane dashboard aggregating telemetry across customer environments for faster detection of critical events.</p>
+                <span class="impact"><i class="fas fa-arrow-down fa-xs" aria-hidden="true"></i> 50% faster event detection</span>
+                <ul class="stack"><li>Python</li><li>JavaScript</li><li>MongoDB</li><li>jQuery</li></ul>
+            </article>
         </div>
     </div>
 </section>
 
 <!-- ══ NOTES ═════════════════════════════ -->
-<section id="notes">
+<section class="section alt" id="notes">
     <div class="container">
-        <div class="reveal">
-            <div class="eyebrow">Study Notes</div>
-            <h2>Learning in Public</h2>
-            <p class="section-sub">Structured study guides from certifications and courses — written to be reused, free to read.</p>
+        <div class="section-head">
+            <div class="eyebrow">Study notes</div>
+            <h2>Learning in public</h2>
+            <p>Structured guides written while studying: plain explanations, exam detail, diagrams and a self-test at the end. Free to read and print.</p>
         </div>
-        <div class="projects-grid reveal">
-            <a href="cisco-aci-study-guide.html" class="card project-card">
-                <div class="project-num"><i class="fas fa-book-open"></i></div>
-                <div class="project-title">Cisco ACI Study Guide: Architecture &amp; Policy Model</div>
-                <p class="project-desc">Part 1, written for ACI 6.1: leaf-spine and VXLAN, APIC, fabric bring-up, access policies, tenants, EPGs and contracts, with a 27-question self-test.</p>
-                <div class="impact-badge"><i class="fas fa-arrow-right fa-xs"></i> Read the guide</div>
-                <div class="stack-pills">
-                    <span class="stack-pill">Cisco ACI</span><span class="stack-pill">APIC</span>
-                    <span class="stack-pill">VXLAN</span>
-                </div>
-            </a>
-            <a href="cisco-aci-study-guide-part-2.html" class="card project-card">
-                <div class="project-num"><i class="fas fa-book-open"></i></div>
-                <div class="project-title">Cisco ACI: Forwarding, Services &amp; Automation</div>
-                <p class="project-desc">Part 2: packet forwarding, ELAM and fTriage, L3Out, PBR service graphs, VMware and Kubernetes integration, and the REST API, with a 31-question self-test.</p>
-                <div class="impact-badge"><i class="fas fa-arrow-right fa-xs"></i> Read the guide</div>
-                <div class="stack-pills">
-                    <span class="stack-pill">L3Out</span><span class="stack-pill">PBR</span>
-                    <span class="stack-pill">Automation</span>
-                </div>
-            </a>
-            <a href="f5-ltm-study-guide-part-5.html" class="card project-card">
-                <div class="project-num"><i class="fas fa-book-open"></i></div>
-                <div class="project-title">F5 BIG-IP LTM: Profiles, iRules, Policies &amp; Security</div>
-                <p class="project-desc">Part 5: TCP and HTTP profiles, HTTP/2, OneConnect, compression and caching, iRules, local traffic policies, and Layer 4/7 security.</p>
-                <div class="impact-badge"><i class="fas fa-arrow-right fa-xs"></i> Read the guide</div>
-                <div class="stack-pills">
-                    <span class="stack-pill">F5</span><span class="stack-pill">iRules</span>
-                    <span class="stack-pill">Security</span>
-                </div>
-            </a>
-            <a href="f5-ltm-study-guide-part-4.html" class="card project-card">
-                <div class="project-num"><i class="fas fa-book-open"></i></div>
-                <div class="project-title">F5 BIG-IP LTM: Virtual Servers, SNATs, Network &amp; High Availability</div>
-                <p class="project-desc">Part 4: forwarding and reject virtual servers, virtual server precedence, SNAT pools and listeners, packet filters, and HA with traffic groups, ConfigSync and mirroring.</p>
-                <div class="impact-badge"><i class="fas fa-arrow-right fa-xs"></i> Read the guide</div>
-                <div class="stack-pills">
-                    <span class="stack-pill">F5</span><span class="stack-pill">SNAT</span>
-                    <span class="stack-pill">High Availability</span>
-                </div>
-            </a>
-            <a href="f5-ltm-study-guide-part-3.html" class="card project-card">
-                <div class="project-num"><i class="fas fa-book-open"></i></div>
-                <div class="project-title">F5 BIG-IP LTM: Load Balancing, Persistence &amp; Advanced Monitors</div>
-                <p class="project-desc">Part 3: dynamic load balancing, priority groups, cookie and universal persistence, Match Across, and advanced health monitors, with a 25-question self-test.</p>
-                <div class="impact-badge"><i class="fas fa-arrow-right fa-xs"></i> Read the guide</div>
-                <div class="stack-pills">
-                    <span class="stack-pill">F5</span><span class="stack-pill">Persistence</span>
-                    <span class="stack-pill">Monitors</span>
-                </div>
-            </a>
-            <a href="f5-ltm-study-guide-part-2.html" class="card project-card">
-                <div class="project-num"><i class="fas fa-book-open"></i></div>
-                <div class="project-title">F5 BIG-IP LTM: Monitors, Profiles &amp; Operations</div>
-                <p class="project-desc">Part 2: health monitors, profiles, SSL offload vs re-encryption, persistence, maintenance, logging, tcpdump, iHealth, roles and tenants, with a 25-question self-test.</p>
-                <div class="impact-badge"><i class="fas fa-arrow-right fa-xs"></i> Read the guide</div>
-                <div class="stack-pills">
-                    <span class="stack-pill">F5</span><span class="stack-pill">SSL</span>
-                    <span class="stack-pill">Monitors</span>
-                </div>
-            </a>
-            <a href="f5-ltm-study-guide.html" class="card project-card">
-                <div class="project-num"><i class="fas fa-book-open"></i></div>
-                <div class="project-title">F5 BIG-IP LTM Study Guide</div>
-                <p class="project-desc">Nodes, pools and virtual servers, full proxy traffic flow, SNAT and port exhaustion, load balancing, tmsh, config files and backups, with a 23-question self-test.</p>
-                <div class="impact-badge"><i class="fas fa-arrow-right fa-xs"></i> Read the guide</div>
-                <div class="stack-pills">
-                    <span class="stack-pill">F5</span><span class="stack-pill">BIG-IP LTM</span>
-                    <span class="stack-pill">Load Balancing</span>
-                </div>
-            </a>
+        <div class="notes-grid">
+            <article class="card note-feature primary">
+                <span class="kicker">Security · In progress</span>
+                <h3>CISSP study notes</h3>
+                <p>One page per domain, starting with Security and Risk Management, with a searchable A–Z term index.</p>
+                <ul>
+                    <li><a href="cissp/domain-1-security-and-risk-management.html">Domain 1: Security and Risk Management <span>Live</span></a></li>
+                    <li><a href="cissp/#index">A–Z term index <span>Search</span></a></li>
+                </ul>
+                <a class="go" href="cissp/">All CISSP notes <i class="fas fa-arrow-right fa-xs" aria-hidden="true"></i></a>
+            </article>
+            <article class="card note-feature">
+                <span class="kicker">Load balancing · 5 parts</span>
+                <h3>F5 BIG-IP LTM</h3>
+                <p>From pools and virtual servers to iRules, high availability and security, written for BIG-IP v17.1.</p>
+                <ul>
+                    <li><a href="f5-ltm-study-guide.html">Part 1: Pools, virtual servers, SNAT <span>17 min</span></a></li>
+                    <li><a href="f5-ltm-study-guide-part-2.html">Part 2: Monitors, profiles, operations <span>22 min</span></a></li>
+                    <li><a href="f5-ltm-study-guide-part-3.html">Part 3: Persistence, advanced monitors <span>17 min</span></a></li>
+                    <li><a href="f5-ltm-study-guide-part-4.html">Part 4: Virtual servers, HA <span>20 min</span></a></li>
+                    <li><a href="f5-ltm-study-guide-part-5.html">Part 5: Profiles, iRules, security <span>21 min</span></a></li>
+                </ul>
+            </article>
+            <article class="card note-feature">
+                <span class="kicker">Data centre · 2 parts</span>
+                <h3>Cisco ACI</h3>
+                <p>Architecture, the policy model, forwarding, services and automation, written for ACI 6.1.</p>
+                <ul>
+                    <li><a href="cisco-aci-study-guide.html">Part 1: Architecture and policy model <span>24 min</span></a></li>
+                    <li><a href="cisco-aci-study-guide-part-2.html">Part 2: Forwarding, services, automation <span>24 min</span></a></li>
+                </ul>
+            </article>
         </div>
-        <div class="reveal" style="margin-top:1.75rem;">
-            <a href="notes.html" class="btn btn-ghost"><i class="fas fa-book"></i> Browse all notes</a>
+        <div class="notes-more">
+            <a href="notes.html" class="btn btn-ghost"><i class="fas fa-book" aria-hidden="true"></i> Browse all notes</a>
         </div>
     </div>
 </section>
 
 <!-- ══ CONTACT ═══════════════════════════ -->
-<section id="contact">
+<section class="section" id="contact">
     <div class="container">
-        <div class="reveal">
-            <div class="eyebrow">Contact</div>
-            <h2>Let's Connect</h2>
-        </div>
-        <div class="contact-wrap reveal">
-            <p>Open to network and security engineering roles, consulting, and conversations about network automation. If you're working on a network or security problem, I'd love to hear from you.</p>
+        <div class="contact-grid">
+            <div class="section-head" style="margin-bottom:0">
+                <div class="eyebrow">Contact</div>
+                <h2>Let's talk</h2>
+                <p class="contact-note">I'm open to security architecture and cloud platform roles in the UAE or remote. If you're working on a security, edge or cloud problem, I'd like to hear about it.</p>
+            </div>
             <div class="contact-links">
                 <a href="mailto:mail@gowthams.com" class="card contact-link">
-                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
-                    <div>
-                        <div class="contact-meta-label">Email</div>
-                        <div class="contact-meta-val">mail@gowthams.com</div>
-                    </div>
-                    <i class="fas fa-arrow-right contact-arrow"></i>
+                    <span class="icon-box"><i class="fas fa-envelope" aria-hidden="true"></i></span>
+                    <span><span class="label">Email</span><span class="val">mail@gowthams.com</span></span>
+                    <i class="fas fa-arrow-right arrow" aria-hidden="true"></i>
                 </a>
                 <a href="https://www.linkedin.com/in/gowthamsaminathan/" target="_blank" rel="noopener" class="card contact-link">
-                    <div class="contact-icon ci-sky"><i class="fab fa-linkedin"></i></div>
-                    <div>
-                        <div class="contact-meta-label">LinkedIn</div>
-                        <div class="contact-meta-val">gowthamsaminathan</div>
-                    </div>
-                    <i class="fas fa-arrow-right contact-arrow"></i>
+                    <span class="icon-box"><i class="fab fa-linkedin-in" aria-hidden="true"></i></span>
+                    <span><span class="label">LinkedIn</span><span class="val">gowthamsaminathan</span></span>
+                    <i class="fas fa-arrow-up-right-from-square arrow" aria-hidden="true"></i>
                 </a>
                 <a href="https://github.com/GowthamSaminathan" target="_blank" rel="noopener" class="card contact-link">
-                    <div class="contact-icon ci-dark"><i class="fab fa-github"></i></div>
-                    <div>
-                        <div class="contact-meta-label">GitHub</div>
-                        <div class="contact-meta-val">GowthamSaminathan</div>
-                    </div>
-                    <i class="fas fa-arrow-right contact-arrow"></i>
+                    <span class="icon-box"><i class="fab fa-github" aria-hidden="true"></i></span>
+                    <span><span class="label">GitHub</span><span class="val">GowthamSaminathan</span></span>
+                    <i class="fas fa-arrow-up-right-from-square arrow" aria-hidden="true"></i>
                 </a>
             </div>
         </div>
     </div>
 </section>
 
+</main>
+
 <!-- ══ FOOTER ════════════════════════════ -->
 <footer>
     <div class="container footer-inner">
-        <span class="footer-copy">© <span data-year>2026</span> Gowtham Saminathan. All rights reserved.</span>
+        <span class="footer-copy">© <span data-year>2026</span> Gowtham Saminathan. Security &amp; Cloud Architect, Dubai.</span>
         <div class="footer-socials">
             <a href="mailto:mail@gowthams.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-            <a href="https://linkedin.com/in/gowthamsaminathan" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="https://www.linkedin.com/in/gowthamsaminathan/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
             <a href="https://github.com/GowthamSaminathan" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
         </div>
     </div>
 </footer>
 
 <script src="assets/js/site.js"></script>
-
 </body>
 </html>

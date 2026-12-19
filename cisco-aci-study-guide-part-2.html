@@ -6,7 +6,7 @@
     <title>Cisco ACI: Forwarding, External Connectivity, Services &amp; Automation — Gowtham Saminathan</title>
     <meta name="description" content="Study notes for Cisco ACI 6.1 part 2: iVXLAN packet forwarding, spine proxy and ARP glean, ELAM and fTriage, L2 extension, L3Out route control, PBR service graphs, VMware and Kubernetes integration, and the REST API, with a self-test.">
     <link rel="canonical" href="https://gowthams.com/cisco-aci-study-guide-part-2.html">
-    <meta name="theme-color" content="#4f46e5">
+    <meta name="theme-color" content="#f8f9fb">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
     <meta property="og:type" content="article">
@@ -22,8 +22,9 @@
     <meta name="twitter:title" content="Cisco ACI Study Guide — Part 2">
     <meta name="twitter:description" content="Packet forwarding, troubleshooting tools, L3Out, PBR, VMware and Kubernetes integration, and ACI automation — written for ACI 6.1, with a 31-question self-test.">
     <meta name="twitter:image" content="https://gowthams.com/assets/img/og-cisco-aci-part-2.jpg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+    <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/fonts.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/site.css">
     <style>
@@ -48,15 +49,15 @@
         .refs li { font-size:.85rem; margin-bottom:.25rem; }
         .refs a { color:var(--primary); font-weight:500; }
         .refs a:hover { text-decoration:underline; }
-        [data-theme="dark"] .refs a, [data-theme="dark"] .refs h4, [data-theme="dark"] .toc a { color:#a5b4fc; }
+        [data-theme="dark"] .refs a, [data-theme="dark"] .refs h4, [data-theme="dark"] .toc a { color:var(--primary); }
         .refs .v { font-size:.68rem; font-weight:600; color:var(--text-dim); border:1px solid var(--border); border-radius:4px; padding:0 .3rem; margin-left:.35rem; white-space:nowrap; }
         .version-note { display:flex; gap:.7rem; align-items:flex-start; margin-top:1.2rem; padding:.85rem 1rem; border-radius:10px; background:var(--primary-bg); font-size:.84rem; color:var(--text-muted); line-height:1.6; max-width:720px; }
         .version-note i { color:var(--primary); margin-top:.2rem; }
         @media print { .refs a::after { content:" (" attr(href) ")"; font-size:.7rem; color:#555; word-break:break-all; } }
         .guide-end { display:flex; flex-wrap:wrap; gap:.75rem; justify-content:space-between; align-items:center; }
         html { scroll-padding-top:calc(var(--nav-h) + 1rem); }
-        h1 { font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,2.8rem); line-height:1.15; }
-        h2 { font-family:'Playfair Display',serif; font-size:clamp(1.4rem,2.5vw,1.75rem); line-height:1.2; margin-bottom:.8rem; }
+        h1 { font-size:clamp(2rem,4vw,2.8rem); line-height:1.15; }
+        h2 { font-size:clamp(1.4rem,2.5vw,1.75rem); line-height:1.2; margin-bottom:.8rem; }
         h3 { font-size:1rem; font-weight:700; margin:1.5rem 0 .6rem; }
         p { color:var(--text-muted); line-height:1.75; margin-bottom:.75rem; font-size:.92rem; }
         strong { color:var(--text); font-weight:600; }
@@ -141,13 +142,13 @@
         .diagram .acc { fill:var(--primary); }
         .diagram .amb { fill:var(--amber); }
         .diagram .acc-line { stroke:var(--primary); stroke-width:1.5; fill:none; }
-        [data-theme="dark"] .diagram .acc { fill:#a5b4fc; }
-        [data-theme="dark"] .diagram .acc-line { stroke:#a5b4fc; }
+        [data-theme="dark"] .diagram .acc { fill:var(--primary); }
+        [data-theme="dark"] .diagram .acc-line { stroke:var(--primary); }
         .callout.new { background:var(--green-bg); border-left:3px solid var(--green); }
         .callout.new strong { color:var(--green); }
         .flow { row-gap:.55rem; }
         .flow .step b { color:var(--primary); margin-right:.3rem; }
-        [data-theme="dark"] .flow .step b { color:#a5b4fc; }
+        [data-theme="dark"] .flow .step b { color:var(--primary); }
         .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:.9rem; margin:.6rem 0 1rem; }
         .mini { background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; padding:.85rem 1rem; }
         .mini h4 { font-size:.86rem; font-weight:700; color:var(--text); margin-bottom:.35rem; }
@@ -158,28 +159,31 @@
         [data-theme="dark"] .diagram .bt { fill:#1e1b4b; }
     </style>
 </head>
-<body data-theme="light">
+<body class="guide">
+<a class="skip-link" href="#main">Skip to content</a>
 
 <!-- ══ NAV ══════════════════════════════ -->
-<nav id="navbar">
+<nav id="navbar" aria-label="Primary">
     <div class="container nav-inner">
-        <a href="index.html" class="nav-logo">Gowtham Saminathan</a>
+        <a href="index.html" class="nav-logo" aria-label="Gowtham Saminathan, home"><span class="nav-mark">GS</span><span>Gowtham Saminathan</span></a>
         <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="index.html#projects">Projects</a></li>
-            <li><a href="notes.html" class="active">Notes</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#expertise">Expertise</a></li>
+            <li><a href="cissp/">CISSP</a></li>
+            <li><a href="notes.html" class="active" aria-current="page">Notes</a></li>
             <li><a href="index.html#contact">Contact</a></li>
         </ul>
         <div class="nav-actions">
-            <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><i class="fas fa-moon" id="theme-icon"></i></button>
-            <button class="icon-btn hamburger" id="hamburger" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+            <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch to dark mode"><i class="fas fa-moon" id="theme-icon" aria-hidden="true"></i></button>
+            <button class="icon-btn hamburger" id="hamburger" type="button" aria-label="Open menu"><i class="fas fa-bars" aria-hidden="true"></i></button>
         </div>
     </div>
 </nav>
 <div id="mobile-nav">
     <a href="index.html">Home</a>
-    <a href="index.html#projects">Projects</a>
-    <a href="notes.html">Notes</a>
+    <a href="index.html#expertise">Expertise</a>
+    <a href="cissp/">CISSP</a>
+    <a href="notes.html" class="active">Notes</a>
     <a href="index.html#contact">Contact</a>
 </div>
 
@@ -202,7 +206,7 @@
     </div>
 </header>
 
-<main class="container">
+<main class="container" id="main">
 
     <nav class="part-nav no-print" aria-label="Other parts">
         <a href="cisco-aci-study-guide.html"><div class="lbl">← Part 1</div><div class="ttl">Architecture, fabric build, access policies and the tenant policy model</div></a>
@@ -301,7 +305,7 @@
         </ol>
         <!--DG:dg-flood-->
         <svg class="diagram" viewBox="0 0 760 306" role="img" aria-label="ARP broadcast from Server A encapsulated to the GIPo address and replicated by the spine only to leaves where the bridge domain exists" font-family="Inter, sans-serif" font-size="13">
-            <defs><marker id="dg-flood-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-flood-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker><marker id="dg-flood-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-flood-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
+            <defs><marker id="dg-flood-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-flood-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--primary)"/></marker><marker id="dg-flood-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-flood-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
             <text class="ink" x="24" y="26" font-size="15" font-weight="600">BUM traffic: an ARP broadcast flooded over the GIPo / FTag tree</text>
             <rect class="pbox" x="300" y="46" width="160" height="40" rx="8"/>
             <text class="ink" x="380" y="63" text-anchor="middle" font-size="13" font-weight="600">Spine</text>
@@ -352,7 +356,7 @@
         </div>
         <!--DG:dg-uu-->
         <svg class="diagram" viewBox="0 0 760 280" role="img" aria-label="Hardware proxy sends unknown unicast to the spine for a COOP lookup and drops if not found; flood mode sends it to every leaf in the bridge domain" font-family="Inter, sans-serif" font-size="13">
-            <defs><marker id="dg-uu-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-uu-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker><marker id="dg-uu-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-uu-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
+            <defs><marker id="dg-uu-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-uu-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--primary)"/></marker><marker id="dg-uu-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-uu-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
             <text class="ink" x="24" y="26" font-size="15" font-weight="600">L2 unknown unicast: hardware proxy vs flood</text>
             <text class="quiet" x="195" y="52" text-anchor="middle" font-size="11.5" font-weight="600">HARDWARE PROXY (DEFAULT)</text>
             <text class="quiet" x="580" y="52" text-anchor="middle" font-size="11.5" font-weight="600">FLOOD</text>
@@ -407,7 +411,7 @@ spine# show coop internal info ip-db key &lt;VRF_VNID&gt; 10.4.4.20
         <p>If the IP isn't in COOP, the spine <strong>drops</strong> that packet but sends an <strong>ARP glean</strong> request to every leaf where the destination BD exists. Those leaves send ARP requests for the target IP out of their local ports, the silent host replies, and the fabric learns it. The next packet succeeds.</p>
         <!--DG:dg-glean-->
         <svg class="diagram" viewBox="0 0 760 318" role="img" aria-label="Spine proxy forwards to the egress leaf when the IP is in COOP; otherwise it drops the packet and asks leaves in the bridge domain to ARP for the silent host" font-family="Inter, sans-serif" font-size="13">
-            <defs><marker id="dg-glean-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-glean-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker><marker id="dg-glean-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-glean-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
+            <defs><marker id="dg-glean-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-glean-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--primary)"/></marker><marker id="dg-glean-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-glean-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
             <text class="ink" x="24" y="26" font-size="15" font-weight="600">Routed traffic to an unknown IP: spine proxy, and ARP glean for silent hosts</text>
             <text class="good" x="195" y="52" text-anchor="middle" font-size="11.5" font-weight="600">IP FOUND IN COOP</text>
             <text class="bad" x="580" y="52" text-anchor="middle" font-size="11.5" font-weight="600">SILENT HOST: ARP GLEAN</text>
@@ -461,7 +465,7 @@ spine# show coop internal info ip-db key &lt;VRF_VNID&gt; 10.4.4.20
         <p>At the ingress leaf the source is always learned and reported to COOP first. Then:</p>
         <!--DG:dg-tree-->
         <svg class="diagram" viewBox="0 0 760 462" role="img" aria-label="Flowchart of the ACI ingress leaf forwarding decision for local, known remote, unknown bridged and unknown routed destinations" font-family="Inter, sans-serif" font-size="13">
-            <defs><marker id="dg-tree-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-tree-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker><marker id="dg-tree-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-tree-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
+            <defs><marker id="dg-tree-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-tree-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--primary)"/></marker><marker id="dg-tree-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-tree-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
             <text class="ink" x="24" y="26" font-size="15" font-weight="600">Thinking like the fabric: the forwarding decision tree</text>
             <rect class="fill" x="250" y="40" width="260" height="40" rx="8"/>
             <text class="ink" x="380" y="57" text-anchor="middle" font-size="13" font-weight="600">Packet arrives at ingress leaf</text>
@@ -590,7 +594,7 @@ spine# show coop internal info ip-db key &lt;VRF_VNID&gt; 10.4.4.20
         <div class="callout warn"><strong>Routes are not permission</strong>A perfect routing table still drops traffic until a contract exists between the internal EPG and the L3Out's external EPG.</div>
         <!--DG:dg-l3out-->
         <svg class="diagram" viewBox="0 0 760 306" role="img" aria-label="External router peers with a border leaf; routes spread via spine route reflectors; BD subnet advertised out; contract between external EPG and internal EPG" font-family="Inter, sans-serif" font-size="13">
-            <defs><marker id="dg-l3out-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-l3out-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker><marker id="dg-l3out-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-l3out-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
+            <defs><marker id="dg-l3out-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-l3out-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--primary)"/></marker><marker id="dg-l3out-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-l3out-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
             <text class="ink" x="24" y="26" font-size="15" font-weight="600">L3Out in four steps: learn, distribute, advertise, permit</text>
             <rect class="fill" x="20" y="132" width="140" height="48" rx="8"/>
             <text class="ink" x="90" y="153" text-anchor="middle" font-size="13" font-weight="600">External router</text>
@@ -718,7 +722,7 @@ spine# show coop internal info ip-db key &lt;VRF_VNID&gt; 10.4.4.20
         </div>
         <!--DG:dg-sandwich-->
         <svg class="diagram" viewBox="0 0 760 290" role="img" aria-label="VRF sandwich forcing all inter-VRF traffic through a firewall compared with PBR redirecting only HTTP between two EPGs in one VRF" font-family="Inter, sans-serif" font-size="13">
-            <defs><marker id="dg-sandwich-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-sandwich-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker><marker id="dg-sandwich-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-sandwich-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
+            <defs><marker id="dg-sandwich-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-sandwich-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--primary)"/></marker><marker id="dg-sandwich-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-sandwich-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
             <text class="ink" x="24" y="26" font-size="15" font-weight="600">VRF sandwich vs PBR: all-or-nothing vs selective</text>
             <text class="quiet" x="195" y="52" text-anchor="middle" font-size="11.5" font-weight="600">VRF SANDWICH</text>
             <text class="quiet" x="580" y="52" text-anchor="middle" font-size="11.5" font-weight="600">POLICY-BASED REDIRECT</text>
@@ -767,7 +771,7 @@ spine# show coop internal info ip-db key &lt;VRF_VNID&gt; 10.4.4.20
         <div class="callout warn"><strong>Why disable dataplane learning on service BDs</strong>The firewall returns redirected packets with Server A's source IP unchanged. The leaf attached to the firewall would then learn Server A as local there, and Server A's endpoint would flap between leaves, disrupting all its traffic. Recent releases may handle this automatically, but set it explicitly.</div>
         <h3>A PBR flow, step by step</h3>
         <svg class="diagram" viewBox="0 0 760 300" role="img" aria-label="PBR flow: Server A to Leaf 101, spine, Leaf 103 applies the redirect, firewall on Leaf 102 inspects, then delivery to Server B" font-family="Inter, sans-serif" font-size="13">
-            <defs><marker id="pbr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker></defs>
+            <defs><marker id="pbr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--primary)"/></marker></defs>
             <text class="ink" x="24" y="26" font-size="15" font-weight="600">Consumer → firewall → provider (first packet)</text>
             <rect class="pbox" x="310" y="46" width="140" height="44" rx="8"/><text class="ink" x="380" y="73" text-anchor="middle" font-weight="600">Spine (COOP)</text>
             <rect class="box" x="60" y="150" width="140" height="44" rx="8"/><text class="ink" x="130" y="177" text-anchor="middle" font-weight="600">Leaf 101</text>
@@ -836,7 +840,7 @@ leaf-101# show zoning-rule scope 3080193
         </table></div>
         <!--DG:dg-cni-->
         <svg class="diagram" viewBox="0 0 760 336" role="img" aria-label="ACI Containers Controller between APIC and the Kubernetes API; on each node Open vSwitch, opflex-agent and aci-containers-host; policy flows APIC to leaf to opflex-agent" font-family="Inter, sans-serif" font-size="13">
-            <defs><marker id="dg-cni-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-cni-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker><marker id="dg-cni-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-cni-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
+            <defs><marker id="dg-cni-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-cni-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--primary)"/></marker><marker id="dg-cni-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-cni-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
             <text class="ink" x="24" y="26" font-size="15" font-weight="600">Inside the ACI CNI: what runs where</text>
             <rect class="pbox" x="20" y="40" width="150" height="40" rx="8"/>
             <text class="ink" x="95" y="64.5" text-anchor="middle" font-size="13" font-weight="600">APIC</text>

@@ -4,193 +4,196 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Study Notes — Gowtham Saminathan</title>
-    <meta name="description" content="Free, structured study guides for network and security engineers: Cisco ACI, F5 BIG-IP and more, each with a self-test.">
+    <meta name="description" content="Free, structured study guides for security and infrastructure professionals: CISSP, F5 BIG-IP LTM and Cisco ACI, each with diagrams and a self-test.">
     <link rel="canonical" href="https://gowthams.com/notes.html">
-    <meta name="theme-color" content="#4f46e5">
+    <meta name="theme-color" content="#f8f9fb">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Gowtham Saminathan">
     <meta property="og:title" content="Study Notes — Gowtham Saminathan">
-    <meta property="og:description" content="Free, structured study guides for network and security engineers, each with a self-test.">
+    <meta property="og:description" content="Free, structured study guides: CISSP, F5 BIG-IP LTM and Cisco ACI, each with a self-test.">
     <meta property="og:url" content="https://gowthams.com/notes.html">
-    <meta property="og:image" content="https://gowthams.com/assets/img/og-home.jpg">
+    <meta property="og:image" content="https://gowthams.com/assets/img/og-notes.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://gowthams.com/assets/img/og-home.jpg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="twitter:image" content="https://gowthams.com/assets/img/og-notes.jpg">
+    <script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+    <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/fonts.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/site.css">
     <style>
-        h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.15; color: var(--text); }
-        .container { max-width: 1080px; margin: 0 auto; padding: 0 2rem; }
-        .page-header { padding: calc(var(--nav-h) + 3rem) 0 2rem; }
-        .page-header h1 { margin-bottom: .6rem; }
-        .page-header p { max-width: 620px; }
-        .back-link { display: flex; width: fit-content; align-items: center; gap: .4rem; font-size: .82rem; font-weight: 500; color: var(--primary); margin-bottom: 1.5rem; }
+        .page-header { padding: calc(var(--nav-h) + 2.75rem) 0 1.75rem; }
+        .page-header h1 { font-size: clamp(2.1rem, 6vw, 3rem); line-height: 1.08; letter-spacing: -.035em; font-weight: 740; margin-bottom: .8rem; }
+        .page-header p { font-size: 1.08rem; max-width: 56ch; }
 
         /* Toolbar */
-        .toolbar { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-bottom: 1.75rem; }
+        .toolbar { display: grid; gap: .85rem; margin: 1.5rem 0 1.25rem; }
         .search {
-            flex: 1 1 260px; display: flex; align-items: center; gap: .55rem;
-            background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
-            padding: .55rem .85rem;
+            display: flex; align-items: center; gap: .65rem;
+            background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: 12px;
+            padding: 0 1rem; min-height: 50px;
         }
-        .search i { color: var(--text-dim); font-size: .85rem; }
+        .search i { color: var(--text-dim); font-size: .9rem; }
         .search input {
-            flex: 1; border: none; outline: none; background: transparent;
-            font: inherit; font-size: .88rem; color: var(--text);
+            flex: 1; min-width: 0; border: none; outline: none; background: transparent;
+            font: inherit; font-size: 1rem; color: var(--text); min-height: 48px;
         }
-        .search:focus-within { border-color: var(--primary); }
-        .chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+        .search input::placeholder { color: var(--text-dim); }
+        .search:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-bg); }
+        .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
         .chip {
-            font-size: .78rem; font-weight: 600; padding: .38rem .85rem; border-radius: 999px;
-            background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted);
-            transition: all .2s;
+            min-height: 40px; padding: 0 1rem; border-radius: 999px;
+            font-size: .88rem; font-weight: 600; color: var(--text-muted);
+            background: var(--bg-card); border: 1px solid var(--border-strong);
+            transition: all .15s;
         }
         .chip:hover { border-color: var(--primary); color: var(--primary); }
-        .chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .chip[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+        .count { font-size: .88rem; color: var(--text-dim); margin-bottom: 1rem; }
+        @media (min-width: 800px) { .toolbar { grid-template-columns: minmax(0, 22rem) 1fr; align-items: center; } }
 
         /* Cards */
-        .notes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+        .notes-grid { display: grid; gap: 1.1rem; grid-template-columns: 1fr; padding-bottom: 3rem; }
         .note-card {
-            display: flex; flex-direction: column; gap: .7rem; padding: 1.6rem;
-            background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r);
-            transition: transform .25s, box-shadow .25s, border-color .25s;
+            display: flex; flex-direction: column; gap: .7rem; padding: 1.5rem;
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-lg);
+            box-shadow: var(--shadow-sm); transition: border-color .18s, box-shadow .18s, transform .18s;
         }
-        .note-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: rgba(79,70,229,.35); }
-        .note-meta { font-size: .72rem; color: var(--text-dim); display: flex; gap: .4rem; flex-wrap: wrap; }
-        .note-title { font-size: 1rem; font-weight: 700; color: var(--text); line-height: 1.35; }
-        .note-desc { font-size: .84rem; flex: 1; }
+        .note-card:hover { border-color: var(--primary); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+        .note-card.featured { border-color: var(--primary); }
+        .note-meta { display: flex; flex-wrap: wrap; gap: .3rem .6rem; font-size: .8rem; color: var(--text-dim); font-weight: 500; }
+        .note-series { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .72rem; color: var(--primary); }
+        .note-title { font-size: 1.12rem; font-weight: 700; line-height: 1.35; letter-spacing: -.02em; color: var(--text); }
+        .note-desc { font-size: .95rem; line-height: 1.65; flex: 1; }
         .note-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
-        .note-tags span {
-            font-size: .69rem; font-weight: 500; color: var(--text-dim);
-            background: var(--bg-subtle); padding: .15rem .55rem; border-radius: 5px; border: 1px solid var(--border);
-        }
-        .note-cta { font-size: .78rem; font-weight: 700; color: var(--primary); display: inline-flex; align-items: center; gap: .35rem; }
-        .empty { display: none; padding: 2rem; text-align: center; border: 1px dashed var(--border); border-radius: var(--r); }
+        .note-tags span { font-size: .75rem; font-weight: 500; color: var(--text-muted); background: var(--bg-subtle); border: 1px solid var(--border); padding: .12rem .6rem; border-radius: 999px; }
+        .note-cta { display: inline-flex; align-items: center; gap: .45rem; font-size: .9rem; font-weight: 600; color: var(--primary); min-height: 32px; }
+        .empty { display: none; padding: 2rem 1rem; text-align: center; border: 1px dashed var(--border-strong); border-radius: var(--r-lg); font-size: .98rem; }
         .empty.show { display: block; }
-        main.container { padding-bottom: 5rem; }
-
-        @media (max-width: 960px) { .notes-grid { grid-template-columns: repeat(2, 1fr); } }
-        @media (max-width: 680px) { .notes-grid { grid-template-columns: 1fr; } .container { padding: 0 1.1rem; } }
+        @media (min-width: 700px) { .notes-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1020px) { .notes-grid { grid-template-columns: repeat(3, 1fr); } }
     </style>
 </head>
-<body data-theme="light">
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<nav id="navbar">
+<nav id="navbar" aria-label="Primary">
     <div class="container nav-inner">
-        <a href="index.html" class="nav-logo">Gowtham Saminathan</a>
+        <a href="index.html" class="nav-logo" aria-label="Gowtham Saminathan, home"><span class="nav-mark">GS</span><span>Gowtham Saminathan</span></a>
         <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="index.html#projects">Projects</a></li>
-            <li><a href="notes.html" class="active">Notes</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#expertise">Expertise</a></li>
+            <li><a href="cissp/">CISSP</a></li>
+            <li><a href="notes.html" class="active" aria-current="page">Notes</a></li>
             <li><a href="index.html#contact">Contact</a></li>
         </ul>
         <div class="nav-actions">
-            <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><i class="fas fa-moon" id="theme-icon"></i></button>
-            <button class="icon-btn hamburger" id="hamburger" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+            <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch to dark mode"><i class="fas fa-moon" id="theme-icon" aria-hidden="true"></i></button>
+            <button class="icon-btn hamburger" id="hamburger" type="button" aria-label="Open menu"><i class="fas fa-bars" aria-hidden="true"></i></button>
         </div>
     </div>
 </nav>
 <div id="mobile-nav">
     <a href="index.html">Home</a>
-    <a href="index.html#projects">Projects</a>
-    <a href="notes.html">Notes</a>
+    <a href="index.html#expertise">Expertise</a>
+    <a href="cissp/">CISSP</a>
+    <a href="notes.html" class="active">Notes</a>
     <a href="index.html#contact">Contact</a>
 </div>
 
 <header class="page-header">
     <div class="container">
-        <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to home</a>
-        <div class="eyebrow">Study Notes</div>
-        <h1>Learning in Public</h1>
-        <p>Structured study guides for network and security engineers, written while preparing for certifications and courses. Each guide ends with a self-test.</p>
+        <a href="index.html" class="back-link"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to home</a>
+        <div class="eyebrow">Study notes</div>
+        <h1>Learning in public</h1>
+        <p>Structured study guides written while preparing for certifications and courses. Each one explains the idea in plain words, gives the exam-level detail, and ends with a self-test.</p>
     </div>
 </header>
 
-<main class="container">
+<main class="container" id="main">
     <div class="toolbar">
         <label class="search">
-            <i class="fas fa-magnifying-glass"></i>
-            <input type="search" id="q" placeholder="Search notes…" aria-label="Search notes">
+            <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="search" id="q" placeholder="Search notes…" aria-label="Search notes" autocomplete="off">
         </label>
-        <div class="chips" id="chips" role="group" aria-label="Filter by topic"></div>
+        <div class="chips" id="chips" role="group" aria-label="Filter by series"></div>
     </div>
+    <p class="count" id="count" aria-live="polite"></p>
 
     <!--
       To add a guide: copy one <a class="note-card"> block below.
-      data-tags = comma-separated filter topics (chips are built from these).
+      data-tags = the series it belongs to (filter chips are built from these).
     -->
     <div class="notes-grid" id="notes">
-        <a class="note-card" href="cissp/" data-tags="CISSP,Security,Exam Prep">
-            <div class="note-meta"><span>Updated 14 Dec 2026</span><span>·</span><span>1 of 8 domains</span></div>
+        <a class="note-card featured" href="cissp/" data-tags="CISSP">
+            <div class="note-meta"><span class="note-series">CISSP</span><span>·</span><span>1 of 8 domains</span><span>·</span><span>Updated 14 Dec 2026</span></div>
             <div class="note-title">CISSP Study Notes: All Eight Domains</div>
-            <p class="note-desc">One page per CISSP domain, starting with Security and Risk Management: CIA, IAAA, governance, law, evidence, privacy and ethics, each tied to real network work, with a searchable term index and self-tests.</p>
+            <p class="note-desc">One page per CISSP domain, starting with Security and Risk Management: CIA, IAAA, governance, law, evidence, privacy and ethics, each tied to real security work, with a searchable term index and self-tests.</p>
             <div class="note-tags"><span>CISSP</span><span>ISC2</span><span>Security</span><span>Exam Prep</span></div>
-            <span class="note-cta">Open the CISSP notes <i class="fas fa-arrow-right fa-xs"></i></span>
+            <span class="note-cta">Open the CISSP notes <i class="fas fa-arrow-right fa-xs" aria-hidden="true"></i></span>
         </a>
-        <a class="note-card" href="cisco-aci-study-guide.html" data-tags="Cisco ACI,Data Center,Exam Prep">
-            <div class="note-meta"><span>Updated 8 Dec 2026</span><span>·</span><span>24 min read</span><span>·</span><span>Part 1</span></div>
-            <div class="note-title">Cisco ACI Study Guide: Architecture, Fabric Build &amp; Policy Model</div>
-            <p class="note-desc">Leaf-spine and VXLAN, Nexus 9000 fabric rules, the APIC cluster, Multi-Pod and Multi-Site, fabric bring-up, access policies, tenants, EPGs and contracts, with a 27-question self-test.</p>
-            <div class="note-tags"><span>ACI 6.1</span><span>Cisco ACI</span><span>Data Center</span><span>Exam Prep</span></div>
-            <span class="note-cta">Read the guide <i class="fas fa-arrow-right fa-xs"></i></span>
-        </a>
-        <a class="note-card" href="cisco-aci-study-guide-part-2.html" data-tags="Cisco ACI,Data Center,Automation,Exam Prep">
-            <div class="note-meta"><span>Updated 8 Dec 2026</span><span>·</span><span>24 min read</span><span>·</span><span>Part 2</span></div>
-            <div class="note-title">Cisco ACI: Forwarding, External Connectivity, Services &amp; Automation</div>
-            <p class="note-desc">iVXLAN packet forwarding, spine proxy and ARP glean, ELAM and fTriage, L2 extension, L3Out route control, PBR service graphs, VMware and Kubernetes, and the REST API, with a 31-question self-test.</p>
-            <div class="note-tags"><span>ACI 6.1</span><span>Cisco ACI</span><span>L3Out</span><span>PBR</span><span>Automation</span></div>
-            <span class="note-cta">Read the guide <i class="fas fa-arrow-right fa-xs"></i></span>
-        </a>
-        <a class="note-card" href="f5-ltm-study-guide-part-5.html" data-tags="F5,iRules,Security,Exam Prep">
-            <div class="note-meta"><span>Updated 11 Dec 2026</span><span>·</span><span>21 min read</span><span>·</span><span>Part 5</span></div>
+        <a class="note-card" href="f5-ltm-study-guide-part-5.html" data-tags="F5 LTM">
+            <div class="note-meta"><span class="note-series">F5 LTM · Part 5</span><span>·</span><span>21 min read</span><span>·</span><span>Updated 11 Dec 2026</span></div>
             <div class="note-title">F5 BIG-IP LTM: Profiles, iRules, Policies &amp; Security</div>
             <p class="note-desc">TCP and HTTP profiles, X-Forwarded-For, HTTP/2, OneConnect, compression and caching, iRules, local traffic policies, SYN cookies, eviction policies and security headers, with a 25-question self-test.</p>
             <div class="note-tags"><span>BIG-IP v17.1</span><span>F5</span><span>iRules</span><span>Security</span><span>Exam Prep</span></div>
-            <span class="note-cta">Read the guide <i class="fas fa-arrow-right fa-xs"></i></span>
+            <span class="note-cta">Read the guide <i class="fas fa-arrow-right fa-xs" aria-hidden="true"></i></span>
         </a>
-        <a class="note-card" href="f5-ltm-study-guide-part-4.html" data-tags="F5,High Availability,Networking,Exam Prep">
-            <div class="note-meta"><span>Updated 10 Dec 2026</span><span>·</span><span>20 min read</span><span>·</span><span>Part 4</span></div>
+        <a class="note-card" href="f5-ltm-study-guide-part-4.html" data-tags="F5 LTM">
+            <div class="note-meta"><span class="note-series">F5 LTM · Part 4</span><span>·</span><span>20 min read</span><span>·</span><span>Updated 10 Dec 2026</span></div>
             <div class="note-title">F5 BIG-IP LTM: Virtual Servers, SNATs, Network &amp; High Availability</div>
             <p class="note-desc">Forwarding and reject virtual servers, virtual server precedence, SNAT pools and listeners, order of processing, VLANs, packet filters, SNMP, and HA with traffic groups, ConfigSync and mirroring, with a 25-question self-test.</p>
             <div class="note-tags"><span>BIG-IP v17.1</span><span>F5</span><span>High Availability</span><span>Networking</span><span>Exam Prep</span></div>
-            <span class="note-cta">Read the guide <i class="fas fa-arrow-right fa-xs"></i></span>
+            <span class="note-cta">Read the guide <i class="fas fa-arrow-right fa-xs" aria-hidden="true"></i></span>
         </a>
-        <a class="note-card" href="f5-ltm-study-guide-part-3.html" data-tags="F5,Load Balancing,Persistence,Exam Prep">
-            <div class="note-meta"><span>Updated 9 Dec 2026</span><span>·</span><span>17 min read</span><span>·</span><span>Part 3</span></div>
+        <a class="note-card" href="f5-ltm-study-guide-part-3.html" data-tags="F5 LTM">
+            <div class="note-meta"><span class="note-series">F5 LTM · Part 3</span><span>·</span><span>17 min read</span><span>·</span><span>Updated 9 Dec 2026</span></div>
             <div class="note-title">F5 BIG-IP LTM: Load Balancing, Persistence &amp; Advanced Monitors</div>
             <p class="note-desc">Dynamic load balancing, priority group activation, fallback host, cookie and universal persistence, Match Across settings, and advanced monitor options, with a 25-question self-test.</p>
             <div class="note-tags"><span>BIG-IP v17.1</span><span>F5</span><span>Load Balancing</span><span>Persistence</span><span>Exam Prep</span></div>
-            <span class="note-cta">Read the guide <i class="fas fa-arrow-right fa-xs"></i></span>
+            <span class="note-cta">Read the guide <i class="fas fa-arrow-right fa-xs" aria-hidden="true"></i></span>
         </a>
-        <a class="note-card" href="f5-ltm-study-guide-part-2.html" data-tags="F5,Load Balancing,SSL,Exam Prep">
-            <div class="note-meta"><span>Updated 8 Dec 2026</span><span>·</span><span>22 min read</span><span>·</span><span>Part 2</span></div>
+        <a class="note-card" href="f5-ltm-study-guide-part-2.html" data-tags="F5 LTM">
+            <div class="note-meta"><span class="note-series">F5 LTM · Part 2</span><span>·</span><span>22 min read</span><span>·</span><span>Updated 8 Dec 2026</span></div>
             <div class="note-title">F5 BIG-IP LTM: Monitors, Profiles &amp; Operations</div>
             <p class="note-desc">Health monitors and send/receive strings, profiles, SSL offload vs re-encryption, persistence, maintenance states, logging and HSL, tcpdump, iHealth, roles, partitions and tenants, with a 25-question self-test.</p>
             <div class="note-tags"><span>BIG-IP v17.1</span><span>F5</span><span>Load Balancing</span><span>SSL</span><span>Exam Prep</span></div>
-            <span class="note-cta">Read the guide <i class="fas fa-arrow-right fa-xs"></i></span>
+            <span class="note-cta">Read the guide <i class="fas fa-arrow-right fa-xs" aria-hidden="true"></i></span>
         </a>
-        <a class="note-card" href="f5-ltm-study-guide.html" data-tags="F5,Load Balancing,Exam Prep">
-            <div class="note-meta"><span>Updated 8 Dec 2026</span><span>·</span><span>17 min read</span><span>·</span><span>Part 1</span></div>
+        <a class="note-card" href="f5-ltm-study-guide.html" data-tags="F5 LTM">
+            <div class="note-meta"><span class="note-series">F5 LTM · Part 1</span><span>·</span><span>17 min read</span><span>·</span><span>Updated 8 Dec 2026</span></div>
             <div class="note-title">F5 BIG-IP LTM Study Guide</div>
             <p class="note-desc">Nodes, pools and virtual servers, full proxy traffic flow, SNAT and port exhaustion, load balancing, tmsh, config files and backups, with a 23-question self-test.</p>
             <div class="note-tags"><span>BIG-IP v17.1</span><span>F5</span><span>Load Balancing</span><span>Exam Prep</span></div>
-            <span class="note-cta">Read the guide <i class="fas fa-arrow-right fa-xs"></i></span>
+            <span class="note-cta">Read the guide <i class="fas fa-arrow-right fa-xs" aria-hidden="true"></i></span>
+        </a>
+        <a class="note-card" href="cisco-aci-study-guide.html" data-tags="Cisco ACI">
+            <div class="note-meta"><span class="note-series">Cisco ACI · Part 1</span><span>·</span><span>24 min read</span><span>·</span><span>Updated 8 Dec 2026</span></div>
+            <div class="note-title">Cisco ACI Study Guide: Architecture, Fabric Build &amp; Policy Model</div>
+            <p class="note-desc">Leaf-spine and VXLAN, Nexus 9000 fabric rules, the APIC cluster, Multi-Pod and Multi-Site, fabric bring-up, access policies, tenants, EPGs and contracts, with a 27-question self-test.</p>
+            <div class="note-tags"><span>ACI 6.1</span><span>Cisco ACI</span><span>Data Center</span><span>Exam Prep</span></div>
+            <span class="note-cta">Read the guide <i class="fas fa-arrow-right fa-xs" aria-hidden="true"></i></span>
+        </a>
+        <a class="note-card" href="cisco-aci-study-guide-part-2.html" data-tags="Cisco ACI">
+            <div class="note-meta"><span class="note-series">Cisco ACI · Part 2</span><span>·</span><span>24 min read</span><span>·</span><span>Updated 8 Dec 2026</span></div>
+            <div class="note-title">Cisco ACI: Forwarding, External Connectivity, Services &amp; Automation</div>
+            <p class="note-desc">iVXLAN packet forwarding, spine proxy and ARP glean, ELAM and fTriage, L2 extension, L3Out route control, PBR service graphs, VMware and Kubernetes, and the REST API, with a 31-question self-test.</p>
+            <div class="note-tags"><span>ACI 6.1</span><span>Cisco ACI</span><span>L3Out</span><span>PBR</span><span>Automation</span></div>
+            <span class="note-cta">Read the guide <i class="fas fa-arrow-right fa-xs" aria-hidden="true"></i></span>
         </a>
     </div>
-    <p class="empty" id="empty">No notes match that search yet.</p>
+    <p class="empty" id="empty">No notes match that search yet. Try a shorter word, or clear the filter.</p>
 </main>
 
 <footer>
     <div class="container footer-inner">
-        <span class="footer-copy">© <span data-year>2026</span> Gowtham Saminathan. All rights reserved.</span>
+        <span class="footer-copy">© <span data-year>2026</span> Gowtham Saminathan. Personal study notes; vendor and exam names belong to their owners.</span>
         <div class="footer-socials">
             <a href="mailto:mail@gowthams.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-            <a href="https://linkedin.com/in/gowthamsaminathan" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="https://www.linkedin.com/in/gowthamsaminathan/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
             <a href="https://github.com/GowthamSaminathan" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
         </div>
     </div>
@@ -204,6 +207,7 @@
         const chipsEl = document.getElementById('chips');
         const q = document.getElementById('q');
         const empty = document.getElementById('empty');
+        const count = document.getElementById('count');
         const tags = ['All', ...new Set(cards.flatMap(c => c.dataset.tags.split(',').map(t => t.trim())))];
         let active = 'All';
 
@@ -229,8 +233,10 @@
                 if (okTag && okText) shown++;
             });
             empty.classList.toggle('show', shown === 0);
+            count.textContent = shown === cards.length ? cards.length + ' guides' : shown + ' of ' + cards.length + ' guides';
         }
         q.addEventListener('input', apply);
+        apply();
     })();
 </script>
 </body>

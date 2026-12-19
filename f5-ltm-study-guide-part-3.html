@@ -6,7 +6,7 @@
     <title>F5 BIG-IP LTM Study Guide Part 3: Load Balancing, Persistence and Advanced Monitors — Gowtham Saminathan</title>
     <meta name="description" content="Study notes for F5 BIG-IP LTM part 3: dynamic load balancing, priority group activation, fallback host, cookie and universal persistence, match across, and advanced health monitors, with a self-test.">
     <link rel="canonical" href="https://gowthams.com/f5-ltm-study-guide-part-3.html">
-    <meta name="theme-color" content="#4f46e5">
+    <meta name="theme-color" content="#f8f9fb">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
     <meta property="og:type" content="article">
@@ -22,8 +22,9 @@
     <meta name="twitter:title" content="F5 BIG-IP LTM Study Guide — Part 3">
     <meta name="twitter:description" content="Dynamic load balancing, priority groups, cookie and universal persistence, match across, and advanced health monitors — with a 25-question self-test.">
     <meta name="twitter:image" content="https://gowthams.com/assets/img/og-f5-ltm-part-3.jpg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+    <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/fonts.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/site.css">
     <style>
@@ -48,18 +49,18 @@
         .refs li { font-size:.85rem; margin-bottom:.25rem; }
         .refs a { color:var(--primary); font-weight:500; }
         .refs a:hover { text-decoration:underline; }
-        [data-theme="dark"] .refs a, [data-theme="dark"] .refs h4, [data-theme="dark"] .toc a { color:#a5b4fc; }
+        [data-theme="dark"] .refs a, [data-theme="dark"] .refs h4, [data-theme="dark"] .toc a { color:var(--primary); }
         .refs .v { font-size:.68rem; font-weight:600; color:var(--text-dim); border:1px solid var(--border); border-radius:4px; padding:0 .3rem; margin-left:.35rem; white-space:nowrap; }
         .version-note { display:flex; gap:.7rem; align-items:flex-start; margin-top:1.2rem; padding:.85rem 1rem; border-radius:10px; background:var(--primary-bg); font-size:.84rem; color:var(--text-muted); line-height:1.6; max-width:720px; }
         .version-note i { color:var(--primary); margin-top:.2rem; }
         @media print { .refs a::after { content:" (" attr(href) ")"; font-size:.7rem; color:#555; word-break:break-all; } }
         .diagram .acc-line { stroke:var(--primary); stroke-width:1.5; fill:none; }
         .diagram .acc { fill:var(--primary); }
-        [data-theme="dark"] .diagram .acc { fill:#a5b4fc; }
+        [data-theme="dark"] .diagram .acc { fill:var(--primary); }
         .guide-end { display:flex; flex-wrap:wrap; gap:.75rem; justify-content:space-between; align-items:center; }
         html { scroll-padding-top:calc(var(--nav-h) + 1rem); }
-        h1 { font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,2.8rem); line-height:1.15; }
-        h2 { font-family:'Playfair Display',serif; font-size:clamp(1.4rem,2.5vw,1.75rem); line-height:1.2; margin-bottom:.8rem; }
+        h1 { font-size:clamp(2rem,4vw,2.8rem); line-height:1.15; }
+        h2 { font-size:clamp(1.4rem,2.5vw,1.75rem); line-height:1.2; margin-bottom:.8rem; }
         h3 { font-size:1rem; font-weight:700; margin:1.5rem 0 .6rem; }
         p { color:var(--text-muted); line-height:1.75; margin-bottom:.75rem; font-size:.92rem; }
         strong { color:var(--text); font-weight:600; }
@@ -138,28 +139,31 @@
         }
     </style>
 </head>
-<body data-theme="light">
+<body class="guide">
+<a class="skip-link" href="#main">Skip to content</a>
 
 <!-- ══ NAV ══════════════════════════════ -->
-<nav id="navbar">
+<nav id="navbar" aria-label="Primary">
     <div class="container nav-inner">
-        <a href="index.html" class="nav-logo">Gowtham Saminathan</a>
+        <a href="index.html" class="nav-logo" aria-label="Gowtham Saminathan, home"><span class="nav-mark">GS</span><span>Gowtham Saminathan</span></a>
         <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="index.html#projects">Projects</a></li>
-            <li><a href="notes.html" class="active">Notes</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#expertise">Expertise</a></li>
+            <li><a href="cissp/">CISSP</a></li>
+            <li><a href="notes.html" class="active" aria-current="page">Notes</a></li>
             <li><a href="index.html#contact">Contact</a></li>
         </ul>
         <div class="nav-actions">
-            <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><i class="fas fa-moon" id="theme-icon"></i></button>
-            <button class="icon-btn hamburger" id="hamburger" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+            <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch to dark mode"><i class="fas fa-moon" id="theme-icon" aria-hidden="true"></i></button>
+            <button class="icon-btn hamburger" id="hamburger" type="button" aria-label="Open menu"><i class="fas fa-bars" aria-hidden="true"></i></button>
         </div>
     </div>
 </nav>
 <div id="mobile-nav">
     <a href="index.html">Home</a>
-    <a href="index.html#projects">Projects</a>
-    <a href="notes.html">Notes</a>
+    <a href="index.html#expertise">Expertise</a>
+    <a href="cissp/">CISSP</a>
+    <a href="notes.html" class="active">Notes</a>
     <a href="index.html#contact">Contact</a>
 </div>
 
@@ -182,7 +186,7 @@
     </div>
 </header>
 
-<main class="container">
+<main class="container" id="main">
 
     <nav class="card toc" aria-label="Contents">
         <h2>Contents</h2>
@@ -297,7 +301,7 @@ modify ltm pool http_pool members modify { 172.16.20.1:80 { connection-limit 100
 
         <svg class="diagram" viewBox="0 0 760 300" role="img" aria-label="Cookie insert: BIG-IP adds a cookie naming the server, and the browser brings it back" font-family="Inter, sans-serif" font-size="13">
             <defs><marker id="c-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
-            <marker id="c-ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker></defs>
+            <marker id="c-ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--primary)"/></marker></defs>
             <text class="ink" x="24" y="28" font-size="15" font-weight="600">Cookie Insert: BIG-IP writes the server into a cookie; the browser brings it back</text>
             <rect class="box" x="24" y="48" width="140" height="40" rx="8"/><text class="ink" x="94" y="73" text-anchor="middle" font-weight="600">Browser</text>
             <rect class="box" x="310" y="48" width="140" height="40" rx="8"/><text class="ink" x="380" y="73" text-anchor="middle" font-weight="600">BIG-IP</text>

@@ -6,7 +6,7 @@
     <title>Cisco ACI Study Guide: Architecture, Fabric Build &amp; Policy Model — Gowtham Saminathan</title>
     <meta name="description" content="Study notes for Cisco ACI 6.1: leaf-spine and VXLAN, Nexus 9000 fabric rules, APIC cluster, Multi-Pod and Multi-Site, fabric bring-up, access policies, tenants, EPGs and contracts, with a self-test.">
     <link rel="canonical" href="https://gowthams.com/cisco-aci-study-guide.html">
-    <meta name="theme-color" content="#4f46e5">
+    <meta name="theme-color" content="#f8f9fb">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
     <meta property="og:type" content="article">
@@ -22,8 +22,9 @@
     <meta name="twitter:title" content="Cisco ACI Study Guide — Part 1">
     <meta name="twitter:description" content="Leaf-spine and VXLAN, APIC, fabric bring-up, access policies, tenants, EPGs and contracts — written for ACI 6.1, with a 27-question self-test.">
     <meta name="twitter:image" content="https://gowthams.com/assets/img/og-cisco-aci.jpg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+    <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/fonts.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/site.css">
     <style>
@@ -48,15 +49,15 @@
         .refs li { font-size:.85rem; margin-bottom:.25rem; }
         .refs a { color:var(--primary); font-weight:500; }
         .refs a:hover { text-decoration:underline; }
-        [data-theme="dark"] .refs a, [data-theme="dark"] .refs h4, [data-theme="dark"] .toc a { color:#a5b4fc; }
+        [data-theme="dark"] .refs a, [data-theme="dark"] .refs h4, [data-theme="dark"] .toc a { color:var(--primary); }
         .refs .v { font-size:.68rem; font-weight:600; color:var(--text-dim); border:1px solid var(--border); border-radius:4px; padding:0 .3rem; margin-left:.35rem; white-space:nowrap; }
         .version-note { display:flex; gap:.7rem; align-items:flex-start; margin-top:1.2rem; padding:.85rem 1rem; border-radius:10px; background:var(--primary-bg); font-size:.84rem; color:var(--text-muted); line-height:1.6; max-width:720px; }
         .version-note i { color:var(--primary); margin-top:.2rem; }
         @media print { .refs a::after { content:" (" attr(href) ")"; font-size:.7rem; color:#555; word-break:break-all; } }
         .guide-end { display:flex; flex-wrap:wrap; gap:.75rem; justify-content:space-between; align-items:center; }
         html { scroll-padding-top:calc(var(--nav-h) + 1rem); }
-        h1 { font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,2.8rem); line-height:1.15; }
-        h2 { font-family:'Playfair Display',serif; font-size:clamp(1.4rem,2.5vw,1.75rem); line-height:1.2; margin-bottom:.8rem; }
+        h1 { font-size:clamp(2rem,4vw,2.8rem); line-height:1.15; }
+        h2 { font-size:clamp(1.4rem,2.5vw,1.75rem); line-height:1.2; margin-bottom:.8rem; }
         h3 { font-size:1rem; font-weight:700; margin:1.5rem 0 .6rem; }
         p { color:var(--text-muted); line-height:1.75; margin-bottom:.75rem; font-size:.92rem; }
         strong { color:var(--text); font-weight:600; }
@@ -141,13 +142,13 @@
         .diagram .acc { fill:var(--primary); }
         .diagram .amb { fill:var(--amber); }
         .diagram .acc-line { stroke:var(--primary); stroke-width:1.5; fill:none; }
-        [data-theme="dark"] .diagram .acc { fill:#a5b4fc; }
-        [data-theme="dark"] .diagram .acc-line { stroke:#a5b4fc; }
+        [data-theme="dark"] .diagram .acc { fill:var(--primary); }
+        [data-theme="dark"] .diagram .acc-line { stroke:var(--primary); }
         .callout.new { background:var(--green-bg); border-left:3px solid var(--green); }
         .callout.new strong { color:var(--green); }
         .flow { row-gap:.55rem; }
         .flow .step b { color:var(--primary); margin-right:.3rem; }
-        [data-theme="dark"] .flow .step b { color:#a5b4fc; }
+        [data-theme="dark"] .flow .step b { color:var(--primary); }
         .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:.9rem; margin:.6rem 0 1rem; }
         .mini { background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; padding:.85rem 1rem; }
         .mini h4 { font-size:.86rem; font-weight:700; color:var(--text); margin-bottom:.35rem; }
@@ -158,28 +159,31 @@
         [data-theme="dark"] .diagram .bt { fill:#1e1b4b; }
     </style>
 </head>
-<body data-theme="light">
+<body class="guide">
+<a class="skip-link" href="#main">Skip to content</a>
 
 <!-- ══ NAV ══════════════════════════════ -->
-<nav id="navbar">
+<nav id="navbar" aria-label="Primary">
     <div class="container nav-inner">
-        <a href="index.html" class="nav-logo">Gowtham Saminathan</a>
+        <a href="index.html" class="nav-logo" aria-label="Gowtham Saminathan, home"><span class="nav-mark">GS</span><span>Gowtham Saminathan</span></a>
         <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="index.html#projects">Projects</a></li>
-            <li><a href="notes.html" class="active">Notes</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#expertise">Expertise</a></li>
+            <li><a href="cissp/">CISSP</a></li>
+            <li><a href="notes.html" class="active" aria-current="page">Notes</a></li>
             <li><a href="index.html#contact">Contact</a></li>
         </ul>
         <div class="nav-actions">
-            <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><i class="fas fa-moon" id="theme-icon"></i></button>
-            <button class="icon-btn hamburger" id="hamburger" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+            <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch to dark mode"><i class="fas fa-moon" id="theme-icon" aria-hidden="true"></i></button>
+            <button class="icon-btn hamburger" id="hamburger" type="button" aria-label="Open menu"><i class="fas fa-bars" aria-hidden="true"></i></button>
         </div>
     </div>
 </nav>
 <div id="mobile-nav">
     <a href="index.html">Home</a>
-    <a href="index.html#projects">Projects</a>
-    <a href="notes.html">Notes</a>
+    <a href="index.html#expertise">Expertise</a>
+    <a href="cissp/">CISSP</a>
+    <a href="notes.html" class="active">Notes</a>
     <a href="index.html#contact">Contact</a>
 </div>
 
@@ -202,7 +206,7 @@
     </div>
 </header>
 
-<main class="container">
+<main class="container" id="main">
 
     <nav class="card toc" aria-label="Contents">
         <h2>Contents</h2>
@@ -261,7 +265,7 @@
         <p>Workarounds such as port channels and vPC/MLAG (links look like one to STP), VSS and stacking, and VRFs for tenant separation helped, but added complexity, and STP still ran underneath as a failsafe.</p>
         <!--DG:dg-3tier-->
         <svg class="diagram" viewBox="0 0 760 310" role="img" aria-label="Three-tier design with Spanning Tree blocking links compared to leaf-spine with all links active" font-family="Inter, sans-serif" font-size="13">
-            <defs><marker id="dg-3tier-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-3tier-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker><marker id="dg-3tier-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-3tier-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
+            <defs><marker id="dg-3tier-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-3tier-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--primary)"/></marker><marker id="dg-3tier-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-3tier-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
             <text class="ink" x="24" y="26" font-size="15" font-weight="600">Why the design changed: blocked links vs all links active</text>
             <text class="quiet" x="195" y="52" text-anchor="middle" font-size="11.5" font-weight="600">THREE-TIER + STP</text>
             <text class="quiet" x="580" y="52" text-anchor="middle" font-size="11.5" font-weight="600">LEAF-SPINE (CLOS)</text>
@@ -329,7 +333,7 @@
         </ul>
         <!--DG:dg-vxlan-->
         <svg class="diagram" viewBox="0 0 760 300" role="img" aria-label="Comparison of the 12-bit VLAN ID field and the 24-bit VXLAN VNI field" font-family="Inter, sans-serif" font-size="13">
-            <defs><marker id="dg-vxlan-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-vxlan-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker><marker id="dg-vxlan-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-vxlan-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
+            <defs><marker id="dg-vxlan-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-vxlan-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--primary)"/></marker><marker id="dg-vxlan-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-vxlan-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
             <text class="ink" x="24" y="26" font-size="15" font-weight="600">VLAN tag vs VXLAN header: where the extra segments come from</text>
             <text class="ink" x="24" y="58" text-anchor="start" font-size="12.5" font-weight="600">802.1Q VLAN tag (inside the Ethernet header)</text>
             <rect class="fill" x="24" y="68" width="150" height="34" rx="8"/>
@@ -441,7 +445,7 @@
         </ul>
         <!--DG:dg-shard-->
         <svg class="diagram" viewBox="0 0 760 262" role="img" aria-label="Three APICs each holding one leader and two copies of three shards; when two APICs fail the survivor has no majority" font-family="Inter, sans-serif" font-size="13">
-            <defs><marker id="dg-shard-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-shard-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker><marker id="dg-shard-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-shard-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
+            <defs><marker id="dg-shard-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-shard-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--primary)"/></marker><marker id="dg-shard-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-shard-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
             <text class="ink" x="24" y="26" font-size="15" font-weight="600">APIC sharding: why losing two of three nodes makes the cluster read-only</text>
             <text class="quiet" x="200" y="52" text-anchor="middle" font-size="11.5" font-weight="600">HEALTHY 3-NODE CLUSTER</text>
             <text class="bad" x="580" y="52" text-anchor="middle" font-size="11.5" font-weight="600">TWO APICs LOST</text>
@@ -516,7 +520,7 @@
         </table></div>
         <!--DG:dg-pods-->
         <svg class="diagram" viewBox="0 0 760 322" role="img" aria-label="Multi-Pod with two pods joined by an IPN under one APIC cluster, compared with Multi-Site with separate fabrics joined by an ISN under Nexus Dashboard Orchestrator" font-family="Inter, sans-serif" font-size="13">
-            <defs><marker id="dg-pods-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-pods-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker><marker id="dg-pods-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-pods-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
+            <defs><marker id="dg-pods-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-pods-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--primary)"/></marker><marker id="dg-pods-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-pods-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
             <text class="ink" x="24" y="26" font-size="15" font-weight="600">Multi-Pod vs Multi-Site</text>
             <text class="quiet" x="195" y="52" text-anchor="middle" font-size="11.5" font-weight="600">MULTI-POD: ONE FABRIC</text>
             <text class="quiet" x="580" y="52" text-anchor="middle" font-size="11.5" font-weight="600">MULTI-SITE: SEPARATE FABRICS</text>
@@ -627,7 +631,7 @@ setup-bootvars &lt;aci-image&gt;.bin</code></pre>
         <div class="flow"><span class="step"><b>1</b>APIC sends LLDP (role = APIC, infra VLAN)</span><span class="arr">→</span><span class="step"><b>2</b>Leaf programs the infra VLAN</span><span class="arr">→</span><span class="step"><b>3</b>Leaf sends DHCP Discover; appears in <em>Nodes Pending Registration</em></span><span class="arr">→</span><span class="step"><b>4</b>Admin registers it; APIC offers a TEP IP</span><span class="arr">→</span><span class="step"><b>5</b>Leaf downloads policy over IFM</span><span class="arr">→</span><span class="step"><b>6</b>Spines found via that leaf, then other leaves</span><span class="arr">→</span><span class="step"><b>7</b>APICs find each other and cluster</span></div>
         <!--DG:dg-disc-->
         <svg class="diagram" viewBox="0 0 760 322" role="img" aria-label="Sequence diagram of ACI fabric discovery between APIC, first leaf and spine" font-family="Inter, sans-serif" font-size="13">
-            <defs><marker id="dg-disc-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-disc-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker><marker id="dg-disc-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-disc-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
+            <defs><marker id="dg-disc-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-disc-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--primary)"/></marker><marker id="dg-disc-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-disc-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
             <text class="ink" x="24" y="26" font-size="15" font-weight="600">Fabric discovery, message by message</text>
             <rect class="pbox" x="60" y="42" width="140" height="34" rx="8"/>
             <text class="ink" x="130" y="63.5" text-anchor="middle" font-size="13" font-weight="600">APIC</text>
@@ -813,7 +817,7 @@ setup-bootvars &lt;aci-image&gt;.bin</code></pre>
         <p>With <strong>unicast routing disabled</strong>, the fabric is a distributed L2 switch and the gateway lives outside. With it <strong>enabled</strong>, the BD subnet (e.g. <code>10.1.1.1/24</code>) becomes an SVI on <strong>every leaf</strong> where the BD has endpoints: the <strong>pervasive anycast gateway</strong>. A host's default gateway is always its own leaf.</p>
         <!--DG:dg-gw-->
         <svg class="diagram" viewBox="0 0 760 280" role="img" aria-label="Three leaves each hosting the same BD gateway SVI 10.1.1.1, with hosts using their local leaf as gateway" font-family="Inter, sans-serif" font-size="13">
-            <defs><marker id="dg-gw-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-gw-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker><marker id="dg-gw-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-gw-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
+            <defs><marker id="dg-gw-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-gw-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--primary)"/></marker><marker id="dg-gw-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-gw-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
             <text class="ink" x="24" y="26" font-size="15" font-weight="600">Pervasive anycast gateway: the default gateway is always the local leaf</text>
             <rect class="pbox" x="300" y="46" width="160" height="30" rx="8"/>
             <text class="ink" x="380" y="65.5" text-anchor="middle" font-size="12" font-weight="600">Spines</text>
@@ -866,7 +870,7 @@ setup-bootvars &lt;aci-image&gt;.bin</code></pre>
         <p>ACI is an <strong>allowlist</strong> model. Inside an EPG everything is permitted; between EPGs nothing is, until a <strong>contract</strong> allows it.</p>
         <!--DG:dg-contract-->
         <svg class="diagram" viewBox="0 0 760 294" role="img" aria-label="Consumer EPG and provider EPG linked by a contract with an HTTP filter; request and automatic reply rules; resulting zoning rules" font-family="Inter, sans-serif" font-size="13">
-            <defs><marker id="dg-contract-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-contract-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker><marker id="dg-contract-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-contract-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
+            <defs><marker id="dg-contract-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="dg-contract-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--primary)"/></marker><marker id="dg-contract-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="dg-contract-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker></defs>
             <text class="ink" x="24" y="26" font-size="15" font-weight="600">A contract between two EPGs, and what the leaf programs</text>
             <rect class="gbox" x="20" y="60" width="170" height="56" rx="8"/>
             <text class="ink" x="105" y="85" text-anchor="middle" font-size="13" font-weight="600">Frontend_EPG</text>
