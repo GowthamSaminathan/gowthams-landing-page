@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CISSP Domain 1: Security and Risk Management — Gowtham Saminathan</title>
     <meta name="claude:search" content="CISSP Domain 1 study notes on security and risk management: CIA triad, IAAA, governance, frameworks, law, evidence, intellectual property, privacy and GDPR, third parties and ethics. Each topic has a practical note for security and network professionals, simple diagrams and a self-test with reveal answers. A study guide page in the style of a technical notes site.">
-    <meta name="description" content="CISSP Domain 1 study notes for beginners and experts: CIA, governance, policies, frameworks, risk management, threat modeling, law, investigations, privacy, supply chain, personnel security, business continuity, awareness and ethics, with memory hooks and a 56-question self-test.">
+    <meta name="description" content="CISSP Domain 1 study notes for beginners and experts: CIA, governance, policies, frameworks, risk management, threat modeling, law, investigations, privacy, supply chain, personnel security, business continuity, awareness and ethics, with memory hooks and a 60-question self-test.">
     <link rel="canonical" href="https://gowthams.com/cissp/domain-1-security-and-risk-management.html">
     <meta name="theme-color" content="#f8f9fb">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Gowtham Saminathan">
     <meta property="og:title" content="CISSP Domain 1: Security and Risk Management">
-    <meta property="og:description" content="Every ISC2 Domain 1 objective explained in plain words first, then exam detail, with memory hooks, look-alike terms and a 56-question self-test.">
+    <meta property="og:description" content="Every ISC2 Domain 1 objective explained in plain words first, then exam detail, with memory hooks, look-alike terms and a 60-question self-test.">
     <meta property="og:url" content="https://gowthams.com/cissp/domain-1-security-and-risk-management.html">
     <meta property="og:image" content="https://gowthams.com/assets/img/og-cissp-d1.jpg">
     <meta property="og:image:width" content="1200">
@@ -255,7 +255,7 @@
             <div><span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span><p>The exact ISC2 terms, the look-alike terms the exam mixes up, numbers to memorise and the traps.</p></div>
             <div><span class="lvl p"><i class="fas fa-network-wired"></i> In practice</span><p>How the idea shows up in real network and security work.</p></div>
         </div>
-        <p style="margin-top:1rem">Each topic also has a yellow <strong>Memory hook</strong> (a short phrase or picture to remember it by), an <strong>Exam tip or trap</strong>, and ends with one <strong>Test yourself</strong> question. The full 56-question self-test is at the end.</p>
+        <p style="margin-top:1rem">Each topic also has a yellow <strong>Memory hook</strong> (a short phrase or picture to remember it by), an <strong>Exam tip or trap</strong>, and ends with one <strong>Test yourself</strong> question. The full 60-question self-test is at the end.</p>
         <p>The small grey label above each heading (for example <span class="ref">ISC2 1.9</span>) is the matching objective in the official exam outline, so you can check nothing is missing.</p>
     </section>
 
@@ -273,7 +273,7 @@
             <div class="step" role="listitem"><b>Rules we must follow</b>Law, privacy, contracts</div><span class="arr" aria-hidden="true">→</span>
             <div class="step" role="listitem"><b>People and continuity</b>Staff, suppliers, BCP, ethics</div>
         </div>
-        <div class="callout tip"><strong><i class="fas fa-user-tie"></i>Manager mindset, the rule behind most answers</strong>On the exam you are an adviser to the business. Human safety comes first. Then pick the answer that supports business goals, follows policy and the law, involves senior management for risk decisions, and fixes the cause rather than the symptom. "Fix it yourself right now" is rarely the best answer.</div>
+        <div class="callout tip"><strong><i class="fas fa-user-tie"></i>Manager mindset, the rule behind most answers</strong>On the exam you are an adviser to the business. Human safety comes first. Then pick the answer that supports business goals, follows policy and the law, involves senior management for risk decisions, and fixes the cause rather than the symptom. "Fix it yourself right now" is rarely the best answer. Security is there to help the organisation reach its mission and goals. It is not the most important part of the business, but it touches every part of it, so answer wearing <strong>two hats</strong>: security leader and business leader.</div>
     </section>
 
     <section class="card" id="facts">
@@ -315,6 +315,8 @@
                 <tr><td><strong>Least privilege</strong></td><td><strong>Need to know</strong></td><td>Least privilege limits <em>actions</em>. Need to know limits <em>data</em>.</td></tr>
                 <tr><td><strong>Authentication</strong></td><td><strong>Authorization</strong></td><td>Authentication = prove who you are. Authorization = what you may do.</td></tr>
                 <tr><td><strong>Integrity</strong></td><td><strong>Non-repudiation</strong></td><td>Integrity = unchanged. Non-repudiation = unchanged <em>and</em> provably from the sender.</td></tr>
+                <tr><td><strong>Accountability</strong></td><td><strong>Non-repudiation</strong></td><td>Accountability = actions are traced to a person. Non-repudiation = the trace is strong enough that they can't deny it.</td></tr>
+                <tr><td><strong>Role-based (RBAC)</strong></td><td><strong>Rule-based (RuBAC)</strong></td><td>Role-based = access follows your job. Rule-based = one rule for everyone, like a firewall ACL.</td></tr>
                 <tr><td><strong>Corrective</strong></td><td><strong>Recovery</strong></td><td>Corrective fixes the immediate issue. Recovery restores normal operations.</td></tr>
                 <tr><td><strong>Deterrent</strong></td><td><strong>Preventive</strong></td><td>Deterrent discourages (must be seen). Preventive physically or logically stops.</td></tr>
                 <tr><td><strong>Total risk</strong></td><td><strong>Residual risk</strong></td><td>Total = before controls. Residual = what is left after controls.</td></tr>
@@ -365,6 +367,7 @@
             <text x="240" y="250" text-anchor="middle" font-size="13" class="quiet">costs another</text>
         </svg>
         <p class="caption">Each side of the triad has an attack that defeats it: DAD.</p>
+        <p><strong>Finding the right mix</strong> is the core of the job, and the right mix is different for every organisation. Push one side too far and another suffers: too much <strong>confidentiality</strong> (many approvals, heavy encryption, locked-down access) slows people's access, so <strong>availability</strong> drops; too much <strong>integrity</strong> checking (every change double-approved) also slows availability; too much <strong>availability</strong> (open to everyone, always) weakens both confidentiality and integrity. DAD in plain words: <strong>disclosure</strong> = someone unauthorised sees it, <strong>alteration</strong> = it was changed, <strong>destruction</strong> = it is destroyed or can't be reached.</p>
         <p>Two more properties sit in the same objective. <strong>Authenticity</strong> means data or a message really comes from the claimed source and is genuine. <strong>Non-repudiation</strong> means the sender can't credibly deny sending it: it combines proof of origin (authenticity) with integrity, and is usually delivered by a <strong>digital signature</strong> made with a private key only the signer holds.</p>
         <h3>Data states</h3>
         <p>Data needs protecting <strong>at rest</strong> (disk, database, backup), <strong>in motion / in transit</strong> (crossing a network) and <strong>in use</strong> (in memory while processed). Encryption handles the first two well; data in use is the hardest to protect.</p>
@@ -392,7 +395,19 @@
                 <tr><td><strong>Availability</strong></td><td>Redundancy, RAID, UPS and generators, high availability clusters, backups, patching, IDS/IPS, SLAs</td><td>Remove single points of failure, including power and key people.</td></tr>
             </tbody>
         </table></div>
-        <ul class="terms"><li>hash</li><li>SHA-2</li><li>CRC</li><li>digital signature</li><li>RAID</li><li>UPS</li><li>HA</li><li>single point of failure</li></ul>
+        <h3 id="uptime">What breaks availability, and how much uptime to buy</h3>
+        <p>Availability is hit by three kinds of threat: <strong>malicious attacks</strong> (DDoS, physical damage, a compromised system, a staff member's sabotage), <strong>application failures</strong> (bugs in the code) and <strong>component failures</strong> (hardware). Redundancy should cover power (dual supplies, UPS, generators), disks (RAID), traffic paths (network design), cooling (<strong>HVAC</strong>) and people, not only servers.</p>
+        <p>An <strong>SLA</strong> states the uptime you need. Each extra "nine" costs a lot more, so pick the level the business case (ROI) supports:</p>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Uptime</th><th>Allowed downtime per year</th><th>Typical fit</th></tr></thead>
+            <tbody>
+                <tr><td><strong>99%</strong></td><td>about 3.65 days</td><td>Internal tools, test systems</td></tr>
+                <tr><td><strong>99.9%</strong> ("three nines")</td><td>about 8.8 hours</td><td>Most business applications</td></tr>
+                <tr><td><strong>99.99%</strong></td><td>about 53 minutes</td><td>Online shops, payment front ends</td></tr>
+                <tr><td><strong>99.999%</strong> ("five nines")</td><td>about 5 minutes</td><td>Telecom cores, emergency services</td></tr>
+            </tbody>
+        </table></div>
+        <ul class="terms"><li>hash</li><li>SHA-2</li><li>CRC</li><li>digital signature</li><li>RAID</li><li>UPS</li><li>HA</li><li>single point of failure</li><li>HVAC</li><li>SLA</li><li>uptime nines</li></ul>
         <div class="callout warn"><strong>Exam tip</strong>A CRC or a plain hash catches accidental changes. Against an attacker who can recompute the hash, you need a keyed MAC or a digital signature.</div>
 
         <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Check the vendor's published SHA-256 hash before loading a new switch or firewall image: that is integrity. Dual power supplies on separate UPS feeds, HSRP/VRRP gateways, port-channels and HA firewall pairs are availability. Test the ISP failover link on a schedule, or the SLA is availability on paper only.</div>
@@ -414,7 +429,7 @@
             <div class="step" role="listitem"><b>Identification</b>Claim an identity: username, badge.</div><span class="arr" aria-hidden="true">→</span>
             <div class="step" role="listitem"><b>Authentication</b>Prove it: know, have, are.</div><span class="arr" aria-hidden="true">→</span>
             <div class="step" role="listitem"><b>Authorization</b>What you may do.</div><span class="arr" aria-hidden="true">→</span>
-            <div class="step" role="listitem"><b>Accountability</b>What you did: audit logs.</div>
+            <div class="step" role="listitem"><b>Accountability</b>What you did: audit logs (also called auditing).</div>
         </div>
         <div class="table-wrap"><table>
             <thead><tr><th>Factor</th><th>Meaning</th><th>Examples</th></tr></thead>
@@ -431,10 +446,11 @@
             <li><strong>MAC</strong> (mandatory): labels and clearances decide; users can't change them.</li>
             <li><strong>RBAC</strong> (role-based): access follows the job role.</li>
             <li><strong>ABAC</strong> (attribute-based): rules on attributes of user, resource and context, such as department, device health and time.</li>
-            <li><strong>Rule-based</strong>: the same rule for everyone, like a firewall ACL.</li>
+            <li><strong>Rule-based</strong> (sometimes written <strong>RuBAC</strong> so it isn't confused with role-based RBAC): the same rule for everyone, like a firewall ACL.</li>
         </ul>
         <p><strong>Least privilege</strong> limits <em>what you can do</em> to what the job needs. <strong>Need to know</strong> limits <em>which data</em> you can see, even when your clearance would allow more. A <strong>subject</strong> is the active party (a user or process); an <strong>object</strong> is the passive thing accessed (a file or device).</p>
         <ul class="terms"><li>identification</li><li>authentication</li><li>authorization</li><li>accountability</li><li>MFA</li><li>DAC</li><li>MAC</li><li>RBAC</li><li>ABAC</li><li>least privilege</li><li>need to know</li><li>subject</li><li>object</li></ul>
+        <p><strong>Accountability</strong> traces every action back to one subject's identity. When that trace is strong enough to prove who did it, so they can't deny it, you also get <strong>non-repudiation</strong>. Identification can use a name, username, employee or ID number; it is only a claim until authentication proves it, which should use MFA wherever possible.</p>
         <div class="callout warn"><strong>Exam trap</strong>Password + security question is <strong>not</strong> MFA: both are Type 1. Smart card + PIN <strong>is</strong> MFA. Accountability needs <strong>unique</strong> identities; shared accounts destroy it.</div>
         <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>TACACS+ on network devices is IAAA in one protocol: per-user logins, AD or token checks, per-command authorization by privilege level, and accounting of every command. Shared local "admin" accounts break identification and accountability, which is why auditors flag them.</div>
         <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: A login asks for a password and then a code from an authenticator app. Is that MFA, and which types?</summary><p>Yes: Type 1 (something you know) plus Type 2 (something you have).</p></details>
@@ -1187,7 +1203,7 @@
 
     <section class="card" id="test">
         <h2>Self-test</h2>
-        <p>56 scenario questions in the exam's style, covering every topic above. Tap a question to reveal the answer.</p>
+        <p>60 scenario questions in the exam's style, covering every topic above. Tap a question to reveal the answer.</p>
         <div class="test-actions">
             <button class="btn" id="show-all" type="button"><i class="fas fa-eye"></i> Show all</button>
             <button class="btn" id="hide-all" type="button"><i class="fas fa-eye-slash"></i> Hide all</button>
@@ -1249,6 +1265,10 @@
             <details class="q"><summary><span class="n">54</span>What are the four steps of a risk assessment in NIST SP 800-30 Rev. 1?</summary><p>Prepare, conduct, communicate, maintain. The 9-step list comes from the 2002 edition it replaced.</p></details>
             <details class="q"><summary><span class="n">55</span>Which comes first: the organisation's mission or its strategic objectives?</summary><p>The mission. Values lead to the vision, then the mission, then strategic objectives, then actions and KPIs.</p></details>
             <details class="q"><summary><span class="n">56</span>Your company moves its help desk to a provider in another country. What extra risk does offshoring add beyond outsourcing?</summary><p>The provider may fall under different data protection laws, so data location, transfer rules and the right to audit must be checked.</p></details>
+            <details class="q"><summary><span class="n">57</span>Your team insists on three approvals before anyone can read a shared report, and staff now miss deadlines. Which part of the triad has suffered, and why?</summary><p>Availability. Too much confidentiality control slowed access. The fix is a better balance, not removing the control.</p></details>
+            <details class="q"><summary><span class="n">58</span>The business asks for 99.99% uptime on a web portal. Roughly how much downtime does that allow in a year?</summary><p>About 53 minutes. 99.9% would allow about 8.8 hours.</p></details>
+            <details class="q"><summary><span class="n">59</span>A data centre loses its cooling and servers shut down. Which CIA element is hit, and which redundancy was missing?</summary><p>Availability. The HVAC (cooling) had no redundancy.</p></details>
+            <details class="q"><summary><span class="n">60</span>On a CISSP question, the most secure option would stop the business from working. Which answer should you lean towards?</summary><p>The one that protects the organisation while still letting it meet its mission and goals: answer as a security leader and a business leader.</p></details>
         </div>
     </section>
 
