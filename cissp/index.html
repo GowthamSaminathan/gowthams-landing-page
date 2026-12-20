@@ -134,7 +134,7 @@
         <h1>CISSP Study Notes</h1>
         <p>My notes for the ISC2 CISSP exam, one page per domain, written up as I study. Every topic starts in <strong>plain words with an everyday comparison</strong>, so a beginner can follow, then gives the <strong>full exam detail</strong>: exact terms, look-alike terms side by side, memory hooks and exam traps. Each topic also has an <strong>In practice</strong> note on how the idea shows up in real network and security work, and a question to test yourself.</p>
         <div class="strip" aria-label="1 of 8 domains published"><span class="done"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="strip-lbl">1 of 8 domains published · updated 14 Dec 2026</div>
+        <div class="strip-lbl">1 of 8 domains published · updated 20 Dec 2026</div>
         <nav class="jump" aria-label="On this page">
             <a href="#domains">Domains</a><a href="#index">A–Z term index</a><a href="#practical">Why practical matters</a><a href="#exam">Exam at a glance</a>
         </nav>
@@ -150,7 +150,7 @@
             <a class="dom" href="domain-1-security-and-risk-management.html">
                 <div class="top"><span>Domain 1 · 16%</span><span class="live">Published</span></div>
                 <div class="t">Security and Risk Management</div>
-                <div class="d">All 12 ISC2 objectives: CIA, governance, policies, frameworks, risk and threat modeling, law, investigations, privacy, supply chain, personnel, BCP, awareness, ethics. 60-question self-test.</div>
+                <div class="d">All 12 ISC2 objectives: CIA, governance, policies, frameworks, risk and threat modeling, law, investigations, privacy, supply chain, personnel, BCP, awareness, ethics. 70-question self-test.</div>
                 <div class="bar"><i style="width:100%"></i></div>
                 <span class="cta">Read the notes <i class="fas fa-arrow-right fa-xs"></i></span>
             </a>
@@ -269,7 +269,7 @@
         ['ISO 27005', D1 + '#frameworks', 1],
         ['ISO 31000', D1 + '#frameworks', 1],
         ['NIST CSF 2.0', D1 + '#frameworks', 1],
-        ['NIST SP 800-53', D1 + '#frameworks', 1],
+        ['NIST SP 800-53', D1 + '#sp80053', 1],
         ['NIST RMF (SP 800-37)', D1 + '#frameworks', 1],
         ['COBIT', D1 + '#frameworks', 1],
         ['COSO', D1 + '#frameworks', 1],
@@ -307,7 +307,7 @@
         ['KPI', D1 + '#risk', 1],
         ['KRI', D1 + '#risk', 1],
         ['Risk register', D1 + '#risk-register', 1],
-        ['Risk maturity model', D1 + '#risk', 1],
+        ['Risk maturity model', D1 + '#maturity', 1],
         ['NIST SP 800-30', D1 + '#nist80030', 1],
         ['Defense in depth', D1 + '#defense', 1],
         ['Administrative controls', D1 + '#defense', 1],
@@ -460,6 +460,34 @@
         ['RuBAC (rule-based access control)', D1 + '#iaaa', 1],
         ['Auditing', D1 + '#iaaa', 1],
         ['Two hats (security and business leader)', D1 + '#bigpicture', 1],
+        ['KGI (key goal indicator)', D1 + '#risk', 1],
+        ['RACI chart', D1 + '#raci', 1],
+        ['GRC', D1 + '#grc', 1],
+        ['Compliance', D1 + '#grc', 1],
+        ['SP 800-53B baselines', D1 + '#sp80053', 1],
+        ['Control families (800-53)', D1 + '#sp80053', 1],
+        ['Three-tier risk management', D1 + '#sp80053', 1],
+        ['NIST CSF 1.1', D1 + '#sp80053', 1],
+        ['Threat actors', D1 + '#actors', 1],
+        ['White hat', D1 + '#actors', 1],
+        ['Black hat', D1 + '#actors', 1],
+        ['Grey hat', D1 + '#actors', 1],
+        ['Script kiddie', D1 + '#actors', 1],
+        ['Insider threat', D1 + '#actors', 1],
+        ['Botnet', D1 + '#actors', 1],
+        ['Phishing', D1 + '#actors', 1],
+        ['Spear phishing', D1 + '#actors', 1],
+        ['Whaling', D1 + '#actors', 1],
+        ['Vishing', D1 + '#actors', 1],
+        ['Smishing', D1 + '#actors', 1],
+        ['COOP', D1 + '#bcp-plans', 1],
+        ['ISCP', D1 + '#bcp-plans', 1],
+        ['Occupant emergency plan (OEP)', D1 + '#bcp-plans', 1],
+        ['Crisis communications plan', D1 + '#bcp-plans', 1],
+        ['MTBF', D1 + '#bcp', 1],
+        ['MTTR', D1 + '#bcp', 1],
+        ['MOR (minimum operating requirements)', D1 + '#bcp', 1],
+        ['Out-of-cycle risk review', D1 + '#risk', 1],
     ];
     TERMS.sort((a, b) => a[0].localeCompare(b[0]));
     const list = document.getElementById('terms');

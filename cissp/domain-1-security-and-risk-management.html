@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CISSP Domain 1: Security and Risk Management — Gowtham Saminathan</title>
     <meta name="claude:search" content="CISSP Domain 1 study notes on security and risk management: CIA triad, IAAA, governance, frameworks, law, evidence, intellectual property, privacy and GDPR, third parties and ethics. Each topic has a practical note for security and network professionals, simple diagrams and a self-test with reveal answers. A study guide page in the style of a technical notes site.">
-    <meta name="description" content="CISSP Domain 1 study notes for beginners and experts: CIA, governance, policies, frameworks, risk management, threat modeling, law, investigations, privacy, supply chain, personnel security, business continuity, awareness and ethics, with memory hooks and a 60-question self-test.">
+    <meta name="description" content="CISSP Domain 1 study notes for beginners and experts: CIA, governance, policies, frameworks, risk management, threat modeling, law, investigations, privacy, supply chain, personnel security, business continuity, awareness and ethics, with memory hooks and a 70-question self-test.">
     <link rel="canonical" href="https://gowthams.com/cissp/domain-1-security-and-risk-management.html">
     <meta name="theme-color" content="#f8f9fb">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Gowtham Saminathan">
     <meta property="og:title" content="CISSP Domain 1: Security and Risk Management">
-    <meta property="og:description" content="Every ISC2 Domain 1 objective explained in plain words first, then exam detail, with memory hooks, look-alike terms and a 60-question self-test.">
+    <meta property="og:description" content="Every ISC2 Domain 1 objective explained in plain words first, then exam detail, with memory hooks, look-alike terms and a 70-question self-test.">
     <meta property="og:url" content="https://gowthams.com/cissp/domain-1-security-and-risk-management.html">
     <meta property="og:image" content="https://gowthams.com/assets/img/og-cissp-d1.jpg">
     <meta property="og:image:width" content="1200">
@@ -207,7 +207,7 @@
         </div>
         <div class="version-note"><i class="fas fa-code-branch"></i><div><strong>Exam outline:</strong> written against the ISC2 CISSP outline in force since April 2024, where Domain 1 carries about <strong>16%</strong> of the exam. Laws and standards change, so each section links to the official source. Every ISC2 objective from 1.1 to 1.12 is covered (the grey label on each topic shows which). Dates and numbers were checked against primary sources in December 2026.</div></div>
         <div class="guide-actions">
-            <span><i class="far fa-calendar"></i> Updated <time datetime="2026-12-14">14 Dec 2026</time></span>
+            <span><i class="far fa-calendar"></i> Updated <time datetime="2026-12-20">20 Dec 2026</time></span>
             <span><i class="far fa-clock"></i> 55 min read</span>
             <button class="btn btn-ghost btn-sm" id="print-btn" type="button"><i class="fas fa-file-pdf"></i> Save as PDF</button>
         </div>
@@ -255,7 +255,7 @@
             <div><span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span><p>The exact ISC2 terms, the look-alike terms the exam mixes up, numbers to memorise and the traps.</p></div>
             <div><span class="lvl p"><i class="fas fa-network-wired"></i> In practice</span><p>How the idea shows up in real network and security work.</p></div>
         </div>
-        <p style="margin-top:1rem">Each topic also has a yellow <strong>Memory hook</strong> (a short phrase or picture to remember it by), an <strong>Exam tip or trap</strong>, and ends with one <strong>Test yourself</strong> question. The full 60-question self-test is at the end.</p>
+        <p style="margin-top:1rem">Each topic also has a yellow <strong>Memory hook</strong> (a short phrase or picture to remember it by), an <strong>Exam tip or trap</strong>, and ends with one <strong>Test yourself</strong> question. The full 70-question self-test is at the end.</p>
         <p>The small grey label above each heading (for example <span class="ref">ISC2 1.9</span>) is the matching objective in the official exam outline, so you can check nothing is missing.</p>
     </section>
 
@@ -317,6 +317,10 @@
                 <tr><td><strong>Integrity</strong></td><td><strong>Non-repudiation</strong></td><td>Integrity = unchanged. Non-repudiation = unchanged <em>and</em> provably from the sender.</td></tr>
                 <tr><td><strong>Accountability</strong></td><td><strong>Non-repudiation</strong></td><td>Accountability = actions are traced to a person. Non-repudiation = the trace is strong enough that they can't deny it.</td></tr>
                 <tr><td><strong>Role-based (RBAC)</strong></td><td><strong>Rule-based (RuBAC)</strong></td><td>Role-based = access follows your job. Rule-based = one rule for everyone, like a firewall ACL.</td></tr>
+                <tr><td><strong>KPI</strong></td><td><strong>KRI</strong></td><td>KPI = how well a process performs. KRI = early warning that risk is rising. (KGI = did we hit the goal, measured after.)</td></tr>
+                <tr><td><strong>Responsible</strong></td><td><strong>Accountable</strong></td><td>Responsible = does the work (can be many). Accountable = owns the result (only one).</td></tr>
+                <tr><td><strong>Spear phishing</strong></td><td><strong>Whaling</strong></td><td>Spear = aimed at a chosen person. Whaling = aimed at senior leaders.</td></tr>
+                <tr><td><strong>MTBF</strong></td><td><strong>MTTR</strong></td><td>MTBF = how long it runs before failing. MTTR = how long it takes to fix.</td></tr>
                 <tr><td><strong>Corrective</strong></td><td><strong>Recovery</strong></td><td>Corrective fixes the immediate issue. Recovery restores normal operations.</td></tr>
                 <tr><td><strong>Deterrent</strong></td><td><strong>Preventive</strong></td><td>Deterrent discourages (must be seen). Preventive physically or logically stops.</td></tr>
                 <tr><td><strong>Total risk</strong></td><td><strong>Residual risk</strong></td><td>Total = before controls. Residual = what is left after controls.</td></tr>
@@ -510,9 +514,28 @@
             <li><strong>Data custodian</strong>: IT staff who protect it day to day (backups, permissions, patching).</li>
             <li><strong>Users</strong>: follow policy. <strong>Auditors</strong>: independently check that controls work.</li>
         </ul>
+        <h3 id="raci">Who does what: the RACI chart</h3>
+        <p>A <strong>RACI chart</strong> lists tasks down the side and people or roles across the top, and puts one letter in each box:</p>
+        <ul>
+            <li><strong>R, Responsible</strong>: does the work. There can be more than one.</li>
+            <li><strong>A, Accountable</strong>: owns the result and signs it off. <strong>Exactly one per task</strong>, and usually the more senior role.</li>
+            <li><strong>C, Consulted</strong>: gives input before or during the work (two-way).</li>
+            <li><strong>I, Informed</strong>: told about progress or the outcome (one-way).</li>
+        </ul>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Task</th><th>CISO</th><th>Network manager</th><th>Network engineer</th><th>App owner</th></tr></thead>
+            <tbody>
+                <tr><td>Approve the firewall policy standard</td><td><strong>A</strong></td><td>R</td><td>C</td><td>I</td></tr>
+                <tr><td>Make an approved firewall change</td><td>I</td><td><strong>A</strong></td><td>R</td><td>C</td></tr>
+                <tr><td>Quarterly firewall rule review</td><td>I</td><td><strong>A</strong></td><td>R</td><td>C</td></tr>
+            </tbody>
+        </table></div>
+        <p class="caption">My own example. Check any RACI row the same way: one A, at least one R.</p>
+        <h3 id="grc">GRC: governance, risk management and compliance</h3>
+        <p><strong>GRC</strong> joins three jobs so they pull in the same direction. <strong>Governance</strong> makes sure IT goals and processes support the business objectives. <strong>Risk management</strong> identifies, assesses, responds to and monitors risk. <strong>Compliance</strong> means meeting a stated requirement: laws and regulations, contracts, internal policy, audits, ethics and privacy rules. GRC tools often hold the policy library, the risk register and the audit findings in one place.</p>
         <h3>Risk appetite and tolerance</h3>
         <p><strong>Risk appetite</strong>: how much risk the organisation is willing to accept to reach its goals, set by governance. Organisations range from <strong>risk-aggressive</strong> to <strong>risk-neutral</strong> to <strong>risk-averse</strong> (averse, not "adverse"). <strong>Risk tolerance</strong>: the acceptable variation around that appetite, managed day to day.</p>
-        <ul class="terms"><li>governance</li><li>management</li><li>COBIT EDM</li><li>strategic</li><li>tactical</li><li>operational</li><li>steering committee</li><li>data owner</li><li>data custodian</li><li>risk appetite</li><li>risk tolerance</li><li>top-down</li><li>values</li><li>vision</li><li>mission</li><li>strategic objectives</li></ul>
+        <ul class="terms"><li>governance</li><li>management</li><li>COBIT EDM</li><li>strategic</li><li>tactical</li><li>operational</li><li>steering committee</li><li>data owner</li><li>data custodian</li><li>risk appetite</li><li>risk tolerance</li><li>top-down</li><li>values</li><li>vision</li><li>mission</li><li>strategic objectives</li><li>RACI</li><li>GRC</li><li>compliance</li></ul>
         <div class="callout warn"><strong>Exam trap</strong>The data <strong>owner</strong> decides classification and access; the <strong>custodian</strong> implements protection. IT is usually the custodian, not the owner.</div>
         <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>When an application team asks for an "any-any" firewall rule, don't decide alone. Document the risk, propose a narrower rule, and send the decision to the <strong>risk owner</strong> who can accept it. That is management working inside governance's appetite, and it is the habit senior roles are hired for.</div>
         <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: Who is ultimately accountable for protecting a company's customer data?</summary><p>Senior management (the board and executives). They can delegate tasks, never accountability.</p></details>
@@ -578,7 +601,13 @@
                 <tr><td><strong>FedRAMP</strong></td><td>US government authorisation programme for cloud services used by federal agencies.</td></tr>
             </tbody>
         </table></div>
-        <ul class="terms"><li>ISMS</li><li>PDCA</li><li>ISO 27001</li><li>ISO 27002</li><li>ISO 31000</li><li>NIST CSF</li><li>SP 800-53</li><li>RMF</li><li>COBIT</li><li>COSO</li><li>SABSA</li><li>ITIL</li><li>OCTAVE</li><li>FRAP</li><li>PCI DSS</li><li>FedRAMP</li></ul>
+        <h3 id="sp80053">NIST SP 800-53 Rev. 5 in a little more depth</h3>
+        <p><strong>SP 800-53 Rev. 5</strong> (September 2020) is the catalogue of <strong>security and privacy controls</strong> for information systems and organisations. It was written for US federal systems but is used widely as a control library. Its controls are grouped into <strong>20 families</strong>, each with a two-letter ID, for example <strong>AC</strong> access control, <strong>AU</strong> audit and accountability, <strong>CM</strong> configuration management, <strong>CP</strong> contingency planning, <strong>IA</strong> identification and authentication, <strong>IR</strong> incident response, <strong>RA</strong> risk assessment, <strong>SC</strong> system and communications protection, <strong>PT</strong> PII processing and transparency and <strong>SR</strong> supply chain risk management (the last two are new in Rev. 5).</p>
+        <p>What changed in Rev. 5: privacy controls merged into the same catalogue, controls written as outcomes rather than tied to "federal information systems", more on supply chain risk, and more on insider threat. The <strong>baselines</strong> (the minimum set of controls for a low, moderate or high impact system, plus a privacy baseline) moved to a companion document, <strong>SP 800-53B</strong>.</p>
+        <p><strong>SP 800-37 (RMF)</strong>: Rev. 1 was published in February 2010 and Rev. 2 in December 2018. Rev. 2 added the <strong>Prepare</strong> step, linked the RMF to the CSF, and built in privacy and supply chain risk. It manages risk at <strong>three tiers</strong>: tier 1 organisation (strategic risk), tier 2 mission and business processes, tier 3 information systems (tactical risk).</p>
+        <p><strong>NIST CSF</strong>: version 1.1 (2018) had five functions (Identify, Protect, Detect, Respond, Recover), 23 categories and 108 subcategories, each mapped to "informative references" such as ISO 27001, COBIT and SP 800-53. Version 2.0 (February 2024) is current and added <strong>Govern</strong>.</p>
+        <div class="callout warn"><strong>Exam tip</strong>Older slides sort 800-53 controls into management, operational and technical classes. Rev. 5 doesn't use those classes; it uses the 20 families. If a question asks where to find the minimum control set for a moderate-impact system, the answer is the baseline in SP 800-53B.</div>
+        <ul class="terms"><li>ISMS</li><li>PDCA</li><li>ISO 27001</li><li>ISO 27002</li><li>ISO 31000</li><li>NIST CSF</li><li>SP 800-53</li><li>control family</li><li>SP 800-53B baseline</li><li>RMF</li><li>three tiers</li><li>COBIT</li><li>COSO</li><li>SABSA</li><li>ITIL</li><li>OCTAVE</li><li>FRAP</li><li>PCI DSS</li><li>FedRAMP</li></ul>
         <div class="callout warn"><strong>Exam trap</strong>You get <strong>certified</strong> against ISO 27001, not 27002. COBIT is about IT; COSO is about the whole organisation. NIST CSF 2.0 added <strong>Govern</strong>; older material lists only five functions.</div>
         <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>PCI DSS is where network engineers meet frameworks first: segmenting the cardholder data environment to shrink scope, and reviewing firewall and router rule sets on a schedule (at least every six months in PCI DSS v4.0). ITIL change management is why the 2 a.m. maintenance window needs an approved change and a rollback plan.</div>
         <div class="refs"><h4><i class="fas fa-book-open"></i> Sources</h4><ul>
@@ -736,13 +765,14 @@
         <h3>Assessing, monitoring and improving</h3>
         <ul>
             <li><strong>Control assessments</strong> check that security and privacy controls exist, work as intended and meet requirements (for example NIST SP 800-53A).</li>
-            <li><strong>Continuous monitoring and measurement</strong> use metrics: <strong>KPIs</strong> show how well something performs (patch rate); <strong>KRIs</strong> warn that risk is rising (unpatched critical systems growing).</li>
+            <li><strong>Response and mitigation</strong>: senior management chooses the response from your recommendations; you put it in place, update the risk register and check that the new risk level is acceptable.</li>
+            <li><strong>Continuous monitoring and measurement</strong> use three kinds of metric: <strong>KGIs</strong> (key goal indicators) tell management <em>after the fact</em> whether a process met its business goal; <strong>KPIs</strong> show how well the process is performing on the way there (patch rate); <strong>KRIs</strong> give an <em>early warning</em> that risk is rising (unpatched critical systems growing), and show whether you are staying within the risk appetite. Run the whole risk cycle at least once a year, and out of cycle for critical changes or new threats. Part of the job is translating these numbers into business terms senior management can act on.</li>
             <li><strong>Reporting</strong> goes <strong>internally</strong> (risk register, dashboards for the board) and <strong>externally</strong> (regulators, auditors, customers, breach notices).</li>
-            <li><strong>Continuous improvement</strong> is measured with a <strong>risk maturity model</strong>, for example: ad hoc → preliminary → defined → integrated → optimised.</li>
+            <li id="maturity"><strong>Continuous improvement</strong> is measured with a <strong>risk maturity model</strong>. Two common five-level scales: ad hoc → preliminary → defined → integrated → optimised (used in ISC2 study material), and the CMM-style <strong>initial → repeatable → defined → managed → optimising</strong>. At the bottom there is little or no risk management and no predictability; at the top it is part of every project and investment, senior management is involved throughout, and lessons learned feed the next project.</li>
             <li><strong>Risk frameworks</strong>: ISO 31000 and ISO/IEC 27005, NIST RMF (SP 800-37) and SP 800-30, COBIT, SABSA, PCI DSS.</li>
             <li><strong>Supply chain risk</strong> and <strong>asset valuation</strong> (cost to replace, revenue it earns, cost of losing it) feed the same process.</li>
         </ul>
-        <ul class="terms"><li>asset</li><li>threat</li><li>vulnerability</li><li>exposure</li><li>risk</li><li>qualitative</li><li>quantitative</li><li>Delphi</li><li>AV</li><li>EF</li><li>SLE</li><li>ARO</li><li>ALE</li><li>mitigate</li><li>transfer</li><li>accept</li><li>avoid</li><li>total risk</li><li>residual risk</li><li>secondary risk</li><li>risk rejection</li><li>tangible asset</li><li>intangible asset</li><li>uncertainty analysis</li><li>risk matrix</li><li>TCO</li><li>NIST SP 800-30</li><li>KPI</li><li>KRI</li><li>risk register</li><li>risk maturity model</li></ul>
+        <ul class="terms"><li>asset</li><li>threat</li><li>vulnerability</li><li>exposure</li><li>risk</li><li>qualitative</li><li>quantitative</li><li>Delphi</li><li>AV</li><li>EF</li><li>SLE</li><li>ARO</li><li>ALE</li><li>mitigate</li><li>transfer</li><li>accept</li><li>avoid</li><li>total risk</li><li>residual risk</li><li>secondary risk</li><li>risk rejection</li><li>tangible asset</li><li>intangible asset</li><li>uncertainty analysis</li><li>risk matrix</li><li>TCO</li><li>NIST SP 800-30</li><li>KGI</li><li>KPI</li><li>KRI</li><li>out-of-cycle review</li><li>risk register</li><li>risk maturity model</li></ul>
         <div class="callout warn"><strong>Exam trap</strong>Insurance <strong>transfers the cost, never the accountability</strong>: the organisation still owns the breach. "Accept" must be a conscious, documented decision by management, not silence. When asked who accepts risk, the answer is senior management or the risk owner, not the security team.</div>
         <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>An end-of-life core switch that can't be patched: mitigate (ACLs, isolate management, monitor), transfer (extended vendor support contract), accept (documented, with a replacement date) or avoid (replace it). Writing those four options with costs and handing the choice to the risk owner is exactly what a senior network security role does.</div>
         <div class="refs"><h4><i class="fas fa-book-open"></i> Sources</h4><ul>
@@ -827,7 +857,27 @@
             <li><strong>DREAD</strong>: a scoring model to rank threats: Damage, Reproducibility, Exploitability, Affected users, Discoverability.</li>
             <li><strong>Attack trees</strong>: the attacker's goal at the root, ways to reach it as branches.</li>
         </ul>
-        <ul class="terms"><li>threat modeling</li><li>trust boundary</li><li>data flow diagram</li><li>STRIDE</li><li>PASTA</li><li>VAST</li><li>Trike</li><li>DREAD</li><li>attack tree</li></ul>
+        <h3 id="actors">Who attacks: threat actors and phishing</h3>
+        <p>Today a <strong>hacker</strong> means anyone trying to break any part of the CIA triad; the original meaning was simply someone using a thing in a way it wasn't meant to be used.</p>
+        <div class="table-wrap"><table class="look">
+            <thead><tr><th>Actor</th><th>What they do</th></tr></thead>
+            <tbody>
+                <tr><td><strong>White hat</strong></td><td>Ethical hacker or pen tester, working with permission so flaws get fixed</td></tr>
+                <tr><td><strong>Black hat</strong></td><td>Malicious; finds flaws to exploit them (also called crackers)</td></tr>
+                <tr><td><strong>Grey hat</strong></td><td>In between: looks for flaws without permission, may report or sell them</td></tr>
+                <tr><td><strong>Script kiddie</strong></td><td>Little skill, uses ready-made tools; dangerous because the tools are powerful</td></tr>
+                <tr><td><strong>Insider</strong></td><td>Staff or contractors with legitimate access; can do the most damage because they are already inside</td></tr>
+                <tr><td><strong>Outsider</strong></td><td>No authorised access; must get in first</td></tr>
+                <tr><td><strong>Bot / botnet</strong></td><td>Infected machines controlled remotely as a group, used for DDoS, spam and credential stuffing</td></tr>
+            </tbody>
+        </table></div>
+        <ul>
+            <li><strong>Phishing</strong>: social engineering by email sent to huge numbers of people; even a tiny success rate gives the attacker many victims.</li>
+            <li><strong>Spear phishing</strong>: aimed at a chosen person or company, using details about them to look believable.</li>
+            <li><strong>Whaling</strong>: spear phishing aimed at senior leaders, often a fake legal or finance threat with a malicious attachment.</li>
+            <li><strong>Vishing</strong>: voice phishing by phone or VoIP ("your account is locked"). <strong>Smishing</strong> is the same by SMS.</li>
+        </ul>
+        <ul class="terms"><li>threat modeling</li><li>trust boundary</li><li>data flow diagram</li><li>STRIDE</li><li>PASTA</li><li>VAST</li><li>Trike</li><li>DREAD</li><li>attack tree</li><li>white hat</li><li>black hat</li><li>grey hat</li><li>script kiddie</li><li>insider</li><li>botnet</li><li>phishing</li><li>spear phishing</li><li>whaling</li><li>vishing</li><li>smishing</li></ul>
         <div class="callout warn"><strong>Exam trap</strong>STRIDE <em>categorises</em> threats; DREAD <em>scores</em> them; PASTA is the <em>risk-centric, seven-stage</em> one. When a question says "early in the design", the answer is usually threat modeling.</div>
         <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Before opening a new partner VPN, draw the flow: partner site → tunnel → DMZ → app server. Walk STRIDE across each hop: can the partner be spoofed (certificates?), can traffic be tampered with (IPsec integrity?), is there logging for repudiation, what does the tunnel expose, can it be flooded, can a partner user reach admin interfaces?</div>
         <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: A user gains admin rights through a bug. Which STRIDE category?</summary><p>Elevation of privilege (the E).</p></details>
@@ -1115,9 +1165,14 @@
                 <tr><td><strong>RTO</strong> (recovery time objective)</td><td>Target time to get the system back</td><td>8 hours</td></tr>
                 <tr><td><strong>WRT</strong> (work recovery time)</td><td>Time to check data and get the business working again after the system is back</td><td>4 hours</td></tr>
                 <tr><td><strong>RPO</strong> (recovery point objective)</td><td>How much data, measured in time, you can afford to lose</td><td>Backups every 15 minutes → RPO 15 min</td></tr>
+                <tr><td><strong>MTBF</strong> (mean time between failures)</td><td>Average time a repairable part runs before it fails</td><td>A power supply rated 100,000 hours</td></tr>
+                <tr><td><strong>MTTR</strong> (mean time to repair)</td><td>Average time to fix or replace a failed part</td><td>2 hours with a spare on site</td></tr>
+                <tr><td><strong>MOR</strong> (minimum operating requirements)</td><td>The least the system needs to run critical work</td><td>One firewall, one ISP link, core apps only</td></tr>
             </tbody>
         </table></div>
-        <p>The rule: <strong>RTO + WRT ≤ MTD</strong>. A shorter RTO or RPO costs more (hot sites, replication).</p>
+        <p>The rule: <strong>RTO + WRT ≤ MTD</strong>. A shorter RTO or RPO costs more (hot sites, replication). A function counts as critical when losing it is unacceptable, either because of the cost or because a law requires it.</p>
+        <h3 id="bcp-plans">What sits inside a BCP</h3>
+        <p>The BCP covers the whole organisation, not only IT. It is written ahead of time with key staff (and sometimes outside consultants), lists disaster scenarios such as a key supplier closing, an earthquake or staff unable to reach the site, and gives the steps back to normal. It usually contains or links to: a <strong>continuity of operations plan (COOP)</strong>, a <strong>crisis communications plan</strong>, a <strong>critical infrastructure protection plan</strong>, a <strong>cyber incident response plan</strong>, a <strong>disaster recovery plan (DRP)</strong>, an <strong>information system contingency plan (ISCP)</strong> for each system, and an <strong>occupant emergency plan (OEP)</strong> for getting people out safely.</p>
         <h3>External dependencies (1.7.2)</h3>
         <p>Power, ISPs, cloud providers, suppliers, logistics and key partners. A plan that only covers your own systems fails when the upstream provider fails.</p>
         <h3>Planning steps (NIST SP 800-34)</h3>
@@ -1130,8 +1185,9 @@
             <li>Test, train and exercise.</li>
             <li>Maintain the plan.</li>
         </ol>
+        <p>Older course slides list eight steps from earlier editions of 800-34: project initiation, scope the project, BIA, identify preventive controls, recovery strategy, plan design and development, implementation with training and testing, and maintenance. They map onto the seven steps above; "scope" and "initiation" are part of the policy step.</p>
         <p>Senior management approves and funds the plan. <strong>BCP</strong> keeps the business running; <strong>disaster recovery (DR)</strong> restores IT systems and is a part of it (covered in Domain 7).</p>
-        <ul class="terms"><li>BCP</li><li>BIA</li><li>critical business function</li><li>MTD</li><li>MTPD</li><li>RTO</li><li>RPO</li><li>WRT</li><li>external dependency</li><li>NIST SP 800-34</li><li>DRP</li></ul>
+        <ul class="terms"><li>BCP</li><li>BIA</li><li>critical business function</li><li>MTD</li><li>MTPD</li><li>RTO</li><li>RPO</li><li>WRT</li><li>external dependency</li><li>MTBF</li><li>MTTR</li><li>MOR</li><li>COOP</li><li>ISCP</li><li>OEP</li><li>crisis communications plan</li><li>NIST SP 800-34</li><li>DRP</li></ul>
         <div class="callout warn"><strong>Exam trap</strong>RPO is about <strong>data</strong>, RTO about <strong>time to restore</strong>. The BIA comes before choosing recovery strategies. Human safety is always the top priority in a continuity question.</div>
         <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Network teams own many dependencies the BIA finds: dual ISPs on separate physical paths, DNS and DHCP redundancy, out-of-band console access when the main network is down, and config backups that meet the RPO. Test the failover, don't just draw it.</div>
         <div class="refs"><h4><i class="fas fa-book-open"></i> Sources</h4><ul>
@@ -1203,7 +1259,7 @@
 
     <section class="card" id="test">
         <h2>Self-test</h2>
-        <p>60 scenario questions in the exam's style, covering every topic above. Tap a question to reveal the answer.</p>
+        <p>70 scenario questions in the exam's style, covering every topic above. Tap a question to reveal the answer.</p>
         <div class="test-actions">
             <button class="btn" id="show-all" type="button"><i class="fas fa-eye"></i> Show all</button>
             <button class="btn" id="hide-all" type="button"><i class="fas fa-eye-slash"></i> Hide all</button>
@@ -1269,6 +1325,16 @@
             <details class="q"><summary><span class="n">58</span>The business asks for 99.99% uptime on a web portal. Roughly how much downtime does that allow in a year?</summary><p>About 53 minutes. 99.9% would allow about 8.8 hours.</p></details>
             <details class="q"><summary><span class="n">59</span>A data centre loses its cooling and servers shut down. Which CIA element is hit, and which redundancy was missing?</summary><p>Availability. The HVAC (cooling) had no redundancy.</p></details>
             <details class="q"><summary><span class="n">60</span>On a CISSP question, the most secure option would stop the business from working. Which answer should you lean towards?</summary><p>The one that protects the organisation while still letting it meet its mission and goals: answer as a security leader and a business leader.</p></details>
+            <details class="q"><summary><span class="n">61</span>In a RACI chart, how many people can be Accountable for one task?</summary><p>Exactly one. Several people can be Responsible, but one person owns the result.</p></details>
+            <details class="q"><summary><span class="n">62</span>Which metric warns you early that risk is rising: KGI, KPI or KRI?</summary><p>KRI (key risk indicator). A KGI tells you after the fact whether a goal was met; a KPI shows how well a process performs.</p></details>
+            <details class="q"><summary><span class="n">63</span>An organisation's risk management is documented and fairly consistent, but senior management is only partly involved. Which maturity level on the CMM-style scale is this closest to?</summary><p>Level 3, defined: processes are documented with some consistency and more management involvement, but not yet managed and integrated.</p></details>
+            <details class="q"><summary><span class="n">64</span>Where do you find the minimum set of controls for a moderate-impact system under NIST SP 800-53 Rev. 5?</summary><p>In the baselines in the companion document SP 800-53B.</p></details>
+            <details class="q"><summary><span class="n">65</span>Which step did NIST SP 800-37 Rev. 2 add to the RMF?</summary><p>Prepare.</p></details>
+            <details class="q"><summary><span class="n">66</span>An attacker phones staff pretending to be the bank and asks them to confirm account details. What is this called?</summary><p>Vishing (voice phishing).</p></details>
+            <details class="q"><summary><span class="n">67</span>A fake legal threat with a malicious attachment is sent only to the CEO and CFO. What is this?</summary><p>Whaling: spear phishing aimed at senior leaders.</p></details>
+            <details class="q"><summary><span class="n">68</span>A switch power supply has an MTBF of 100,000 hours and an MTTR of 2 hours. Which number does keeping a spare on site improve?</summary><p>MTTR, the time to repair. MTBF is a property of the part itself.</p></details>
+            <details class="q"><summary><span class="n">69</span>Which BCP component focuses on getting people out of a building safely?</summary><p>The occupant emergency plan (OEP). Human safety always comes first.</p></details>
+            <details class="q"><summary><span class="n">70</span>Botnets are most often used to attack which part of the CIA triad?</summary><p>Availability, through DDoS. Botnets are also used for spam and credential stuffing.</p></details>
         </div>
     </section>
 
