@@ -133,8 +133,8 @@
         <div class="eyebrow">Study Notes · CISSP</div>
         <h1>CISSP Study Notes</h1>
         <p>My notes for the ISC2 CISSP exam, one page per domain, written up as I study. Every topic starts in <strong>plain words with an everyday comparison</strong>, so a beginner can follow, then gives the <strong>full exam detail</strong>: exact terms, look-alike terms side by side, memory hooks and exam traps. Each topic also has an <strong>In practice</strong> note on how the idea shows up in real network and security work, and a question to test yourself.</p>
-        <div class="strip" aria-label="1 of 8 domains published"><span class="done"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="strip-lbl">1 of 8 domains published · updated 20 Dec 2026</div>
+        <div class="strip" aria-label="2 of 8 domains published"><span class="done"></span><span class="done"></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="strip-lbl">2 of 8 domains published · updated 21 Dec 2026</div>
         <nav class="jump" aria-label="On this page">
             <a href="#domains">Domains</a><a href="#index">A–Z term index</a><a href="#practical">Why practical matters</a><a href="#exam">Exam at a glance</a>
         </nav>
@@ -154,7 +154,13 @@
                 <div class="bar"><i style="width:100%"></i></div>
                 <span class="cta">Read the notes <i class="fas fa-arrow-right fa-xs"></i></span>
             </a>
-            <div class="dom soon"><div class="top"><span>Domain 2 · 10%</span><span>Coming soon</span></div><div class="t">Asset Security</div><div class="d">Classification, ownership, data lifecycle, retention and handling.</div><div class="bar"><i style="width:62.5%"></i></div></div>
+            <a class="dom" href="domain-2-asset-security.html">
+                <div class="top"><span>Domain 2 · 10%</span><span class="live">Published</span></div>
+                <div class="t">Asset Security</div>
+                <div class="d">All 6 ISC2 objectives: classification, handling, ownership and inventory, data roles, lifecycle, retention, remanence, sanitisation, EOL and EOS, data states, scoping and tailoring, DRM, DLP, CASB. 45-question self-test.</div>
+                <div class="bar"><i style="width:62.5%"></i></div>
+                <span class="cta">Read the notes <i class="fas fa-arrow-right fa-xs"></i></span>
+            </a>
             <div class="dom soon"><div class="top"><span>Domain 3 · 13%</span><span>Coming soon</span></div><div class="t">Security Architecture and Engineering</div><div class="d">Security models, secure design, cryptography and PKI, physical security.</div><div class="bar"><i style="width:81.25%"></i></div></div>
             <div class="dom soon"><div class="top"><span>Domain 4 · 13%</span><span>Coming soon</span></div><div class="t">Communication and Network Security</div><div class="d">Secure network design, protocols, network components and secure channels.</div><div class="bar"><i style="width:81.25%"></i></div></div>
             <div class="dom soon"><div class="top"><span>Domain 5 · 13%</span><span>Coming soon</span></div><div class="t">Identity and Access Management (IAM)</div><div class="d">Identity lifecycle, federation, authentication and authorisation mechanisms.</div><div class="bar"><i style="width:81.25%"></i></div></div>
@@ -214,6 +220,7 @@
 <script>
 {
     const D1 = 'domain-1-security-and-risk-management.html';
+    const D2 = 'domain-2-asset-security.html';
     // [term, anchor on the page, domain number]
     const TERMS = [
         ['CIA triad', D1 + '#cia', 1],
@@ -490,6 +497,105 @@
         ['Out-of-cycle risk review', D1 + '#risk', 1],
         ['Short forms (abbreviations)', D1 + '#abbr', 1],
         ['Standards and frameworks in the real world', D1 + '#realworld', 1],
+        ['Data classification', D2 + '#classify', 2],
+        ['Asset classification', D2 + '#classify', 2],
+        ['Label (object)', D2 + '#classify', 2],
+        ['Clearance (subject)', D2 + '#classify', 2],
+        ['Compartment', D2 + '#classify', 2],
+        ['Top Secret / Secret / Confidential', D2 + '#classify', 2],
+        ['CUI', D2 + '#classify', 2],
+        ['Commercial classification levels', D2 + '#classify', 2],
+        ['Categorisation (FIPS 199)', D2 + '#classify', 2],
+        ['Declassification', D2 + '#classify', 2],
+        ['Handling requirements', D2 + '#handling', 2],
+        ['Marking vs labelling', D2 + '#handling', 2],
+        ['Formal access approval', D2 + '#handling', 2],
+        ['Need to know', D2 + '#handling', 2],
+        ['Least privilege', D2 + '#handling', 2],
+        ['Off-site media storage', D2 + '#handling', 2],
+        ['Media transport', D2 + '#handling', 2],
+        ['Asset inventory', D2 + '#provision', 2],
+        ['Tangible asset', D2 + '#provision', 2],
+        ['Intangible asset', D2 + '#provision', 2],
+        ['Asset management', D2 + '#provision', 2],
+        ['Provisioning securely', D2 + '#provision', 2],
+        ['Business / mission owner', D2 + '#provision', 2],
+        ['System owner', D2 + '#provision', 2],
+        ['CMDB', D2 + '#provision', 2],
+        ['Shadow IT', D2 + '#provision', 2],
+        ['Data roles', D2 + '#roles', 2],
+        ['Data owner', D2 + '#roles', 2],
+        ['Data custodian', D2 + '#roles', 2],
+        ['Data steward', D2 + '#roles', 2],
+        ['Data controller', D2 + '#roles', 2],
+        ['Data processor', D2 + '#roles', 2],
+        ['Data subject', D2 + '#roles', 2],
+        ['Security administrator', D2 + '#roles', 2],
+        ['Supervisor (role)', D2 + '#roles', 2],
+        ['Auditor (role)', D2 + '#roles', 2],
+        ['Data lifecycle', D2 + '#lifecycle', 2],
+        ['Archive vs backup', D2 + '#lifecycle', 2],
+        ['Data collection', D2 + '#collection', 2],
+        ['Data minimisation', D2 + '#collection', 2],
+        ['Data location', D2 + '#location', 2],
+        ['Data residency', D2 + '#location', 2],
+        ['Data sovereignty', D2 + '#location', 2],
+        ['Data maintenance', D2 + '#maintenance', 2],
+        ['Data retention', D2 + '#retention', 2],
+        ['Retention policy', D2 + '#retention', 2],
+        ['Legal hold', D2 + '#retention', 2],
+        ['Storage limitation', D2 + '#retention', 2],
+        ['PCI DSS log retention (12 months)', D2 + '#retention', 2],
+        ['Data remanence', D2 + '#remanence', 2],
+        ['ROM', D2 + '#remanence', 2],
+        ['PROM', D2 + '#remanence', 2],
+        ['EPROM', D2 + '#remanence', 2],
+        ['EEPROM', D2 + '#remanence', 2],
+        ['Flash memory', D2 + '#remanence', 2],
+        ['PLD', D2 + '#remanence', 2],
+        ['Cache memory', D2 + '#remanence', 2],
+        ['SRAM', D2 + '#remanence', 2],
+        ['DRAM', D2 + '#remanence', 2],
+        ['SDRAM / DDR', D2 + '#remanence', 2],
+        ['Volatile vs nonvolatile', D2 + '#remanence', 2],
+        ['Cold boot attack', D2 + '#remanence', 2],
+        ['Firmware', D2 + '#remanence', 2],
+        ['SSD and wear levelling', D2 + '#remanence', 2],
+        ['Sanitisation', D2 + '#destruction', 2],
+        ['Clear (sanitisation)', D2 + '#destruction', 2],
+        ['Purge (sanitisation)', D2 + '#destruction', 2],
+        ['Destroy (sanitisation)', D2 + '#destruction', 2],
+        ['NIST SP 800-88', D2 + '#destruction', 2],
+        ['Degaussing', D2 + '#destruction', 2],
+        ['Overwriting', D2 + '#destruction', 2],
+        ['Cryptographic erase', D2 + '#destruction', 2],
+        ['Cross-cut shredding', D2 + '#destruction', 2],
+        ['Certificate of destruction', D2 + '#destruction', 2],
+        ['End of life (EOL)', D2 + '#eol', 2],
+        ['End of support (EOS)', D2 + '#eol', 2],
+        ['Asset retention', D2 + '#eol', 2],
+        ['Data states', D2 + '#states', 2],
+        ['Data at rest', D2 + '#states', 2],
+        ['Data in transit', D2 + '#states', 2],
+        ['Data in use', D2 + '#states', 2],
+        ['Clean desk policy', D2 + '#states', 2],
+        ['Confidential computing', D2 + '#states', 2],
+        ['Scoping', D2 + '#scoping', 2],
+        ['Tailoring', D2 + '#scoping', 2],
+        ['Standards selection', D2 + '#scoping', 2],
+        ['Certification', D2 + '#scoping', 2],
+        ['Accreditation / authorization', D2 + '#scoping', 2],
+        ['Domain 2 standards in the real world', D2 + '#realworld', 2],
+        ['DRM', D2 + '#protect', 2],
+        ['IRM', D2 + '#protect', 2],
+        ['DLP', D2 + '#protect', 2],
+        ['CASB', D2 + '#protect', 2],
+        ['Tokenisation', D2 + '#protect', 2],
+        ['Data masking', D2 + '#protect', 2],
+        ['Anonymisation', D2 + '#protect', 2],
+        ['Pseudonymisation', D2 + '#protect', 2],
+        ['Domain 2 look-alike terms', D2 + '#lookalike', 2],
+        ['Domain 2 short forms', D2 + '#abbr', 2],
     ];
     TERMS.sort((a, b) => a[0].localeCompare(b[0]));
     const list = document.getElementById('terms');

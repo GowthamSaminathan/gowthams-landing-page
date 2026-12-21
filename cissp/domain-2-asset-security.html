@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CISSP Domain 2: Asset Security — Gowtham Saminathan</title>
+    <meta name="claude:search" content="CISSP Domain 2 study notes on asset security: data and asset classification, labels and clearance, handling, ownership and inventory, data roles, data lifecycle, retention, memory and data remanence, sanitisation and destruction, end of life and end of support, data states, scoping and tailoring, DRM, DLP and CASB, with a self-test.">
+    <meta name="description" content="CISSP Domain 2 study notes for beginners and experts: classification, handling, ownership, asset inventory, data roles, lifecycle, retention, data remanence, NIST SP 800-88 sanitisation, EOL and EOS, data states, scoping and tailoring, DRM, DLP and CASB, with memory hooks and a 45-question self-test.">
+    <link rel="canonical" href="https://gowthams.com/cissp/domain-2-asset-security.html">
+    <meta name="theme-color" content="#f8f9fb">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Gowtham Saminathan">
+    <meta property="og:title" content="CISSP Domain 2: Asset Security">
+    <meta property="og:description" content="Every ISC2 Domain 2 objective explained in plain words first, then exam detail, with memory hooks, look-alike terms and a 45-question self-test.">
+    <meta property="og:url" content="https://gowthams.com/cissp/domain-2-asset-security.html">
+    <meta property="og:image" content="https://gowthams.com/assets/img/og-cissp.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="article:modified_time" content="2026-12-21">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="CISSP Domain 2: Asset Security">
+    <meta name="twitter:description" content="Classification, handling, data roles, retention, remanence, sanitisation, data states, DLP, DRM and CASB, with practical notes and a self-test.">
+    <meta name="twitter:image" content="https://gowthams.com/assets/img/og-cissp.jpg">
+    <script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+    <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/fonts.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/site.css">
+    <style>
+        .guide-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.9rem 1.2rem; margin-top:1.2rem; font-size:.8rem; color:var(--text-dim); }
+        .guide-actions span { display:inline-flex; align-items:center; gap:.4rem; }
+        .crumbs { font-size:.8rem; color:var(--text-dim); margin-bottom:1.2rem; display:flex; gap:.45rem; flex-wrap:wrap; }
+        .crumbs a { color:var(--primary); font-weight:500; }
+        .flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:.45rem; margin:.6rem 0 1rem; }
+        .flow .step { flex:1 1 150px; font-size:.82rem; color:var(--text-muted); background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; padding:.6rem .75rem; }
+        .flow .step b { display:block; color:var(--text); font-size:.86rem; margin-bottom:.15rem; }
+        .flow .arr { color:var(--text-dim); font-weight:700; align-self:center; }
+        .part-nav { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.6rem; }
+        .part-nav a { display:block; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--r); padding:1rem 1.2rem; transition:border-color .2s; }
+        .part-nav a:hover { border-color:var(--primary); }
+        .part-nav .lbl { font-size:.72rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:.1em; font-weight:700; }
+        .part-nav .ttl { font-size:.92rem; font-weight:600; color:var(--text); }
+        .part-nav .next { text-align:right; grid-column:2; }
+        @media (max-width:680px) { .part-nav { grid-template-columns:1fr; } .part-nav .next { grid-column:1; } }
+        .refs { margin-top:1.4rem; padding:1rem 1.15rem; border:1px dashed var(--border); border-radius:10px; background:var(--bg-subtle); }
+        .refs h4 { font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--primary); margin-bottom:.5rem; display:flex; align-items:center; gap:.4rem; }
+        .refs ul { margin:0 0 0 1.1rem; }
+        .refs li { font-size:.85rem; margin-bottom:.25rem; }
+        .refs a { color:var(--primary); font-weight:500; }
+        .refs a:hover { text-decoration:underline; }
+        [data-theme="dark"] .refs a, [data-theme="dark"] .refs h4, [data-theme="dark"] .toc a, [data-theme="dark"] .crumbs a { color:var(--primary); }
+        .version-note { display:flex; gap:.7rem; align-items:flex-start; margin-top:1.2rem; padding:.85rem 1rem; border-radius:10px; background:var(--primary-bg); font-size:.84rem; color:var(--text-muted); line-height:1.6; max-width:720px; }
+        .version-note i { color:var(--primary); margin-top:.2rem; }
+        @media print { .refs a::after { content:" (" attr(href) ")"; font-size:.7rem; color:#555; word-break:break-all; } }
+        .guide-end { display:flex; flex-wrap:wrap; gap:.75rem; justify-content:space-between; align-items:center; }
+        html { scroll-padding-top:calc(var(--nav-h) + 1rem); }
+        h1 { font-size:clamp(2rem,4vw,2.8rem); line-height:1.15; }
+        h2 { font-size:clamp(1.4rem,2.5vw,1.75rem); line-height:1.2; margin-bottom:.8rem; }
+        h3 { font-size:1rem; font-weight:700; margin:1.5rem 0 .6rem; }
+        p { color:var(--text-muted); line-height:1.75; margin-bottom:.75rem; font-size:.92rem; }
+        strong { color:var(--text); font-weight:600; }
+        ul, ol { margin:0 0 1rem 1.3rem; }
+        li { color:var(--text-muted); font-size:.92rem; line-height:1.7; margin-bottom:.35rem; }
+        .container { max-width:900px; margin:0 auto; padding:0 2rem; }
+        .page-header { padding-top:calc(var(--nav-h) + 3rem); padding-bottom:2rem; }
+        .page-header h1 { margin-bottom:.6rem; }
+        .page-header p { max-width:640px; }
+        .meta-row { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:1rem; }
+        .tag { display:inline-block; font-size:.72rem; font-weight:600; padding:.2rem .65rem; border-radius:999px; background:var(--primary-bg); color:var(--primary); }
+        .card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--r-lg); padding:1.9rem 1.8rem; margin-bottom:1.6rem; }
+        .toc ol { columns:2; column-gap:2rem; margin-bottom:0; }
+        .toc li { break-inside:avoid; }
+        .toc a { color:var(--primary); font-weight:500; }
+        .toc a:hover { text-decoration:underline; }
+        .table-wrap { overflow-x:auto; margin:.5rem 0 1.1rem; }
+        table { width:100%; border-collapse:collapse; font-size:.85rem; }
+        th, td { padding:.55rem .65rem; text-align:left; border-bottom:1px solid var(--border); vertical-align:top; }
+        th { font-weight:700; color:var(--text); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; background:var(--bg-subtle); }
+        td { color:var(--text-muted); }
+        td strong { color:var(--text); }
+        .callout { border-radius:10px; padding:.9rem 1.1rem; margin:1rem 0; font-size:.88rem; color:var(--text-muted); }
+        .callout > strong:first-child { display:block; margin-bottom:.25rem; }
+        .callout strong { color:var(--text); }
+        .callout.tip { background:var(--primary-bg); }
+        .callout.warn { background:var(--amber-bg); }
+        .callout.story { background:var(--bg-subtle); border-left:3px solid var(--primary); }
+        .callout.practice { background:var(--green-bg); border-left:3px solid var(--green); }
+        .callout.practice > strong:first-child { color:var(--green); }
+        .callout i { margin-right:.35rem; }
+        .terms { display:flex; flex-wrap:wrap; gap:.35rem; margin:.2rem 0 .9rem; padding:0; list-style:none; }
+        .terms li { margin:0; font-size:.74rem; font-weight:500; color:var(--text-muted); background:var(--bg-subtle); border:1px solid var(--border); border-radius:5px; padding:.1rem .5rem; }
+        .diagram { width:100%; max-width:560px; height:auto; display:block; margin:1rem auto .5rem; }
+        .diagram text { font-family:'Inter',sans-serif; }
+        .diagram .ink { fill:var(--text); }
+        .diagram .quiet { fill:var(--text-muted); }
+        .diagram .pri { fill:var(--primary); }
+        .diagram .pribg { fill:var(--primary-bg); stroke:var(--primary); stroke-width:1.25; }
+        .diagram .sub { fill:var(--bg-subtle); stroke:var(--border); stroke-width:1.25; }
+        .diagram .card-bg { fill:var(--bg-card); stroke:var(--text-dim); stroke-width:1.25; }
+        .diagram .bad { fill:var(--red); }
+        .diagram .line { stroke:var(--text-dim); stroke-width:1.5; fill:none; }
+        .diagram .priline { stroke:var(--primary); stroke-width:2; fill:none; }
+        .diagram .white { fill:#fff; }
+        [data-theme="dark"] .diagram .pri { fill:var(--primary); }
+        [data-theme="dark"] .diagram .priline { stroke:var(--primary); }
+        .caption { font-size:.8rem; color:var(--text-dim); text-align:center; margin-bottom:1rem; }
+        details.q { border:1px solid var(--border); border-radius:10px; padding:.75rem 1rem; margin-bottom:.6rem; background:var(--bg-card); }
+        details.q summary { cursor:pointer; font-size:.9rem; font-weight:600; color:var(--text); list-style:none; display:flex; gap:.6rem; }
+        details.q summary::-webkit-details-marker { display:none; }
+        details.q summary .n { color:var(--primary); min-width:1.6rem; }
+        details.q[open] summary { margin-bottom:.4rem; }
+        details.q p { margin:0 0 0 2.2rem; }
+        .test-actions { display:flex; gap:.6rem; margin-bottom:1rem; }
+        .btn { display:inline-flex; align-items:center; gap:.5rem; padding:.5rem 1rem; border-radius:8px; font-size:.8rem; font-weight:600; color:var(--text); border:1.5px solid var(--border); }
+        .btn:hover { border-color:var(--primary); color:var(--primary); }
+        @media (max-width:680px) {
+            .container { padding:0 1.1rem; }
+            .card { padding:1.4rem 1.15rem; }
+            .toc ol { columns:1; }
+        }
+        @media print {
+            .crumbs, .test-actions, .guide-actions, .guide-end { display:none !important; }
+            details.q p { display:block; }
+            .page-header { padding-top:0; }
+            .card { break-inside:avoid-page; border:none; padding:0; }
+            details.q { break-inside:avoid; }
+        }
+            /* Reading layers */
+        .ref { display:inline-block; font-size:.68rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--text-dim); margin-bottom:.35rem; }
+        .lvl { display:inline-flex; align-items:center; gap:.4rem; font-size:.7rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:.22rem .65rem; border-radius:999px; margin:.4rem 0 .7rem; }
+        .lvl.b { background:var(--green-bg); color:var(--green); }
+        .lvl.e { background:var(--primary-bg); color:var(--primary); }
+        .lvl.p { background:var(--bg-subtle); color:var(--text-muted); border:1px solid var(--border); }
+        [data-theme="dark"] .lvl.e { color:var(--primary); }
+        .plain { background:var(--bg-subtle); border:1px solid var(--border); border-radius:12px; padding:1rem 1.15rem .4rem; margin:.4rem 0 1.1rem; }
+        .plain .lvl { margin-top:0; }
+        .layers { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+        .layers > div { background:var(--bg-subtle); border:1px solid var(--border); border-radius:12px; padding:.9rem 1rem .2rem; }
+        .layers p { font-size:.86rem; }
+        .callout.hook { background:var(--amber-bg); border-left:3px solid var(--amber); }
+        .callout.hook > strong:first-child { color:var(--amber); }
+        .callout.hook b { color:var(--text); }
+        #lookalike table.look td:first-child, #lookalike table.look td:nth-child(2) { white-space:nowrap; }
+        details.q.check { margin-top:1.1rem; border-style:dashed; }
+        details.q.check summary .n { min-width:1.2rem; }
+        @media (max-width:860px) { .layers { grid-template-columns:1fr; } }
+        @media (max-width:680px) {
+            .flow { flex-direction:column; gap:.3rem; }
+            .flow .step { flex:none; }
+            .flow .arr { transform:rotate(90deg); line-height:1; }
+            .test-actions { flex-wrap:wrap; }
+            details.q p { margin-left:0; }
+            table { font-size:.8rem; }
+            th, td { padding:.5rem .5rem; }
+            #lookalike table.look td:first-child, #lookalike table.look td:nth-child(2) { white-space:normal; }
+            .page-header { padding-top:calc(var(--nav-h) + 1.8rem); }
+            .lvl { font-size:.66rem; }
+        }
+        .heat td, .heat th { text-align:center; }
+        .heat td.L { background: rgba(16,185,129,.18); }
+        .heat td.M { background: rgba(245,158,11,.22); }
+        .heat td.H { background: rgba(249,115,22,.30); }
+        .heat td.X { background: rgba(239,68,68,.35); font-weight:700; }
+        .heat td.mark { outline: 3px solid var(--primary); outline-offset:-3px; }
+        .heat th.rowh { text-align:left; white-space:nowrap; }
+    </style>
+</head>
+<body class="guide">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ══ NAV ══════════════════════════════ -->
+<nav id="navbar" aria-label="Primary">
+    <div class="container nav-inner">
+        <a href="../index.html" class="nav-logo" aria-label="Gowtham Saminathan, home"><span class="nav-mark">GS</span><span>Gowtham Saminathan</span></a>
+        <ul class="nav-links">
+            <li><a href="../index.html#about">About</a></li>
+            <li><a href="../index.html#expertise">Expertise</a></li>
+            <li><a href="../cissp/" class="active" aria-current="page">CISSP</a></li>
+            <li><a href="../notes.html">Notes</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch to dark mode"><i class="fas fa-moon" id="theme-icon" aria-hidden="true"></i></button>
+            <button class="icon-btn hamburger" id="hamburger" type="button" aria-label="Open menu"><i class="fas fa-bars" aria-hidden="true"></i></button>
+        </div>
+    </div>
+</nav>
+<div id="mobile-nav">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#expertise">Expertise</a>
+    <a href="../cissp/" class="active">CISSP</a>
+    <a href="../notes.html">Notes</a>
+    <a href="../index.html#contact">Contact</a>
+</div>
+
+<!-- ══ HEADER ═══════════════════════════ -->
+<header class="page-header">
+    <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>›</span><a href="../notes.html">Notes</a><span>›</span><a href="index.html">CISSP</a><span>›</span><span>Domain 2</span></nav>
+        <div class="eyebrow">CISSP · Domain 2 of 8</div>
+        <h1>Asset Security</h1>
+        <p>How to know what information and assets you have, who owns them, how to classify and handle them, how long to keep them and how to get rid of them safely. Each topic starts in plain words with an everyday comparison, then gives the full exam detail, a memory hook, an exam tip, an <strong>In practice</strong> note from real network and security work, and one quick question to test yourself.</p>
+        <div class="meta-row">
+            <span class="tag primary">CISSP</span><span class="tag green">Domain 2</span><span class="tag primary">Classification</span><span class="tag primary">Data lifecycle</span><span class="tag primary">Sanitisation</span><span class="tag primary">DLP</span><span class="tag primary">Exam Prep</span>
+        </div>
+        <div class="version-note"><i class="fas fa-code-branch"></i><div><strong>Exam outline:</strong> written against the ISC2 CISSP outline in force since April 2024, where Domain 2 carries about <strong>10%</strong> of the exam. Every ISC2 objective from 2.1 to 2.6 is covered (the grey label on each topic shows which). Standards and numbers were checked against primary sources in December 2026, including NIST SP 800-88 Rev. 2 (September 2025).</div></div>
+        <div class="guide-actions">
+            <span><i class="far fa-calendar"></i> Updated <time datetime="2026-12-21">21 Dec 2026</time></span>
+            <span><i class="far fa-clock"></i> 35 min read</span>
+            <button class="btn btn-ghost btn-sm" id="print-btn" type="button"><i class="fas fa-file-pdf"></i> Save as PDF</button>
+        </div>
+    </div>
+</header>
+
+<main class="container" id="main">
+
+    <nav class="card toc" aria-label="Contents">
+        <h2>Contents</h2>
+        <ol>
+            <li><a href="#how">How to read this page</a></li>
+            <li><a href="#bigpicture">Domain 2 in one minute</a></li>
+            <li><a href="#facts">Key facts to memorise</a></li>
+            <li><a href="#lookalike">Look-alike terms side by side</a></li>
+            <li><a href="#abbr">Short forms (abbreviations) by topic</a></li>
+            <li><a href="#classify">Classifying information and assets</a></li>
+            <li><a href="#handling">Handling requirements</a></li>
+            <li><a href="#provision">Ownership, inventory and asset management</a></li>
+            <li><a href="#roles">Data roles</a></li>
+            <li><a href="#lifecycle">The data lifecycle: collection, location, maintenance</a></li>
+            <li><a href="#retention">Data retention</a></li>
+            <li><a href="#remanence">Memory and data remanence</a></li>
+            <li><a href="#destruction">Data destruction and sanitisation</a></li>
+            <li><a href="#eol">Asset retention: end of life and end of support</a></li>
+            <li><a href="#states">Data states</a></li>
+            <li><a href="#scoping">Scoping, tailoring and standards selection</a></li>
+            <li><a href="#protect">Data protection methods: DRM, DLP, CASB</a></li>
+            <li><a href="#test">Self-test</a></li>
+        </ol>
+    </nav>
+
+    <section class="card" id="how">
+        <h2>How to read this page</h2>
+        <p>Every topic is written in three layers, so you can stop at the depth you need.</p>
+        <div class="layers">
+            <div><span class="lvl b"><i class="fas fa-seedling"></i> Start here</span><p>Plain words, an everyday comparison and why it matters. No background needed.</p></div>
+            <div><span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span><p>The exact ISC2 terms, the look-alike terms the exam mixes up, numbers to memorise and the traps.</p></div>
+            <div><span class="lvl p"><i class="fas fa-network-wired"></i> In practice</span><p>How the idea shows up in real network and security work.</p></div>
+        </div>
+        <p style="margin-top:1rem">Each topic also has a <strong>Memory hook</strong> box (a short phrase or picture to remember it by), an <strong>Exam tip or trap</strong>, and ends with one <strong>Test yourself</strong> question. The full 45-question self-test is at the end.</p>
+        <p>The small grey label above each heading (for example <span class="ref">ISC2 2.4</span>) is the matching objective in the official exam outline, so you can check nothing is missing. The topics follow the outline's order, 2.1 to 2.6. Short forms such as DLP are spelled out in the <a href="#abbr">short forms list</a>. Domain 1 terms such as data owner and data controller are explained again here, because Domain 2 tests them from the data's side.</p>
+    </section>
+
+    <section class="card" id="bigpicture">
+        <h2>Domain 2 in one minute</h2>
+        <div class="plain">
+            <span class="lvl b"><i class="fas fa-seedling"></i> Start here</span>
+            <p>Think of a hospital's medicine store. First you <strong>sort</strong> every medicine by how dangerous it is (classification). You <strong>label</strong> each box and decide who may open the locked cupboard (handling). You keep a <strong>list</strong> of everything on the shelves and name a person responsible for each shelf (inventory and ownership). You track each box from delivery to use to expiry (lifecycle), you keep records for as long as the law says (retention), and you destroy expired stock so nobody can dig it out of the bin (destruction).</p>
+            <p>Domain 2 is that same care applied to information and the things that hold it: laptops, disks, tapes, paper and cloud storage. It is the smallest domain, about <strong>10%</strong> of the exam, but its ideas come back in almost every other domain.</p>
+        </div>
+        <div class="flow" role="list">
+            <div class="step" role="listitem"><b>Know it</b>Inventory, owner, classification</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Handle it</b>Labels, storage, access approval</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Live with it</b>Collect, store, use, maintain</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Keep it as long as needed</b>Retention, EOL, EOS</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Get rid of it safely</b>Clear, purge, destroy</div>
+        </div>
+        <div class="callout tip"><strong><i class="fas fa-user-tie"></i>Manager mindset for Domain 2</strong>The <strong>data owner</strong> decides: the classification, who gets access and how long the data is kept. Technical people carry out those decisions. When an exam answer asks who should classify data or approve access, pick the owner, not the administrator or the security team. And the right control always depends on the classification: you cannot protect data well until you know what it is worth.</div>
+    </section>
+
+    <section class="card" id="facts">
+        <h2>Key facts to memorise</h2>
+        <ol>
+            <li><strong>Classify first, then protect.</strong> The <strong>data owner</strong> sets the classification; the controls follow from it.</li>
+            <li><strong>Government levels</strong> (US, Executive Order 13526): <strong>Top Secret</strong> (exceptionally grave damage), <strong>Secret</strong> (serious damage), <strong>Confidential</strong> (damage). Below them sits <strong>CUI</strong>, then unclassified.</li>
+            <li><strong>Commercial levels</strong> have no fixed standard. A common example: Confidential (or proprietary) → Private → Sensitive → Public.</li>
+            <li><strong>Objects have labels, subjects have clearances.</strong> Access to classified data needs <strong>clearance + formal access approval + need to know</strong>.</li>
+            <li><strong>Owner</strong> decides, <strong>custodian</strong> carries it out (backups, patches, restores), <strong>user</strong> follows the rules. <strong>Controller</strong> decides why and how personal data is used; <strong>processor</strong> works on the controller's instructions.</li>
+            <li><strong>Tangible</strong> assets can be touched (servers, laptops, buildings). <strong>Intangible</strong> assets can't (data, software, patents, reputation). Both go in the inventory.</li>
+            <li>Lifecycle on the slides: <strong>acquisition → use → archival → disposal</strong>. Another common model: create, store, use, share, archive, destroy.</li>
+            <li><strong>Archive ≠ backup.</strong> An archive is data moved out of daily use and kept for the long term. A backup is a copy kept to restore from.</li>
+            <li><strong>Retention:</strong> keep data as long as the law or the business needs it, then destroy it. Keeping it longer adds risk and eDiscovery cost.</li>
+            <li><strong>PCI DSS 10.5.1:</strong> keep audit logs at least <strong>12 months</strong>, with the last <strong>3 months</strong> ready to search. <strong>HIPAA:</strong> keep required policies and records <strong>6 years</strong>.</li>
+            <li><strong>Data remanence</strong> = data left behind after normal deletion. Deleting and formatting leave the data there.</li>
+            <li><strong>NIST SP 800-88 Rev. 2</strong> (September 2025): three methods, <strong>Clear</strong>, <strong>Purge</strong>, <strong>Destroy</strong>.</li>
+            <li><strong>Degaussing</strong> only works on magnetic media (hard disks, tapes). It does nothing to SSDs, USB flash or CDs/DVDs.</li>
+            <li><strong>SSDs:</strong> overwriting is unreliable because of wear levelling. Use <strong>cryptographic erase</strong>, the drive's built-in sanitize command, or physical destruction.</li>
+            <li><strong>RAM</strong> is volatile but can hold data for seconds to minutes after power off (cold boot attack). <strong>ROM</strong> is nonvolatile.</li>
+            <li><strong>PROM</strong> = write once. <strong>EPROM</strong> = erase with UV light. <strong>EEPROM</strong> = erase electrically. <strong>Flash</strong> is a type of EEPROM.</li>
+            <li><strong>SRAM</strong> = fast, expensive, no refresh (CPU cache). <strong>DRAM</strong> = cheaper, slower, must be refreshed (main memory).</li>
+            <li><strong>EOL</strong> = the vendor stops selling it. <strong>EOS</strong> = the vendor stops patches and support. After EOS, every new flaw stays open.</li>
+            <li>Three data states: <strong>at rest</strong>, <strong>in transit</strong> (in motion) and <strong>in use</strong>.</li>
+            <li><strong>Scoping</strong> = choose which controls apply. <strong>Tailoring</strong> = adjust those controls to fit. Both start from a <strong>baseline</strong>.</li>
+            <li><strong>Certification</strong> = technical check that a system meets its requirements. <strong>Accreditation</strong> (in NIST RMF: <strong>authorization</strong>) = a senior official accepts the remaining risk and approves go-live.</li>
+            <li><strong>DLP</strong> stops sensitive data leaving (network, endpoint, cloud). <strong>DRM</strong> controls what people can do with content after they have it. <strong>CASB</strong> sits between users and cloud apps.</li>
+            <li><strong>Paper:</strong> cross-cut shredding beats strip-cut. ISO/IEC 21964 (from DIN 66399) rates shredders P-1 (weakest) to P-7 (strongest).</li>
+        </ol>
+    </section>
+
+    <section class="card" id="lookalike">
+        <h2>Look-alike terms side by side</h2>
+        <p>The exam loves pairs that sound alike. Learn them together, with one word that tells them apart.</p>
+        <div class="table-wrap"><table class="look">
+            <thead><tr><th>This</th><th>vs that</th><th>The difference in one line</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Label</strong></td><td><strong>Clearance</strong></td><td>A label goes on the <em>object</em> (the file). A clearance goes on the <em>subject</em> (the person).</td></tr>
+                <tr><td><strong>Clearance</strong></td><td><strong>Need to know</strong></td><td>Clearance = you are trusted for that level. Need to know = you have a work reason for this exact data. You need both.</td></tr>
+                <tr><td><strong>Marking</strong></td><td><strong>Labelling</strong></td><td>Marking = human-readable (a stamp, a banner on a document). Labelling = the attribute a system reads to enforce access.</td></tr>
+                <tr><td><strong>Classification</strong></td><td><strong>Categorisation</strong></td><td>Classification = the sensitivity level (Secret, Confidential). Categorisation = the impact level of a system if CIA is lost (FIPS 199: low, moderate, high).</td></tr>
+                <tr><td><strong>Data owner</strong></td><td><strong>System owner</strong></td><td>Data owner = responsible for the information. System owner = responsible for the computers that hold it.</td></tr>
+                <tr><td><strong>Data owner</strong></td><td><strong>Data custodian</strong></td><td>Owner decides and is accountable. Custodian does the hands-on work: backups, patches, restores.</td></tr>
+                <tr><td><strong>Data controller</strong></td><td><strong>Data processor</strong></td><td>Controller decides why and how personal data is used (your HR). Processor handles it on their instructions (outsourced payroll).</td></tr>
+                <tr><td><strong>Data subject</strong></td><td><strong>Data user</strong></td><td>Subject = the person the data is about. User = the person who works with the data.</td></tr>
+                <tr><td><strong>Tangible asset</strong></td><td><strong>Intangible asset</strong></td><td>Tangible = you can touch it (a server). Intangible = you can't (data, a patent, the brand).</td></tr>
+                <tr><td><strong>Archive</strong></td><td><strong>Backup</strong></td><td>Archive = moved out of daily use and kept for years. Backup = a copy kept so you can restore.</td></tr>
+                <tr><td><strong>Data retention</strong></td><td><strong>Data remanence</strong></td><td>Retention = data you keep on purpose. Remanence = data left behind by accident.</td></tr>
+                <tr><td><strong>Deleting</strong></td><td><strong>Formatting</strong></td><td>Delete removes the pointer to the file. Format builds a new empty file table. Both leave the data readable with tools.</td></tr>
+                <tr><td><strong>Clear</strong></td><td><strong>Purge</strong></td><td>Clear = stops simple recovery with normal tools (overwrite). Purge = stops recovery even in a laboratory (degauss, crypto erase).</td></tr>
+                <tr><td><strong>Purge</strong></td><td><strong>Destroy</strong></td><td>Purge = the media can be reused. Destroy = the media can never store data again (shred, crush, melt).</td></tr>
+                <tr><td><strong>Degaussing</strong></td><td><strong>Overwriting</strong></td><td>Degaussing uses a strong magnet (magnetic media only). Overwriting writes 0s or random data over the old data.</td></tr>
+                <tr><td><strong>Sanitisation</strong></td><td><strong>Destruction</strong></td><td>Sanitisation is the umbrella word for all three methods. Destruction is only the strongest one.</td></tr>
+                <tr><td><strong>PROM</strong></td><td><strong>EPROM</strong></td><td>PROM can be written only once. EPROM can be erased with ultraviolet light and written again.</td></tr>
+                <tr><td><strong>EPROM</strong></td><td><strong>EEPROM</strong></td><td>EPROM is erased with UV light (chip taken out). EEPROM is erased electrically, in place.</td></tr>
+                <tr><td><strong>SRAM</strong></td><td><strong>DRAM</strong></td><td>SRAM = static, fast, costly, no refresh (cache). DRAM = dynamic, cheaper, needs refreshing (memory sticks).</td></tr>
+                <tr><td><strong>RAM</strong></td><td><strong>ROM</strong></td><td>RAM is volatile (loses data without power). ROM is nonvolatile (keeps it).</td></tr>
+                <tr><td><strong>End of life (EOL)</strong></td><td><strong>End of support (EOS)</strong></td><td>EOL = no longer sold. EOS = no more patches or help. EOS is the security deadline.</td></tr>
+                <tr><td><strong>Data at rest</strong></td><td><strong>Data in use</strong></td><td>At rest = stored (disk, tape). In use = open in memory and being worked on, the hardest state to protect.</td></tr>
+                <tr><td><strong>Data residency</strong></td><td><strong>Data sovereignty</strong></td><td>Residency = where the data physically sits. Sovereignty = whose laws apply to it.</td></tr>
+                <tr><td><strong>Scoping</strong></td><td><strong>Tailoring</strong></td><td>Scoping = which controls apply to us. Tailoring = change those controls to fit us.</td></tr>
+                <tr><td><strong>Baseline</strong></td><td><strong>Standard</strong></td><td>Baseline = the minimum set of controls to start from. Standard = the document that requires them.</td></tr>
+                <tr><td><strong>Certification</strong></td><td><strong>Accreditation</strong></td><td>Certification = technical test of the controls. Accreditation (authorization) = management accepts the risk.</td></tr>
+                <tr><td><strong>DLP</strong></td><td><strong>DRM</strong></td><td>DLP stops data <em>leaving</em>. DRM controls what people do with content they <em>already have</em>.</td></tr>
+                <tr><td><strong>DLP</strong></td><td><strong>CASB</strong></td><td>DLP looks at the data itself. CASB watches how users use cloud apps (and often includes DLP).</td></tr>
+                <tr><td><strong>Data loss</strong></td><td><strong>Data leak</strong></td><td>Loss = you no longer have it (deleted, lost disk). Leak = someone else now has it too.</td></tr>
+                <tr><td><strong>Anonymisation</strong></td><td><strong>Pseudonymisation</strong></td><td>Anonymised data can't be linked back to a person. Pseudonymised data can, with a separate key, so it is still personal data under GDPR.</td></tr>
+                <tr><td><strong>Tokenisation</strong></td><td><strong>Encryption</strong></td><td>A token is a random stand-in looked up in a vault (no maths link). Encrypted data can be turned back with the key.</td></tr>
+                <tr><td><strong>Masking</strong></td><td><strong>Tokenisation</strong></td><td>Masking hides part of the value on screen (**** 4242). Tokenisation swaps the whole value for a stand-in.</td></tr>
+            </tbody>
+        </table></div>
+    </section>
+
+    <section class="card" id="abbr">
+        <h2>Short forms (abbreviations) by topic</h2>
+        <p>The CISSP short forms used on this page, grouped by topic. Everyday terms such as USB, HDD or VPN are left out. Learn the full name too: exam questions sometimes use only the long form.</p>
+        <h3>Classification and handling</h3>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Short form</th><th>Stands for</th></tr></thead>
+            <tbody>
+                <tr><td><strong>CUI</strong></td><td>Controlled unclassified information (US government data that is sensitive but not classified)</td></tr>
+                <tr><td><strong>PII</strong></td><td>Personally identifiable information</td></tr>
+                <tr><td><strong>PHI</strong></td><td>Protected health information (HIPAA)</td></tr>
+                <tr><td><strong>FIPS</strong></td><td>Federal Information Processing Standards (US); FIPS 199 sets low, moderate and high impact</td></tr>
+            </tbody>
+        </table></div>
+        <h3>Ownership and asset management</h3>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Short form</th><th>Stands for</th></tr></thead>
+            <tbody>
+                <tr><td><strong>ITAM</strong></td><td>IT asset management</td></tr>
+                <tr><td><strong>SAM</strong></td><td>Software asset management (licences and installs)</td></tr>
+                <tr><td><strong>CMDB</strong></td><td>Configuration management database</td></tr>
+                <tr><td><strong>DPO</strong></td><td>Data protection officer (GDPR)</td></tr>
+            </tbody>
+        </table></div>
+        <h3>Memory and remanence</h3>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Short form</th><th>Stands for</th></tr></thead>
+            <tbody>
+                <tr><td><strong>ROM</strong></td><td>Read-only memory</td></tr>
+                <tr><td><strong>PROM</strong></td><td>Programmable read-only memory (write once)</td></tr>
+                <tr><td><strong>EPROM</strong></td><td>Erasable programmable read-only memory (erased with UV light)</td></tr>
+                <tr><td><strong>EEPROM</strong></td><td>Electrically erasable programmable read-only memory</td></tr>
+                <tr><td><strong>PLD</strong></td><td>Programmable logic device</td></tr>
+                <tr><td><strong>SRAM</strong></td><td>Static random access memory</td></tr>
+                <tr><td><strong>DRAM</strong></td><td>Dynamic random access memory</td></tr>
+                <tr><td><strong>SDRAM / DDR</strong></td><td>Synchronous DRAM / double data rate SDRAM</td></tr>
+            </tbody>
+        </table></div>
+        <h3>Sanitisation and destruction</h3>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Short form</th><th>Stands for</th></tr></thead>
+            <tbody>
+                <tr><td><strong>CE</strong></td><td>Cryptographic erase (destroy the key so the encrypted data can't be read)</td></tr>
+                <tr><td><strong>SED</strong></td><td>Self-encrypting drive</td></tr>
+                <tr><td><strong>ATA Secure Erase</strong></td><td>Built-in erase command of ATA (SATA) drives</td></tr>
+            </tbody>
+        </table></div>
+        <h3>Retention and end of life</h3>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Short form</th><th>Stands for</th></tr></thead>
+            <tbody>
+                <tr><td><strong>EOL</strong></td><td>End of life (vendor stops selling)</td></tr>
+                <tr><td><strong>EOS</strong></td><td>End of support (vendor stops patches and help)</td></tr>
+                <tr><td><strong>EOSL</strong></td><td>End of service life (some vendors' name for the final support date)</td></tr>
+            </tbody>
+        </table></div>
+        <h3>Data security controls</h3>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Short form</th><th>Stands for</th></tr></thead>
+            <tbody>
+                <tr><td><strong>DRM</strong></td><td>Digital rights management</td></tr>
+                <tr><td><strong>DLP</strong></td><td>Data loss prevention</td></tr>
+                <tr><td><strong>CASB</strong></td><td>Cloud access security broker</td></tr>
+                <tr><td><strong>FDE</strong></td><td>Full disk encryption</td></tr>
+                <tr><td><strong>TEE</strong></td><td>Trusted execution environment (protects data in use)</td></tr>
+                <tr><td><strong>C&amp;A</strong></td><td>Certification and accreditation</td></tr>
+            </tbody>
+        </table></div>
+    </section>
+
+    <section class="card" id="classify">
+        <span class="ref">ISC2 2.1</span>
+        <h2>Classifying information and assets</h2>
+        <div class="plain">
+            <span class="lvl b"><i class="fas fa-seedling"></i> Start here</span>
+            <p><strong>Classification</strong> means sorting information (and the devices that hold it) into a few levels by how much harm it would cause if it leaked, changed or vanished. Each level comes with its own rules.</p>
+            <p><strong>Think of it like</strong> an airport. Anyone can walk into the check-in hall (public). Only passengers with a boarding pass get past security (internal). Only crew with a special badge get onto the runway (confidential). The badge and the boarding pass are the <strong>clearance</strong>; the signs on each door are the <strong>labels</strong>.</p>
+        </div>
+        <div class="callout hook"><strong><i class="fas fa-lightbulb"></i>Memory hook</strong><b>Objects wear Labels, Subjects carry Clearance.</b> "OL, SC": the file has the stamp, the person has the badge.</div>
+        <span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span>
+        <p><strong>Why classify?</strong> So you spend the most money protecting the most valuable data, and not the same on everything. The <strong>data owner</strong> decides the level, using criteria such as value to the business, damage if disclosed, legal and contract duties, and age (data often becomes less sensitive over time).</p>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Government (US, EO 13526)</th><th>Damage if disclosed</th><th>Common commercial example</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Top Secret</strong></td><td>Exceptionally grave damage to national security</td><td><strong>Confidential / proprietary</strong>: trade secrets, merger plans</td></tr>
+                <tr><td><strong>Secret</strong></td><td>Serious damage</td><td><strong>Private</strong>: staff records, salaries, customer PII</td></tr>
+                <tr><td><strong>Confidential</strong></td><td>Damage</td><td><strong>Sensitive</strong>: internal project data, network diagrams</td></tr>
+                <tr><td><strong>CUI</strong> (not classified)</td><td>Sensitive, needs safeguarding by law or policy</td><td>&nbsp;</td></tr>
+                <tr><td><strong>Unclassified</strong></td><td>No damage to national security</td><td><strong>Public</strong>: website, press releases</td></tr>
+            </tbody>
+        </table></div>
+        <p>Commercial levels are not fixed by any law: each company names its own, usually three to five. What matters is that every level has clear handling rules.</p>
+        <p><strong>Labels and clearance.</strong> Labels can be more detailed than a level: "Top Secret, Nuclear" adds a <strong>compartment</strong>, so a Top Secret clearance alone is not enough. A clearance is a formal decision about a person's current and future trustworthiness; the higher the clearance, the deeper the background check (always in government, not always in companies).</p>
+        <p><strong>Asset classification</strong> follows the data: a laptop or a backup tape gets the classification of the most sensitive data it holds. <strong>Categorisation</strong> is a related idea: FIPS 199 rates a system low, moderate or high impact for each of confidentiality, integrity and availability, and the highest rating sets its control baseline.</p>
+        <p><strong>Reclassification</strong>: data can move down (old product prices become public) or up. Declassifying needs the owner's decision and an update to the label.</p>
+        <ul class="terms"><li>data classification</li><li>asset classification</li><li>label</li><li>clearance</li><li>compartment</li><li>categorisation</li><li>FIPS 199</li><li>CUI</li><li>declassification</li></ul>
+        <div class="callout warn"><strong>Exam tip</strong>Who classifies data? The <strong>data owner</strong>, not IT and not security. Who should be consulted first when classification is unclear? Also the owner. A device takes the level of the most sensitive data on it.</div>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Network configs, firewall rule exports and VPN pre-shared keys are often left at "internal" by default, but they are a map for an attacker. Many teams classify them as confidential and keep them in a vault, not on a shared drive. Microsoft Purview sensitivity labels and similar tools turn the classification into a label that email and DLP can read.</div>
+        <div class="refs"><h4><i class="fas fa-book-open"></i> Sources</h4><ul>
+            <li><a href="https://www.archives.gov/isoo/policy-documents/cnsi-eo.html" target="_blank" rel="noopener">Executive Order 13526, Classified National Security Information</a> <span class="v">US National Archives</span></li>
+            <li><a href="https://csrc.nist.gov/pubs/fips/199/final" target="_blank" rel="noopener">FIPS 199, Standards for Security Categorization</a> <span class="v">NIST</span></li>
+        </ul></div>
+        <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: A backup tape holds both public brochures and staff salary files. What classification does the tape get?</summary><p>The highest one on it: the level of the salary files. A container takes the level of its most sensitive content.</p></details>
+    </section>
+
+    <section class="card" id="handling">
+        <span class="ref">ISC2 2.2</span>
+        <h2>Handling requirements</h2>
+        <div class="plain">
+            <span class="lvl b"><i class="fas fa-seedling"></i> Start here</span>
+            <p><strong>Handling requirements</strong> are the rules for each classification level: how to mark it, where to store it, how to send it, who may touch it and how to throw it away.</p>
+            <p><strong>Think of it like</strong> a bank moving cash. The bag is sealed and labelled, only named guards carry it, it travels in an armoured van, and every hand-over is signed for. Ordinary post doesn't get that care.</p>
+        </div>
+        <div class="callout hook"><strong><i class="fas fa-lightbulb"></i>Memory hook</strong><b>Mark it, Store it, Send it, Log it, Shred it.</b> Every level needs a rule for all five.</div>
+        <span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span>
+        <ul>
+            <li><strong>Marking and labelling:</strong> human-readable marks (a stamp, a header or footer, a banner on screen) and system-readable labels (metadata that access control and DLP read). Unlabelled media should be treated as the most sensitive until checked.</li>
+            <li><strong>Formal access approval:</strong> a written approval from the data owner for a named person. The person must understand the handling rules and the liability if the data is lost, changed or destroyed. For classified data you need clearance <em>and</em> formal approval <em>and</em> need to know.</li>
+            <li><strong>Need to know:</strong> having the technical access does not mean you are allowed to look. You need a valid work reason. Staff who open records without one can be fired, sued or fined.</li>
+            <li><strong>Least privilege:</strong> give the minimum access needed to do the job, and no more.</li>
+            <li><strong>Trusted handlers and logs:</strong> only trusted people handle sensitive data, and logs show who handled it, when, where and why.</li>
+            <li><strong>Storage:</strong> sensitive media go in a secure, climate-controlled place. Backups go off-site, far enough away that one fire or flood can't destroy both copies, with access control and access logs.</li>
+            <li><strong>Transport:</strong> encrypt media before it leaves the building, use bonded couriers, keep a sign-off at every hand-over.</li>
+        </ul>
+        <div class="callout story"><strong>Why tapes matter</strong>Many older breaches came from backup tapes: taken home by staff, stored in an unlocked room with no log, or lost by a courier, and usually not encrypted. The fix is boring and effective: encrypt the tapes, log every move and use a proper storage vendor.</div>
+        <ul class="terms"><li>marking</li><li>labelling</li><li>formal access approval</li><li>need to know</li><li>least privilege</li><li>off-site storage</li><li>media transport</li></ul>
+        <div class="callout warn"><strong>Exam trap</strong>A cleared senior manager wants to read a file outside their project "just to see it". Clearance alone is not enough: there is no need to know, so the answer is no. Hospitals have fired staff for looking at a famous patient's record without a work reason.</div>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Your handling rules show up in tools: email gateways that block "Confidential" attachments to outside domains, USB control that only allows encrypted company sticks, and a shared folder per classification level with its own access group. Network teams can help by putting confidential systems in their own segment and logging every admin session to them.</div>
+        <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: A user holds the right clearance and the data owner has signed formal approval. What else is needed before they read the file?</summary><p>Need to know: a valid work reason for this specific data.</p></details>
+    </section>
+
+    <section class="card" id="provision">
+        <span class="ref">ISC2 2.3</span>
+        <h2>Ownership, inventory and asset management</h2>
+        <div class="plain">
+            <span class="lvl b"><i class="fas fa-seedling"></i> Start here</span>
+            <p>You can't protect what you don't know you have. An <strong>asset inventory</strong> is the list of everything of value: hardware, software, data, cloud accounts, even the company's reputation. Every item needs a named <strong>owner</strong>. <strong>Asset management</strong> is looking after each item from the day you get it to the day you dispose of it.</p>
+            <p><strong>Think of it like</strong> a library. Every book has a record in the catalogue, a shelf it belongs on and a librarian responsible for that section. When a book is lent out, the system knows who has it. When it is worn out, it is removed from the catalogue, not just thrown in a bin.</p>
+        </div>
+        <div class="callout hook"><strong><i class="fas fa-lightbulb"></i>Memory hook</strong><b>No owner, no protection. Not on the list, not protected.</b></div>
+        <span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span>
+        <h3>Ownership</h3>
+        <ul>
+            <li><strong>Mission or business owner:</strong> senior executives who set the policies that govern the data and own the business process.</li>
+            <li><strong>Data (information) owner:</strong> a manager, often from the business (HR, payroll, finance), who decides the classification, who gets access, how often it is backed up and how long it is kept. Accountable for the data.</li>
+            <li><strong>System owner:</strong> a manager responsible for the systems that hold the data, often a data centre or infrastructure manager. Makes sure the systems meet the owner's requirements.</li>
+        </ul>
+        <h3>Asset inventory</h3>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Type</th><th>Examples</th><th>How you find it</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Tangible</strong></td><td>Servers, laptops, switches, phones, tapes, buildings</td><td>Network discovery, agent reports, purchase records, physical audit</td></tr>
+                <tr><td><strong>Intangible</strong></td><td>Data, software licences, source code, patents, brand and reputation, staff knowledge</td><td>Data discovery scans, licence records, interviews with owners</td></tr>
+            </tbody>
+        </table></div>
+        <p>A good inventory records for each asset: a unique ID, owner, location, classification, value, and status (in use, in storage, retired). Unknown "shadow IT" assets found on the network are a finding in themselves.</p>
+        <h3>Asset management, provisioning securely</h3>
+        <div class="flow" role="list">
+            <div class="step" role="listitem"><b>Request and approve</b>Business need, owner named</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Acquire</b>Trusted supplier, check it is genuine</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Provision</b>Hardened baseline, tag, add to inventory</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Operate</b>Patch, monitor, change control</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Retire</b>Sanitise, remove from inventory</div>
+        </div>
+        <p>Provisioning securely means a new laptop, server or cloud account only goes live with the approved secure configuration, the least access needed, and an inventory record. The same idea covers giving people access to information: the owner approves, access is the minimum needed, and it is reviewed regularly.</p>
+        <ul class="terms"><li>asset inventory</li><li>tangible asset</li><li>intangible asset</li><li>asset management</li><li>data owner</li><li>system owner</li><li>business owner</li><li>CMDB</li><li>shadow IT</li></ul>
+        <div class="callout warn"><strong>Exam tip</strong>The first step in protecting assets is to <strong>identify and inventory</strong> them. CIS Controls puts inventory of hardware (Control 1) and software (Control 2) first for the same reason.</div>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Your switches already know a lot: CDP/LLDP neighbours, MAC address tables and DHCP leases show every device that connects. Comparing them with the CMDB finds unknown devices fast. Network access control (802.1X) can then stop anything that isn't in the inventory from getting on the network.</div>
+        <div class="refs"><h4><i class="fas fa-book-open"></i> Sources</h4><ul>
+            <li><a href="https://www.cisecurity.org/controls/cis-controls-list" target="_blank" rel="noopener">CIS Critical Security Controls list</a> <span class="v">CIS</span></li>
+        </ul></div>
+        <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: Is the company's reputation a tangible or an intangible asset?</summary><p>Intangible. You can't touch it, but losing it costs real money, so it belongs in the asset valuation.</p></details>
+    </section>
+
+    <section class="card" id="roles">
+        <span class="ref">ISC2 2.4</span>
+        <h2>Data roles</h2>
+        <div class="plain">
+            <span class="lvl b"><i class="fas fa-seedling"></i> Start here</span>
+            <p>Every piece of data has several people around it, each with a different job: one decides, one looks after it, one uses it, one checks the others did their job, and one is the person the data is about.</p>
+            <p><strong>Think of it like</strong> a rented flat. The landlord (owner) sets the rules. The building caretaker (custodian) fixes the boiler and keeps the keys. The tenant (user) lives there and must follow the rules. The inspector (auditor) checks the building is safe.</p>
+        </div>
+        <div class="callout hook"><strong><i class="fas fa-lightbulb"></i>Memory hook</strong><b>Owner decides, Custodian does, User uses, Auditor checks.</b> And for personal data: the <b>C</b>ontroller <b>C</b>hooses, the <b>P</b>rocessor <b>P</b>erforms.</div>
+        <span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Role</th><th>What they do</th><th>Example</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Business / mission owner</strong></td><td>Senior executive; sets the policies that govern the data</td><td>Chief operating officer</td></tr>
+                <tr><td><strong>Data owner</strong></td><td>Classifies, approves access, sets backup and retention; accountable</td><td>Head of HR for staff records</td></tr>
+                <tr><td><strong>System owner</strong></td><td>Owns the systems that hold the data</td><td>Infrastructure manager</td></tr>
+                <tr><td><strong>Data custodian</strong></td><td>Hands-on: backups, restores, patches, configuration, following the owner's directions</td><td>System or storage administrator</td></tr>
+                <tr><td><strong>Data steward</strong></td><td>Looks after data quality and correct business use</td><td>Data governance analyst</td></tr>
+                <tr><td><strong>Data controller</strong></td><td>Decides why and how personal data is processed (GDPR term)</td><td>The employer for payroll data</td></tr>
+                <tr><td><strong>Data processor</strong></td><td>Processes personal data on the controller's instructions</td><td>An outsourced payroll company</td></tr>
+                <tr><td><strong>Security administrator</strong></td><td>Runs firewalls, IDS/IPS, patches, creates accounts and grants access as the owner directs</td><td>Security or network engineer</td></tr>
+                <tr><td><strong>Supervisor</strong></td><td>Responsible for staff behaviour and awareness; tells the security admin when a person joins, moves or leaves</td><td>Team manager</td></tr>
+                <tr><td><strong>User</strong></td><td>Uses the data; must be trained on what is allowed and the consequences of breaking policy</td><td>Any employee</td></tr>
+                <tr><td><strong>Auditor</strong></td><td>Independently checks that policies are in place, followed and working</td><td>Internal or external audit</td></tr>
+                <tr><td><strong>Data subject</strong></td><td>The person the personal data is about</td><td>The employee or customer</td></tr>
+            </tbody>
+        </table></div>
+        <ul class="terms"><li>data owner</li><li>data custodian</li><li>data steward</li><li>data controller</li><li>data processor</li><li>data subject</li><li>security administrator</li><li>supervisor</li><li>auditor</li></ul>
+        <div class="callout warn"><strong>Exam trap</strong>The custodian does the work but is not accountable for the data; the owner is. A processor can't decide new purposes for the data: if it does, it is acting as a controller and takes on the controller's legal duties.</div>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>In a network team you are usually the custodian or the security administrator. When someone asks you to open a firewall rule to a database, the right question is "has the data owner approved this?", not only "is the port free?". Keep that approval in the change ticket.</div>
+        <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: Who should tell the security administrator that an employee has moved to a new department?</summary><p>The supervisor (line manager), so access can be changed and privilege creep avoided.</p></details>
+    </section>
+
+    <section class="card" id="lifecycle">
+        <span class="ref">ISC2 2.4</span>
+        <h2>The data lifecycle: collection, location, maintenance</h2>
+        <div class="plain">
+            <span class="lvl b"><i class="fas fa-seedling"></i> Start here</span>
+            <p>Data is born, lives and dies. At each stage the risks change, so the controls change too.</p>
+            <p><strong>Think of it like</strong> fresh food. You buy only what you need (collection), keep it in the right fridge (location and storage), check it is still good (maintenance), freeze some for later (archive), and throw it out when it expires (disposal).</p>
+        </div>
+        <div class="callout hook"><strong><i class="fas fa-lightbulb"></i>Memory hook</strong>Slide model: <b>A-U-A-D</b>, Acquire, Use, Archive, Dispose. Six-step model: "<b>C</b>an <b>S</b>omeone <b>U</b>se <b>S</b>hared <b>A</b>rchived <b>D</b>ata?" Create, Store, Use, Share, Archive, Destroy.</div>
+        <span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span>
+        <div class="flow" role="list">
+            <div class="step" role="listitem"><b>Acquisition</b>Created or copied in; indexed and stored</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Use</b>Keep CIA: confidential, accurate, available</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Archival</b>Kept for law or later use; may come back into use</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Disposal</b>Destroyed once no longer useful or required</div>
+        </div>
+        <p>Use and archival can loop: archived data may be brought back into use. The six-step model (create, store, use, share, archive, destroy), popular in cloud security, splits out storing and sharing; the ideas are the same.</p>
+        <h3 id="collection">Data collection</h3>
+        <p>Collect only what you need for a stated purpose (<strong>data minimisation</strong>). Every extra field is extra risk and extra legal duty. For personal data, tell people why you collect it, have a lawful basis such as consent or a contract, and classify the data at the moment it is collected.</p>
+        <h3 id="location">Data location</h3>
+        <p>Know where every copy lives: which data centre, which cloud region, which backup site, which laptop. Location decides which laws apply. <strong>Data residency</strong> is where data physically sits; <strong>data sovereignty</strong> is whose laws govern it; <strong>data localisation</strong> laws require some data to stay inside a country. Cloud providers let you pin data to a region, but backups, logs and support staff may still sit elsewhere, so check the contract.</p>
+        <h3 id="maintenance">Data maintenance</h3>
+        <p>Keep data accurate, complete and current while it is in use: correct errors, review the classification, re-check access lists, test backups and restores, and move data to new storage formats before the old ones can no longer be read. Sometimes maintenance means splitting data so a less sensitive copy (for example with names removed) can be used more widely.</p>
+        <ul class="terms"><li>data lifecycle</li><li>acquisition</li><li>archival</li><li>disposal</li><li>data minimisation</li><li>data residency</li><li>data sovereignty</li><li>data maintenance</li></ul>
+        <div class="callout warn"><strong>Exam tip</strong>Archive ≠ backup. An <strong>archive</strong> is data moved out of daily systems and kept long term, often for legal reasons. A <strong>backup</strong> is a copy of live data so you can restore it. Deleting the original after archiving is normal; deleting it after a backup is not.</div>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Data location is often a network question. Where do your syslog and NetFlow collectors send data? Is the SaaS firewall manager storing configs in another country? Many organisations in the Gulf now ask for in-country cloud regions for sensitive data, so check the vendor's region and backup location before signing.</div>
+        <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: A sign-up form asks for date of birth, but the service never uses it. Which principle does this break?</summary><p>Data minimisation: collect only what is needed for the stated purpose.</p></details>
+    </section>
+
+    <section class="card" id="retention">
+        <span class="ref">ISC2 2.4</span>
+        <h2>Data retention</h2>
+        <div class="plain">
+            <span class="lvl b"><i class="fas fa-seedling"></i> Start here</span>
+            <p>A <strong>retention policy</strong> says how long each type of data is kept and what happens at the end. Keep it too short and you break the law or lose evidence. Keep it too long and you pay for storage, carry breach risk and must hand it over in lawsuits.</p>
+            <p><strong>Think of it like</strong> your tax papers. You keep them for the years the tax office can ask, then shred them. Keeping 30 years of bank statements in a drawer helps nobody and helps a burglar.</p>
+        </div>
+        <div class="callout hook"><strong><i class="fas fa-lightbulb"></i>Memory hook</strong><b>Keep it as long as you must, not as long as you can.</b></div>
+        <span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span>
+        <ul>
+            <li>Keep data as long as it is <strong>useful to the business or required by law or contract</strong>, whichever is longer, then dispose of it securely.</li>
+            <li>Each industry has its own rules, and company policy may set longer periods than the law. Know your requirements.</li>
+            <li><strong>Examples:</strong> PCI DSS 10.5.1 asks for audit logs to be kept at least 12 months, with the last 3 months immediately available. HIPAA asks for required policies and documentation to be kept 6 years. Privacy laws such as GDPR add a limit the other way: personal data must not be kept longer than the purpose needs (storage limitation).</li>
+            <li>A <strong>legal hold</strong> overrides the schedule: data linked to a lawsuit or investigation must not be destroyed, even if its retention period has ended.</li>
+            <li>Retention covers every copy: backups and archives too. Data kept "by accident" in old backups is still discoverable.</li>
+        </ul>
+        <ul class="terms"><li>retention policy</li><li>retention schedule</li><li>legal hold</li><li>storage limitation</li><li>eDiscovery</li></ul>
+        <div class="callout warn"><strong>Exam tip</strong>Who sets the retention period for a data set? The <strong>data owner</strong>, guided by legal and compliance. The answer "keep everything forever to be safe" is always wrong.</div>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Firewall and VPN logs are a common retention gap. A SIEM licence may only keep 90 days hot, while PCI DSS expects a year. A cheap fix is to send older logs to low-cost archive storage, encrypted, with a lifecycle rule that deletes them when the period ends.</div>
+        <div class="refs"><h4><i class="fas fa-book-open"></i> Sources</h4><ul>
+            <li><a href="https://learn.microsoft.com/en-ca/entra/standards/pci-requirement-10" target="_blank" rel="noopener">PCI DSS requirement 10.5.1 text (quoted by Microsoft)</a> <span class="v">Microsoft Learn</span></li>
+            <li><a href="https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.316" target="_blank" rel="noopener">HIPAA 45 CFR 164.316, documentation kept 6 years</a> <span class="v">eCFR</span></li>
+        </ul></div>
+        <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: A file's retention period ended last month, but the company has just been sued over it. Can it be deleted?</summary><p>No. A legal hold stops destruction until the case is over.</p></details>
+    </section>
+
+    <section class="card" id="remanence">
+        <span class="ref">ISC2 2.4</span>
+        <h2>Memory and data remanence</h2>
+        <div class="plain">
+            <span class="lvl b"><i class="fas fa-seedling"></i> Start here</span>
+            <p><strong>Data remanence</strong> is data that is still there after you think you removed it. Pressing Delete usually only removes the pointer to the file; the 0s and 1s stay until something writes over them.</p>
+            <p><strong>Think of it like</strong> a pencil drawing. Rubbing it out leaves marks you can still read at an angle. To be sure, you paint over the page, or burn it.</p>
+        </div>
+        <div class="callout hook"><strong><i class="fas fa-lightbulb"></i>Memory hook</strong>PROM = <b>P</b>ermanent once written. EPROM = <b>E</b>rase with a sun lamp (UV). EEPROM = <b>E</b>rase with <b>E</b>lectricity. SRAM = <b>S</b>tays (no refresh). DRAM = <b>D</b>rains (needs refresh).</div>
+        <span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Memory</th><th>Volatile?</th><th>Key points</th></tr></thead>
+            <tbody>
+                <tr><td><strong>ROM</strong></td><td>No</td><td>Keeps data without power; holds firmware such as BIOS/UEFI</td></tr>
+                <tr><td><strong>PROM</strong></td><td>No</td><td>Programmed once, then fixed</td></tr>
+                <tr><td><strong>EPROM</strong></td><td>No</td><td>Erased with ultraviolet light, then reprogrammed many times</td></tr>
+                <tr><td><strong>EEPROM</strong></td><td>No</td><td>Erased and reprogrammed electrically, in place</td></tr>
+                <tr><td><strong>Flash</strong></td><td>No</td><td>A type of EEPROM; USB sticks, memory cards, SSDs</td></tr>
+                <tr><td><strong>Cache</strong></td><td>Yes</td><td>Fastest memory, built from SRAM; L1 and L2 (and usually L3) sit on the processor chip</td></tr>
+                <tr><td><strong>SRAM</strong></td><td>Yes</td><td>Uses flip-flops (latches); fast and expensive; no refresh needed while powered</td></tr>
+                <tr><td><strong>DRAM</strong></td><td>Yes</td><td>Uses tiny capacitors; cheaper and slower; must be refreshed many times a second (standard DRAM every 64 ms)</td></tr>
+                <tr><td><strong>SDRAM / DDR</strong></td><td>Yes</td><td>The memory sticks in a motherboard; DDR generations 1 to 5</td></tr>
+            </tbody>
+        </table></div>
+        <p><strong>Volatile is not the same as instantly empty.</strong> RAM can keep readable data for seconds to minutes after power off, longer if the chips are cooled. A <strong>cold boot attack</strong> uses this to read encryption keys from memory.</p>
+        <p><strong>Firmware</strong> is the low-level software stored in ROM-type chips on a computer, router or switch (BIOS, UEFI, bootloader). It can hold configuration and even passwords, so it counts when you dispose of a device.</p>
+        <p><strong>Programmable logic devices (PLDs)</strong> are chips that can be reprogrammed after they leave the factory. On the exam this is used to say EPROM, EEPROM and flash can be changed in the field, but PROM can't.</p>
+        <p><strong>SSDs</strong> are flash memory, often with a DRAM cache. They spread writes across spare cells (<strong>wear levelling</strong>), so overwriting a file may not touch the old copy. They can't be degaussed. Use cryptographic erase, the drive's own sanitize or secure erase command, or physical destruction.</p>
+        <ul class="terms"><li>data remanence</li><li>volatile</li><li>nonvolatile</li><li>ROM</li><li>PROM</li><li>EPROM</li><li>EEPROM</li><li>flash</li><li>SRAM</li><li>DRAM</li><li>cold boot attack</li><li>firmware</li><li>wear levelling</li></ul>
+        <div class="callout warn"><strong>Exam trap</strong>"Degauss the SSD" is always wrong: there is nothing magnetic to wipe. And "format the disk" is never enough for sensitive data.</div>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Routers, switches and firewalls keep configs, local accounts, SNMP strings and VPN keys in flash and NVRAM. Before you return or sell one, use the vendor's secure erase command (for example a factory reset with a full erase, where the platform supports it), check the result, and record it. A plain "write erase" may leave old files in flash.</div>
+        <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: Which memory needs refreshing to keep its data: SRAM or DRAM?</summary><p>DRAM. It stores bits in capacitors that leak, so it is refreshed constantly. SRAM keeps its data while powered without refresh.</p></details>
+    </section>
+
+    <section class="card" id="destruction">
+        <span class="ref">ISC2 2.4</span>
+        <h2>Data destruction and sanitisation</h2>
+        <div class="plain">
+            <span class="lvl b"><i class="fas fa-seedling"></i> Start here</span>
+            <p><strong>Sanitisation</strong> means making sure nobody can get data back from media you no longer need. That covers paper too. The stronger the classification, the stronger the method.</p>
+            <p><strong>Think of it like</strong> getting rid of an old phone. Logging out of your apps is weak. A full factory reset is better. Drilling through the chip is certain, but then nobody can use the phone again.</p>
+        </div>
+        <div class="callout hook"><strong><i class="fas fa-lightbulb"></i>Memory hook</strong><b>Clear, Purge, Destroy = Wipe, Wipe hard, Wreck.</b> Clear stops normal tools, Purge stops a lab, Destroy stops the media from ever working again.</div>
+        <span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Method</th><th>Protects against</th><th>Examples</th><th>Reuse?</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Delete / format</strong></td><td>Nothing serious (not sanitisation)</td><td>Recycle bin, quick format</td><td>Yes</td></tr>
+                <tr><td><strong>Clear</strong></td><td>Simple recovery with normal tools</td><td>Overwrite with 0s or random data, factory reset</td><td>Yes</td></tr>
+                <tr><td><strong>Purge</strong></td><td>Recovery even in a laboratory</td><td>Degauss (magnetic only), cryptographic erase, drive sanitize commands</td><td>Usually yes (a degaussed hard disk usually no)</td></tr>
+                <tr><td><strong>Destroy</strong></td><td>Everything; the media can't store data again</td><td>Shred, disintegrate, pulverise, melt, incinerate</td><td>No</td></tr>
+            </tbody>
+        </table></div>
+        <p><strong>NIST SP 800-88 Rev. 2</strong> (September 2025) keeps these three methods. It moves away from media-by-media tables, points to industry standards such as IEEE 2883 for techniques, and asks organisations to run a sanitisation programme with verification. It covers <strong>cryptographic erase</strong> in detail: if all data was encrypted from the start, destroying the keys purges it. In the cloud this is often the only purge option you have.</p>
+        <p><strong>Degaussing</strong> exposes magnetic media to a very strong magnetic field. It works on hard disks and tapes, and usually leaves a hard disk unusable. It does nothing to SSDs, flash or optical discs.</p>
+        <p><strong>Physical destruction</strong> is the safest. Disk crushers are common for hard disks; metal shredders are rarer and often bought as a service. Very sensitive media may get two methods, for example degauss then shred. Get a <strong>certificate of destruction</strong> from the vendor.</p>
+        <p><strong>Paper:</strong> shred everything with data on it. <strong>Cross-cut</strong> shredding beats strip-cut, because strips can be scanned and put back together by software. ISO/IEC 21964 (based on DIN 66399) rates paper shredders from P-1 (weakest) to P-7 (strongest).</p>
+        <ul class="terms"><li>sanitisation</li><li>clear</li><li>purge</li><li>destroy</li><li>overwriting</li><li>degaussing</li><li>cryptographic erase</li><li>certificate of destruction</li><li>cross-cut shredding</li></ul>
+        <div class="callout warn"><strong>Exam tip</strong>Match the method to the media and the level: overwrite (clear) for reuse inside the company, purge before media leaves your control, destroy for the most sensitive data or failed drives you can't wipe. A broken disk that can't be overwritten must be degaussed or destroyed.</div>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Returning a failed disk from a storage array under warranty can break your sanitisation policy. Many vendors sell a "keep your drive" option for exactly this. For cloud data, ask the provider how keys are destroyed, and use your own keys (BYOK) where you can.</div>
+        <div class="refs"><h4><i class="fas fa-book-open"></i> Sources</h4><ul>
+            <li><a href="https://csrc.nist.gov/pubs/sp/800/88/r2/final" target="_blank" rel="noopener">NIST SP 800-88 Rev. 2, Guidelines for Media Sanitization (September 2025)</a> <span class="v">NIST</span></li>
+            <li><a href="https://csrc.nist.gov/files/pubs/sp/800/88/r2/final/docs/sp800-88r2-faq.pdf" target="_blank" rel="noopener">SP 800-88 Rev. 2 FAQ</a> <span class="v">NIST</span></li>
+        </ul></div>
+        <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: Which NIST method protects against recovery in a laboratory but still lets you reuse the media?</summary><p>Purge (for example cryptographic erase or a drive's sanitize command).</p></details>
+    </section>
+
+    <section class="card" id="eol">
+        <span class="ref">ISC2 2.5</span>
+        <h2>Asset retention: end of life and end of support</h2>
+        <div class="plain">
+            <span class="lvl b"><i class="fas fa-seedling"></i> Start here</span>
+            <p>Hardware and software also have a lifespan. First the vendor stops selling a product (<strong>end of life</strong>). Later it stops fixing it (<strong>end of support</strong>). After that, every new security hole stays open forever.</p>
+            <p><strong>Think of it like</strong> a car model. When the factory stops making it you can still drive it and get parts. When the parts and recalls stop, every new fault is yours to live with.</p>
+        </div>
+        <div class="callout hook"><strong><i class="fas fa-lightbulb"></i>Memory hook</strong><b>EOL = no longer sold. EOS = no longer saved.</b></div>
+        <span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span>
+        <ul>
+            <li><strong>End of life (EOL) / end of sale:</strong> the vendor stops selling and making it. Support usually continues for some years.</li>
+            <li><strong>End of support (EOS) / end of service life:</strong> no more patches, bug fixes or help. Vendors use slightly different names and dates, so read each vendor's notice.</li>
+            <li><strong>Asset retention</strong> means planning for these dates: track them in the inventory, budget for replacement before EOS, and keep an asset only as long as it can be kept secure.</li>
+            <li>If an EOS system must stay (an old medical device, a factory controller), it is a <strong>risk decision</strong> for management. Compensate: isolate it on its own segment, limit access, monitor it closely, or buy paid extended support.</li>
+            <li>At the end, the asset goes through sanitisation or destruction, and is removed from the inventory.</li>
+        </ul>
+        <ul class="terms"><li>end of life</li><li>end of sale</li><li>end of support</li><li>end of service life</li><li>extended support</li><li>compensating controls</li></ul>
+        <div class="callout warn"><strong>Exam trap</strong>EOL alone isn't the security emergency; EOS is. The best answer for an unsupported system that can't be replaced yet is usually to <strong>isolate and monitor</strong> it and record management's risk acceptance, not to ignore it.</div>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Network vendors publish end-of-sale and end-of-support bulletins for every platform. Put those dates into your CMDB and a refresh plan two to three years ahead. Auditors and cyber insurers often ask how many EOS devices you still run.</div>
+        <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: A switch model has reached end of sale but still gets security patches. Is it urgent to replace it?</summary><p>Not yet. Plan the replacement before end of support, when patches stop.</p></details>
+    </section>
+
+    <section class="card" id="states">
+        <span class="ref">ISC2 2.6</span>
+        <h2>Data states</h2>
+        <div class="plain">
+            <span class="lvl b"><i class="fas fa-seedling"></i> Start here</span>
+            <p>Data is always in one of three states: sitting still on storage (<strong>at rest</strong>), moving across a network (<strong>in transit</strong> or in motion), or open and being worked on (<strong>in use</strong>). Each state needs its own protection.</p>
+            <p><strong>Think of it like</strong> money. In the safe (at rest), in the armoured van (in transit), and in the cashier's hands while counting (in use). The cashier's hands are the hardest to protect.</p>
+        </div>
+        <div class="callout hook"><strong><i class="fas fa-lightbulb"></i>Memory hook</strong><b>Safe, Van, Hands.</b> Encrypt the safe and the van; watch the hands.</div>
+        <span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span>
+        <p>The goal is to stop <strong>DAD</strong> (disclosure, alteration, destruction) in every state.</p>
+        <div class="table-wrap"><table>
+            <thead><tr><th>State</th><th>Where</th><th>Main controls</th></tr></thead>
+            <tbody>
+                <tr><td><strong>At rest</strong></td><td>Disks, tapes, USB sticks, databases, cloud storage</td><td>Full disk or file encryption (hardware or software), encrypted tapes and USB, access control, avoid unencrypted CDs/DVDs</td></tr>
+                <tr><td><strong>In transit</strong></td><td>Networks, inside and outside the company</td><td>End-to-end encryption (TLS, IPsec, SSH), on internal networks too</td></tr>
+                <tr><td><strong>In use</strong></td><td>Memory, the screen, the user's hands</td><td>Clean desk and print policies, privacy screens, screen lock, no shoulder surfing; newer tech: trusted execution environments (confidential computing)</td></tr>
+            </tbody>
+        </table></div>
+        <p>Data in use has traditionally been decrypted to work on it, which is why it is the weakest state. Newer technology such as trusted execution environments and homomorphic encryption can protect some data while it is being processed, but for the exam the main controls are still process and behaviour ones.</p>
+        <ul class="terms"><li>data at rest</li><li>data in transit</li><li>data in use</li><li>full disk encryption</li><li>end-to-end encryption</li><li>clean desk policy</li><li>confidential computing</li></ul>
+        <div class="callout warn"><strong>Exam tip</strong>A stolen laptop is a data-at-rest problem: full disk encryption is the answer. A sniffed network is data in transit: TLS or IPsec. Someone reading over a shoulder is data in use: screen privacy and policy.</div>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>"Internal traffic is safe" is a common gap. Admin protocols such as Telnet, HTTP management, SNMPv2c and plain syslog send data in clear text. Moving to SSH, HTTPS, SNMPv3 and TLS syslog protects data in transit inside your own network.</div>
+        <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: Which data state is hardest to protect, and why?</summary><p>Data in use: it normally has to be decrypted in memory to be worked on, so it is exposed to the user, the screen and the running system.</p></details>
+    </section>
+
+    <section class="card" id="scoping">
+        <span class="ref">ISC2 2.6</span>
+        <h2>Scoping, tailoring and standards selection</h2>
+        <div class="plain">
+            <span class="lvl b"><i class="fas fa-seedling"></i> Start here</span>
+            <p>Nobody writes security controls from a blank page. You pick a published <strong>standard</strong> that fits your business, start from its <strong>baseline</strong> (a ready-made minimum set of controls), keep only the parts that apply to you (<strong>scoping</strong>) and adjust them to fit (<strong>tailoring</strong>).</p>
+            <p><strong>Think of it like</strong> a suit. Standards selection is choosing the shop. The baseline is the off-the-rack suit. Scoping is deciding you need the jacket and trousers but not the waistcoat. Tailoring is taking in the waist and shortening the sleeves.</p>
+        </div>
+        <div class="callout hook"><strong><i class="fas fa-lightbulb"></i>Memory hook</strong><b>Scope = Select the pieces. Tailor = Trim to fit.</b></div>
+        <span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span>
+        <div class="flow" role="list">
+            <div class="step" role="listitem"><b>Select a standard</b>Fits your law, industry and customers</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Start from a baseline</b>Low, moderate or high, by impact</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Scope</b>Remove controls that don't apply</div><span class="arr" aria-hidden="true">→</span>
+            <div class="step" role="listitem"><b>Tailor</b>Set values, add stronger or compensating controls</div>
+        </div>
+        <ul>
+            <li><strong>Standards selection:</strong> choose standards by what you must meet (law, contracts, regulators), what your industry and customers expect, and what fits your size. A card merchant must follow PCI DSS; a US federal system follows NIST SP 800-53; a company selling to global customers often picks ISO/IEC 27001. Different controls apply to data at rest and data in transit.</li>
+            <li><strong>Scoping:</strong> deciding which parts of the standard apply. A company with no wireless network can scope out wireless controls, and write down why.</li>
+            <li><strong>Tailoring:</strong> adjusting the chosen controls to the organisation: setting values (lock the screen after 10 minutes), using stronger options (AES-256 where the standard allows weaker), or using a compensating control where the exact control isn't possible. In NIST SP 800-53B, scoping is one of the tailoring steps.</li>
+            <li><strong>Certification:</strong> a technical evaluation showing that a system and its controls meet the security requirements set by the owner, laws or regulations.</li>
+            <li><strong>Accreditation:</strong> a senior official formally accepts the certification and the <strong>remaining (residual) risk</strong> and approves the system for production. In the NIST RMF this is now called <strong>authorization</strong>, given by the authorizing official.</li>
+        </ul>
+        <ul class="terms"><li>standards selection</li><li>baseline</li><li>scoping</li><li>tailoring</li><li>compensating control</li><li>certification</li><li>accreditation</li><li>authorization</li></ul>
+        <div class="callout warn"><strong>Exam trap</strong>Certification comes before accreditation: first the technical test, then management accepts the risk. The accrediting or authorizing person is a senior manager, never the technician who tested it.</div>
+
+        <h3 id="realworld">In the real world: Domain 2 standards and who uses them</h3>
+        <p>These are the documents organisations actually use for classifying, handling, keeping and destroying data. Laws you must follow; standards you choose or sign up to; guides help you do it well.</p>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Name</th><th>Kind</th><th>How organisations use it</th><th>Who uses it most</th></tr></thead>
+            <tbody>
+                <tr><td><strong>ISO/IEC 27001 and 27002</strong></td><td>Certifiable standard and its control guide</td><td>Asset inventory, acceptable use, classification, labelling, information transfer, media handling and secure disposal controls</td><td>CISO, ISMS manager, auditors</td></tr>
+                <tr><td><strong>NIST SP 800-88 Rev. 2</strong></td><td>Sanitisation guideline</td><td>The clear, purge, destroy decision, sanitisation programme and certificates of destruction</td><td>IT operations, asset disposal teams, auditors</td></tr>
+                <tr><td><strong>IEEE 2883</strong></td><td>Technical standard</td><td>Exact sanitisation methods for each kind of storage device</td><td>Storage engineers, disposal vendors</td></tr>
+                <tr><td><strong>FIPS 199</strong></td><td>US government standard</td><td>Rate systems low, moderate or high impact for C, I and A</td><td>System owners, security architects (US public sector)</td></tr>
+                <tr><td><strong>NIST SP 800-53B</strong></td><td>Control baselines</td><td>Pick the starting baseline, then scope and tailor it</td><td>Security architects, assessors</td></tr>
+                <tr><td><strong>CIS Controls v8.1</strong></td><td>Prioritised control set</td><td>Controls 1 and 2 (hardware and software inventory) and 3 (data protection) as a practical starting point</td><td>Engineers, IT and security managers</td></tr>
+                <tr><td><strong>ISO/IEC 19770-1</strong></td><td>IT asset management standard</td><td>Running IT asset and software licence management as a process</td><td>IT asset managers, procurement</td></tr>
+                <tr><td><strong>ISO/IEC 21964 (DIN 66399)</strong></td><td>Destruction standard</td><td>Choosing shredder security levels P-1 to P-7 for paper, and levels for other media</td><td>Facilities, records management</td></tr>
+                <tr><td><strong>PCI DSS v4.x</strong></td><td>Contractual standard</td><td>Limits card data storage, requires media protection and 12-month log retention</td><td>Compliance team, engineers in card environments</td></tr>
+                <tr><td><strong>HIPAA</strong></td><td>US law</td><td>Protecting PHI, 6-year documentation retention, disposal of health data</td><td>Privacy officers, healthcare IT</td></tr>
+                <tr><td><strong>GDPR and local privacy laws</strong></td><td>Law</td><td>Data minimisation, storage limitation, right to erasure, controller and processor duties, data transfers</td><td>DPO, legal, data owners</td></tr>
+            </tbody>
+        </table></div>
+        <p><strong>By staff level:</strong> the board and executives approve the classification policy and accept residual risk. Data owners and managers classify data, approve access and set retention. Architects and security engineers choose and tailor the controls. Administrators and custodians label, store, back up and sanitise. Auditors check it all happened.</p>
+        <div class="refs"><h4><i class="fas fa-book-open"></i> Sources</h4><ul>
+            <li><a href="https://csrc.nist.gov/pubs/sp/800/53/b/upd1/final" target="_blank" rel="noopener">NIST SP 800-53B, Control Baselines</a> <span class="v">NIST</span></li>
+            <li><a href="https://csrc.nist.gov/pubs/sp/800/37/r2/final" target="_blank" rel="noopener">NIST SP 800-37 Rev. 2, Risk Management Framework (authorization)</a> <span class="v">NIST</span></li>
+        </ul></div>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>When you harden a firewall from a CIS Benchmark, you are scoping and tailoring: some checks don't apply to your model or design, and you write down why; others you make stricter. Keep that list. Auditors ask for it.</div>
+        <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: Your standard asks for AES-128, but your company decides to use AES-256. Is that scoping or tailoring?</summary><p>Tailoring: adjusting a control to fit the organisation, here by making it stronger.</p></details>
+    </section>
+
+    <section class="card" id="protect">
+        <span class="ref">ISC2 2.6</span>
+        <h2>Data protection methods: DRM, DLP, CASB</h2>
+        <div class="plain">
+            <span class="lvl b"><i class="fas fa-seedling"></i> Start here</span>
+            <p>Three tools the exam names. <strong>DLP</strong> watches for sensitive data trying to leave and blocks it. <strong>DRM</strong> stays attached to a file and controls what people can do with it, even after it has left. <strong>CASB</strong> sits between your staff and the cloud apps they use and enforces your rules there.</p>
+            <p><strong>Think of it like</strong> a shop. DLP is the security gate at the door that beeps if you walk out with unpaid goods. DRM is the ink tag that ruins the shirt if you force it off at home. CASB is the store manager who decides which outside suppliers staff may use and watches what they do with them.</p>
+        </div>
+        <div class="callout hook"><strong><i class="fas fa-lightbulb"></i>Memory hook</strong><b>DLP guards the Door, DRM guards the Document, CASB guards the Cloud.</b></div>
+        <span class="lvl e"><i class="fas fa-graduation-cap"></i> Exam detail</span>
+        <ul>
+            <li><strong>DRM (digital rights management):</strong> technology that protects copyrighted or sensitive digital content. It uses encryption (for example region-locked DVDs), permissions (serial numbers, install limits, expiry dates, IP or location limits), copy restrictions (block copy, edit, save, screenshots, screen recording, printing), persistent authentication with audit trails, and tracking through watermarks or metadata in the file. Inside companies this is often called information rights management (IRM).</li>
+            <li><strong>DLP (data loss prevention):</strong> finds and stops sensitive data from leaving. <strong>Network DLP</strong> inspects traffic at the edge (email, web uploads). <strong>Endpoint DLP</strong> works on the laptop (USB, print, copy-paste). <strong>Storage or cloud DLP</strong> scans where data sits (discovery). It covers data in use, in transit and at rest, and works best when data is classified and labelled. DLP is about <em>loss</em> (you no longer have it) and <em>leaks</em> (someone else has it too).</li>
+            <li><strong>CASB (cloud access security broker):</strong> software, on-premises or in the cloud, between users and cloud applications. It shows which cloud apps people use (finding <strong>shadow IT</strong>), monitors user activity, warns about risky actions, helps prevent malware, and enforces policy and compliance. It connects through the cloud app's API, or inline as a proxy.</li>
+            <li><strong>Other data protection methods</strong> the exam may mention: <strong>tokenisation</strong> (swap card numbers for random tokens), <strong>masking</strong> (show only the last 4 digits), <strong>anonymisation</strong> (remove anything that identifies a person, for good) and <strong>pseudonymisation</strong> (replace identifiers with codes that can be linked back with a separate key).</li>
+        </ul>
+        <ul class="terms"><li>DRM</li><li>IRM</li><li>DLP</li><li>network DLP</li><li>endpoint DLP</li><li>CASB</li><li>shadow IT</li><li>tokenisation</li><li>masking</li><li>anonymisation</li><li>pseudonymisation</li><li>watermark</li></ul>
+        <div class="callout warn"><strong>Exam tip</strong>Need to stop a file being printed or forwarded <em>after</em> it reaches a partner? DRM. Need to stop staff emailing card numbers out? DLP. Need to see and control which cloud apps staff use? CASB. DLP can't read traffic it can't decrypt, so TLS inspection is often needed.</div>
+        <div class="callout practice"><strong><i class="fas fa-network-wired"></i>In practice</strong>Most network DLP and CASB today live inside a secure web gateway or SSE (security service edge) platform. For you as a network engineer that means steering traffic to it, managing TLS inspection with the right exceptions (banking, health sites), and making sure the logs reach the SIEM.</div>
+        <details class="q check"><summary><span class="n"><i class="fas fa-circle-question"></i></span>Test yourself: A company wants to know which unapproved cloud storage apps staff are using. Which tool fits best?</summary><p>A CASB: its discovery features find shadow IT and it can then apply policy to those apps.</p></details>
+    </section>
+
+
+    <section class="card" id="test">
+        <h2>Self-test</h2>
+        <p>45 scenario questions in the exam's style, covering every topic above. Tap a question to reveal the answer.</p>
+        <div class="test-actions">
+            <button class="btn" id="show-all" type="button"><i class="fas fa-eye"></i> Show all</button>
+            <button class="btn" id="hide-all" type="button"><i class="fas fa-eye-slash"></i> Hide all</button>
+        </div>
+        <div id="quiz">
+            <details class="q"><summary><span class="n">1</span>Who decides the classification of a data set?</summary><p>The data owner. Custodians and administrators carry out the decision; they don't make it.</p></details>
+            <details class="q"><summary><span class="n">2</span>In US government classification, which level means "serious damage" to national security if disclosed?</summary><p>Secret. Top Secret is exceptionally grave damage; Confidential is damage.</p></details>
+            <details class="q"><summary><span class="n">3</span>What is CUI?</summary><p>Controlled unclassified information: sensitive government data that needs safeguarding but is not classified.</p></details>
+            <details class="q"><summary><span class="n">4</span>Objects have ___ and subjects have ___?</summary><p>Objects (files) have labels; subjects (people, processes) have clearances.</p></details>
+            <details class="q"><summary><span class="n">5</span>A file is labelled "Top Secret, Nuclear". A user holds Top Secret clearance but nothing else. Can they read it?</summary><p>No. The compartment (Nuclear) needs its own access, plus formal approval and need to know.</p></details>
+            <details class="q"><summary><span class="n">6</span>What three things does a person need to read classified data?</summary><p>A clearance at the right level, formal access approval from the owner, and need to know.</p></details>
+            <details class="q"><summary><span class="n">7</span>A USB stick holds one confidential file and many public files. How should it be handled?</summary><p>As confidential: media takes the level of the most sensitive data on it.</p></details>
+            <details class="q"><summary><span class="n">8</span>What is the difference between marking and labelling?</summary><p>Marking is human-readable (a stamp or banner). Labelling is the attribute systems read to enforce access.</p></details>
+            <details class="q"><summary><span class="n">9</span>FIPS 199 rates a system as low, moderate or high impact. Is that classification or categorisation?</summary><p>Categorisation: the impact if CIA is lost. Classification is the sensitivity level of the data.</p></details>
+            <details class="q"><summary><span class="n">10</span>A hospital clerk opens a celebrity's medical record out of curiosity. They had system access. Which principle was broken?</summary><p>Need to know: access rights don't give permission to look without a work reason.</p></details>
+            <details class="q"><summary><span class="n">11</span>Where should backup tapes of sensitive data be stored?</summary><p>In a secure, climate-controlled, access-logged facility, far enough away that one disaster can't hit both sites, and encrypted.</p></details>
+            <details class="q"><summary><span class="n">12</span>What should you assume about a piece of media with no label?</summary><p>Treat it as the most sensitive level until its contents are checked.</p></details>
+            <details class="q"><summary><span class="n">13</span>What is the first step in protecting assets?</summary><p>Identify them: build an asset inventory with an owner for each item.</p></details>
+            <details class="q"><summary><span class="n">14</span>Give one tangible and one intangible asset.</summary><p>Tangible: a server or a laptop. Intangible: data, software licences, patents, reputation.</p></details>
+            <details class="q"><summary><span class="n">15</span>Who owns the systems that store HR data: the data owner or the system owner?</summary><p>The system owner (for example an infrastructure manager). The head of HR is the data owner.</p></details>
+            <details class="q"><summary><span class="n">16</span>Which role carries out backups and restores following the owner's directions?</summary><p>The data custodian.</p></details>
+            <details class="q"><summary><span class="n">17</span>An outsourced payroll company processes your staff data on your instructions. What GDPR role does it have?</summary><p>Data processor. Your company is the data controller.</p></details>
+            <details class="q"><summary><span class="n">18</span>Who is responsible for telling the security administrator that an employee has left?</summary><p>Their supervisor (line manager).</p></details>
+            <details class="q"><summary><span class="n">19</span>Which role independently checks that security policies are followed and working?</summary><p>The auditor.</p></details>
+            <details class="q"><summary><span class="n">20</span>What is the person that personal data is about called?</summary><p>The data subject.</p></details>
+            <details class="q"><summary><span class="n">21</span>List the four lifecycle stages from the slides.</summary><p>Acquisition, use, archival, disposal.</p></details>
+            <details class="q"><summary><span class="n">22</span>What is the difference between an archive and a backup?</summary><p>An archive moves data out of daily use for long-term keeping. A backup is a copy of live data for restoring.</p></details>
+            <details class="q"><summary><span class="n">23</span>A form collects passport numbers it never uses. What principle is broken?</summary><p>Data minimisation: collect only what the purpose needs.</p></details>
+            <details class="q"><summary><span class="n">24</span>What is the difference between data residency and data sovereignty?</summary><p>Residency is where data physically sits. Sovereignty is whose laws apply to it.</p></details>
+            <details class="q"><summary><span class="n">25</span>How long should data be kept?</summary><p>As long as the business needs it or law or contract requires it, whichever is longer, then destroyed securely.</p></details>
+            <details class="q"><summary><span class="n">26</span>For how long does PCI DSS 10.5.1 require audit logs to be kept?</summary><p>At least 12 months, with the most recent 3 months immediately available for analysis.</p></details>
+            <details class="q"><summary><span class="n">27</span>The retention period has ended but the data is subject to a lawsuit. What happens?</summary><p>A legal hold applies: it must be kept until the hold is lifted.</p></details>
+            <details class="q"><summary><span class="n">28</span>What is data remanence?</summary><p>Data that remains on media after normal deletion or formatting.</p></details>
+            <details class="q"><summary><span class="n">29</span>Which memory can be programmed only once?</summary><p>PROM.</p></details>
+            <details class="q"><summary><span class="n">30</span>How is EPROM erased? How is EEPROM erased?</summary><p>EPROM with ultraviolet light; EEPROM electrically.</p></details>
+            <details class="q"><summary><span class="n">31</span>Which is faster and more expensive: SRAM or DRAM?</summary><p>SRAM. DRAM is cheaper and slower and must be refreshed.</p></details>
+            <details class="q"><summary><span class="n">32</span>Is RAM empty the moment power is cut?</summary><p>No. It can keep data for seconds to minutes (longer if cooled), which cold boot attacks use to steal keys.</p></details>
+            <details class="q"><summary><span class="n">33</span>Why can't you degauss an SSD?</summary><p>SSDs store data in flash cells, not magnetically, so a magnetic field has no effect.</p></details>
+            <details class="q"><summary><span class="n">34</span>Why is overwriting not reliable on an SSD?</summary><p>Wear levelling writes new data to different cells, so old copies may remain in cells the overwrite never touched.</p></details>
+            <details class="q"><summary><span class="n">35</span>What are the three sanitisation methods in NIST SP 800-88?</summary><p>Clear, purge and destroy.</p></details>
+            <details class="q"><summary><span class="n">36</span>Which method protects against laboratory recovery but lets the media be reused?</summary><p>Purge.</p></details>
+            <details class="q"><summary><span class="n">37</span>What is cryptographic erase?</summary><p>Destroying the encryption keys of fully encrypted media so the data can't be read. NIST counts it as purge when done properly.</p></details>
+            <details class="q"><summary><span class="n">38</span>Which kind of paper shredding is better: strip-cut or cross-cut?</summary><p>Cross-cut. Strips can be scanned and reassembled by software.</p></details>
+            <details class="q"><summary><span class="n">39</span>A failed hard disk can't be written to. How do you sanitise it?</summary><p>Degauss it (it is magnetic) or physically destroy it; overwriting isn't possible.</p></details>
+            <details class="q"><summary><span class="n">40</span>What is the difference between end of life and end of support?</summary><p>End of life: the vendor stops selling it. End of support: the vendor stops patches and help.</p></details>
+            <details class="q"><summary><span class="n">41</span>An unsupported legacy system must stay in use for two more years. What is the best approach?</summary><p>Management accepts the risk formally; isolate it on its own segment, limit access and monitor it closely.</p></details>
+            <details class="q"><summary><span class="n">42</span>A stolen laptop is mainly a risk to data in which state, and what is the main control?</summary><p>Data at rest; full disk encryption.</p></details>
+            <details class="q"><summary><span class="n">43</span>What is the difference between scoping and tailoring?</summary><p>Scoping chooses which controls apply. Tailoring adjusts the chosen controls to fit the organisation.</p></details>
+            <details class="q"><summary><span class="n">44</span>What comes first, certification or accreditation, and who does each?</summary><p>Certification first: a technical evaluation by assessors. Then accreditation (authorization): a senior official accepts the residual risk.</p></details>
+            <details class="q"><summary><span class="n">45</span>A partner must view a report but must not print or forward it. Which control fits?</summary><p>DRM (or IRM): controls stay with the file after it is shared.</p></details>
+        </div>
+    </section>
+
+    <nav class="part-nav no-print" aria-label="Other domains">
+        <a href="domain-1-security-and-risk-management.html"><div class="lbl">← Previous</div><div class="ttl">Domain 1: Security and Risk Management</div></a>
+        <a class="next" href="index.html"><div class="lbl">Next →</div><div class="ttl">Domain 3: Security Architecture and Engineering (coming soon). See all CISSP notes</div></a>
+    </nav>
+
+    <div class="guide-end">
+        <a href="index.html" class="btn btn-ghost"><i class="fas fa-arrow-left"></i> All CISSP notes</a>
+        <a href="#" class="btn btn-ghost" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><i class="fas fa-arrow-up"></i> Back to top</a>
+    </div>
+
+</main>
+
+
+<!-- ══ FOOTER ════════════════════════════ -->
+<footer>
+    <div class="container footer-inner">
+        <span class="footer-copy">© <span data-year>2026</span> Gowtham Saminathan. CISSP is a registered mark of ISC2; these are personal study notes, not ISC2 material.</span>
+        <div class="footer-socials">
+            <a href="mailto:mail@gowthams.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            <a href="https://linkedin.com/in/gowthamsaminathan" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/GowthamSaminathan" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        </div>
+    </div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+<script>
+{
+    const qs = document.querySelectorAll('#quiz details');
+    document.getElementById('show-all').addEventListener('click', () => qs.forEach(d => d.open = true));
+    document.getElementById('hide-all').addEventListener('click', () => qs.forEach(d => d.open = false));
+    document.getElementById('print-btn').addEventListener('click', () => {
+        const was = Array.from(qs).map(d => d.open);
+        qs.forEach(d => d.open = true);
+        window.print();
+        qs.forEach((d, i) => d.open = was[i]);
+    });
+}
+</script>
+</body>
+</html>
